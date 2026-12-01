@@ -60,6 +60,11 @@ lean/Q1/
       Claim16Gcd.lean
       Main.lean
     R01_01_07_GramCertificate/
+      GramSystem.lean
+      SpectralMinor.lean
+      Complexify.lean
+      Claim11_Window.lean
+      Claim11_MinorsGram.lean
       Main.lean
     R01_01_09_GramKernel/
       CauchyBinet.lean
