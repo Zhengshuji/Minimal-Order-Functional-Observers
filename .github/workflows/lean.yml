@@ -16,7 +16,7 @@ jobs:
           build: true
       - name: Build every formal target
         working-directory: lean
-        run: lake build Q1.Foundations Q1.All
+        run: lake build Q1.Foundations Q1.DEC Q1.All
       - name: Import policy
         run: python scripts/lean/check_import_graph.py
       - name: Placeholder policy

@@ -33,6 +33,11 @@ lean/Q1/
     R00_02_04_StructureBound/
       Auxiliary.lean
       Main.lean
+  DEC.lean                         # DEC 分支入口
+  DEC/
+    R01_01_01_RankConsistency/
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 

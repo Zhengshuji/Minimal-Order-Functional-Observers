@@ -1,0 +1,5 @@
+import Q1.DEC.R01_01_01_RankConsistency.Main
+
+/-!
+`Q1.DEC`：DEC 分支的构建入口。直接 import 本分支各成果的 `Main.lean`。
+-/
