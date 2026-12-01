@@ -100,6 +100,17 @@ lean/Q1/
     R02_01_01_FreeRowFibre/
       Fibre.lean
       Main.lean
+    R02_01_02_Criterion/
+      FamilyGcd.lean
+      GcdRoot.lean
+      MinorEval.lean
+      RankMinor.lean
+      Criterion.lean
+      Necessity.lean
+      Gauss.lean
+      CriterionNecessity.lean
+      Specialize.lean
+      Main.lean
     R02_03_01_FixedRowFibre/
       FixedRow.lean
       FixedRowFibre.lean
