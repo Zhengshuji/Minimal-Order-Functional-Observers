@@ -24,6 +24,9 @@ lean/Q1/
     R00_02_01_AttainablePairs/
       Auxiliary.lean
       Main.lean
+    R00_02_02_Sandwich/
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
