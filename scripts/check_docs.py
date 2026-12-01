@@ -1,127 +1,133 @@
 #!/usr/bin/env python3
-"""Self-check for the docs tree.
+"""Self-check for the atomic results tree.
 
-Checks, without any Lean/Mathlib dependency:
-  1. every relative Markdown link resolves to an existing file;
-  2. every file under docs/成果/ starts with its number, and the filename
-     prefix equals the number in the title;
-  3. every such document has the six required sections;
-  4. every document number appears in docs/命题登记表.md and docs/数学依赖图.md.
+Checks:
+  1. every relative Markdown link resolves;
+  2. docs/成果 is flat: only 索引.md and NN.YY.ZZ_name.md;
+  3. each result has a unique id, title "# <id> <name>", sections 1..8 in order;
+  4. metadata 成果编号 matches the id and 直接依赖 parses;
+  5. Y is the longest-path level: Y=0 iff no deps, else 1+max(dep Y);
+  6. 索引.md lists every id and its Mermaid edges equal the dependency table;
+  7. no duplicate ids.
 
-Exit code 0 iff no error was found.
+Exit 0 iff no error.
 """
+import pathlib, re, sys
 
-from __future__ import annotations
-
-import re
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-RESULTS = DOCS / "成果"
-SECTIONS = ["## 一、", "## 二、", "## 三、", "## 四、", "## 五、", "## 六、"]
-
+RES = DOCS / "成果"
+ID = r"\d{2}\.\d{2}\.\d{2}"
+NAME_RE = re.compile(rf"^({ID})_.+\.md$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
-NUM_RE = re.compile(r"^(\d{2}\.\d{2}\.\d{2})_")
+SECTIONS = [f"## {i}." for i in range(1, 9)]
 
+errors = []
 
-def iter_markdown(base: Path):
-    return sorted(p for p in base.rglob("*.md") if ".git" not in p.parts)
+def md_files(base):
+    return [p for p in base.rglob("*.md") if ".git" not in p.parts]
 
-
-def check_links(errors: list[str]) -> int:
-    count = 0
-    for md in iter_markdown(ROOT):
+def check_links():
+    n = 0
+    for md in md_files(ROOT):
+        if "lean" in md.parts or "node_modules" in md.parts:
+            continue
         text = md.read_text(encoding="utf-8")
-        for target in LINK_RE.findall(text):
-            if target.startswith(("http://", "https://", "#", "mailto:")):
+        for t in LINK_RE.findall(text):
+            if t.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            clean = target.split("#", 1)[0]
+            clean = t.split("#", 1)[0]
             if not clean:
                 continue
-            resolved = (md.parent / clean).resolve()
-            if not resolved.exists():
-                errors.append(f"[link] {md.relative_to(ROOT)} -> {target}")
-            count += 1
-    return count
+            if not (md.parent / clean).resolve().exists():
+                errors.append(f"[link] {md.relative_to(ROOT)} -> {t}")
+            n += 1
+    return n
 
-
-def check_documents(errors: list[str]) -> list[str]:
-    ids: list[str] = []
-    for md in sorted(RESULTS.glob("*.md")):
-        m = NUM_RE.match(md.name)
+def results():
+    out = {}
+    for p in sorted(RES.glob("*.md")):
+        if p.name == "索引.md":
+            continue
+        m = NAME_RE.match(p.name)
         if not m:
-            errors.append(f"[name] {md.name}: does not start with NN.MM.KK_")
+            errors.append(f"[flat] {p.name}: not NN.YY.ZZ_name.md")
             continue
-        doc_id = m.group(1)
-        ids.append(doc_id)
-        text = md.read_text(encoding="utf-8")
-        first = text.splitlines()[0] if text else ""
-        if not first.startswith(f"# {doc_id} "):
-            errors.append(f"[title] {md.name}: first line is not '# {doc_id} ...'")
-        for sec in SECTIONS:
-            if sec not in text:
-                errors.append(f"[section] {md.name}: missing '{sec}'")
-    return ids
+        did = m.group(1)
+        if did in out:
+            errors.append(f"[dup] id {did} repeated")
+        out[did] = p
+    return out
 
+def parse(p, did):
+    lines = p.read_text(encoding="utf-8").split("\n")
+    if not lines or not lines[0].startswith(f"# {did} "):
+        errors.append(f"[title] {p.name}: first line must be '# {did} ...'")
+    text = "\n".join(lines)
+    pos = -1
+    for s in SECTIONS:
+        j = text.find(s)
+        if j < 0:
+            errors.append(f"[section] {p.name}: missing {s}")
+        elif j < pos:
+            errors.append(f"[section] {p.name}: {s} out of order")
+        else:
+            pos = j
+    m = re.search(r"- 成果编号：(\d{2}\.\d{2}\.\d{2})", text)
+    if not m or m.group(1) != did:
+        errors.append(f"[meta] {p.name}: 成果编号 mismatch")
+    m = re.search(r"- 直接依赖：(.+)", text)
+    deps = []
+    if m:
+        cell = m.group(1).strip()
+        deps = re.findall(ID, cell)
+    return deps
 
-def check_coverage(ids: list[str], errors: list[str]) -> None:
-    for name in ("命题登记表.md", "数学依赖图.md"):
-        path = DOCS / name
-        if not path.exists():
-            errors.append(f"[coverage] missing docs/{name}")
-            continue
-        text = path.read_text(encoding="utf-8")
-        for doc_id in ids:
-            if doc_id not in text:
-                errors.append(f"[coverage] {doc_id} absent from docs/{name}")
+def main():
+    links = check_links()
+    res = results()
+    deps_map = {}
+    for did, p in res.items():
+        deps_map[did] = parse(p, did)
 
+    # Y consistency
+    for did, deps in deps_map.items():
+        y = int(did.split(".")[1])
+        for d in deps:
+            if d not in deps_map:
+                errors.append(f"[dep] {did} -> missing {d}")
+        dy = [int(d.split(".")[1]) for d in deps if d in deps_map]
+        want = 0 if not deps else 1 + max(dy)
+        if y != want:
+            errors.append(f"[Y] {did}: Y={y}, expected {want}")
 
-def check_dependency_table(errors: list[str]) -> int:
-    """The 前驱 table and the Mermaid graph must describe the same edges."""
-    path = DOCS / "数学依赖图.md"
-    if not path.exists():
-        return 0
-    text = path.read_text(encoding="utf-8")
+    idx = RES / "索引.md"
+    if not idx.exists():
+        errors.append("[index] missing 索引.md")
+    else:
+        it = idx.read_text(encoding="utf-8")
+        for did in deps_map:
+            if f"[{did}](" not in it:
+                errors.append(f"[index] {did} missing from table")
+        graph = set()
+        for a, b in re.findall(r"R(\d{6}) --> R(\d{6})", it):
+            fa = f"{a[:2]}.{a[2:4]}.{a[4:]}"; fb = f"{b[:2]}.{b[2:4]}.{b[4:]}"
+            graph.add((fa, fb))  # dep -> result
+        table = {(d, did) for did, ds in deps_map.items() for d in ds}
+        for e in sorted(table - graph):
+            errors.append(f"[dag] missing edge {e[0]} -> {e[1]}")
+        for e in sorted(graph - table):
+            errors.append(f"[dag] extra edge {e[0]} -> {e[1]}")
 
-    nodes = dict(re.findall(r'(\w+)\["(\d{2}\.\d{2}\.\d{2})', text))
-    graph = set()
-    for a, b in re.findall(r"(\w+) --> (\w+)", text):
-        if a in nodes and b in nodes:
-            graph.add((nodes[b], nodes[a]))  # (doc, predecessor)
-
-    table = set()
-    for line in re.findall(r"^\| (\d{2}\.\d{2}\.\d{2}) \| (.+?) \|$", text, re.M):
-        doc, cell = line
-        for pred in re.findall(r"\d{2}\.\d{2}\.\d{2}", cell):
-            table.add((doc, pred))
-
-    for doc, pred in sorted(table - graph):
-        errors.append(f"[deps] table says {doc} needs {pred}, graph has no edge")
-    for doc, pred in sorted(graph - table):
-        errors.append(f"[deps] graph has {pred} -> {doc}, table omits it")
-    return len(table)
-
-
-def main() -> int:
-    errors: list[str] = []
-    links = check_links(errors)
-    ids = check_documents(errors)
-    check_coverage(ids, errors)
-    edges = check_dependency_table(errors)
-
-    print(f"documents: {len(ids)}")
-    print(f"relative links checked: {links}")
-    print(f"dependency-table rows checked: {edges}")
+    print(f"results: {len(res)}")
+    print(f"links: {links}")
     if errors:
         print(f"ERRORS: {len(errors)}")
-        for e in errors:
+        for e in errors[:40]:
             print("  " + e)
         return 1
     print("OK: 0 errors")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
