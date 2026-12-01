@@ -122,6 +122,10 @@ lean/Q1/
       PinnedPrefix.lean
       PinnedPrefixColumns.lean
       Main.lean
+    R03_03_01_RowSlotOrder/
+      PinnedRankSurplus.lean
+      PinnedOrder.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
