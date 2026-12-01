@@ -32,7 +32,6 @@ lean/                         唯一 Lean 源码位置（Lake 直接在此构建
     All.lean                  全项目集成入口（可选，不是默认构建）
 docs/Lean/                    架构规范、映射表、模块依赖图、状态表、迁移台账
 scripts/lean/                 构建、import 检查、声明检查、公理审计、清单生成
-audit/                        现有审计产物；`audit/lean/` 在 P2 起存放构建与公理报告
 ```
 
 `.lake/` 为构建产物，不提交。
