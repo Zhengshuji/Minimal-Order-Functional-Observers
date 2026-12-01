@@ -95,6 +95,16 @@ lean/Q1/
       GramCompression.lean
       RealSquare.lean
       Main.lean
+  FibreGeometry.lean               # FibreGeometry 分支入口
+  FibreGeometry/
+    R02_01_01_FreeRowFibre/
+      Fibre.lean
+      Main.lean
+    R02_03_01_FixedRowFibre/
+      FixedRow.lean
+      FixedRowFibre.lean
+      FixedRowFibreDim.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
@@ -134,7 +144,7 @@ CI 另跑 `lake build Q1.Foundations Q1.All`。
 
 ## 跨分支依赖（已由 check_import_graph.py 强制）
 
-`Foundations → DEC → MinOrder`；`Foundations → FibreGeometry`；`Foundations → Kronecker`。`MinOrder` 与 `Kronecker` 之间没有边。等第二个分支落地后再把这条 DAG 写进检查脚本。
+`Foundations → DEC → MinOrder`；`Foundations → FibreGeometry`；`Foundations → Kronecker`。`MinOrder` 与 `Kronecker` 之间没有边。该 DAG 已由 `scripts/lean/check_import_graph.py` 强制执行（含 `--self-test`）。
 
     R01_01_10_CoefficientSize/
       BareissBase.lean
