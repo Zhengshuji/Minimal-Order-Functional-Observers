@@ -103,6 +103,7 @@ lake build Q1.All             # 整合构建
 ```bash
 python scripts/lean/check_import_graph.py --self-test   # 分支入口不得越界、不得 import Q1.All
 python scripts/lean/check_no_placeholders.py            # 正式区不得有 sorry/admit/axiom
+python scripts/lean/check_mapping.py                   # 文档第 7 节引用的 Q1 模块必须存在
 ```
 
 CI 另跑 `lake build Q1.Foundations Q1.All`。
