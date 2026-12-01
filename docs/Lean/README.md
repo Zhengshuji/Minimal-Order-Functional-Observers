@@ -61,6 +61,10 @@ lean/Q1/
       Main.lean
     R01_01_08_ExactDecision/
       Definitions.lean
+      SolveCriterion.lean
+      RatDescent.lean
+      BezoutBounded.lean
+      Prop4.lean
     R01_01_07_GramCertificate/
       GramSystem.lean
       SpectralMinor.lean
