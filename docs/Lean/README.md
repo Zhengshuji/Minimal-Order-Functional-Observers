@@ -116,6 +116,12 @@ lean/Q1/
       FixedRowFibre.lean
       FixedRowFibreDim.lean
       Main.lean
+  Kronecker.lean                   # Kronecker 分支入口
+  Kronecker/
+    R03_02_02_PrefixCriterion/
+      PinnedPrefix.lean
+      PinnedPrefixColumns.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
