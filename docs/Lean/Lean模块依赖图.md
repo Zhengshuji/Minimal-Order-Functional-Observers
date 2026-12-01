@@ -20,9 +20,18 @@
 
 两条硬规则：**B02 与 B04 互不依赖**；**任何分支不得 import `Research`**。
 
-## 二、当前状态（P1）
+## 二、当前状态（00.01.01 之后）
 
-P1 工程是空的：每个分支只有一个入口模块（`Q1/Bxx_*.lean`），import 只有 `Q1.Core.Basic`、`Q1.Models.BaseData` 等占位模块，因此本图目前只有 9 个节点、少量边。
+- `Q1.Core.LinearAlgebra.RankIdentity`：新增的正式模块（00.01.01 的秩恒等式），只依赖 Mathlib；
+- `Q1.Core.lean` import 它；`Q1.B00_Common.lean` import 它并 import `Q1.B00_Common.ClaimsCheck`；
+- 其余分支仍是空入口。
+
+```
+Q1.Core.LinearAlgebra.RankIdentity → Mathlib
+Q1.Core → Q1.Core.Basic, Q1.Core.LinearAlgebra.RankIdentity
+Q1.B00_Common → Q1.Core.LinearAlgebra.RankIdentity, Q1.B00_Common.ClaimsCheck
+Q1.All → 九个入口
+```
 
 ```
 Q1.Core → Q1.Core.Basic

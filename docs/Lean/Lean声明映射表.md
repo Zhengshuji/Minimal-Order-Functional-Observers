@@ -1,7 +1,7 @@
 # Lean 声明映射表
 
-> 状态：P1 空工程。本表在 P2 起由 `ClaimsCheck.lean` 与声明索引共同维护；
-> 现在只登记 **2026-12-01 PR-1 审计已经确认的映射**（该次审计的产物已从仓库删除，记录见 git 历史）。
+> 00.01.01 已在本仓库形式化（见表一）；00.01.02 的 C1–C7 仍是 PR-1 的旧登记（见表二）。
+> 表中必须写模块、声明、构建状态与公理审计；"某文件里有定理"不算映射。
 
 ## 一、映射粒度
 
@@ -10,7 +10,19 @@
 - 表中必须写：命题 ID、声明、文件、构建状态、公理审计、备注；
 - 只写"某文件里有定理"不算映射。
 
-## 二、当前已审计的映射（00.01.02，来自 PR-1）
+## 二、00.01.01（本仓库，已完成）
+
+| 数学内容 | 模块 | 声明 | 假设 | 状态 |
+|---|---|---|---|---|
+| 秩恒等式（矩阵，任意 `Fintype`） | `Q1.Core.LinearAlgebra.RankIdentity` | `rank_fromRows_eq_rank_add_rank_mul` | `N.mulVecLin.range = P.mulVecLin.ker` | 完整；LocalPass；Standard |
+| 中间步骤 $\operatorname{rank}[P;M]=\operatorname{rank}P+\dim(M(\ker P))$ | 同上 | `rank_fromRows_add_map` | 无 | 完整 |
+| 抽象线性映射形式 | 同上 | `finrank_range_prod` | `FiniteDimensional K E` | 完整 |
+| "逐点张成"到 "range = ker" 的桥 | 同上 | `range_mulVecLin_eq_ker_of_forall` | 逐点等价 | 完整 |
+
+旧工程（`q1-functional-observer`）的 `Q1Paper.rank_vstack_add_rank_mul` 是 `Fin` 索引的同一命题；
+本仓库用任意 `Fintype` 重新形式化，旧声明不再作为主登记。
+
+## 三、00.01.02（来自 PR-1）
 
 | 命题 | 声明 | 旧文件 | 目标模块（P2 起） | 状态 |
 |---|---|---|---|---|

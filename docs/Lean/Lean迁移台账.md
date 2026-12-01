@@ -27,7 +27,20 @@
 | P4 | B01 / B02 / B03 按文档编号迁移 | 未开始 |
 | P5 | B04 的 14 个活动模块 | 未开始 |
 
-## 三、P2 的迁移清单（待执行）
+## 三、已完成（00.01.01）
+
+| 项 | 内容 |
+|---|---|
+| 旧声明 | `Q1Paper.rank_vstack_add_rank_mul`（`Fin` 索引，旧工程 `77dcc30e`） |
+| 新模块 | `Q1.Core.LinearAlgebra.RankIdentity` |
+| 新主声明 | `rank_fromRows_eq_rank_add_rank_mul`（任意 `Fintype`，假设为列张成核） |
+| 类型变化 | 泛化：`Fin m/n/p/r` → 任意 `Fintype`；假设从逐点等价改为 `range = ker` |
+| 证明变化 | 重写并复用抽象 `finrank_range_prod`；未复制 `Fin` 版证明 |
+| 构建 | LocalPass（WSL：`lake build Q1Core`、`Q1All`） |
+| 公理 | Standard（`propext`、`Classical.choice`、`Quot.sound`） |
+| 日期 | 2026-12-02 |
+
+## 四、P2 的迁移清单（其余）
 
 | 旧文件 | 新位置（计划） | 说明 |
 |---|---|---|
