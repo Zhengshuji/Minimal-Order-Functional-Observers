@@ -70,6 +70,9 @@ lean/Q1/
       Claim16.lean
       Claim16Gcd.lean
       Main.lean
+    R01_01_12_FixedOrder/
+      ChartCount.lean
+      Main.lean
     R01_01_08_ExactDecision/
       Definitions.lean
       SolveCriterion.lean
