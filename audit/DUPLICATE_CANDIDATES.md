@@ -44,7 +44,7 @@
 
 `rfl` 说明两者定义展开后相同，只是命名与索引约定不同。
 
-**建议**：统一到一个定义（保留 `rowSpace`），`rowSpan` 作为 `abbrev` 或带 `Fintype` 参数的兼容别名；`rowSpan` 有 9 个使用方，迁移时要逐个替换并跑编译。
+**建议**：统一到一个定义（保留 `rowSpace`），`rowSpan` 作为 `abbrev` 或带 `Fintype` 参数的兼容别名；`SubspaceQuotient` 模块有 9 个使用方（`rowSpan` 在其中），迁移时要逐个替换并跑编译。
 
 ## D5 层次不同（不是重复）：`compressedH` / `compressedHA`
 
