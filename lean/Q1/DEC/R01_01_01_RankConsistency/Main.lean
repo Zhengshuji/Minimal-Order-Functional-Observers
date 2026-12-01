@@ -1,4 +1,8 @@
 import Q1.DEC.R01_01_01_RankConsistency.Auxiliary
+import Q1.DEC.R01_01_01_RankConsistency.Claim8_ElemSymm
+import Q1.DEC.R01_01_01_RankConsistency.Claim8_Disjunction
+import Q1.DEC.R01_01_01_RankConsistency.Claim8_SumSquares
+import Q1.DEC.R01_01_01_RankConsistency.MinorFamilyBridge
 
 /-!
 `Q1/DEC/R01_01_01_RankConsistency/Main.lean`

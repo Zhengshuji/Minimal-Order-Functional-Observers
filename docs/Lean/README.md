@@ -39,6 +39,10 @@ lean/Q1/
   DEC/
     R01_01_01_RankConsistency/
       Auxiliary.lean
+      MinorFamilyBridge.lean
+      Claim8_SumSquares.lean
+      Claim8_Disjunction.lean
+      Claim8_ElemSymm.lean
       Main.lean
     R01_01_02_BezoutBound/
       BezoutDeg.lean
