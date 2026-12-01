@@ -52,6 +52,12 @@ lean/Q1/
     R01_01_06_ZeroFreeRows/
       BasisExtraction.lean
       MinorRank.lean
+      DegreeBounds.lean
+      LeftInverseAdjugate.lean
+      LeftInverse.lean
+      LeftInverseCoefficient.lean
+      Claim16.lean
+      Claim16Gcd.lean
       Main.lean
     R01_01_09_GramKernel/
       CauchyBinet.lean

@@ -1,4 +1,7 @@
 import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16
+import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16Gcd
+
 
 /-!
 `Q1/DEC/R01_01_06_ZeroFreeRows/Main.lean`
@@ -14,18 +17,12 @@ namespace Q1.DEC.ZeroFreeRows
 
 variable {K : Type*} [Field K]
 
-/-- 铅笔 `λ X - G` 作为多项式矩阵。 -/
-noncomputable def pencil {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) K) :
-    Matrix (Fin q) (Fin ω) K[X] :=
-  fun i j => Polynomial.C (X i j) * Polynomial.X - Polynomial.C (G i j)
-
 /-- 在 `z` 处求值给出 `z • X - G`。 -/
 theorem pencil_map_eval {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) K) (z : K) :
     (pencil X G).map (Polynomial.eval z) = z • X - G := by
   ext i j
   simp only [pencil, Matrix.map_apply, Polynomial.eval_sub, Polynomial.eval_mul,
     Polynomial.eval_C, Polynomial.eval_X, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
-  ring
 
 /-- 方阵的秩为 `ω` 当且仅当存在非零 `ω × ω` 子式。 -/
 theorem rank_eq_iff_minor {q ω : ℕ} (M : Matrix (Fin q) (Fin ω) K) :
