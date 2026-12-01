@@ -54,6 +54,7 @@ lean/Q1/
       Degree.lean
       GramCoefficients.lean
       GramCompression.lean
+      RealSquare.lean
       Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
