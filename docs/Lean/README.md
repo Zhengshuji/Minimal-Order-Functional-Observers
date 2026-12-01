@@ -59,6 +59,8 @@ lean/Q1/
       Claim16.lean
       Claim16Gcd.lean
       Main.lean
+    R01_01_07_GramCertificate/
+      Main.lean
     R01_01_09_GramKernel/
       CauchyBinet.lean
       Auxiliary.lean
