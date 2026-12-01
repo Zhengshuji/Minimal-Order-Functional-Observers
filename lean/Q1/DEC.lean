@@ -1,5 +1,6 @@
 import Q1.DEC.R01_01_02_BezoutBound.Main
 import Q1.DEC.R01_01_01_RankConsistency.Main
+import Q1.DEC.R01_01_06_ZeroFreeRows.Main
 import Q1.DEC.R01_01_04_WindowMatrix.Main
 import Q1.DEC.R01_01_09_GramKernel.Main
 

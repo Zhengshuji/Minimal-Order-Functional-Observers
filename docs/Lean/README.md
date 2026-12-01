@@ -49,6 +49,10 @@ lean/Q1/
     R01_01_04_WindowMatrix/
       Auxiliary.lean
       Main.lean
+    R01_01_06_ZeroFreeRows/
+      BasisExtraction.lean
+      MinorRank.lean
+      Main.lean
     R01_01_09_GramKernel/
       CauchyBinet.lean
       Auxiliary.lean
