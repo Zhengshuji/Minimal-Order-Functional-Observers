@@ -59,6 +59,8 @@ lean/Q1/
       Claim16.lean
       Claim16Gcd.lean
       Main.lean
+    R01_01_08_ExactDecision/
+      Definitions.lean
     R01_01_07_GramCertificate/
       GramSystem.lean
       SpectralMinor.lean
