@@ -11,7 +11,7 @@ $$
 (5b)\ \operatorname{rank}[\lambda L-LA;CA;C]=\operatorname{rank}[L;CA;C]\quad\forall\lambda\in\mathbb C .
 $$
 
-**q1**：计算 $q_{\min}$ 是否 NP-hard？——仍开放。原始问题的阶数范围是 $r_0\le q\le n$；完整定义、三个子问题（DEC/OPT/FIND）、两个模型与三种阶数约定见 [项目研究的问题描述.md](项目研究的问题描述.md)。
+**q1**：计算 $q_{\min}$ 是否 NP-hard？——仍开放。原始 q1 是**行槽模型**（允许 $L$ 的行线性相关），阶数范围 $r_0\le q\le n$；行满秩与输出独立是加强变体；完整定义、三个子问题（DEC/OPT/FIND）、两个模型与三种阶数约定见 [项目研究的问题描述.md](项目研究的问题描述.md)。
 
 ## 二、文献位置
 
