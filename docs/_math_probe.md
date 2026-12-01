@@ -1,29 +1,17 @@
-# math probe
+# math probe 2
 
-1. $\pi_1|_W:W\to U$
+15. 固定 $W$。对 $q\times\omega$ 的 $A=P(\lambda)_{:,J}$ 与 $B_J=P(\mu)_{:,J}$ 用 Cauchy–Binet：
 
-2. $\pi_1\big|_W:W\to U$
+16. $A=P(\lambda)_{:,J}$ 与 $B_J=P(\mu)_{:,J}$
 
-3. $((\alpha X-B_0)_i)v$
+17. $A=P(\lambda)_{:,J}$ 与 $B_J$
 
-4. $Y_i(M_{\mathrm{dir}}v)=((\alpha X-B_0)_i)v$
+18. 设 $S_{a,b}$ 与 $T_{c,d}$。
 
-5. $Z''=\begin{pmatrix}0&0\\1&0\end{pmatrix}$
+19. 设 $S_{a,b}$ 与 $T_c$。
 
-6. $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$
+20. $Y_i(M_{\mathrm{dir}}v)=((\alpha X-B_0)_i)v$
 
-7. $\begin{cases} a=1\\ b=2\end{cases}$
+21. $Z''$ 满足 $(Z'')_{2,1}=1$。
 
-8. $\begin{aligned} a&=1\\ b&=2\end{aligned}$
-
-9. $S_{a,b}=\sum_i c_{i,a}c_{i,b}$
-
-10. $S_{a,b}=\sum_i c_{i,a}c_{i,b},\qquad (Z^{\mathsf T}Z)_{t,t'}=1$
-
-11. $\displaystyle \Phi:\quad \begin{cases} a=1\\ b=2\end{cases}$
-
-12. $x^2+y^2=1$
-
-13. $\mathrm{Gr}(d',k)$
-
-14. $T\cap(U-H_iZ'')$
+22. 取 $F_{\mathbb C}$ 与 $G_{\mathbb C}$。
