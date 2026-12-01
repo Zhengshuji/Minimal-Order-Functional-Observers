@@ -1,5 +1,6 @@
 import Q1.DEC.R01_01_02_BezoutBound.Main
 import Q1.DEC.R01_01_01_RankConsistency.Main
+import Q1.DEC.R01_01_10_CoefficientSize.Main
 import Q1.DEC.R01_01_03_RationalBasis.Main
 import Q1.DEC.R01_01_08_ExactDecision.Prop4
 import Q1.DEC.R01_01_08_ExactDecision.Definitions

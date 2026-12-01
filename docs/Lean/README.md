@@ -132,3 +132,9 @@ CI 另跑 `lake build Q1.Foundations Q1.All`。
 ## 跨分支依赖（已由 check_import_graph.py 强制）
 
 `Foundations → DEC → MinOrder`；`Foundations → FibreGeometry`；`Foundations → Kronecker`。`MinOrder` 与 `Kronecker` 之间没有边。等第二个分支落地后再把这条 DAG 写进检查脚本。
+
+    R01_01_10_CoefficientSize/
+      BareissBase.lean
+      Claim15Arithmetic.lean
+      GramBitLength.lean
+      Main.lean
