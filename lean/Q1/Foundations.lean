@@ -1,5 +1,6 @@
 import Q1.Foundations.R00_01_01_RankIdentity.Main
 import Q1.Foundations.R00_01_02_CompressionCriterion.Main
+import Q1.Foundations.R00_01_03_Monotonicity.Main
 
 /-!
 `Q1.Foundations`：Foundations 分支的构建入口（模块名即分支名）。

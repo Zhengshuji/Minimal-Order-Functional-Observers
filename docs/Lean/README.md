@@ -18,6 +18,9 @@ lean/Q1/
       Algebraic.lean
       Spectral.lean
       Main.lean
+    R00_01_03_Monotonicity/
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
