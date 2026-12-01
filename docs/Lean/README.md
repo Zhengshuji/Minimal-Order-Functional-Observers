@@ -118,6 +118,9 @@ lean/Q1/
       Main.lean
   Kronecker.lean                   # Kronecker 分支入口
   Kronecker/
+    R03_02_01_ColumnSelection/
+      PinnedTightSets.lean
+      Main.lean
     R03_02_02_PrefixCriterion/
       PinnedPrefix.lean
       PinnedPrefixColumns.lean
