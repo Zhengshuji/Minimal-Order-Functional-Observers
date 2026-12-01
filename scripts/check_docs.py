@@ -2,15 +2,13 @@
 """Self-check for the atomic results tree.
 
 Checks:
-  1. every relative Markdown link resolves;
-  2. docs/成果 is flat: only 索引.md and NN.YY.ZZ_name.md;
-  3. each result has a unique id, title "# <id> <name>", sections 1..8 in order;
-  4. metadata 成果编号 matches the id and 直接依赖 parses;
-  5. Y is the longest-path level: Y=0 iff no deps, else 1+max(dep Y);
-  6. 索引.md lists every id and its Mermaid edges equal the dependency table;
+  1. links resolve; anchors resolve against headings (GitHub-style slug);
+  2. docs/成果 is flat: only 索引.md and NN.YY.ZZ_name.md, no subdirectories;
+  3. each result: unique id, title, sections 1..8 in order, metadata 成果编号;
+  4. three-way dependency agreement: file metadata, index table, Mermaid edges;
+  5. Y = 0 if no deps else 1 + max(dep Y);
+  6. backticked file paths (e.g. `audit/x.json`) exist;
   7. no duplicate ids.
-
-Exit 0 iff no error.
 """
 import pathlib, re, sys
 
@@ -21,48 +19,63 @@ ID = r"\d{2}\.\d{2}\.\d{2}"
 NAME_RE = re.compile(rf"^({ID})_.+\.md$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 SECTIONS = [f"## {i}." for i in range(1, 9)]
-
 errors = []
 
 def md_files(base):
-    return [p for p in base.rglob("*.md") if ".git" not in p.parts]
+    return [p for p in base.rglob("*.md") if ".git" not in p.parts and "lean" not in p.parts]
+
+def slug(h):
+    s = h.strip().lower()
+    s = re.sub(r"[^\w\u4e00-\u9fff\s-]", "", s)
+    s = re.sub(r"\s+", "-", s)
+    return s
 
 def check_links():
     n = 0
     for md in md_files(ROOT):
-        if "lean" in md.parts or "node_modules" in md.parts:
-            continue
         text = md.read_text(encoding="utf-8")
+        heads = {slug(l.lstrip("#").strip()) for l in text.split("\n") if l.startswith("#")}
         for t in LINK_RE.findall(text):
-            if t.startswith(("http://", "https://", "#", "mailto:")):
+            if t.startswith(("http://", "https://", "mailto:")):
                 continue
-            clean = t.split("#", 1)[0]
-            if not clean:
+            target, _, frag = t.partition("#")
+            if not target and not frag:
                 continue
-            if not (md.parent / clean).resolve().exists():
+            path = (md.parent / target).resolve() if target else md
+            if target and not path.exists():
                 errors.append(f"[link] {md.relative_to(ROOT)} -> {t}")
+            elif frag and slug(frag) not in heads and path == md:
+                errors.append(f"[anchor] {md.relative_to(ROOT)} -> #{frag}")
             n += 1
     return n
 
-def results():
-    out = {}
-    for p in sorted(RES.glob("*.md")):
-        if p.name == "索引.md":
-            continue
-        m = NAME_RE.match(p.name)
-        if not m:
-            errors.append(f"[flat] {p.name}: not NN.YY.ZZ_name.md")
-            continue
-        did = m.group(1)
-        if did in out:
-            errors.append(f"[dup] id {did} repeated")
-        out[did] = p
-    return out
+def check_text_paths():
+    n = 0
+    for md in md_files(DOCS):
+        text = md.read_text(encoding="utf-8")
+        for m in re.finditer(r"`([\w./-]+\.(?:md|json|csv|py|sh))`", text):
+            rel = m.group(1)
+            if not rel.startswith(("docs/", "audit/", ".github/")) and rel != "README.md":
+                continue
+            cand = ROOT / rel
+            cand2 = md.parent / rel
+            n += 1
+            if not cand.exists() and not cand2.exists():
+                errors.append(f"[path] {md.relative_to(ROOT)}: `{rel}` not found")
+    return n
 
-def parse(p, did):
+def check_flat():
+    for p in RES.iterdir():
+        if p.is_dir():
+            errors.append(f"[flat] subdirectory {p.name}")
+        elif p.suffix == ".md":
+            if p.name != "索引.md" and not NAME_RE.match(p.name):
+                errors.append(f"[flat] {p.name}: not NN.YY.ZZ_name.md")
+
+def parse_result(p, did):
     lines = p.read_text(encoding="utf-8").split("\n")
     if not lines or not lines[0].startswith(f"# {did} "):
-        errors.append(f"[title] {p.name}: first line must be '# {did} ...'")
+        errors.append(f"[title] {p.name}")
     text = "\n".join(lines)
     pos = -1
     for s in SECTIONS:
@@ -77,50 +90,66 @@ def parse(p, did):
     if not m or m.group(1) != did:
         errors.append(f"[meta] {p.name}: 成果编号 mismatch")
     m = re.search(r"- 直接依赖：(.+)", text)
-    deps = []
-    if m:
-        cell = m.group(1).strip()
-        deps = re.findall(ID, cell)
-    return deps
+    return re.findall(ID, m.group(1)) if m else []
 
 def main():
     links = check_links()
-    res = results()
-    deps_map = {}
-    for did, p in res.items():
-        deps_map[did] = parse(p, did)
+    paths = check_text_paths()
+    check_flat()
 
-    # Y consistency
-    for did, deps in deps_map.items():
+    res = {}
+    for p in sorted(RES.glob("*.md")):
+        if p.name == "索引.md":
+            continue
+        m = NAME_RE.match(p.name)
+        if not m:
+            continue
+        did = m.group(1)
+        if did in res:
+            errors.append(f"[dup] {did}")
+        res[did] = (p, parse_result(p, did))
+
+    # index table
+    idx = RES / "索引.md"
+    table = {}
+    if not idx.exists():
+        errors.append("[index] missing")
+        it = ""
+    else:
+        it = idx.read_text(encoding="utf-8")
+        for m in re.finditer(r"^\| \[(\d{2}\.\d{2}\.\d{2})\]\(([^)]+)\) \| (.+?) \| (.+?) \| (\d{2}) \| (\d+) \| (.*?) \| .*? \|$", it, re.M):
+            did = m.group(1)
+            table[did] = re.findall(ID, m.group(7))
+
+    graph = set()
+    for a, b in re.findall(r"R(\d{6}) --> R(\d{6})", it):
+        fa = f"{a[:2]}.{a[2:4]}.{a[4:]}"; fb = f"{b[:2]}.{b[2:4]}.{b[4:]}"
+        graph.add((fa, fb))
+
+    for did, (p, deps) in res.items():
+        if did not in table:
+            errors.append(f"[index] {did} missing from table")
+            continue
+        if sorted(deps) != sorted(table[did]):
+            errors.append(f"[deps] {did}: metadata {deps} != table {table[did]}")
+        for d in deps:
+            if (d, did) not in graph:
+                errors.append(f"[dag] missing edge {d} -> {did}")
+    for d, did in graph:
+        if did in res and d not in res.get(did, (None, []))[1]:
+            errors.append(f"[dag] extra edge {d} -> {did}")
+
+    for did, (p, deps) in res.items():
         y = int(did.split(".")[1])
         for d in deps:
-            if d not in deps_map:
+            if d not in res:
                 errors.append(f"[dep] {did} -> missing {d}")
-        dy = [int(d.split(".")[1]) for d in deps if d in deps_map]
+        dy = [int(d.split(".")[1]) for d in deps if d in res]
         want = 0 if not deps else 1 + max(dy)
         if y != want:
             errors.append(f"[Y] {did}: Y={y}, expected {want}")
 
-    idx = RES / "索引.md"
-    if not idx.exists():
-        errors.append("[index] missing 索引.md")
-    else:
-        it = idx.read_text(encoding="utf-8")
-        for did in deps_map:
-            if f"[{did}](" not in it:
-                errors.append(f"[index] {did} missing from table")
-        graph = set()
-        for a, b in re.findall(r"R(\d{6}) --> R(\d{6})", it):
-            fa = f"{a[:2]}.{a[2:4]}.{a[4:]}"; fb = f"{b[:2]}.{b[2:4]}.{b[4:]}"
-            graph.add((fa, fb))  # dep -> result
-        table = {(d, did) for did, ds in deps_map.items() for d in ds}
-        for e in sorted(table - graph):
-            errors.append(f"[dag] missing edge {e[0]} -> {e[1]}")
-        for e in sorted(graph - table):
-            errors.append(f"[dag] extra edge {e[0]} -> {e[1]}")
-
-    print(f"results: {len(res)}")
-    print(f"links: {links}")
+    print(f"results: {len(res)}  links: {links}  text-paths: {paths}")
     if errors:
         print(f"ERRORS: {len(errors)}")
         for e in errors[:40]:
