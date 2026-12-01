@@ -30,6 +30,9 @@ lean/Q1/
     R00_02_03_RowSpaceForm/
       Auxiliary.lean
       Main.lean
+    R00_02_04_StructureBound/
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
