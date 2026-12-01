@@ -38,6 +38,9 @@ lean/Q1/
     R01_01_01_RankConsistency/
       Auxiliary.lean
       Main.lean
+    R01_01_04_WindowMatrix/
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
@@ -74,6 +77,6 @@ CI 另跑 `lake build Q1.Foundations Q1.All`。
 
 状态记在**对应成果文档的第 7 节**，不另建状态表。未完成的证明：保留已完成部分，不写 `sorry`/`axiom`，在文档中标"部分形式化"。
 
-## 跨分支依赖（文档化，暂不强制）
+## 跨分支依赖（已由 check_import_graph.py 强制）
 
 `Foundations → DEC → MinOrder`；`Foundations → FibreGeometry`；`Foundations → Kronecker`。`MinOrder` 与 `Kronecker` 之间没有边。等第二个分支落地后再把这条 DAG 写进检查脚本。

@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Minimal import policy for the two-layer Lean tree.
+"""Import policy for the two-layer Lean tree (v3, DAG enforced).
 
-v2.1: with a single branch (Foundations) the cross-branch DAG is documented but
-not enforced yet.  Enforced now:
-  * no module may import `Q1.All` except `Q1.All` itself;
-  * a branch entry `Q1/<Branch>.lean` may import only `Q1.<Branch>.…`.
+Rules:
+  * a module may import modules of its own branch freely;
+  * cross-branch imports follow the documented DAG:
+        Foundations -> DEC -> MinOrder
+        Foundations -> FibreGeometry
+        Foundations -> Kronecker
+    (and no other edges; MinOrder and Kronecker are unrelated);
+  * `Q1.All` may import branch entries only;
+  * no module may import `Q1.All`.
 
-`--self-test` plants a `Q1.Foundations` -> `Q1.All` import and requires it to fail.
+`--self-test` plants a `Q1.DEC` -> `Q1.Kronecker` import and requires failure.
 """
 
 from __future__ import annotations
@@ -17,7 +22,36 @@ import sys
 from pathlib import Path
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\w.]+)", re.M)
+
 BRANCHES = {"Foundations", "DEC", "MinOrder", "FibreGeometry", "Kronecker"}
+DEPS = {
+    "Foundations": set(),
+    "DEC": {"Foundations"},
+    "MinOrder": {"Foundations", "DEC"},
+    "FibreGeometry": {"Foundations"},
+    "Kronecker": {"Foundations"},
+}
+
+
+def branch_of(rel: str) -> str:
+    first = rel.split("/")[0]
+    if first == "All.lean":
+        return "All"
+    return first[:-5] if first.endswith(".lean") else first
+
+
+def allowed(src: str, mod: str) -> bool:
+    if not mod.startswith("Q1."):
+        return True
+    if mod == "Q1.All":
+        return src == "All"
+    parts = mod.split(".")
+    tgt = parts[1]
+    if src == "All":
+        return tgt in BRANCHES and len(parts) <= 3
+    if tgt not in BRANCHES:
+        return False
+    return tgt == src or tgt in DEPS.get(src, set())
 
 
 def check(root: Path):
@@ -25,22 +59,17 @@ def check(root: Path):
     bad = []
     for p in files:
         rel = p.relative_to(root).as_posix()
-        parts = rel.split("/")
-        entry = parts[0][:-5] if parts[0].endswith(".lean") else None
+        src = branch_of(rel)
         for mod in IMPORT_RE.findall(p.read_text(encoding="utf-8", errors="replace")):
-            if not mod.startswith("Q1."):
-                continue
-            if mod == "Q1.All" and rel != "All.lean":
-                bad.append((rel, mod, "only Q1.All may import Q1.All"))
-            elif entry in BRANCHES and not (mod == f"Q1.{entry}" or mod.startswith(f"Q1.{entry}.")):
-                bad.append((rel, mod, f"branch entry may only import Q1.{entry}"))
+            if not allowed(src, mod):
+                bad.append((rel, src, mod))
     return files, bad
 
 
 def self_test(root: Path) -> bool:
-    probe = root / "Foundations" / "_ProbeViolation.lean"
+    probe = root / "DEC" / "_ProbeViolation.lean"
     probe.parent.mkdir(parents=True, exist_ok=True)
-    probe.write_text("import Q1.All\n", encoding="utf-8", newline="\n")
+    probe.write_text("import Q1.Kronecker.Main\n", encoding="utf-8", newline="\n")
     try:
         _, bad = check(root)
         return any("_ProbeViolation" in f for f, _, _ in bad)
@@ -59,13 +88,13 @@ def main() -> int:
         return 2
     if args.self_test:
         ok = self_test(root)
-        print("self-test (non-All -> Q1.All must be caught):", "PASS" if ok else "FAIL")
+        print("self-test (DEC -> Kronecker must be caught):", "PASS" if ok else "FAIL")
         if not ok:
             return 1
     files, bad = check(root)
     print(f"lean files: {len(files)}  violations: {len(bad)}")
-    for f, m, why in bad:
-        print(f"  {f}: imports {m} ({why})")
+    for f, s, m in bad:
+        print(f"  {f} [{s}] imports {m}")
     return 0 if not bad else 1
 
 
