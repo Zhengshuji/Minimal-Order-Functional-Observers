@@ -46,6 +46,13 @@ lean/Q1/
       BezoutFamily.lean
       BezoutReal.lean
       Main.lean
+    R01_01_03_RationalBasis/
+      BitLen.lean
+      BitLenAdd.lean
+      InputLen.lean
+      Claim12.lean
+      RationalBasis.lean
+      Main.lean
     R01_01_04_WindowMatrix/
       Auxiliary.lean
       Main.lean
