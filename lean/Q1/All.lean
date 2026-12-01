@@ -1,13 +1,7 @@
-import Q1.Core
-import Q1.Models
-import Q1.B00_Common
-import Q1.B01_PaperI
-import Q1.B02_PaperII
-import Q1.B03_PaperV
-import Q1.B04_Kronecker
-import Q1.Research
-import Q1.Examples
+import Q1.Compression
+import Q1.Compression.ClaimsCheck
 
 /-!
-`Q1.All`：全项目集成入口，只在有意集成时构建（不是默认目标）。
+`Q1.All`：正式成果库整合入口。只 import 各分支入口与声明确认，不写证明；
+不是默认构建目标。
 -/

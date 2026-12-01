@@ -14,7 +14,7 @@
 
 | 数学内容 | 模块 | 声明 | 假设 | 状态 |
 |---|---|---|---|---|
-| 秩恒等式（矩阵，任意 `Fintype`） | `Q1.Core.LinearAlgebra.RankIdentity` | `rank_fromRows_eq_rank_add_rank_mul` | `N.mulVecLin.range = P.mulVecLin.ker` | 完整；LocalPass；Standard |
+| 秩恒等式（矩阵，任意 `Fintype`） | `Q1.Compression.R00_01_01_RankIdentity.Main` | `rank_fromRows_eq_rank_add_rank_mul` | `N.mulVecLin.range = P.mulVecLin.ker` | 完整；LocalPass；Standard |
 | 中间步骤 $\operatorname{rank}[P;M]=\operatorname{rank}P+\dim(M(\ker P))$ | 同上 | `rank_fromRows_add_map` | 无 | 完整 |
 | 抽象线性映射形式 | 同上 | `finrank_range_prod` | `FiniteDimensional K E` | 完整 |
 | "逐点张成"到 "range = ker" 的桥 | 同上 | `range_mulVecLin_eq_ker_of_forall` | 逐点等价 | 完整 |
@@ -26,12 +26,12 @@
 
 | 命题 | 声明 | 旧文件 | 目标模块（P2 起） | 状态 |
 |---|---|---|---|---|
-| C1 | `rank_vstack_add_rank_mul` | `Core/LinearAlgebra/RankIdentityMatrix.lean` | `Q1.Core.Matrices.Rank` | 待迁移 |
-| C1 | `finrank_range_prod` | `Core/LinearAlgebra/RankIdentity.lean` | `Q1.Core.LinearAlgebra.RankIdentity` | 待迁移 |
-| C2 | `rawAlgebraic_iff_compressed` | `PaperI/Reduction/Compression/CompressionMatrix.lean` | `Q1.B00_Common.L01.D01_Compression` | 待迁移 |
+| C1 | `rank_fromRows_eq_rank_add_rank_mul` | 已迁入 `R00_01_01_RankIdentity/Main.lean` | 由 00.01.01 提供 | 已完成（import 使用） |
+| C1 | `finrank_range_prod` | 已迁入 `R00_01_01_RankIdentity/Auxiliary.lean` | 由 00.01.01 提供 | 已完成（import 使用） |
+| C2 | `rawAlgebraic_iff_compressed` | `PaperI/Reduction/Compression/CompressionMatrix.lean` | `Q1/Compression/R00_01_02_CompressionCriterion/` | 待迁移 |
 | C3 | `rawSpectral_iff_compressed` | 同上 | 同上 | 待迁移 |
-| C4 | `DEC_complex_iff_compressed` + `exists_kernel_basis_matrix` + `range_mulVecLin_eq_ker_map_complex` | 三个文件 | `D01_Compression/RealComplexBridge.lean`（**需新增打包定理**） | 待迁移 + 补齐 |
-| C5 | `exists_factor_of_rawAlgebraic` | `CompressionMatrix.lean` | `D01_Compression` | 待迁移 |
+| C4 | `DEC_complex_iff_compressed` + `exists_kernel_basis_matrix` + `range_mulVecLin_eq_ker_map_complex` | 三个文件 | `R00_01_02_CompressionCriterion/RealComplexBridge.lean`（**需新增打包定理**） | 待迁移 + 补齐 |
+| C5 | `exists_factor_of_rawAlgebraic` | `CompressionMatrix.lean` | `R00_01_02_CompressionCriterion` | 待迁移 |
 | C6 | `rank_HA_eq_rank_H_of_rawSpectral` | 同上 | 同上 | 待迁移 |
 | C7 | `pencilMinors_gcd_isConst_iff_no_common_complex_root` | `PaperI/Algorithms/ZeroFreeRows/Claim16Gcd.lean` | 待定（先登记为 C7 的有理系数版） | 部分 |
 

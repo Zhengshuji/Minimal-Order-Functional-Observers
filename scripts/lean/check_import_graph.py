@@ -1,8 +1,20 @@
 #!/usr/bin/env python3
-"""Import-graph policy check for lean/Q1 (architecture spec §八).
+"""Import-graph policy for the two-layer Lean tree (spec v2).
 
-Exit code 0 iff no violation. `--self-test` plants a B01 -> B02 import and
-requires the checker to catch it.
+Layers:
+  result folder  Q1/<Branch>/R<doc-number>_<Name>/...   (one per document)
+  branch entry   Q1/<Branch>.lean  and  Q1/<Branch>/Main.lean
+  integration    Q1/All.lean
+
+Allowed cross-branch imports follow the mathematical DAG:
+  Compression -> DEC -> MinOrder
+  Compression -> FibreGeometry
+  Compression -> Kronecker
+  Compression -> DirectFind
+and no other edges (notably MinOrder -/-> Kronecker, Kronecker -/-> MinOrder).
+
+Exit 0 iff no violation. `--self-test` plants a forbidden MinOrder -> Kronecker
+import and requires the checker to catch it.
 """
 
 from __future__ import annotations
@@ -10,71 +22,63 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\w.]+)", re.M)
 
-ALLOWED = {
-    "Core": ["Q1.Core"],
-    "Models": ["Q1.Core", "Q1.Models"],
-    "B00": ["Q1.Core", "Q1.Models", "Q1.B00_Common"],
-    "B01": ["Q1.Core", "Q1.Models", "Q1.B00_Common.API", "Q1.B01_PaperI"],
-    "B02": ["Q1.Core", "Q1.Models", "Q1.B00_Common.API", "Q1.B01_PaperI.API", "Q1.B02_PaperII"],
-    "B03": ["Q1.Core", "Q1.Models", "Q1.B00_Common.API", "Q1.B03_PaperV"],
-    "B04": ["Q1.Core", "Q1.Models", "Q1.B00_Common.API", "Q1.B04_Kronecker"],
-    "Research": ["Q1.Core", "Q1.Models", "Q1.B00_Common", "Q1.B01_PaperI",
-                 "Q1.B02_PaperII", "Q1.B03_PaperV", "Q1.B04_Kronecker", "Q1.Research"],
-    "Examples": ["Q1.Core", "Q1.Models", "Q1.B00_Common", "Q1.B01_PaperI",
-                 "Q1.B02_PaperII", "Q1.B03_PaperV", "Q1.B04_Kronecker"],
-    "All": ["Q1.Core", "Q1.Models", "Q1.B00_Common", "Q1.B01_PaperI",
-            "Q1.B02_PaperII", "Q1.B03_PaperV", "Q1.B04_Kronecker", "Q1.Research", "Q1.Examples"],
-}
-
-TOP = {
-    "Core": "Core", "Models": "Models",
-    "B00_Common": "B00", "B01_PaperI": "B01", "B02_PaperII": "B02",
-    "B03_PaperV": "B03", "B04_Kronecker": "B04",
-    "Research": "Research", "Examples": "Examples", "All": "All",
+DEPS = {
+    "Compression": set(),
+    "DEC": {"Compression"},
+    "MinOrder": {"Compression", "DEC"},
+    "FibreGeometry": {"Compression"},
+    "Kronecker": {"Compression"},
+    "DirectFind": {"Compression"},
 }
 
 
-def zone_of(rel: str) -> str:
-    rel = rel[3:] if rel.startswith("Q1/") else rel
-    name = rel.split("/")[0]
-    if name.endswith(".lean"):
-        name = name[:-5]
-    return TOP.get(name, "Other")
+def branch_of(rel: str) -> tuple[str, bool]:
+    """Return (branch, is_all) for a path relative to lean/Q1."""
+    parts = rel.split("/")
+    if parts[0] == "All.lean":
+        return "All", True
+    first = parts[0]
+    if first.endswith(".lean"):
+        return first[:-5], False
+    return first, False
 
 
-def allowed(zone: str, mod: str) -> bool:
-    if zone not in ALLOWED:
+def allowed(src: str, mod: str) -> bool:
+    if not mod.startswith("Q1."):
+        return True  # Mathlib etc.
+    if src == "All":
+        # All may import branch entries and branch ClaimsCheck only.
+        return mod.count(".") <= 2
+    parts = mod.split(".")
+    tgt = parts[1]
+    if tgt not in DEPS:
         return False
-    return any(mod == p or mod.startswith(p + ".") for p in ALLOWED[zone])
+    return tgt == src or tgt in DEPS[src]
 
 
 def check(root: Path):
     files = sorted(root.rglob("*.lean"))
-    violations = []
+    bad = []
     for p in files:
-        rel = p.relative_to(root.parent).as_posix()
-        zone = zone_of(rel)
-        text = p.read_text(encoding="utf-8", errors="replace")
-        for mod in IMPORT_RE.findall(text):
-            if not mod.startswith("Q1"):
-                continue
-            if not allowed(zone, mod):
-                violations.append((rel, zone, mod))
-    return files, violations
+        rel = p.relative_to(root).as_posix()
+        src, _ = branch_of(rel)
+        for mod in IMPORT_RE.findall(p.read_text(encoding="utf-8", errors="replace")):
+            if not allowed(src, mod):
+                bad.append((rel, src, mod))
+    return files, bad
 
 
 def self_test(root: Path) -> bool:
-    probe = root / "B01_PaperI" / "_ProbeViolation.lean"
+    probe = root / "MinOrder" / "_ProbeViolation.lean"
     probe.parent.mkdir(parents=True, exist_ok=True)
-    probe.write_text("import Q1.B02_PaperII\n", encoding="utf-8", newline="\n")
+    probe.write_text("import Q1.Kronecker.Main\n", encoding="utf-8", newline="\n")
     try:
-        _, v = check(root)
-        return any("_ProbeViolation" in f for f, _, _ in v)
+        _, bad = check(root)
+        return any("_ProbeViolation" in f for f, _, _ in bad)
     finally:
         probe.unlink()
 
@@ -90,14 +94,14 @@ def main() -> int:
         return 2
     if args.self_test:
         ok = self_test(root)
-        print("self-test (B01 -> B02 must be caught):", "PASS" if ok else "FAIL")
+        print("self-test (MinOrder -> Kronecker must be caught):", "PASS" if ok else "FAIL")
         if not ok:
             return 1
-    files, violations = check(root)
-    print(f"lean files: {len(files)}  violations: {len(violations)}")
-    for f, z, m in violations:
-        print(f"  {f} [{z}] imports {m}")
-    return 0 if not violations else 1
+    files, bad = check(root)
+    print(f"lean files: {len(files)}  violations: {len(bad)}")
+    for f, s, m in bad:
+        print(f"  {f} [{s}] imports {m}")
+    return 0 if not bad else 1
 
 
 if __name__ == "__main__":

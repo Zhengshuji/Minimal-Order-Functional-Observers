@@ -1,58 +1,47 @@
 # Lean 模块依赖图
 
-> 与 `docs/成果/索引.md` 是**两张不同的图**：前者回答"证明需要哪些前置成果"，本图回答"编译需要加载哪些模块"。
-> 本文件由 `scripts/lean/check_import_graph.py` 的规则约束；P2 起由同名脚本生成模块级邻接表。
+> 数学前置关系记在各成果文档的「直接证明依赖」字段与 `docs/研究方向.md` 中；本图只回答"编译需要加载哪些模块"。
+> 由 `scripts/lean/check_import_graph.py` 强制；P2 起可由脚本生成邻接表。
 
-## 一、规则（架构规范 §八）
+## 一、规则（v2）
 
 | 来源 | 允许 import（除 Mathlib 外） |
 |---|---|
-| `Q1.Core` | `Q1.Core` |
-| `Q1.Models` | `Q1.Core`、`Q1.Models` |
-| `Q1.B00_Common` | `Q1.Core`、`Q1.Models`、`Q1.B00_Common` |
-| `Q1.B01_PaperI` | `Q1.Core`、`Q1.Models`、`Q1.B00_Common.API`、`Q1.B01_PaperI` |
-| `Q1.B02_PaperII` | `Q1.Core`、`Q1.Models`、`Q1.B00_Common.API`、`Q1.B01_PaperI.API`、`Q1.B02_PaperII` |
-| `Q1.B03_PaperV` | `Q1.Core`、`Q1.Models`、`Q1.B00_Common.API`、`Q1.B03_PaperV` |
-| `Q1.B04_Kronecker` | `Q1.Core`、`Q1.Models`、`Q1.B00_Common.API`、`Q1.B04_Kronecker` |
-| `Q1.Research` | 任一正式模块 + `Q1.Research` |
-| `Q1.Examples` | 任一正式模块（不含 `Research`） |
-| `Q1.All` | 五个分支入口 + `Research` + `Examples` |
+| 成果文件夹 `Q1/<Branch>/R…` | 本分支任意成果；`Compression` 分支的成果（若本分支的 DEPS 含 Compression，见下） |
+| 分支入口 `Q1/<Branch>.lean` | `Q1/<Branch>.Main`、`Q1/<Branch>.ClaimsCheck` |
+| 分支 `Main` | 只允许本分支成果的 `Main` |
+| `Q1/All.lean` | 各分支入口与 `ClaimsCheck` |
 
-两条硬规则：**B02 与 B04 互不依赖**；**任何分支不得 import `Research`**。
-
-## 二、当前状态（00.01.01 之后）
-
-- `Q1.Core.LinearAlgebra.RankIdentity`：新增的正式模块（00.01.01 的秩恒等式），只依赖 Mathlib；
-- `Q1.Core.lean` import 它；`Q1.B00_Common.lean` import 它并 import `Q1.B00_Common.ClaimsCheck`；
-- 其余分支仍是空入口。
+分支 DAG（允许的跨分支 import）：
 
 ```
-Q1.Core.LinearAlgebra.RankIdentity → Mathlib
-Q1.Core → Q1.Core.Basic, Q1.Core.LinearAlgebra.RankIdentity
-Q1.B00_Common → Q1.Core.LinearAlgebra.RankIdentity, Q1.B00_Common.ClaimsCheck
-Q1.All → 九个入口
+Compression ──► DEC ──► MinOrder
+     ├────────► FibreGeometry
+     ├────────► Kronecker
+     └────────► DirectFind
 ```
 
+`MinOrder` 与 `Kronecker` 之间**没有边**；任何分支不得 import `All`。
+
+## 二、当前状态（v2 试点）
+
 ```
-Q1.Core → Q1.Core.Basic
-Q1.Models → Q1.Models.BaseData
-Q1.Core.Basic → （无）
-Q1.Models.BaseData → （无）
-Q1.B00…B04 / Research / Examples → （无 import）
-Q1.All → 九个入口
+Q1.Compression.R00_01_01_RankIdentity.Auxiliary → Mathlib
+Q1.Compression.R00_01_01_RankIdentity.Main → Auxiliary
+Q1.Compression.Main → R00_01_01_RankIdentity.Main
+Q1.Compression → Q1.Compression.Main, Q1.Compression.ClaimsCheck
+Q1.All → Q1.Compression, Q1.Compression.ClaimsCheck
 ```
 
-`Q1.All` 只允许 import 九个入口；它不进入默认构建。
+其余分支尚未建立（等对应成果迁移时再建，避免空目录）。
 
 ## 三、数学图与 Lean 图不一致时
 
-允许不一致，但必须写原因。典型情形：
+允许，但必须写原因。典型情形：
 
-- B02 在数学上使用 Paper I 的多个结论，Lean 里只 import `Q1.B01_PaperI.API`——**这是设计，不是遗漏**；
-- B03 在数学上使用 00.02.02 的结构界，Lean 里只 import `Q1.B00_Common.API`——同理；
-- B04 与 B02 结论相关，但**没有** import 边——这是硬规则。
-
-出现无法解释的不一致时，先改代码或先改规范，不允许"文档说依赖、代码不 import"长期并存。
+- `MinOrder` 在数学上使用 `DEC` 的多个结论，Lean 里只 import 它们所在的成果 `Main`——这是设计；
+- `Kronecker` 与 `MinOrder` 结论相关但无 import 边——这是硬规则；
+- 出现"文档说依赖、代码不 import"时，先改代码或先改规范，不允许长期并存。
 
 ## 四、检查
 
@@ -60,4 +49,4 @@ Q1.All → 九个入口
 python scripts/lean/check_import_graph.py --self-test
 ```
 
-`--self-test` 会临时制造一个 `Q1.B01_PaperI` import `Q1.B02_PaperII` 的文件，要求检查器报错；随后删除该文件。CI 每次 push/PR 都运行（不带 `--self-test`，正式检查走真实树）。
+自测会临时制造 `Q1.MinOrder` import `Q1.Kronecker.Main`，要求检查器报错并删除。

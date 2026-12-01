@@ -1,6 +1,6 @@
 name = "Q1"
-version = "0.1.0"
-defaultTargets = ["Q1Core", "Q1Models"]
+version = "0.2.0"
+defaultTargets = ["Q1.Compression"]
 
 # Mathlib pinned to the release matching lean-toolchain (leanprover/lean4:v4.35.0).
 [[require]]
@@ -9,41 +9,5 @@ scope = "leanprover-community"
 rev = "v4.35.0"
 
 [[lean_lib]]
-name = "Q1Core"
-roots = ["Q1.Core"]
-
-[[lean_lib]]
-name = "Q1Models"
-roots = ["Q1.Models"]
-
-[[lean_lib]]
-name = "Q1B00"
-roots = ["Q1.B00_Common"]
-
-[[lean_lib]]
-name = "Q1B01"
-roots = ["Q1.B01_PaperI"]
-
-[[lean_lib]]
-name = "Q1B02"
-roots = ["Q1.B02_PaperII"]
-
-[[lean_lib]]
-name = "Q1B03"
-roots = ["Q1.B03_PaperV"]
-
-[[lean_lib]]
-name = "Q1B04"
-roots = ["Q1.B04_Kronecker"]
-
-[[lean_lib]]
-name = "Q1Research"
-roots = ["Q1.Research"]
-
-[[lean_lib]]
-name = "Q1Examples"
-roots = ["Q1.Examples"]
-
-[[lean_lib]]
-name = "Q1All"
-roots = ["Q1.All"]
+name = "Q1"
+globs = ["Q1.+"]
