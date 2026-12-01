@@ -11,6 +11,13 @@ lean/Q1/
     R00_01_01_RankIdentity/
       Auxiliary.lean
       Main.lean                    # 一条成果的正式结论入口
+    R00_01_02_CompressionCriterion/
+      Definitions.lean
+      RowSpace.lean
+      Auxiliary.lean
+      Algebraic.lean
+      Spectral.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 
