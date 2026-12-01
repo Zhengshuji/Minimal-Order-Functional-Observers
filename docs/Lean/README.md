@@ -1,0 +1,52 @@
+# Lean 使用说明
+
+Lean 工程在 `lean/`，按「成果文件夹 → 逻辑分支」组织，与 `docs/成果/` 的分支同名。
+
+## 结构
+
+```
+lean/Q1/
+  Foundations.lean                 # 分支构建入口：import 本分支各成果 Main
+  Foundations/
+    R00_01_01_RankIdentity/
+      Auxiliary.lean
+      Main.lean                    # 一条成果的正式结论入口
+  All.lean                         # 整合入口：只 import 各分支入口
+```
+
+- 一条成果一个文件夹，文件夹名 `R` + 编号（点改下划线）+ 英文短名。Lean 模块名不能含数字开头、点或中文，所以不能直接用文档名；对应关系写在成果文档第 7 节。
+- 分支入口只 import 本分支成果，不写证明；不另设分支 `Main.lean`，也不设 `Core`/`Models`/`API`。
+- 通用引理放在首次需要它的成果文件夹（如 `Auxiliary.lean`），后来者直接 import 该文件夹。
+
+## 常用命令
+
+```bash
+cd lean
+lake build Q1.Foundations     # 构建一个分支
+lake build Q1.All             # 整合构建
+```
+
+## 新增一条成果
+
+1. 在 `docs/成果/<Branch>/` 放成果文档（编号与八节格式由 `scripts/check_docs.py` 检查）。
+2. 在 `lean/Q1/<Branch>/R<编号>_<Name>/` 建 `Main.lean`（必要时加 `Auxiliary.lean` 等）。
+3. 在 `lean/Q1/<Branch>.lean` 里 import 该成果的 `Main`。
+4. 在成果文档第 7 节记录：模块、声明名、假设、覆盖范围、是否还有未形式化部分。
+5. 按真实依赖 import 前置成果，不为目录顺序制造依赖。
+
+## 检查
+
+```bash
+python scripts/lean/check_import_graph.py --self-test   # 分支入口不得越界、不得 import Q1.All
+python scripts/lean/check_no_placeholders.py            # 正式区不得有 sorry/admit/axiom
+```
+
+CI 另跑 `lake build Q1.Foundations Q1.All`。
+
+## 形式化状态
+
+状态记在**对应成果文档的第 7 节**，不另建状态表。未完成的证明：保留已完成部分，不写 `sorry`/`axiom`，在文档中标"部分形式化"。
+
+## 跨分支依赖（文档化，暂不强制）
+
+`Foundations → DEC → MinOrder`；`Foundations → FibreGeometry`；`Foundations → Kronecker`。`MinOrder` 与 `Kronecker` 之间没有边。等第二个分支落地后再把这条 DAG 写进检查脚本。

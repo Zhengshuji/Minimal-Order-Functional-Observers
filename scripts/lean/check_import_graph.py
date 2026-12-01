@@ -1,20 +1,12 @@
 #!/usr/bin/env python3
-"""Import-graph policy for the two-layer Lean tree (spec v2).
+"""Minimal import policy for the two-layer Lean tree.
 
-Layers:
-  result folder  Q1/<Branch>/R<doc-number>_<Name>/...   (one per document)
-  branch entry   Q1/<Branch>.lean  and  Q1/<Branch>/Main.lean
-  integration    Q1/All.lean
+v2.1: with a single branch (Foundations) the cross-branch DAG is documented but
+not enforced yet.  Enforced now:
+  * no module may import `Q1.All` except `Q1.All` itself;
+  * a branch entry `Q1/<Branch>.lean` may import only `Q1.<Branch>.…`.
 
-Allowed cross-branch imports follow the mathematical DAG:
-  Compression -> DEC -> MinOrder
-  Compression -> FibreGeometry
-  Compression -> Kronecker
-  Compression -> DirectFind
-and no other edges (notably MinOrder -/-> Kronecker, Kronecker -/-> MinOrder).
-
-Exit 0 iff no violation. `--self-test` plants a forbidden MinOrder -> Kronecker
-import and requires the checker to catch it.
+`--self-test` plants a `Q1.Foundations` -> `Q1.All` import and requires it to fail.
 """
 
 from __future__ import annotations
@@ -25,39 +17,7 @@ import sys
 from pathlib import Path
 
 IMPORT_RE = re.compile(r"^\s*import\s+([\w.]+)", re.M)
-
-DEPS = {
-    "Compression": set(),
-    "DEC": {"Compression"},
-    "MinOrder": {"Compression", "DEC"},
-    "FibreGeometry": {"Compression"},
-    "Kronecker": {"Compression"},
-    "DirectFind": {"Compression"},
-}
-
-
-def branch_of(rel: str) -> tuple[str, bool]:
-    """Return (branch, is_all) for a path relative to lean/Q1."""
-    parts = rel.split("/")
-    if parts[0] == "All.lean":
-        return "All", True
-    first = parts[0]
-    if first.endswith(".lean"):
-        return first[:-5], False
-    return first, False
-
-
-def allowed(src: str, mod: str) -> bool:
-    if not mod.startswith("Q1."):
-        return True  # Mathlib etc.
-    if src == "All":
-        # All may import branch entries and branch ClaimsCheck only.
-        return mod.count(".") <= 2
-    parts = mod.split(".")
-    tgt = parts[1]
-    if tgt not in DEPS:
-        return False
-    return tgt == src or tgt in DEPS[src]
+BRANCHES = {"Foundations", "DEC", "MinOrder", "FibreGeometry", "Kronecker"}
 
 
 def check(root: Path):
@@ -65,17 +25,22 @@ def check(root: Path):
     bad = []
     for p in files:
         rel = p.relative_to(root).as_posix()
-        src, _ = branch_of(rel)
+        parts = rel.split("/")
+        entry = parts[0][:-5] if parts[0].endswith(".lean") else None
         for mod in IMPORT_RE.findall(p.read_text(encoding="utf-8", errors="replace")):
-            if not allowed(src, mod):
-                bad.append((rel, src, mod))
+            if not mod.startswith("Q1."):
+                continue
+            if mod == "Q1.All" and rel != "All.lean":
+                bad.append((rel, mod, "only Q1.All may import Q1.All"))
+            elif entry in BRANCHES and not (mod == f"Q1.{entry}" or mod.startswith(f"Q1.{entry}.")):
+                bad.append((rel, mod, f"branch entry may only import Q1.{entry}"))
     return files, bad
 
 
 def self_test(root: Path) -> bool:
-    probe = root / "MinOrder" / "_ProbeViolation.lean"
+    probe = root / "Foundations" / "_ProbeViolation.lean"
     probe.parent.mkdir(parents=True, exist_ok=True)
-    probe.write_text("import Q1.Kronecker.Main\n", encoding="utf-8", newline="\n")
+    probe.write_text("import Q1.All\n", encoding="utf-8", newline="\n")
     try:
         _, bad = check(root)
         return any("_ProbeViolation" in f for f, _, _ in bad)
@@ -94,13 +59,13 @@ def main() -> int:
         return 2
     if args.self_test:
         ok = self_test(root)
-        print("self-test (MinOrder -> Kronecker must be caught):", "PASS" if ok else "FAIL")
+        print("self-test (non-All -> Q1.All must be caught):", "PASS" if ok else "FAIL")
         if not ok:
             return 1
     files, bad = check(root)
     print(f"lean files: {len(files)}  violations: {len(bad)}")
-    for f, s, m in bad:
-        print(f"  {f} [{s}] imports {m}")
+    for f, m, why in bad:
+        print(f"  {f}: imports {m} ({why})")
     return 0 if not bad else 1
 
 

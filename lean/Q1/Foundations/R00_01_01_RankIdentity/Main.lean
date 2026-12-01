@@ -1,9 +1,9 @@
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Q1.Compression.R00_01_01_RankIdentity.Auxiliary
+import Q1.Foundations.R00_01_01_RankIdentity.Auxiliary
 
 /-!
-`Q1/Compression/R00_01_01_RankIdentity/Main.lean`
+`Q1/Foundations/R00_01_01_RankIdentity/Main.lean`
 
 00.01.01 的正式入口：秩恒等式
 
@@ -14,7 +14,7 @@ import Q1.Compression.R00_01_01_RankIdentity.Auxiliary
 
 open Matrix
 
-namespace Q1.Compression.RankIdentity
+namespace Q1.Foundations.RankIdentity
 
 variable {K : Type*} [Field K]
 
@@ -68,4 +68,4 @@ theorem rank_fromRows_eq_rank_add_rank_mul {m n p r : Type*}
   have hrank : (M * N).rank = Module.finrank K ↥((M * N).mulVecLin.range) := rfl
   rw [hrank, hrange]
 
-end Q1.Compression.RankIdentity
+end Q1.Foundations.RankIdentity

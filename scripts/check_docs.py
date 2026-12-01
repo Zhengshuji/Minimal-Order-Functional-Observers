@@ -59,12 +59,23 @@ def check_text_paths():
                 errors.append(f"[path] {md.relative_to(ROOT)}: `{rel}`")
     return n
 
-def check_flat():
+BRANCHES = ["Foundations", "DEC", "MinOrder", "FibreGeometry", "Kronecker"]
+
+def check_layout():
+    """成果/索引.md + 五条逻辑分支目录，分支内平铺成果文件，不允许更深层级。"""
     for p in RES.iterdir():
-        if p.is_dir():
-            errors.append(f"[flat] subdirectory {p.name}")
-        elif p.suffix == ".md" and p.name != "索引.md" and not NAME_RE.match(p.name):
-            errors.append(f"[flat] {p.name}")
+        if p.is_file():
+            if p.name != "索引.md":
+                errors.append(f"[layout] stray file {p.name}")
+        elif p.is_dir():
+            if p.name not in BRANCHES:
+                errors.append(f"[layout] unknown branch {p.name}")
+                continue
+            for q in p.iterdir():
+                if q.is_dir():
+                    errors.append(f"[layout] nested dir {p.name}/{q.name}")
+                elif not NAME_RE.match(q.name):
+                    errors.append(f"[layout] {p.name}/{q.name}")
 
 def parse_result(p, did):
     lines = p.read_text(encoding="utf-8").split("\n")
@@ -95,18 +106,21 @@ def parse_result(p, did):
     return ([] if d == "无" else re.findall(ID, d)), int(re.match(r"(\d+)", field("依赖层级")).group(1))
 
 def main():
-    links = check_links(); paths = check_text_paths(); check_flat()
+    links = check_links(); paths = check_text_paths(); check_layout()
     res = {}
-    for p in sorted(RES.glob("*.md")):
-        if p.name == "索引.md":
+    for b in BRANCHES:
+        d = RES / b
+        if not d.is_dir():
+            errors.append(f"[layout] missing branch {b}")
             continue
-        m = NAME_RE.match(p.name)
-        if not m:
-            continue
-        did = m.group(1)
-        if did in res:
-            errors.append(f"[dup] {did}")
-        res[did] = (p,) + parse_result(p, did)
+        for p in sorted(d.glob("*.md")):
+            m = NAME_RE.match(p.name)
+            if not m:
+                continue
+            did = m.group(1)
+            if did in res:
+                errors.append(f"[dup] {did}")
+            res[did] = (p,) + parse_result(p, did)
 
     it = (RES / "索引.md").read_text(encoding="utf-8") if (RES / "索引.md").exists() else ""
     if not it:

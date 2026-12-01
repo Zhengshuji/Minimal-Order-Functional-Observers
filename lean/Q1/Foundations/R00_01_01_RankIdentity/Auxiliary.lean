@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-`Q1/Compression/R00_01_01_RankIdentity/Auxiliary.lean`
+`Q1/Foundations/R00_01_01_RankIdentity/Auxiliary.lean`
 
 00.01.01（秩恒等式）的辅助层：抽象秩–零化度形式
 
@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 以及 `fromRows` 所用的索引分裂。矩阵形式在 `Main.lean`。
 -/
 
-namespace Q1.Compression.RankIdentity
+namespace Q1.Foundations.RankIdentity
 
 variable {K : Type*} [Field K]
 
@@ -87,4 +87,4 @@ theorem finrank_range_prod {E F G : Type*} [AddCommGroup E] [Module K E]
     exact (LinearMap.finrank_range_add_finrank_ker (f := restrictToKer f g)).symm
   omega
 
-end Q1.Compression.RankIdentity
+end Q1.Foundations.RankIdentity
