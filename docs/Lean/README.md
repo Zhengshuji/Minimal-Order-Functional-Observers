@@ -47,6 +47,10 @@ lean/Q1/
     R01_01_04_WindowMatrix/
       Auxiliary.lean
       Main.lean
+    R01_01_09_GramKernel/
+      CauchyBinet.lean
+      Auxiliary.lean
+      Main.lean
   All.lean                         # 整合入口：只 import 各分支入口
 ```
 

@@ -1,6 +1,7 @@
 import Q1.DEC.R01_01_02_BezoutBound.Main
 import Q1.DEC.R01_01_01_RankConsistency.Main
 import Q1.DEC.R01_01_04_WindowMatrix.Main
+import Q1.DEC.R01_01_09_GramKernel.Main
 
 /-!
 `Q1.DEC`：DEC 分支的构建入口。直接 import 本分支各成果的 `Main.lean`。
