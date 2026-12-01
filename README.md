@@ -11,6 +11,8 @@
 - 数学依赖图：[docs/数学依赖图.md](docs/数学依赖图.md)
 - 全部成果文档：[docs/成果/](docs/成果/)
 - Lean 审计（PR-0 / PR-1）：[audit/README.md](audit/README.md)
+- Lean 架构规范（P0）：[docs/Lean/Lean架构规范.md](docs/Lean/Lean架构规范.md)
+- Lean 工程（P1）：[lean/](lean/)
 
 ## 范围
 

@@ -56,8 +56,8 @@ Q1/Core/
 - 优先抽象线性映射/子空间形式，矩阵形式作为接口；
 - 被至少两个独立分支使用，或有独立数学意义。
 
-反例：$\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]\iff\operatorname{row}H_A\subseteq\operatorname{row}H$ 是**成果**，属于 `B00`，不属于 Core。
-正例：$\dim\operatorname{im}(f,g)=\dim\operatorname{im}f+\dim g(\ker f)$ 属于 Core。
+反例： $\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C]\iff\operatorname{row}H_A\subseteq\operatorname{row}H$ 是**成果**，属于 `B00`，不属于 Core。
+正例： $\dim\operatorname{im}(f,g)=\dim\operatorname{im}f+\dim g(\ker f)$ 属于 Core。
 
 **晋升流程**：分支内先用 → 出现第二个独立使用者 → 提案 → 迁入 Core 并在两处保留兼容别名一段时间 → 删除分支内副本。禁止"先删后修"。
 

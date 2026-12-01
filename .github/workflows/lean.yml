@@ -1,0 +1,23 @@
+name: lean
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+      - name: Build every formal target
+        working-directory: lean
+        run: lake build Q1Core Q1Models Q1B00 Q1B01 Q1B02 Q1B03 Q1B04 Q1Examples Q1All
+      - name: Import policy
+        run: python scripts/lean/check_import_graph.py
+      - name: Placeholder policy
+        run: python scripts/lean/check_no_placeholders.py
