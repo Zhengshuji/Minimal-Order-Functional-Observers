@@ -38,6 +38,12 @@ lean/Q1/
     R01_01_01_RankConsistency/
       Auxiliary.lean
       Main.lean
+    R01_01_02_BezoutBound/
+      BezoutDeg.lean
+      HyperplaneAvoid.lean
+      BezoutFamily.lean
+      BezoutReal.lean
+      Main.lean
     R01_01_04_WindowMatrix/
       Auxiliary.lean
       Main.lean
