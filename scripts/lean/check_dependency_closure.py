@@ -134,15 +134,29 @@ def check(root: Path, results, quiet=False):
 
 def self_test(root: Path, results):
     import copy
-    mutated = copy.deepcopy(results)
     # plant: a complete result that requires a partial one
-    mutated["02.02.03"]["status"] = "partial"
-    mutated["01.01.07"]["requires"] = ["01.01.09"]
+    cand = None
+    for rid, r in results.items():
+        if r["status"] == "complete":
+            for dep in r["requires"]:
+                if dep in results:
+                    cand = (rid, dep)
+                    break
+        if cand:
+            break
+    if not cand:
+        print("self-test: no complete result with dependency")
+        return 1
+    rid, dep = cand
+    mutated = copy.deepcopy(results)
+    mutated[dep]["status"] = "partial"
+    mutated[dep]["missing"] = ["self-test gap"]
     errs = check(root, mutated, quiet=True)
-    ok = any("R2" in e and "01.01.07" in e for e in errs)
+    ok = any("R2" in e and rid in e for e in errs)
     # plant: a partial result with no missing item
+    partial_id = next(k for k, v in results.items() if v["status"] == "partial")
     mutated2 = copy.deepcopy(results)
-    mutated2["01.01.09"]["missing"] = []
+    mutated2[partial_id]["missing"] = []
     errs2 = check(root, mutated2, quiet=True)
     ok = ok and any("R3" in e for e in errs2)
     print("self-test (complete→partial and partial-without-gap must be caught): " + ("PASS" if ok else "FAIL"))
