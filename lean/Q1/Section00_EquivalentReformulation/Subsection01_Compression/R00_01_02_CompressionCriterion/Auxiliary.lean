@@ -1,5 +1,5 @@
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_01_RankIdentity.Main
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
+import Q1.Tools.RowSpace
 
 /-!
 `Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Auxiliary.lean`

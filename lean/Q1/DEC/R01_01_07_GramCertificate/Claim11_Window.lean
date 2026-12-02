@@ -2,7 +2,7 @@ import Q1.DEC.R01_01_04_WindowMatrix.Main
 import Q1.DEC.R01_01_02_BezoutBound.BezoutReal
 import Q1.DEC.R01_01_07_GramCertificate.GramSystem
 import Q1.DEC.R01_01_07_GramCertificate.Complexify
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
+import Q1.Tools.RowSpace
 
 
 /-!

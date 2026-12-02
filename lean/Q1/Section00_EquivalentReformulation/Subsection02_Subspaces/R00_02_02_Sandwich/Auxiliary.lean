@@ -1,4 +1,4 @@
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
+import Q1.Tools.RowSpace
 
 /-!
 `Q1/Section00_EquivalentReformulation/Subsection02_Subspaces/R00_02_02_Sandwich/Auxiliary.lean`

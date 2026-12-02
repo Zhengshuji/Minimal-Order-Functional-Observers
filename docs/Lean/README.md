@@ -20,6 +20,7 @@
 lean/Q1/
 ├── All.lean
 ├── Tools/
+│   └── RowSpace.lean
 ├── Section00_EquivalentReformulation/
 │   ├── Main.lean
 │   ├── Subsection01_Compression/

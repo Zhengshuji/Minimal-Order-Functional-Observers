@@ -1,6 +1,6 @@
 import Mathlib
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.Auxiliary
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
+import Q1.Tools.RowSpace
 
 /-!
 矩阵桥：抽象行对空间 `freePairSpace (Nᵀ.mulVecLin) ((A*N)ᵀ.mulVecLin)` 与具体矩阵
