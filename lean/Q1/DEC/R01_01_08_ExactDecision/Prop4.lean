@@ -177,7 +177,7 @@ theorem prop4_compressed {q ω : ℕ} (hω : 1 ≤ ω) (H HA : Matrix (Fin q) (F
         S 0 * HA = -1 ∧
         (∀ j : Fin (2 * ω - 2), S (Fin.castSucc j) * H - S (Fin.succ j) * HA = 0) ∧
         S (Fin.last (2 * ω - 2)) * H = 0) := by
-  unfold Q1.Foundations.CompressionCriterion.compressedSpectral
+  unfold Q1.Foundations.CompressionCriterion.compressedSpectral Q1.Foundations.CompressionCriterion.SpectralCondition
   rw [rank_map_ratComplex H, hH]
   exact (prop4_r0_iff_spectral hω H HA).symm
 
