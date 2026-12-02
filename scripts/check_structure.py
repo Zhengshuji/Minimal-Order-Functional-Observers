@@ -67,6 +67,37 @@ def main() -> int:
                         hit = list(folder.glob(f"R{a}_{b}_{c}_*")) if folder.is_dir() else []
                         if not hit:
                             errors.append(f"[lean] {rid} claims formalized but no R{a}_{b}_{c}_* in {folder}")
+    # README 声明的接口必须能在 Lean 文件中找到声明
+    decl_re_cache = {}
+    def has_decl(name, sec_dir):
+        for lp in sec_dir.rglob("*.lean"):
+            txt = lp.read_text(encoding="utf-8", errors="ignore")
+            if re.search(r"(?:^|\s)(?:def|lemma|theorem|abbrev|structure|inductive|class|instance|noncomputable\s+def|namespace)\s+" + re.escape(name) + r"\b", txt):
+                return True
+        return False
+    idpat = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*$")
+    for sec in sorted(p for p in res.iterdir() if p.is_dir() and p.name.startswith("Section")):
+        for sub in sorted(p for p in sec.iterdir() if p.is_dir()):
+            rp = sub / "README.md"
+            if not rp.exists():
+                continue
+            rtxt = rp.read_text(encoding="utf-8")
+            for line in rtxt.splitlines():
+                if not line.startswith("|") or "---" in line or "核心接口" in line:
+                    continue
+                cells = [c.strip() for c in line.strip("|").split("|")]
+                if len(cells) < 3:
+                    continue
+                for name in re.findall(r"`([^`]+)`", cells[1]):
+                    if not idpat.match(name):
+                        continue
+                    if name.startswith("R") and re.match(r"R\d{2}_\d{2}_\d{2}_", name):
+                        continue
+                    if any((lean / sec.name).rglob(name + ".lean")) or any(lean.rglob(name + ".lean")):
+                        continue
+                    if not has_decl(name, lean):
+                        errors.append(f"[iface] {sec.name}/{sub.name}: {name} not found in Lean")
+
     if errors:
         print(f"structure errors: {len(errors)}")
         for e in errors[:40]:
