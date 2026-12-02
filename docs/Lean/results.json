@@ -62,7 +62,7 @@
    "id": "00.02.01",
    "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_01_AttainablePairs",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.01.02"
    ],
@@ -71,16 +71,20 @@
     "kappaObs",
     "attainable_pairs"
    ],
-   "missing": [],
+   "missing": [
+    "唯一坐标表示（T ≅ K^{d0}，每个行对的坐标唯一）",
+    "矩阵版本主定理（attainable_pairs 的矩阵实例化）",
+    "基变换的精确行空间等式（T' = T·diag(Q,Q)）"
+   ],
    "notes": [
-    "附注已全部形式化：d0<=2k、满射版 k<=d0、矩阵桥、基变换（rowMul_mul/rowMulEquiv/finrank_freePairSpace_basis_change）"
+    "维数计数、矩阵桥、d0 不变已形式化；唯一坐标与矩阵版主定理待补"
    ]
   },
   {
    "id": "00.02.02",
    "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_02_Sandwich",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.02.01"
    ],
@@ -90,13 +94,18 @@
     "sandwich_converse",
     "sandwich_criterion"
    ],
-   "missing": []
+   "missing": [
+    "坐标接口（唯一坐标表示）依赖 00.02.01 的补齐"
+   ],
+   "notes": [
+    "夹逼与可实现性本体已形式化；坐标接口随 00.02.01 待补"
+   ]
   },
   {
    "id": "00.03.01",
    "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_01_RowSpaceForm",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.01.02"
    ],
@@ -105,7 +114,12 @@
     "conditions_via_W",
     "raw_conditions_via_W"
    ],
-   "missing": []
+   "missing": [
+    "实数据、复谱版本（λ∈ℂ 的投影条件）的复化桥接"
+   ],
+   "notes": [
+    "同域抽象版本 conditions_via_W / raw_conditions_via_W 已形式化；实复版本待补"
+   ]
   },
   {
    "id": "00.03.02",
@@ -113,16 +127,20 @@
    "folder": "R00_03_02_StructureBound",
    "status": "partial",
    "requires": [
-    "00.02.03"
+    "00.03.01"
    ],
    "claims": [
     "structure_bound",
     "projections_eq_and_contained_S"
    ],
    "missing": [
-    "附注（坐标变换）部分未迁"
+    "实数据/复谱的复化桥接（dim_ℂ Wℂ = dim_ℝ W 与投影相容）",
+    "坐标变换到 S 的 Y_S 与位长估计（算法层，未形式化）"
    ],
-   "audit": "conditional"
+   "audit": "conditional",
+   "notes": [
+    "代数闭域抽象版本 structure_bound / projections_eq_and_contained_S 已形式化"
+   ]
   },
   {
    "id": "01.01.01",
