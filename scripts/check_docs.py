@@ -14,6 +14,8 @@ NAME_RE = re.compile(rf"^({ID})_.+\.md$")
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 TITLES = ["## 1. 成果信息", "## 2. 问题设置与假设", "## 3. 核心陈述", "## 4. 证明",
           "## 5. 推论与边界", "## 6. 成果关系", "## 7. 证明状态与证据", "## 8. 历史与修订记录"]
+
+TITLES_NEW = ["## 1. 成果信息", "## 2. 核心陈述", "## 3. 证明", "## 4. 推论、边界与成果关系"]
 STATUS = {"proved", "conditional", "candidate", "conjecture", "refuted", "open"}
 errors = []
 
@@ -82,8 +84,10 @@ def parse_result(p, did):
     if not lines or not lines[0].startswith(f"# {did} "):
         errors.append(f"[title] {p.name}")
     text = "\n".join(lines)
+    new_schema = "## 2. 核心陈述" in text
+    titles = TITLES_NEW if new_schema else TITLES
     pos = -1
-    for s in TITLES:
+    for s in titles:
         j = text.find(s)
         if j < 0:
             errors.append(f"[section] {p.name}: missing {s}")
@@ -91,7 +95,11 @@ def parse_result(p, did):
             errors.append(f"[section] {p.name}: out of order {s}")
         else:
             pos = j
-    if "## 7. Lean" in text:
+    if new_schema:
+        for bad in ("## 7. 证明状态与证据", "## 8. 历史与修订记录", "## 9. 形式化审计"):
+            if bad in text:
+                errors.append(f"[lean] {p.name}: 数学文档不得包含 {bad}")
+    elif "## 7. Lean" in text:
         errors.append(f"[lean] {p.name}: Lean section must not appear")
     def field(k):
         m = re.search(rf"- {k}：(.+)", text)
