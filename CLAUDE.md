@@ -86,8 +86,8 @@ lean/Q1/
 |---|---|
 | `docs/成果/索引.md` | 全部成果、L、依赖、来源 |
 | `docs/Lean/results.json` | 每成果的 `status`、`requires`、`claims`、`missing`、`notes` |
-| `docs/Lean/迁移台账.md` | 文档 → Lean 文件夹 → 主要声明 → 状态 |
-| `docs/Lean/审计/<编号>.md` | 声明对照、假设/量词、公理、依赖、缺口 |
+| `docs/Lean/迁移历史.md` | 逐成果的迁移期审计快照（历史） |
+| `docs/Lean/迁移历史.md<编号>.md` | 声明对照、假设/量词、公理、依赖、缺口 |
 | `docs/Lean/DEPENDENCY_AUDIT.md` | 由脚本生成的依赖与覆盖总表 |
 
 规则：

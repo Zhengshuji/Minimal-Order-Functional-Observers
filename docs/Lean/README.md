@@ -26,9 +26,9 @@ python scripts/lean/check_import_graph.py
 
 - 组织规范：[组织规范.md](组织规范.md)
 - 历史编号映射：[历史编号映射.md](历史编号映射.md)
+- 迁移历史：[迁移历史.md](迁移历史.md)
 - 依赖与覆盖审计（自动生成）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
 
-## 历史审计记录
+## 历史记录
 
-`docs/Lean/审计/<编号>.md` 是迁移期保留的历史审计快照（原 §7–§9 内容），
-后续将把其中有价值的信息合并进对应 Result 文档的 3.2 节。
+`docs/Lean/迁移历史.md` 汇总迁移期的逐成果审计快照（原 §7–§9 内容）。
