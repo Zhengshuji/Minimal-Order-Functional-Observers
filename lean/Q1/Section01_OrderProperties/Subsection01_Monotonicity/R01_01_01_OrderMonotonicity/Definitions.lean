@@ -1,12 +1,12 @@
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
 
 /-!
-`Q1/Foundations/R00_01_03_Monotonicity/Definitions.lean`
+`Q1/Section01_OrderProperties/Subsection01_Monotonicity/R01_01_01_OrderMonotonicity/Definitions.lean`
 
-00.01.03 的定义层：`DEC`（`r` 个自由行的可行性）。
+01.01.01 的定义层：`DEC`（`r` 个自由行的可行性）。
 -/
 
-namespace Q1.Foundations.Monotonicity
+namespace Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
 
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
@@ -21,4 +21,4 @@ def DEC {p r0 n : ℕ}
     let L := Matrix.fromRows L0 R
     rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A)
 
-end Q1.Foundations.Monotonicity
+end Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity

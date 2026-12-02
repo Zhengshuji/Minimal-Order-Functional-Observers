@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-`Q1/DEC/R01_01_01_RankConsistency/Auxiliary.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection01_RankConsistency/R02_01_01_RankConsistency/Auxiliary.lean`
 
 01.01.01 的辅助层（实矩阵）：增广列 `[M  c]`、其 Gram 矩阵 `MMᵀ + ccᵀ`，
 以及"增广列不升秩 ⟺ c 在 M 的像中"。
@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 open Matrix Module LinearMap
 
-namespace Q1.DEC.RankConsistency
+namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
 
 /-- 列向量 `c` 看作 `m × 1` 矩阵。 -/
 def colMatrix {m : ℕ} (c : Fin m → ℝ) : Matrix (Fin m) (Fin 1) ℝ :=
@@ -119,4 +119,4 @@ theorem exists_mulVec_eq_iff_rank_gram {m n : ℕ} (M : Matrix (Fin m) (Fin n) �
   rw [h1, h2, hiff]
   exact (exists_solution_iff_mem_range M.mulVecLin c).symm
 
-end Q1.DEC.RankConsistency
+end Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency

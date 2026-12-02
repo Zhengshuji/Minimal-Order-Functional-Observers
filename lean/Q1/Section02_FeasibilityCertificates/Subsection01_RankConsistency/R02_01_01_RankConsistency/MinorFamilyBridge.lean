@@ -29,7 +29,7 @@ Contents so far:
 
 open Q1.DEC.GramKernel Q1.DEC.WindowMatrix
 
-namespace Q1.DEC.RankConsistency
+namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
 
 open Matrix Polynomial
 
@@ -211,4 +211,4 @@ theorem maximalMinor_injective_coeff_eq_subset {q ℓ : ℕ} (P : Matrix (Fin q)
         (maximalMinor P (rowEmb (imageFin ρ hρ)) (colEmb (imageFin κ hκ))).coeff a := by
   rw [maximalMinor_injective_coeff_eq P ρ hρ κ hκ a, rowEmb_imageFin, colEmb_imageFin]
 
-end Q1.DEC.RankConsistency
+end Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency

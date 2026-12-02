@@ -37,11 +37,18 @@ lean/Q1/
 │       ├── Main.lean
 │       ├── R00_03_01_RowSpaceForm/
 │       └── R00_03_02_StructureBound/
-└── （Section01+ 待迁移）
+├── Section01_OrderProperties/
+│   └── Subsection01_Monotonicity/
+│       └── R01_01_01_OrderMonotonicity/
+├── Section02_FeasibilityCertificates/
+│   └── Subsection01_RankConsistency/
+│       ├── Main.lean
+│       └── R02_01_01_RankConsistency/
+└── （Section02 其余 + Section03–06 待迁移）
 ```
 
-迁移期仍保留 `Q1/Foundations/`（仅阶数单调性）、`Q1/DEC/`、`Q1/MinOrder/`、
-`Q1/FibreGeometry/`、`Q1/Kronecker/` 与各自入口文件。
+迁移期仍保留 `Q1/DEC/`、`Q1/MinOrder/`、`Q1/FibreGeometry/`、`Q1/Kronecker/` 与各自入口文件；
+`Q1/Foundations/` 已随 00.01.03、01.01.01 迁出而删除。
 
 ## 常用命令
 

@@ -1,11 +1,11 @@
-import Q1.Foundations.R00_01_03_Monotonicity.Auxiliary
-import Q1.Foundations.R00_01_03_Monotonicity.Definitions
+import Q1.Section01_OrderProperties.Subsection01_Monotonicity.R01_01_01_OrderMonotonicity.Auxiliary
+import Q1.Section01_OrderProperties.Subsection01_Monotonicity.R01_01_01_OrderMonotonicity.Definitions
 
 /-!
-Formalization of the Main Theorem of 00.01.03: `DEC(r) → DEC(r+1)` by adding a zero row.
+Formalization of the Main Theorem of 01.01.01: `DEC(r) → DEC(r+1)` by adding a zero row.
 -/
 
-namespace Q1.Foundations.Monotonicity
+namespace Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
 
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
@@ -63,4 +63,4 @@ theorem DEC_succ {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   refine ⟨R', ?_⟩
   exact (rawConditions_congr L L' A D hLR.symm hLAmul.symm (fun z => (hpen z).symm)).mp hcond
 
-end Q1.Foundations.Monotonicity
+end Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity

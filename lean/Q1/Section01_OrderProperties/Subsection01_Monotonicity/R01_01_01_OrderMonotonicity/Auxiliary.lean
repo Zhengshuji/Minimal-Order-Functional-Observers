@@ -2,13 +2,13 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Tools.RowSpace
 
 /-!
-`Q1/Foundations/R00_01_03_Monotonicity/Auxiliary.lean`
+`Q1/Section01_OrderProperties/Subsection01_Monotonicity/R01_01_01_OrderMonotonicity/Auxiliary.lean`
 
-00.01.03 的辅助层：补零行不改变秩/行空间；两个条件只依赖
+01.01.01 的辅助层：补零行不改变秩/行空间；两个条件只依赖
 `rowSpace L`、`rowSpace (L * A)`、`rowSpace (z • L − L * A)`。
 -/
 
-namespace Q1.Foundations.Monotonicity
+namespace Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
 
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
@@ -192,4 +192,4 @@ theorem rawConditions_congr {q q' d n : Type*} [Fintype q] [Fintype q']
       rw [hpen z, hL]
       exact h2 z
 
-end Q1.Foundations.Monotonicity
+end Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity

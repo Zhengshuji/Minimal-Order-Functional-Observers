@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_01_RankConsistency.Auxiliary
-import Q1.DEC.R01_01_01_RankConsistency.Claim8_Disjunction
+import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.Auxiliary
+import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.Claim8_Disjunction
 
 
 /-!
@@ -44,15 +44,15 @@ transport the order and reuses `Claim8_SumSquares.lean` unchanged.)
 
 Naming trap in the pinned Mathlib: `Matrix.fromRows` **stacks rows**
 (`Matrix m₁ n R → Matrix m₂ n R → Matrix (m₁ ⊕ m₂) n R`), so the column append `[M  c]`
-described in the task is `Matrix.fromCols`, and `Q1.DEC.RankConsistency.augment` (`GramRankAugmented.lean`) is
+described in the task is `Matrix.fromCols`, and `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment` (`GramRankAugmented.lean`) is
 exactly `M.fromCols (colMatrix c) : Matrix (Fin m) (Fin n ⊕ Fin 1) ℝ`.  We therefore work with
-`withCol M c := Matrix.fromCols M (colMatrix c)`, which is definitionally `Q1.DEC.RankConsistency.augment M c`,
+`withCol M c := Matrix.fromCols M (colMatrix c)`, which is definitionally `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c`,
 and prove
 
   `withCol_mul_transpose : withCol M c * (withCol M c)ᵀ = M * Mᵀ + Matrix.vecMulVec c c`
 
-(the paper's `Γ'`; this is `Q1.DEC.RankConsistency.augment_mul_transpose`), together with
-`withCol_rank_eq_augment : (withCol M c).rank = (Q1.DEC.RankConsistency.augment M c).rank` and
+(the paper's `Γ'`; this is `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment_mul_transpose`), together with
+`withCol_rank_eq_augment : (withCol M c).rank = (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c).rank` and
 `rank_le_rank_withCol : M.rank ≤ (withCol M c).rank`.
 
 ## 3.  The literal disjunction (`claim8_disjunction`)
@@ -61,12 +61,12 @@ and prove
                                         ∧ elemSymmGen (withCol M c) (t+1) = 0`.
 
 Route.  `→`: take `t = M.rank`; solvability gives `rank (withCol M c) = rank M` via
-`Q1.DEC.RankConsistency.exists_mulVec_eq_iff_rank_gram` (Gram ranks agree iff solvable) and the two Gram
+`Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.exists_mulVec_eq_iff_rank_gram` (Gram ranks agree iff solvable) and the two Gram
 identities, hence `elemSymmGen (withCol M c) (rank M + 1) = 0`.
 `←`: the first two conjuncts force `rank M = t` (`elemSymmGen_pos_iff_rank_ge`,
 `elemSymmGen_eq_zero_iff_rank_lt`), the third gives `rank (withCol M c) ≤ t`, and
 `rank M ≤ rank (withCol M c)` is automatic (the block `M` sits inside `[M  c]`), so the ranks
-agree and `Q1.DEC.RankConsistency.exists_mulVec_eq_iff_rank_gram` yields the solution.
+agree and `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.exists_mulVec_eq_iff_rank_gram` yields the solution.
 
 No `sorry`, no `admit`, no new axioms.  Check with
   lake env lean Q1Paper/PaperI/Reduction/Subspace/Claim8_ElemSymm.lean
@@ -75,9 +75,9 @@ No `sorry`, no `admit`, no new axioms.  Check with
 
 open Matrix
 
-namespace Q1.DEC.RankConsistency.Claim8ElemSymm
+namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8ElemSymm
 
-open Q1.DEC.RankConsistency.Claim8SumSquares
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 
 /-! ## 1.  `elemSymm` for an arbitrary finite column type -/
 
@@ -113,7 +113,7 @@ theorem elemSymmGen_eq_elemSymm {m : ℕ} {ι : Type*} [Fintype ι]
     elemSymmGen M j = elemSymm (M.submatrix id (Fintype.equivFin ι).symm) j := by
   rw [elemSymmGen, elemSymm]
   exact Finset.sum_congr rfl (fun S _ => by
-    rw [Q1.DEC.RankConsistency.Claim8Disjunction.gramBlock_eq_gram_submatrix
+    rw [Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8Disjunction.gramBlock_eq_gram_submatrix
       (M.submatrix id (Fintype.equivFin ι).symm) S, gram_submatrix_equivFin])
 
 /-- **The general-rank-positivity criterion.**  The `j`-th elementary symmetric function of the
@@ -138,24 +138,24 @@ theorem elemSymmGen_eq_zero_iff_rank_lt {m : ℕ} {ι : Type*} [Fintype ι]
 
 /-- **The augmented matrix `[M  c]`** (the paper's `[M  c]`): `M` with the column `c` appended;
 column index `Fin n ⊕ Fin 1`.  In the pinned Mathlib `Matrix.fromRows` stacks *rows*, so the
-column append is `Matrix.fromCols`; this is definitionally `Q1.DEC.RankConsistency.augment`. -/
+column append is `Matrix.fromCols`; this is definitionally `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment`. -/
 def withCol {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
     Matrix (Fin m) (Fin n ⊕ Fin 1) ℝ :=
-  M.fromCols (Q1.DEC.RankConsistency.colMatrix c)
+  M.fromCols (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.colMatrix c)
 
-/-- `withCol M c` is `Q1.DEC.RankConsistency.augment M c`. -/
+/-- `withCol M c` is `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c`. -/
 theorem withCol_eq_augment {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
-    withCol M c = Q1.DEC.RankConsistency.augment M c := rfl
+    withCol M c = Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c := rfl
 
-/-- The rank of `withCol M c` is the rank of `Q1.DEC.RankConsistency.augment M c`. -/
+/-- The rank of `withCol M c` is the rank of `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c`. -/
 theorem withCol_rank_eq_augment {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
-    (withCol M c).rank = (Q1.DEC.RankConsistency.augment M c).rank := rfl
+    (withCol M c).rank = (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c).rank := rfl
 
 /-- **`Γ' = M Mᵀ + c cᵀ` is the Gram matrix of `[M  c]`.**  This is the paper's second Gram
 matrix of Claim 8. -/
 theorem withCol_mul_transpose {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
     withCol M c * (withCol M c)ᵀ = M * Mᵀ + Matrix.vecMulVec c c :=
-  Q1.DEC.RankConsistency.augment_mul_transpose M c
+  Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment_mul_transpose M c
 
 /-- The block of the `Fin n` columns of `[M  c]` is `M`. -/
 theorem withCol_submatrix_inl {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
@@ -193,9 +193,9 @@ theorem claim8_disjunction {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin
     · exact (elemSymmGen_eq_zero_iff_rank_lt M (M.rank + 1)).mpr (Nat.lt_succ_self M.rank)
     · have hrank : (withCol M c).rank = M.rank := by
         -- solvable ⟹ the two Gram ranks agree ⟹ `rank [M c] = rank M`
-        have hg := (Q1.DEC.RankConsistency.exists_mulVec_eq_iff_rank_gram M c).mp ⟨b, hb⟩
-        rw [Matrix.rank_self_mul_transpose M, ← Q1.DEC.RankConsistency.augment_mul_transpose M c,
-          Matrix.rank_self_mul_transpose (Q1.DEC.RankConsistency.augment M c)] at hg
+        have hg := (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.exists_mulVec_eq_iff_rank_gram M c).mp ⟨b, hb⟩
+        rw [Matrix.rank_self_mul_transpose M, ← Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment_mul_transpose M c,
+          Matrix.rank_self_mul_transpose (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c)] at hg
         exact hg.symm
       exact (elemSymmGen_eq_zero_iff_rank_lt (withCol M c) (M.rank + 1)).mpr
         (by rw [hrank]; exact Nat.lt_succ_self M.rank)
@@ -211,10 +211,10 @@ theorem claim8_disjunction {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin
         omega
       exact le_antisymm (by omega) (rank_le_rank_withCol M c)
     have hgram : (M * Mᵀ).rank = (M * Mᵀ + Matrix.vecMulVec c c).rank := by
-      rw [Matrix.rank_self_mul_transpose M, ← Q1.DEC.RankConsistency.augment_mul_transpose M c,
-        Matrix.rank_self_mul_transpose (Q1.DEC.RankConsistency.augment M c)]
+      rw [Matrix.rank_self_mul_transpose M, ← Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment_mul_transpose M c,
+        Matrix.rank_self_mul_transpose (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c)]
       exact heq.symm
-    exact (Q1.DEC.RankConsistency.exists_mulVec_eq_iff_rank_gram M c).mpr hgram
+    exact (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.exists_mulVec_eq_iff_rank_gram M c).mpr hgram
 
 /-! ## 4.  Axiom audit and signature checks -/
 
@@ -227,4 +227,4 @@ theorem claim8_disjunction {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin
 #check @withCol_mul_transpose
 #check @rank_le_rank_withCol
 
-end Q1.DEC.RankConsistency.Claim8ElemSymm
+end Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8ElemSymm

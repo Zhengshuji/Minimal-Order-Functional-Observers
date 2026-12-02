@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_01_RankConsistency.MinorFamilyBridge
+import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.MinorFamilyBridge
 import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
 import Q1.DEC.R01_01_06_ZeroFreeRows.BasisExtraction
 
@@ -48,9 +48,9 @@ No `sorry`, no `admit`, no new axioms.  Check with
 
 
 open Matrix
-open Q1.DEC.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
 
-namespace Q1.DEC.RankConsistency.Claim8SumSquares
+namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 
 variable {m n : ℕ}
 
@@ -331,5 +331,5 @@ theorem elemSymm_pos_iff_rank_ge_finset (M : Matrix (Fin m) (Fin n) ℝ) (j : �
   rw [← elemSymm_eq_sum_powersetCard]
   exact elemSymm_pos_iff_rank_ge M j
 
-end Q1.DEC.RankConsistency.Claim8SumSquares
+end Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 

@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_01_RankConsistency.Claim8_SumSquares
+import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.Claim8_SumSquares
 
 
 /-!
@@ -9,13 +9,13 @@ disjunction
 
   `∨_t [ e_t(Γ) > 0 ∧ e_{t+1}(Γ) = 0 ∧ e_{t+1}(Γ') = 0 ]`,     `Γ = M * Mᵀ`,
 
-to `Q1.DEC.RankConsistency.Claim8SumSquares.elemSymm_pos_iff_rank_ge` / `elemSymm_eq_zero_iff_rank_lt`
-(`PaperI/Claim8_SumSquares.lean`) and to `Q1.DEC.RankConsistency.claim8_rank_consistency`
+to `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares.elemSymm_pos_iff_rank_ge` / `elemSymm_eq_zero_iff_rank_lt`
+(`PaperI/Claim8_SumSquares.lean`) and to `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.claim8_rank_consistency`
 (`PaperI/Claims38.lean`).
 
 Here `elemSymm M j` is the `j`-th elementary symmetric function of the row Gram matrix
 `Γ = M * Mᵀ`, defined as the sum of the principal `j × j` minors of `Γ`
-(`Q1.DEC.RankConsistency.Claim8SumSquares.elemSymm`).  The two facts from `Claim8_SumSquares.lean` used below are
+(`Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares.elemSymm`).  The two facts from `Claim8_SumSquares.lean` used below are
 
   `elemSymm_pos_iff_rank_ge :  0 < elemSymm M j  ↔  j ≤ M.rank`,
   `elemSymm_eq_zero_iff_rank_lt :  elemSymm M j = 0  ↔  M.rank < j`.
@@ -35,7 +35,7 @@ What is proved here (each docstring names the part of the paper's disjunction it
                                    `Γ' = M' * M'ᵀ`.
 
 Not wired: the paper's Claim 8 uses `Γ' = Γ + c cᵀ`, the Gram matrix of the *augmented*
-matrix `[M  c]`.  `Q1.DEC.RankConsistency.augment` (in `GramRankAugmented.lean`) lives on the column index type
+matrix `[M  c]`.  `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment` (in `GramRankAugmented.lean`) lives on the column index type
 `Fin n ⊕ Fin 1`, while `elemSymm` in `Claim8_SumSquares.lean` is stated for column index `Fin n`;
 applying `elemSymm` to `[M  c]` therefore needs either a reindexing `Fin n ⊕ Fin 1 ≃ Fin (n+1)`
 or an `elemSymm` generalised to an arbitrary column index type.  See the closing comment for
@@ -48,10 +48,10 @@ No `sorry`, no `admit`, no new axioms.  Check with
 
 open Matrix
 
-namespace Q1.DEC.RankConsistency.Claim8Disjunction
+namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8Disjunction
 
-open Q1.DEC.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
-open Q1.DEC.RankConsistency.Claim8SumSquares
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 
 variable {m n : ℕ}
 
@@ -164,7 +164,7 @@ theorem exists_rank_disjunct_pair {m n₁ n₂ : ℕ} (M : Matrix (Fin m) (Fin n
 /-! ## 6.  What is missing for the paper's literal `Γ' = Γ + c cᵀ` (not proved here)
 
 The paper's Claim 8 takes `Γ' = M Mᵀ + c cᵀ`, the Gram matrix of the augmented matrix
-`[M  c] = Q1.DEC.RankConsistency.augment M c`.  `augment M c` has column index `Fin n ⊕ Fin 1`, whereas
+`[M  c] = Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c`.  `augment M c` has column index `Fin n ⊕ Fin 1`, whereas
 `elemSymm` (`PaperI/Claim8_SumSquares.lean`) is stated for column index `Fin n`.  So the literal
 disjunct `e_{t+1}(Γ') = 0` cannot be written with `elemSymm` without one of
 
@@ -185,4 +185,4 @@ whose `←` direction is `rank_eq_of_elemSymm_pattern` plus `Q1Paper.rank_augmen
 (`GramRankAugmented.lean`).  That equivalence is **not** formalised here: it is recorded only to pin
 down the missing ingredient, and it is not claimed as verified. -/
 
-end Q1.DEC.RankConsistency.Claim8Disjunction
+end Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8Disjunction
