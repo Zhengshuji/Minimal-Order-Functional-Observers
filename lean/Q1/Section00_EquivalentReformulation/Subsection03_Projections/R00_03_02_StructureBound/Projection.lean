@@ -1,6 +1,6 @@
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Spectral
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Auxiliary
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
 /-!
 `Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_02_StructureBound/Projection.lean`
@@ -35,6 +35,6 @@ theorem projections_eq_and_contained_S {q n k : Type*}
     exact hrank
   refine ⟨Submodule.eq_of_le_of_finrank_eq hle hfin, ?_⟩
   rw [Matrix.mul_assoc]
-  exact Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.rowSpace_mul_le L (A * N)
+  exact rowSpace_mul_le L (A * N)
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

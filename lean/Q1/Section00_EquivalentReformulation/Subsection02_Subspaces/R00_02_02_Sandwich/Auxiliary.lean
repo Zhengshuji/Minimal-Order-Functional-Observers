@@ -15,20 +15,6 @@ open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCr
 
 variable {K : Type*} [Field K]
 
-/-- [Lemma] 右乘 `M` 不放大行空间：`row (X M) ≤ row M`。 -/
-theorem rowSpace_mul_le {p m n : Type*} [Fintype p] [Fintype m] [Fintype n]
-    [DecidableEq m] (X : Matrix p m K) (M : Matrix m n K) :
-    rowSpace (X * M) ≤ rowSpace M := by
-  have h : ∀ i : p, Matrix.vecMulLinear M (X i) = (X * M) i := by
-    intro i
-    ext j
-    rw [Matrix.vecMulLinear_apply, Matrix.vecMul_apply_eq_sum, Matrix.mul_apply]
-  rw [rowSpace, Submodule.span_le]
-  rintro _ ⟨i, rfl⟩
-  show (X * M) i ∈ rowSpace M
-  rw [← h i]
-  exact range_le_rowSpace M ⟨X i, rfl⟩
-
 /-- [Lemma] **一族可达行对的原像**：若每个 `w i` 都在 `row M` 里，则存在一个 `R`，
 使 `(R * M) i = w i`。 -/
 theorem exists_rows_mul_eq {t m n : Type*} [Fintype t] [Fintype m] [Fintype n]
