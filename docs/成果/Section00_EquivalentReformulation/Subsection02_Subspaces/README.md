@@ -11,4 +11,4 @@
 | 00.02.02 | `R00_02_02_Sandwich`、`sandwich`、`sandwich_converse`、`sandwich_converse_zero`、`sandwich_criterion`、`rowSpace_mul_le` | `R00_02_02_Sandwich.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Main`
+- Lean 入口：`lean/Q1/Section00_EquivalentReformulation/Subsection02_Subspaces/Main.lean`

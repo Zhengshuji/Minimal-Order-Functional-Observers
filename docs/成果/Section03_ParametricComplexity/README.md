@@ -9,7 +9,7 @@ Section 03 汇总：以阶数 $q$ 与输入位长 $\beta$ 为参数的规模界�
 | Subsection03_Parametric | 参数化与存在论 | 03.03.01、03.03.02 |
 
 - Section Tools：暂无
-- Lean 入口：`Q1.Section03_ParametricComplexity.Main`
+- Lean 入口：`lean/Q1/Section03_ParametricComplexity/Main.lean`
 
 ## 主要内容
 

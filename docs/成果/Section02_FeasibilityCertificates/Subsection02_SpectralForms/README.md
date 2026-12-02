@@ -13,4 +13,4 @@
 | 02.02.03 | `maximalMinor`、`eval_maximalMinor`、`selectedCols`、`rowEmb`、`colEmb`、`gramKernelEval` | `R02_02_03_GramKernel.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.Main`
+- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/Main.lean`

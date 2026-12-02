@@ -11,4 +11,4 @@
 | 00.03.02 | `R00_03_02_StructureBound`、`pi1_eq_pi2_of_spectral`、`finrank_le_two_mul_of_pi1_eq_pi2`、`finrank_add_one_le_of_spectral`、`projections_eq_and_contained_S`、`structure_bound` | `R00_03_02_StructureBound.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section00_EquivalentReformulation.Subsection03_Projections.Main`
+- Lean 入口：`lean/Q1/Section00_EquivalentReformulation/Subsection03_Projections/Main.lean`

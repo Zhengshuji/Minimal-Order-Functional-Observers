@@ -9,4 +9,4 @@
 | 02.01.01 | `colMatrix`、`augment`、`augment_mul_transpose`、`rank_augment_eq_iff`、`rank_consistency`、`exists_mulVec_eq_iff_rank_gram` | `R02_01_01_RankConsistency.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.Main`
+- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Subsection01_RankConsistency/Main.lean`

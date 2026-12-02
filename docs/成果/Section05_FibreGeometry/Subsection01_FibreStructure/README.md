@@ -15,4 +15,4 @@
 | 05.01.04 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Main`
+- Lean 入口：`lean/Q1/Section05_FibreGeometry/Subsection01_FibreStructure/Main.lean`

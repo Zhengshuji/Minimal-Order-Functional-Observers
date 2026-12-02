@@ -10,7 +10,7 @@ Section 02 汇总：线性约束消元与秩一致性、谱条件的有限形式
 | Subsection04_RationalData | 有理数据与位长 | 02.04.01、02.04.02 |
 
 - Section Tools：暂无
-- Lean 入口：`Q1.Section02_FeasibilityCertificates.Main`
+- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Main.lean`
 
 ## 主要内容
 

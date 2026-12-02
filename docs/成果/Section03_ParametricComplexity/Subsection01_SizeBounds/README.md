@@ -11,4 +11,4 @@
 | 03.01.02 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.Main`
+- Lean 入口：`lean/Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/Main.lean`

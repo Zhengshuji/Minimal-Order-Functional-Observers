@@ -7,7 +7,7 @@ Section 01 汇总：判定条件 $\mathrm{DEC}(q)$ 关于阶数 $q$ 的单调性
 | Subsection01_Monotonicity | 阶数单调性 | 01.01.01 |
 
 - Section Tools：暂无
-- Lean 入口：`Q1.Section01_OrderProperties.Main`
+- Lean 入口：`lean/Q1/Section01_OrderProperties/Main.lean`
 
 ## 主要内容
 

@@ -13,4 +13,4 @@
 | 02.03.03 | `DEC`、`DEC_iff_compressed`、`DECℂ`、`DEC_complex_iff_compressed`、`exists_mulVec_eq_iff_mem_rowSpace`、`exists_mulVec_eq_iff_rank_fromRows` | `R02_03_03_ExactDecision.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.Main`
+- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/Main.lean`

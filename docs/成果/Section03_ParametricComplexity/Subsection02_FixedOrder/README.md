@@ -9,4 +9,4 @@
 | 03.02.01 | `chart_count_le`、`chart_count_le_pow`、`exp_compose`、`beta_le_L_pow`、`PivotChartData`、`PivotFactorization` | `R03_02_01_FixedOrder.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.Main`
+- Lean 入口：`lean/Q1/Section03_ParametricComplexity/Subsection02_FixedOrder/Main.lean`

@@ -19,4 +19,4 @@
 | 05.03.06 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section05_FibreGeometry.Subsection03_FixedRows.Main`
+- Lean 入口：`lean/Q1/Section05_FibreGeometry/Subsection03_FixedRows/Main.lean`

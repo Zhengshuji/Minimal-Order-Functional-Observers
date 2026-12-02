@@ -13,4 +13,4 @@
 | 06.02.03 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section06_Kronecker.Subsection02_Combinatorics.Main`
+- Lean 入口：`lean/Q1/Section06_Kronecker/Subsection02_Combinatorics/Main.lean`

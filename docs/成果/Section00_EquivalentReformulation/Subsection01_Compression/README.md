@@ -11,4 +11,4 @@
 | 00.01.02 | `R00_01_02_CompressionCriterion`、`claim1_rowSpace`、`claim1_rowSpace_compressed`、`claim2_factor`、`claim3_pointwise`、`claim3_pencil_eq` | `R00_01_02_CompressionCriterion.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`Q1.Section00_EquivalentReformulation.Subsection01_Compression.Main`
+- Lean 入口：`lean/Q1/Section00_EquivalentReformulation/Subsection01_Compression/Main.lean`
