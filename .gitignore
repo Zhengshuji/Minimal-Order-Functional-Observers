@@ -6,6 +6,7 @@ desktop.ini
 # Editors
 .vscode/
 .idea/
+lean/.lake
 
 # LaTeX build artifacts
 *.aux

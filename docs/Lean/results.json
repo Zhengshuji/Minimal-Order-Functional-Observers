@@ -72,7 +72,8 @@
     "kappaObs",
     "attainable_pairs"
    ],
-   "missing": []
+   "missing": [],
+   "notes": ["附注未形式化：T 与 row[N AN] 的等同、d0<=2k、基变换（Claim 4）"]
   },
   {
    "id": "00.02.02",
@@ -85,7 +86,8 @@
    "claims": [
     "rowSpace_mul_le",
     "sandwich",
-    "sandwich_converse"
+    "sandwich_converse",
+    "sandwich_criterion"
    ],
    "missing": []
   },

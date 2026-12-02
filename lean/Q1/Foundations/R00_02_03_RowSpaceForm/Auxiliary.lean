@@ -15,27 +15,27 @@ open Q1.Foundations.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
-/-- 乘积空间的第一投影。 -/
+/-- [Definition] 乘积空间的第一投影。 -/
 def pi1 {F G : Type*} [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
     (W : Submodule K (F × G)) : Submodule K F :=
   W.map (LinearMap.fst K F G)
 
-/-- 乘积空间的第二投影。 -/
+/-- [Definition] 乘积空间的第二投影。 -/
 def pi2 {F G : Type*} [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
     (W : Submodule K (F × G)) : Submodule K G :=
   W.map (LinearMap.snd K F G)
 
-/-- 方向 `λ` 的投影 `(h, g) ↦ λ h − g`。 -/
+/-- [Definition] 方向 `λ` 的投影 `(h, g) ↦ λ h − g`。 -/
 def piLam {F : Type*} [AddCommGroup F] [Module K F]
     (lam : K) (W : Submodule K (F × F)) : Submodule K F :=
   W.map (lam • LinearMap.fst K F F - LinearMap.snd K F F)
 
-/-- 行对子空间 `W = span {(H i, H_A i)}`，即 `row [H  H_A]` 的乘积形式。 -/
+/-- [Definition] 行对子空间 `W = span {(H i, H_A i)}`，即 `row [H  H_A]` 的乘积形式。 -/
 def pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Submodule K ((k → K) × (k → K)) :=
   Submodule.span K (Set.range (fun i : q => (H i, HA i)))
 
-/-- `π₁(W) = row H`。 -/
+/-- [Lemma] `π₁(W) = row H`。 -/
 theorem pi1_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) :
     pi1 (pairRowSpace H HA) = rowSpace H := by
@@ -49,7 +49,7 @@ theorem pi1_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
       exact ⟨(H i, HA i), ⟨i, rfl⟩, rfl⟩
   rw [pairRowSpace, pi1, Submodule.map_span, hset, rowSpace]
 
-/-- `π₂(W) = row H_A`。 -/
+/-- [Lemma] `π₂(W) = row H_A`。 -/
 theorem pi2_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) :
     pi2 (pairRowSpace H HA) = rowSpace HA := by
@@ -63,7 +63,7 @@ theorem pi2_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
       exact ⟨(H i, HA i), ⟨i, rfl⟩, rfl⟩
   rw [pairRowSpace, pi2, Submodule.map_span, hset, rowSpace]
 
-/-- `π_λ(W) = row (λH − H_A)`。 -/
+/-- [Lemma] `π_λ(W) = row (λH − H_A)`。 -/
 theorem piLam_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) (lam : K) :
     piLam lam (pairRowSpace H HA) = rowSpace (lam • H - HA) := by

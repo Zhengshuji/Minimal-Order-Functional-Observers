@@ -1,3 +1,5 @@
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
@@ -62,17 +64,17 @@ def kerRestrictEquiv {E F G : Type*} [AddCommGroup E] [Module K E]
   left_inv x := by ext; rfl
   right_inv y := by ext; rfl
 
-/-- 配对映射 `x ↦ (f x, g x)`；对应旧工程的 `pairMap`，现由 `LinearMap.prod` 泛化承载。 -/
+/-- 配对映射 `x ↦ (f x, g x)` -/
 abbrev pairMap {E F G : Type*} [AddCommGroup E] [Module K E]
     [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
     (f : E →ₗ[K] F) (g : E →ₗ[K] G) : E →ₗ[K] F × G := f.prod g
 
-/-- 公共核 `ker f ⊓ ker g`；对应旧工程的 `commonKer`。 -/
+/-- 公共核 `ker f ⊓ ker g` -/
 abbrev commonKer {E F G : Type*} [AddCommGroup E] [Module K E]
     [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
     (f : E →ₗ[K] F) (g : E →ₗ[K] G) : Submodule K E := LinearMap.ker f ⊓ LinearMap.ker g
 
-/-- 配对映射的核是公共核；对应旧工程的 `ker_pairMap`。 -/
+/-- 配对映射的核是公共核；对应旧工程的 `ker_pairMap` -/
 theorem ker_pairMap {E F G : Type*} [AddCommGroup E] [Module K E]
     [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
     (f : E →ₗ[K] F) (g : E →ₗ[K] G) :
@@ -103,5 +105,47 @@ theorem finrank_range_prod {E F G : Type*} [AddCommGroup E] [Module K E]
     rw [← range_restrictToKer f g, ← (kerRestrictEquiv f g).finrank_eq]
     exact (LinearMap.finrank_range_add_finrank_ker (f := restrictToKer f g)).symm
   omega
+
+
+/--
+[Claim 1] 中间式 `rank [P;M] = rank P + dim (M (ker P))`（00.01.01）。
+-/
+
+theorem rank_fromRows_add_map {m n p : Type*} [Fintype m] [Fintype n] [Fintype p]
+    (P : Matrix m n K) (M : Matrix p n K) :
+    (Matrix.fromRows P M).rank =
+      P.rank + Module.finrank K ↥(Submodule.map M.mulVecLin P.mulVecLin.ker) := by
+  classical
+  let e := sumArrowEquivProd (K := K) m p
+  have hpair :
+      e.toLinearMap.comp (Matrix.fromRows P M).mulVecLin =
+        P.mulVecLin.prod M.mulVecLin := by
+    refine LinearMap.ext ?_
+    intro v
+    apply Prod.ext <;> funext i <;>
+      simp [e, sumArrowEquivProd, Matrix.fromRows_apply_inl,
+        Matrix.fromRows_apply_inr, Matrix.mulVec]
+  have hrange :
+      (P.mulVecLin.prod M.mulVecLin).range =
+        Submodule.map e.toLinearMap (Matrix.fromRows P M).mulVecLin.range := by
+    rw [← hpair, LinearMap.range_comp]
+  calc (Matrix.fromRows P M).rank
+      = Module.finrank K ↥(Matrix.fromRows P M).mulVecLin.range := rfl
+    _ = Module.finrank K ↥(P.mulVecLin.prod M.mulVecLin).range := by
+        rw [hrange, LinearEquiv.finrank_map_eq]
+    _ = P.rank + Module.finrank K ↥(Submodule.map M.mulVecLin P.mulVecLin.ker) := by
+        simpa [Matrix.rank] using finrank_range_prod P.mulVecLin M.mulVecLin
+
+/--
+[Lemma] 逐点张成到 `range = ker` 的桥（00.01.01）。
+-/
+
+theorem range_mulVecLin_eq_ker_of_forall {m n r : Type*} [Fintype m] [Fintype n]
+    [Fintype r] (P : Matrix m n K) (N : Matrix n r K)
+    (hN : ∀ v : n → K, P.mulVec v = 0 ↔ ∃ w, N.mulVec w = v) :
+    N.mulVecLin.range = P.mulVecLin.ker := by
+  ext v
+  simp only [LinearMap.mem_range, LinearMap.mem_ker, Matrix.mulVecLin_apply]
+  exact (hN v).symm
 
 end Q1.Foundations.RankIdentity

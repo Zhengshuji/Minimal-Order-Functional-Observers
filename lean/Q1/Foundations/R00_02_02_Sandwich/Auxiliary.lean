@@ -15,7 +15,7 @@ open Q1.Foundations.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
-/-- 右乘 `M` 不放大行空间：`row (X M) ≤ row M`。 -/
+/-- [Lemma] 右乘 `M` 不放大行空间：`row (X M) ≤ row M`。 -/
 theorem rowSpace_mul_le {p m n : Type*} [Fintype p] [Fintype m] [Fintype n]
     [DecidableEq m] (X : Matrix p m K) (M : Matrix m n K) :
     rowSpace (X * M) ≤ rowSpace M := by
@@ -29,7 +29,7 @@ theorem rowSpace_mul_le {p m n : Type*} [Fintype p] [Fintype m] [Fintype n]
   rw [← h i]
   exact range_le_rowSpace M ⟨X i, rfl⟩
 
-/-- **一族可达行对的原像**：若每个 `w i` 都在 `row M` 里，则存在一个 `R`，
+/-- [Lemma] **一族可达行对的原像**：若每个 `w i` 都在 `row M` 里，则存在一个 `R`，
 使 `(R * M) i = w i`。 -/
 theorem exists_rows_mul_eq {t m n : Type*} [Fintype t] [Fintype m] [Fintype n]
     [DecidableEq m]

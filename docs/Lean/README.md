@@ -26,6 +26,7 @@ lean/Q1/
       Spectral.lean
       Main.lean
     R00_01_03_Monotonicity/
+      Definitions.lean
       Auxiliary.lean
       Main.lean
     R00_02_01_AttainablePairs/
@@ -33,13 +34,16 @@ lean/Q1/
       Main.lean
     R00_02_02_Sandwich/
       Auxiliary.lean
-      Main.lean
+      Sandwich.lean                # Claim 1–2
+      Main.lean                    # [Main Theorem]
     R00_02_03_RowSpaceForm/
       Auxiliary.lean
-      Main.lean
+      Main.lean                    # [Main Theorem]
     R00_02_04_StructureBound/
       Auxiliary.lean
-      Main.lean
+      Bound.lean                   # Claim 1–2
+      Projection.lean              # Claim 3
+      Main.lean                    # [Main Theorem]
   DEC.lean                         # DEC 分支入口
   DEC/
     R01_01_01_RankConsistency/

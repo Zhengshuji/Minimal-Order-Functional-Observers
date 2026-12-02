@@ -18,7 +18,7 @@ variable {K E F : Type*} [Field K]
   [AddCommGroup E] [Module K E] [FiniteDimensional K E]
   [AddCommGroup F] [Module K F] [FiniteDimensional K F]
 
-/-- 行对映射 `x ↦ (f x, g x)`，即 `(N, A ∘ N)` 的抽象形式。 -/
+/-- [Definition] 行对映射 `x ↦ (f x, g x)`，即 `(N, A ∘ N)` 的抽象形式。 -/
 def pairMap (f g : E →ₗ[K] F) : E →ₗ[K] F × F :=
   f.prod g
 
@@ -27,29 +27,29 @@ theorem pairMap_apply (f g : E →ₗ[K] F) (x : E) :
     pairMap f g x = (f x, g x) :=
   rfl
 
-/-- 行对映射的核是两个核的交。 -/
+/-- [Lemma] 行对映射的核是两个核的交。 -/
 theorem ker_pairMap (f g : E →ₗ[K] F) :
     LinearMap.ker (pairMap f g) = LinearMap.ker f ⊓ LinearMap.ker g := by
   ext x
   simp [pairMap, LinearMap.mem_ker]
 
-/-- 秩–零化度（加法形式）。 -/
+/-- [Lemma] 秩–零化度（加法形式）。 -/
 theorem finrank_ker_add_finrank_range (T : E →ₗ[K] F) :
     finrank K (LinearMap.ker T) + finrank K (LinearMap.range T)
       = finrank K E := by
   have h := LinearMap.finrank_range_add_finrank_ker T
   omega
 
-/-- 自由行对空间：`range (pairMap f g)`，即 `row [N  AN]` 的抽象形式。 -/
+/-- [Definition] 自由行对空间：`range (pairMap f g)`，即 `row [N  AN]` 的抽象形式。 -/
 def freePairSpace (f g : E →ₗ[K] F) : Submodule K (F × F) :=
   LinearMap.range (pairMap f g)
 
-/-- 属于自由行对空间当且仅当是某个 `x` 的像。 -/
+/-- [Lemma] 属于自由行对空间当且仅当是某个 `x` 的像。 -/
 theorem mem_freePairSpace_iff (f g : E →ₗ[K] F) (y : F × F) :
     y ∈ freePairSpace f g ↔ ∃ x : E, (f x, g x) = y :=
   Iff.rfl
 
-/-- 自由行对空间的维数加上公共核的维数等于状态维数。 -/
+/-- [Lemma] 自由行对空间的维数加上公共核的维数等于状态维数。 -/
 theorem finrank_freePairSpace_add_ker (f g : E →ₗ[K] F) :
     finrank K (freePairSpace f g)
         + finrank K ↥(LinearMap.ker f ⊓ LinearMap.ker g) = finrank K E := by
@@ -58,16 +58,16 @@ theorem finrank_freePairSpace_add_ker (f g : E →ₗ[K] F) :
   rw [ker_pairMap] at h
   omega
 
-/-- 有效坐标数：`kappa_obs = r * dim (range pairMap)`。 -/
+/-- [Definition] 有效坐标数：`kappa_obs = r * dim (range pairMap)`。 -/
 noncomputable def kappaObs (r : ℕ) (f g : E →ₗ[K] F) : ℕ :=
   r * finrank K (LinearMap.range (pairMap f g))
 
-/-- `kappa_obs` 等于 `r` 乘自由行对空间的维数。 -/
+/-- [Lemma] `kappa_obs` 等于 `r` 乘自由行对空间的维数。 -/
 theorem kappaObs_eq_mul_freePairSpace (r : ℕ) (f g : E →ₗ[K] F) :
     kappaObs r f g = r * finrank K (freePairSpace f g) :=
   rfl
 
-/-- `f` 单射（例如 `N` 列满秩）时，状态维数不超过自由行对维数。 -/
+/-- [Lemma] `f` 单射（例如 `N` 列满秩）时，状态维数不超过自由行对维数。 -/
 theorem finrank_domain_le_freePairSpace (f g : E →ₗ[K] F)
     (hf : Function.Injective f) :
     finrank K E ≤ finrank K (freePairSpace f g) := by

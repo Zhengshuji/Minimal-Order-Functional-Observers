@@ -1,10 +1,7 @@
 import Q1.Foundations.R00_02_01_AttainablePairs.Auxiliary
 
 /-!
-`Q1/Foundations/R00_02_01_AttainablePairs/Main.lean`
-
-00.02.01 结论 3（可达行对与有效维数）：
-`kappa_obs = r d₀`；可行行对恰是行对映射的像；`k ≤ d₀`；`r ≥ 1` 时 `d₀ ≤ kappa_obs`。
+Formalization of the Main Theorem of 00.02.01: attainable row pairs and the coordinate count.
 -/
 
 namespace Q1.Foundations.AttainablePairs
@@ -15,7 +12,7 @@ variable {K E F : Type*} [Field K]
   [AddCommGroup E] [Module K E] [FiniteDimensional K E]
   [AddCommGroup F] [Module K F] [FiniteDimensional K F]
 
-/-- **结论 3（可达行对与有效维数）**。设 `f` 单射（`N` 列满秩），则
+/-- [Main Theorem] **结论 3（可达行对与有效维数）**。设 `f` 单射（`N` 列满秩），则
 
 1. `kappa_obs = r · d₀`，其中 `d₀ = finrank (freePairSpace f g)`；
 2. `y` 属于自由行对空间当且仅当它是某个 `x` 的像 `(f x, g x)`；
