@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverseCoefficient
-import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverse
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.LeftInverseCoefficient
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.LeftInverse
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
 import Mathlib.LinearAlgebra.Matrix.Rank
 
@@ -58,7 +58,7 @@ formalised here.  Over an algebraically closed field the gap is closed by
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 noncomputable section
 
@@ -345,7 +345,7 @@ theorem claim16_ii_implies_iv {K : Type*} [Field K] [IsAlgClosed K] {q ω : ℕ}
 /-! ## (iii) ⟹ (iv) over `ℚ` from a degree-bounded Bézout family -/
 
 /-- Degree bound for the adjugate block used in the assembly of the rectangular left
-inverse.  This is `Q1.DEC.ZeroFreeRows.natDegree_adjRowInverse_le` without the `IsAlgClosed` hypothesis
+inverse.  This is `Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.natDegree_adjRowInverse_le` without the `IsAlgClosed` hypothesis
 that the ambient section of `G3LeftInverse` carries. -/
 theorem natDegree_adjRowInverse_le' {K : Type*} [Field K] {q ω : ℕ} (_hω : 1 ≤ ω)
     (Q : Matrix (Fin q) (Fin ω) K[X]) (hlin : ∀ i j, (Q i j).natDegree ≤ 1)
@@ -411,4 +411,4 @@ theorem claim16_iii_implies_i {q ω : ℕ} (hω : 1 ≤ ω) (X G : Matrix (Fin q
 
 end
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

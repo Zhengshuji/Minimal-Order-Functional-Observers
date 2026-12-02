@@ -1,6 +1,6 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverseAdjugate
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.LeftInverseAdjugate
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutFamily
-import Q1.DEC.R01_01_06_ZeroFreeRows.DegreeBounds
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.DegreeBounds
 
 set_option linter.deprecated false
 set_option linter.unusedSimpArgs false
@@ -25,7 +25,7 @@ Given `Q : Matrix (Fin q) (Fin ω) K[X]`, index the minors by row embeddings
 
 open Matrix Polynomial
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {K : Type*} [Field K] {q ω : ℕ}
 
@@ -131,4 +131,4 @@ theorem exists_leftInverse_linear {q ω : ℕ} (hω : 1 ≤ ω)
     _ ≤ (ω - 1) + (ω - 1) := Nat.add_le_add h1 h2
     _ = 2 * ω - 2 := by omega
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_08_ExactDecision.SolveCriterion
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.SolveCriterion
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
 
 
 
@@ -24,7 +24,7 @@ Main results:
   `Matrix.mulVec` phrasing.
 
 Route.  A real solution satisfies the rank criterion over `ℝ`
-(`Q1.DEC.ExactDecision.exists_mulVec_eq_iff_rank_fromRows`), i.e. the augmented matrix
+(`Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_mulVec_eq_iff_rank_fromRows`), i.e. the augmented matrix
 `[A b]` (written `fromRows Aᵀ b`) and `A` have the same rank after scalar
 extension to `ℝ`.  Scalar extension along `ℚ → ℝ` preserves the rank
 (`rank_map_ratReal_arb`), so `rank [A b] = rank A` already holds over `ℚ`;
@@ -36,7 +36,7 @@ No unfinished proofs and no new axioms.
 
 open scoped BigOperators
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 /-! ## Rank is preserved by scalar extension `ℚ → ℝ` -/
 
@@ -58,23 +58,23 @@ theorem det_map_ratReal {ω : ℕ} (A : Matrix (Fin ω) (Fin ω) ℚ) :
 theorem rank_map_ratReal_le {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ) :
     (M.map (algebraMap ℚ ℝ)).rank ≤ M.rank := by
   obtain ⟨ρ, κ, _, _, hdet⟩ :=
-    Q1.DEC.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank (M.map (algebraMap ℚ ℝ)) rfl
+    Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank (M.map (algebraMap ℚ ℝ)) rfl
   have h1 : (M.submatrix ρ κ).det ≠ 0 := by
     intro h0
     apply hdet
     rw [map_submatrix_ratReal, det_map_ratReal, h0, map_zero]
-  exact Q1.DEC.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero M ρ κ h1
+  exact Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero M ρ κ h1
 
 /-- `rank M ≤ rank M_ℝ`: scalar-extending a nonzero minor keeps it nonzero. -/
 theorem rank_le_map_ratReal {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ) :
     M.rank ≤ (M.map (algebraMap ℚ ℝ)).rank := by
   obtain ⟨ρ, κ, _, _, hdet⟩ :=
-    Q1.DEC.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank M rfl
+    Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank M rfl
   have h1 : ((M.map (algebraMap ℚ ℝ)).submatrix ρ κ).det ≠ 0 := by
     rw [map_submatrix_ratReal, det_map_ratReal]
     intro h0
     exact hdet ((algebraMap ℚ ℝ).injective (by rw [h0, map_zero]))
-  exact Q1.DEC.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero
+  exact Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero
     (M.map (algebraMap ℚ ℝ)) ρ κ h1
 
 /-- Scalar extension along `ℚ → ℝ` does not change the rank (`Fin`-indexed form). -/
@@ -131,7 +131,7 @@ theorem exists_rat_solution_of_exists_real_solution_arb
         (Matrix.fromRows (A.map (algebraMap ℚ ℝ)).transpose
           (fun _ : PUnit.{1} => fun i => algebraMap ℚ ℝ (b i))).rank
           = (A.map (algebraMap ℚ ℝ)).rank :=
-      (Q1.DEC.ExactDecision.exists_mulVec_eq_iff_rank_fromRows
+      (Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_mulVec_eq_iff_rank_fromRows
         (A.map (algebraMap ℚ ℝ)) (fun i => algebraMap ℚ ℝ (b i))).mp hreal
     simpa [hNreal] using hcrit
   -- Scalar extension of `N` is `Nreal`.
@@ -150,7 +150,7 @@ theorem exists_rat_solution_of_exists_real_solution_arb
     exact hrank_real'
   -- The rank criterion over `ℚ`.
   obtain ⟨y, hy⟩ : ∃ y : n → ℚ, A.mulVec y = b := by
-    refine (Q1.DEC.ExactDecision.exists_mulVec_eq_iff_rank_fromRows A b).mpr ?_
+    refine (Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_mulVec_eq_iff_rank_fromRows A b).mpr ?_
     simpa [hN] using hrank
   exact ⟨y, fun i => by simpa [Matrix.mulVec_apply_eq_sum] using congrFun hy i⟩
 

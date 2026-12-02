@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverse
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.LeftInverse
 
 set_option linter.deprecated false
 set_option linter.unusedSimpArgs false
@@ -23,7 +23,7 @@ and the content of Lemma 6 is that `spoly S * pencil Xm Gm = 1` is equivalent to
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {K : Type*} [Field K] {q ω : ℕ}
 
@@ -122,4 +122,4 @@ theorem coeff_mul_apply {ω n p : ℕ} (A : Matrix (Fin ω) (Fin n) K[X])
   rw [Matrix.mul_apply, coeff_sum_finset]
   simp_rw [Polynomial.coeff_mul]
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

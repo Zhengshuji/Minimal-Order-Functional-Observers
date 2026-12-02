@@ -2,7 +2,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
 
 /-!
-`Q1/DEC/R01_01_08_ExactDecision/Definitions.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_03_ExactDecision/Definitions.lean`
 
 01.01.08 的接口层：`DEC`（同域）与 `DECℂ`（实设计、复谱）的定义，以及
 压缩判据在这两个问题上的组装。主定理（r=0 的 (R0) 判定）尚未迁入。
@@ -12,7 +12,7 @@ set_option linter.dupNamespace false
 
 open Matrix
 
-namespace Q1.DEC.ExactDecision
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
@@ -85,4 +85,4 @@ theorem DEC_complex_iff_compressed {p r0 n k : ℕ}
     · exact (rawAlgebraic_iff_compressed _ _ _ _ N hN).mpr h1
     · exact (rawSpectral_iff_compressed _ _ _ _ N hN).mpr h2
 
-end Q1.DEC.ExactDecision
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision

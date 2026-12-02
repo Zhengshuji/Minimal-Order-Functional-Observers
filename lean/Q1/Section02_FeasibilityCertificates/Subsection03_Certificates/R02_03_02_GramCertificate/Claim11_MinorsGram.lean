@@ -1,6 +1,6 @@
-import Q1.DEC.R01_01_07_GramCertificate.SpectralMinor
-import Q1.DEC.R01_01_07_GramCertificate.Complexify
-import Q1.DEC.R01_01_07_GramCertificate.Claim11_Window
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.SpectralMinor
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Complexify
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_Window
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Degree.Operations
 
@@ -23,10 +23,10 @@ The final assembly of Claim 11:
 
 set_option maxHeartbeats 800000
 
-namespace Q1.DEC.GramCertificate
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
 open Matrix Polynomial
-open Q1.DEC.ZeroFreeRows
+open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 variable {K : Type*} [Field K]
@@ -165,5 +165,5 @@ theorem claim11_iff_gram {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ) {ω : �
       (fun i => natDegree_maximalMinor_le H HA i.1.1 i.2.1)]
   exact gram_certificate (windowMatrix (minorFamily (q := q) (k := k) (ω := ω) H HA) ω) (windowOne (K := ℝ) ω)
 
-end Q1.DEC.GramCertificate
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 

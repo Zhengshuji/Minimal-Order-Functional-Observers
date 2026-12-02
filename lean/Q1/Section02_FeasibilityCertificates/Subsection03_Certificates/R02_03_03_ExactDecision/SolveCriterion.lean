@@ -1,5 +1,5 @@
 import Mathlib
-import Q1.DEC.R01_01_08_ExactDecision.Definitions
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.Definitions
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Algebraic
 import Q1.Tools.RowSpace
 
@@ -33,7 +33,7 @@ So the criterion below — `rank (fromRows Aᵀ (fun _ => b)) = rank A` — **is
 * `not_exists_mulVec_iff_rank_lt` : infeasible ↔ `rank A < rank [A b]`.
 -/
 
-namespace Q1.DEC.ExactDecision
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 open Module
 
@@ -133,4 +133,4 @@ theorem not_exists_mulVec_iff_rank_lt (A : Matrix m n K) (b : m → K) :
 
 end Single
 
-end Q1.DEC.ExactDecision
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision

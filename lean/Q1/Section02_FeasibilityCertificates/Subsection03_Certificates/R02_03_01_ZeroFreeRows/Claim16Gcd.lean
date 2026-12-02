@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.Claim16
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Algebra.GCDMonoid.Finset
 
@@ -85,7 +85,7 @@ the unbounded left inverse and its consequence (i) are.
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 noncomputable section
 
@@ -405,7 +405,7 @@ example : FamilyGcdIsConst (fun _ : Fin 1 => (1 : ℚ[X])) :=
 
 end
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 /-! ## Axiom audit -/
 

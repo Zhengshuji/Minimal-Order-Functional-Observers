@@ -1,0 +1,12 @@
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.GramSystem
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.SpectralMinor
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Complexify
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_Window
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_MinorsGram
+
+/-!
+`Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_02_GramCertificate/Main.lean`
+
+01.01.07 的入口：Gram 方程等价（`gram_certificate`）、窗口/Bézout 复合、
+铅笔的极大子式与复化等价。
+-/

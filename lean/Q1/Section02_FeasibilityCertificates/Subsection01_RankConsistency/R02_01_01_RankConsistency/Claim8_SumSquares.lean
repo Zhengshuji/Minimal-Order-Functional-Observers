@@ -1,6 +1,6 @@
 import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.MinorFamilyBridge
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
-import Q1.DEC.R01_01_06_ZeroFreeRows.BasisExtraction
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.BasisExtraction
 
 
 
@@ -48,7 +48,7 @@ No `sorry`, no `admit`, no new axioms.  Check with
 
 
 open Matrix
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 

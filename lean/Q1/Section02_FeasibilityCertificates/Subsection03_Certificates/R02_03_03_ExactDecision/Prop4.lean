@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_08_ExactDecision.BezoutBounded
-import Q1.DEC.R01_01_08_ExactDecision.Definitions
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.BezoutBounded
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.Definitions
 
 
 
@@ -50,10 +50,10 @@ No `sorry`, no `admit`, no new axioms.
 
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound Polynomial
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ExactDecision
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 noncomputable section
 
@@ -129,26 +129,26 @@ of `M`. -/
 theorem rank_map_ratComplex_le {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ) :
     (M.map (algebraMap ℚ ℂ)).rank ≤ M.rank := by
   obtain ⟨ρ, κ, _, _, hdet⟩ :=
-    Q1.DEC.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank (M.map (algebraMap ℚ ℂ)) rfl
+    Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank (M.map (algebraMap ℚ ℂ)) rfl
   have h1 : (M.submatrix ρ κ).det ≠ 0 := by
     intro h0
     apply hdet
     rw [show (M.map (algebraMap ℚ ℂ)).submatrix ρ κ
         = (M.submatrix ρ κ).map (algebraMap ℚ ℂ) from by ext i j; rfl,
       det_map_ratComplex, h0, map_zero]
-  exact Q1.DEC.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero M ρ κ h1
+  exact Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero M ρ κ h1
 
 /-- `rank M ≤ rank M_ℂ`: complexifying a nonzero minor keeps it nonzero. -/
 theorem rank_le_map_ratComplex {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ) :
     M.rank ≤ (M.map (algebraMap ℚ ℂ)).rank := by
-  obtain ⟨ρ, κ, _, _, hdet⟩ := Q1.DEC.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank M rfl
+  obtain ⟨ρ, κ, _, _, hdet⟩ := Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.exists_det_submatrix_ne_zero_of_rank M rfl
   have h1 : ((M.map (algebraMap ℚ ℂ)).submatrix ρ κ).det ≠ 0 := by
     rw [show (M.map (algebraMap ℚ ℂ)).submatrix ρ κ
         = (M.submatrix ρ κ).map (algebraMap ℚ ℂ) from by ext i j; rfl,
       det_map_ratComplex]
     intro h0
     exact hdet ((algebraMap ℚ ℂ).injective (by rw [h0, map_zero]))
-  exact Q1.DEC.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero (M.map (algebraMap ℚ ℂ)) ρ κ h1
+  exact Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.rank_le_of_det_maximalMinor_ne_zero (M.map (algebraMap ℚ ℂ)) ρ κ h1
 
 /-- **Rank is unchanged by `ℚ → ℂ`.**  Consequently a rational matrix — in particular the
 compressed block `H` of the paper — has the same rank whether the ranks are computed over `ℚ`
@@ -159,9 +159,9 @@ theorem rank_map_ratComplex {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ) :
 
 /-! ## 4. The `r = 0` connection to the paper's `DEC`
 
-`Q1.DEC.ZeroFreeRows.DEC` (`PaperI/Interface.lean`) says: for some free block `R`, the row-stacked `L`
-satisfies (5a) and (5b).  After compression (`Q1.DEC.ZeroFreeRows.DEC_iff_compressed`, resp.
-`Q1.DEC.ZeroFreeRows.DEC_complex_iff_compressed` for `DECℂ`) this becomes
+`Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.DEC` (`PaperI/Interface.lean`) says: for some free block `R`, the row-stacked `L`
+satisfies (5a) and (5b).  After compression (`Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.DEC_iff_compressed`, resp.
+`Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.DEC_complex_iff_compressed` for `DECℂ`) this becomes
 `compressedAlgebraic H H_A ∧ compressedSpectral H H_A` for the compressed blocks
 `H = L * N`, `H_A = L * A * N`, where `compressedSpectral H H_A` unfolds to
 `∀ λ, rank (λ • H − H_A) = H.rank`.
@@ -236,7 +236,7 @@ example : decR0 1 1 1 1 ≠ true := by
 
 end
 
-end Q1.DEC.ExactDecision
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 /-! ## Axiom audit -/
 

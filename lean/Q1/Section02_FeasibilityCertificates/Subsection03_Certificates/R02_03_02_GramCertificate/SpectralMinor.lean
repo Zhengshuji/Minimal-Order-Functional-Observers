@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
 import Mathlib.Algebra.Polynomial.Eval.Defs
 
 
@@ -22,10 +22,10 @@ comes from `H_A = F * H` (Claim 2(ii)).
 -/
 
 
-namespace Q1.DEC.GramCertificate
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
 open Matrix Polynomial
-open Q1.DEC.ZeroFreeRows
+open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {K : Type*} [Field K]
 
@@ -68,4 +68,4 @@ theorem spectral_iff_minors {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) {ω : 
       exact Matrix.rank_mul_le_right _ _
     omega
 
-end Q1.DEC.GramCertificate
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate

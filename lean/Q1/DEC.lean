@@ -3,9 +3,9 @@ import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_
 import Q1.DEC.R01_01_12_FixedOrder.Main
 import Q1.DEC.R01_01_10_CoefficientSize.Main
 import Q1.DEC.R01_01_03_RationalBasis.Main
-import Q1.DEC.R01_01_08_ExactDecision.Main
-import Q1.DEC.R01_01_07_GramCertificate.Main
-import Q1.DEC.R01_01_06_ZeroFreeRows.Main
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.Main
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Main
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.Main
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Main
 

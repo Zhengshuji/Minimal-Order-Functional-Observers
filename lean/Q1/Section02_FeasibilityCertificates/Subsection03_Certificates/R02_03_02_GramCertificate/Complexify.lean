@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 
@@ -18,10 +18,10 @@ complex spectral condition:
 -/
 
 
-namespace Q1.DEC.GramCertificate
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
 open Matrix Polynomial
-open Q1.DEC.ZeroFreeRows
+open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 /-- Complexifying commutes with taking submatrices. -/
 theorem map_submatrix_ofReal {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) {ω : ℕ}
@@ -64,4 +64,4 @@ theorem rank_map_ofReal {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) :
     (M.map (algebraMap ℝ ℂ)).rank = M.rank :=
   le_antisymm (rank_map_ofReal_le M) (rank_le_map_ofReal M)
 
-end Q1.DEC.GramCertificate
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate

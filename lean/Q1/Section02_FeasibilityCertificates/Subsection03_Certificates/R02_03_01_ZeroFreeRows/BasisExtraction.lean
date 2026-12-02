@@ -26,7 +26,7 @@ Neither proof uses Cauchy–Binet.
 -/
 
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 open Submodule
 
@@ -93,4 +93,4 @@ theorem exists_invertible_cols {ω n : ℕ} (W : Matrix (Fin ω) (Fin n) K)
     exact hLI
   exact Matrix.nonsingular_iff_det_ne_zero.mp (Matrix.linearIndependent_col_iff.mp hLI')
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

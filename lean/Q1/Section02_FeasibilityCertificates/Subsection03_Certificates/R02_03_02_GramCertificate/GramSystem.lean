@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Q1.Tools.RowSpace
 
 /-!
-`Q1/DEC/R01_01_07_GramCertificate/GramSystem.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_02_GramCertificate/GramSystem.lean`
 
 01.01.07 的 Gram 方程部分：对实矩阵 `Z` 与向量 `e0`，
 
@@ -16,7 +16,7 @@ set_option linter.unnecessarySimpa false
 
 open Matrix Module
 
-namespace Q1.DEC.GramCertificate
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
@@ -63,4 +63,4 @@ theorem gram_certificate {m k : Type*} [Fintype m] [Fintype k] [DecidableEq m]
       ∃ x : k → ℝ, (Matrix.transpose Z * Z) *ᵥ x = e0 := by
   rw [rowSpace_eq_range_transpose, mem_range_transpose_iff_exists_gram]
 
-end Q1.DEC.GramCertificate
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate

@@ -1,5 +1,5 @@
 import Q1.DEC.R01_01_03_RationalBasis.InputLen
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
 import Q1.DEC.R01_01_03_RationalBasis.Claim12
 
 
@@ -50,7 +50,7 @@ open Matrix
 
 set_option linter.unusedSimpArgs false
 
-open Q1.DEC.ZeroFreeRows
+open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 namespace Q1.DEC.RationalBasis
 

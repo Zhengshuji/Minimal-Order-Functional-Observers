@@ -1,10 +1,10 @@
-import Q1.DEC.R01_01_06_ZeroFreeRows.MinorRank
-import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16
-import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16Gcd
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.Claim16
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.Claim16Gcd
 
 
 /-!
-`Q1/DEC/R01_01_06_ZeroFreeRows/Main.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_01_ZeroFreeRows/Main.lean`
 
 01.01.06 结论 24 的前两条等价（(i) ⇔ (ii)）：
 铅笔 `Q(λ)=λX−G` 在每点秩为 `ω`，当且仅当其极大子式没有公共根。
@@ -13,7 +13,7 @@ import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16Gcd
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {K : Type*} [Field K]
 
@@ -49,4 +49,4 @@ theorem spectral_iff_minors {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) K) :
     rw [eval_maximalMinor, pencil_map_eval] at h'
     exact (rank_eq_iff_minor (z • X - G)).mpr ⟨ρ, κ, h'⟩
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

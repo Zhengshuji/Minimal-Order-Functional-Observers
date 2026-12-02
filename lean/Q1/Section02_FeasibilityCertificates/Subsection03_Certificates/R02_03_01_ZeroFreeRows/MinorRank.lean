@@ -1,7 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Q1.DEC.R01_01_06_ZeroFreeRows.BasisExtraction
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.BasisExtraction
 
 
 
@@ -38,7 +38,7 @@ standard routes are
 -/
 
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 open Matrix Polynomial
 
@@ -136,5 +136,5 @@ theorem rank_eq_iff_exists_det_submatrix_ne_zero {m n : ℕ}
     have h1 : ω ≤ M.rank := rank_le_of_det_maximalMinor_ne_zero M ρ κ hdet
     omega
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 

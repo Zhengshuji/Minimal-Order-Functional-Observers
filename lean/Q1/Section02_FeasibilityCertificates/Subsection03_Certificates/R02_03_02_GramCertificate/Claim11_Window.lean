@@ -1,7 +1,7 @@
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
-import Q1.DEC.R01_01_07_GramCertificate.GramSystem
-import Q1.DEC.R01_01_07_GramCertificate.Complexify
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.GramSystem
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Complexify
 import Q1.Tools.RowSpace
 
 
@@ -20,7 +20,7 @@ rank/minors equivalence and is not part of this file.
 -/
 
 
-namespace Q1.DEC.GramCertificate
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
 open Polynomial
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
@@ -111,4 +111,4 @@ theorem mem_rowSpace_window_iff_no_common_complex_root {ι : Type*} [Fintype ι]
   ⟨no_common_complex_root_of_mem_rowSpace_window f hω hdeg,
     mem_rowSpace_window_of_no_common_complex_root f hω hdeg⟩
 
-end Q1.DEC.GramCertificate
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate

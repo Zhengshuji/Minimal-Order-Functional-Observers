@@ -1,6 +1,6 @@
-import Q1.DEC.R01_01_08_ExactDecision.RatDescent
-import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16Gcd
-import Q1.DEC.R01_01_07_GramCertificate.Claim11_MinorsGram
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.RatDescent
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.Claim16Gcd
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_MinorsGram
 import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
 
 
@@ -45,9 +45,9 @@ No `sorry`, no `admit`, no new axioms.
 
 open scoped BigOperators
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound Polynomial
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound Polynomial
 
-namespace Q1.DEC.ExactDecision
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 noncomputable section
 
@@ -329,12 +329,12 @@ theorem exists_rat_bounded_bezout_of_no_common_root
 
 /-! ## Feeding Claim 16 -/
 
-/-- The two pencil definitions in the project agree: `Q1.DEC.GramCertificate.pencil` (entrywise,
+/-- The two pencil definitions in the project agree: `Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate.pencil` (entrywise,
 `SpectralMinor.lean`) and `Q1Paper.pencil` (a matrix expression, `LeftInverseCoefficient.lean`). -/
 theorem pencil_eq_paperI_pencil {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) ℚ) :
-    Q1.DEC.GramCertificate.pencil X G = Q1.DEC.ZeroFreeRows.pencil X G := by
+    Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate.pencil X G = Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.pencil X G := by
   funext i j
-  exact (Q1.DEC.ZeroFreeRows.pencil_apply X G i j).symm
+  exact (Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.pencil_apply X G i j).symm
 
 /-- **Claim 16, (iii) ⟹ (iv) with the degree bound `2ω−2`.**
 
@@ -351,12 +351,12 @@ linear system which is not formalised here"). -/
 theorem claim16_iii_implies_iv_of_gcd_isConst {q ω : ℕ} (hω : 1 ≤ ω)
     (X G : Matrix (Fin q) (Fin ω) ℚ) (h : FamilyGcdIsConst (pencilMinors X G)) :
     ∃ S : Matrix (Fin ω) (Fin q) ℚ[X],
-      S * Q1.DEC.ZeroFreeRows.pencil X G = 1 ∧ ∀ i j, (S i j).natDegree ≤ 2 * ω - 2 := by
+      S * Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.pencil X G = 1 ∧ ∀ i j, (S i j).natDegree ≤ 2 * ω - 2 := by
   have hroot : NoCommonComplexRoot (pencilMinors X G) :=
     (pencilMinors_gcd_isConst_iff_no_common_complex_root X G).mp h
   have hdeg : ∀ e : Fin ω ↪ Fin q, (pencilMinors X G e).natDegree ≤ ω := by
     intro e
-    have h := Q1.DEC.GramCertificate.natDegree_maximalMinor_le X G (e : Fin ω → Fin q) id
+    have h := Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate.natDegree_maximalMinor_le X G (e : Fin ω → Fin q) id
     rw [pencil_eq_paperI_pencil X G] at h
     exact h
   obtain ⟨g, hgdeg, hgsum⟩ :=
@@ -374,7 +374,7 @@ field only (`claim16_ii_implies_iv`). -/
 theorem claim16_ii_implies_iv_rat {q ω : ℕ} (hω : 1 ≤ ω)
     (X G : Matrix (Fin q) (Fin ω) ℚ) (hroot : NoCommonComplexRoot (pencilMinors X G)) :
     ∃ S : Matrix (Fin ω) (Fin q) ℚ[X],
-      S * Q1.DEC.ZeroFreeRows.pencil X G = 1 ∧ ∀ i j, (S i j).natDegree ≤ 2 * ω - 2 :=
+      S * Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.pencil X G = 1 ∧ ∀ i j, (S i j).natDegree ≤ 2 * ω - 2 :=
   claim16_iii_implies_iv_of_gcd_isConst hω X G
     (gcd_isConst_of_no_common_complex_root hroot)
 
@@ -390,13 +390,13 @@ example : ∃ g : Fin 1 → Polynomial ℚ,
 
 end
 
-end Q1.DEC.ExactDecision
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision
 
 /-! ## Axiom audit and statement check -/
 
 
-#check @Q1.DEC.ExactDecision.exists_rat_bounded_bezout_of_real_bounded_bezout
-#check @Q1.DEC.ExactDecision.exists_rat_bounded_bezout_of_real_bounded_bezout_arb
-#check @Q1.DEC.ExactDecision.exists_rat_bounded_bezout_of_no_common_root_arb
-#check @Q1.DEC.ExactDecision.claim16_iii_implies_iv_of_gcd_isConst
-#check @Q1.DEC.ExactDecision.claim16_ii_implies_iv_rat
+#check @Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_rat_bounded_bezout_of_real_bounded_bezout
+#check @Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_rat_bounded_bezout_of_real_bounded_bezout_arb
+#check @Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.exists_rat_bounded_bezout_of_no_common_root_arb
+#check @Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.claim16_iii_implies_iv_of_gcd_isConst
+#check @Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.claim16_ii_implies_iv_rat

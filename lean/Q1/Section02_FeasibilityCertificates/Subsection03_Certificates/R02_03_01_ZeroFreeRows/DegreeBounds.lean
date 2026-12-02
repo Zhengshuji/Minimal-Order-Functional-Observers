@@ -24,7 +24,7 @@ Degree estimates for determinants and adjugates over `K[X]` (G3b).
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {K : Type*} [Field K]
 
@@ -125,4 +125,4 @@ theorem natDegree_adjugate_le {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X])
   · rw [if_neg ha, if_neg ha]
     exact h a b
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows

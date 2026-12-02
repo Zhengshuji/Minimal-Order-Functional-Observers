@@ -198,8 +198,8 @@
   },
   {
    "id": "01.01.06",
-   "branch": "DEC",
-   "folder": "R01_01_06_ZeroFreeRows",
+   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
+   "folder": "R02_03_01_ZeroFreeRows",
    "status": "complete",
    "requires": [
     "00.01.02",
@@ -220,8 +220,8 @@
   },
   {
    "id": "01.01.07",
-   "branch": "DEC",
-   "folder": "R01_01_07_GramCertificate",
+   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
+   "folder": "R02_03_02_GramCertificate",
    "status": "complete",
    "requires": [
     "01.01.02",
@@ -236,8 +236,8 @@
   },
   {
    "id": "01.01.08",
-   "branch": "DEC",
-   "folder": "R01_01_08_ExactDecision",
+   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
+   "folder": "R02_03_03_ExactDecision",
    "status": "complete",
    "requires": [
     "01.01.06",

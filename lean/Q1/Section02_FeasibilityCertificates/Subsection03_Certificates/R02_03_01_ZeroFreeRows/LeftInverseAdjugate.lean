@@ -20,7 +20,7 @@ Bezout coefficients `g_I` (see `G2Assembly`) gives a polynomial left inverse
 
 open Matrix
 
-namespace Q1.DEC.ZeroFreeRows
+namespace Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
 variable {R : Type*} [CommRing R] {q ω : ℕ}
 
@@ -52,4 +52,4 @@ theorem adjRowInverse_mul (e : Fin ω → Fin q) (Q : Matrix (Fin q) (Fin ω) R)
       Matrix.det (Q.submatrix e id) • (1 : Matrix (Fin ω) (Fin ω) R) := by
   rw [adjRowInverse, Matrix.mul_assoc, rowSel_mul, Matrix.adjugate_mul]
 
-end Q1.DEC.ZeroFreeRows
+end Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
