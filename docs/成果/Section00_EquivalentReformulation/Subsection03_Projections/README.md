@@ -7,7 +7,7 @@
 
 | Result | 核心接口 | Lean 入口 |
 |---|---|---|
-| 00.03.01 | `conditions_via_W`、`pairRowSpace`、`pi1`、`pi2`、`piLam` | `R00_03_01_RowSpaceForm.Main` |
+| 00.03.01 | `conditions_via_W`、`raw_conditions_via_W`、`pairRowSpace`、`pi1`、`pi2`、`piLam` | `R00_03_01_RowSpaceForm.Main` |
 | 00.03.02 | `structure_bound`、`projections_eq_and_contained_S` | `R00_03_02_StructureBound.Main` |
 
 - Subsection Tools：暂无

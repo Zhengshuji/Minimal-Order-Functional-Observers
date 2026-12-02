@@ -103,7 +103,8 @@
    ],
    "claims": [
     "pairRowSpace",
-    "conditions_via_W"
+    "conditions_via_W",
+    "raw_conditions_via_W"
    ],
    "missing": []
   },

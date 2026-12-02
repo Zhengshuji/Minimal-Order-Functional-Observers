@@ -1,4 +1,4 @@
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
 
 /-!
@@ -39,5 +39,24 @@ theorem conditions_via_W {q k : Type*} [Fintype q] [Fintype k]
         ← rank_eq_finrank_rowSpace (lam • H - HA),
         ← rank_eq_finrank_rowSpace H] at hlam
       exact hlam
+
+/-- [Claim] **原始条件 (5a)(5b) ↔ 投影条件**：直接由压缩等价与 `conditions_via_W` 组合。 -/
+theorem raw_conditions_via_W {p q n k : Type*}
+    [Fintype p] [Fintype q] [Fintype n] [Fintype k]
+    (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
+    (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker) :
+    (rawAlgebraic C CA L LA ↔
+      pi2 (pairRowSpace (L * N) (LA * N)) ≤ pi1 (pairRowSpace (L * N) (LA * N))) ∧
+    (rawSpectral C CA L LA ↔
+      ∀ lam : K, Module.finrank K ↥(piLam lam (pairRowSpace (L * N) (LA * N)))
+        = Module.finrank K ↥(pi1 (pairRowSpace (L * N) (LA * N)))) := by
+  constructor
+  · rw [Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawAlgebraic_iff_compressed
+      C CA L LA N hN]
+    exact (conditions_via_W (L * N) (LA * N)).1
+  · rw [Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawSpectral_iff_compressed
+      C CA L LA N hN]
+    exact (conditions_via_W (L * N) (LA * N)).2
+
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
