@@ -1,7 +1,7 @@
 # CLAUDE.md — 项目规范（Minimal-Order-Functional-Observers）
 
-> 本文件是本仓库的**唯一开发规范**。开始工作前先读本文件与 `README.md`、`docs/Lean/组织规范.md`。
-> 更细的 Lean 架构说明以 `docs/Lean/组织规范.md` 为准；本文件记录日常必须遵守的约定。
+> 本文件是本仓库的**唯一开发规范**。开始工作前先读本文件与 `README.md`、`lean/docs/组织规范.md`。
+> 更细的 Lean 架构说明以 `lean/docs/组织规范.md` 为准；本文件记录日常必须遵守的约定。
 
 ## 1. 项目定位
 
@@ -10,7 +10,7 @@
 
 - 数学文档：`docs/成果/`
 - Lean 工程：`lean/Q1/`
-- Lean 工程管理（状态、审计、迁移）：`docs/Lean/`
+- Lean 工程管理（状态、审计、迁移）：`lean/docs/`
 - 自动检查：`scripts/`
 
 ## 2. 编号与归属
@@ -85,10 +85,8 @@ lean/Q1/
 | 文件 | 作用 |
 |---|---|
 | `docs/成果/索引.md` | 全部成果、L、依赖、来源 |
-| `docs/Lean/results.json` | 每成果的 `status`、`requires`、`claims`、`missing`、`notes` |
-| `docs/Lean/迁移历史.md` | 逐成果的迁移期审计快照（历史） |
-| `docs/Lean/迁移历史.md<编号>.md` | 声明对照、假设/量词、公理、依赖、缺口 |
-| `docs/Lean/DEPENDENCY_AUDIT.md` | 由脚本生成的依赖与覆盖总表 |
+| `lean/docs/results.json` | 每成果的 `status`、`requires`、`claims`、`missing`、`notes` |
+| `lean/docs/DEPENDENCY_AUDIT.md` | 由脚本生成的依赖与覆盖总表 |
 
 规则：
 
@@ -130,7 +128,7 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 - 提交信息用中文：`<类型>：<一句话>`（类型如 命题 / 整理 / 修复 / 规范 / 迁移）。
 - 提交前跑全部检查；小步提交，不把多天工作堆成一个提交。
 - 不提交 `lean/lake-manifest.json` 的构建改动；不改他人未提交的改动。
-- `docs/Lean/results.json` 是 **LF** 行尾，改动时保持 LF，避免整文件 churn。
+- `lean/docs/results.json` 是 **LF** 行尾，改动时保持 LF，避免整文件 churn。
 - 新增成果优先加入已有 Section/Subsection，不轻易改外层结构。
 
 ## 8. 当前结构（2026-12-03）
@@ -138,4 +136,3 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 - 53 篇成果全部位于 `docs/成果/Section00–06/`，统一五节结构；
 - Lean 位于 `lean/Q1/Section00–06/` 与 `lean/Q1/Tools/`，入口 `Q1.All`；
 - 旧分支（Foundations/DEC/MinOrder/FibreGeometry/Kronecker）已删除；
-- 历史编号映射见 `docs/Lean/历史编号映射.md`。

@@ -1,6 +1,6 @@
 # 成果依赖与覆盖审计（自动生成）
 
-> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `docs/Lean/results.json`。
+> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `lean/docs/results.json`。
 > `complete` 的成果不得依赖 `partial`/未迁成果；`partial` 必须写明缺口。
 
 | 成果 | 分支 | 状态 | 依赖 | 已形式化的主要声明 | 缺口 |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-closure audit for the Q1 Lean tree.
 
-Reads `docs/Lean/results.json` (the machine-readable result registry) and checks:
+Reads `lean/docs/results.json` (the machine-readable result registry) and checks:
 
 R1. every registry entry has a real folder with `Main.lean`, and every
     on-disk result folder (`lean/Q1/<branch>/R*`) is registered;
@@ -165,7 +165,7 @@ def self_test(root: Path, results):
 
 def render(root: Path, results, out: Path):
     lines = ["# 成果依赖与覆盖审计（自动生成）", "",
-             "> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `docs/Lean/results.json`。",
+             "> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `lean/docs/results.json`。",
              "> `complete` 的成果不得依赖 `partial`/未迁成果；`partial` 必须写明缺口。", "",
              "| 成果 | 分支 | 状态 | 依赖 | 已形式化的主要声明 | 缺口 |",
              "|---|---|---|---|---|---|"]
@@ -180,7 +180,7 @@ def render(root: Path, results, out: Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--registry", default="docs/Lean/results.json")
+    ap.add_argument("--registry", default="lean/docs/results.json")
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--render")

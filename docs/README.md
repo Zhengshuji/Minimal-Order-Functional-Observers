@@ -11,7 +11,7 @@
 - 统一符号表：[统一符号表.md](统一符号表.md)
 - 研究方向：[研究方向.md](研究方向.md)
 - 文献位置：[文献综述.md](文献综述.md)
-- Lean 使用说明：[Lean/README.md](Lean/README.md)
+- Lean 使用说明：[Lean/README.md](../lean/docs/README.md)
 
 ## 逻辑分支
 
@@ -31,7 +31,7 @@
 - **编号 `XX.YY.ZZ`**：XX = Section，YY = Subsection，ZZ = Result；编号只表达分类归属、不表达数学依赖，每个 Result 树形唯一归属。
 - **依赖层级 L 单独计算**：L=0 表示无项目内证明依赖，否则 L=1+max(直接证明依赖的 L)；它只出现在第 1 节与索引，不进入文件名。
 - **五种关系分开登记**：证明依赖（`直接证明依赖`）、后续应用（由反向依赖生成）、模型关系（`所属模型` + `相关成果`）、论文来源（`来源论文位置`）、替代路线（`相关成果`，如 Paper II 与 Kronecker）。
-- **Lean 不参与成果分类**：成果文件不按 Lean 组织；Lean 在 `lean/` 中按同名逻辑分支组织，形式化状态记在对应成果文档的第 7 节，使用说明见 [Lean/README.md](Lean/README.md)。
+- **Lean 不参与成果分类**：成果文件不按 Lean 组织；Lean 在 `lean/` 中按同名逻辑分支组织，形式化状态记在对应成果文档的第 7 节，使用说明见 [Lean/README.md](../lean/docs/README.md)。
 
 ## 证明状态
 
