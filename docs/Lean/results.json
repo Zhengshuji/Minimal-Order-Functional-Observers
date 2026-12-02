@@ -74,7 +74,7 @@
    ],
    "missing": [],
    "notes": [
-    "附注：基变换的线性等价 rowMulEquiv/rowMul_mul 已形式化，d0 不变待证；已补 d0<=2k、满射版 k<=d0、矩阵桥"
+    "附注已全部形式化：d0<=2k、满射版 k<=d0、矩阵桥、基变换（rowMul_mul/rowMulEquiv/finrank_freePairSpace_basis_change）"
    ]
   },
   {

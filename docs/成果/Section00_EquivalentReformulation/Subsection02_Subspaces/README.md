@@ -7,7 +7,7 @@
 
 | Result | 核心接口 | Lean 入口 |
 |---|---|---|
-| 00.02.01 | `attainable_pairs`、`finrank_range_le_freePairSpace`、`finrank_le_freePairSpace_of_surjective`、`kappaObs` | `R00_02_01_AttainablePairs.Main` |
+| 00.02.01 | `attainable_pairs`、`finrank_range_le_freePairSpace`、`finrank_le_freePairSpace_of_surjective`、`finrank_freePairSpace_basis_change`、`kappaObs` | `R00_02_01_AttainablePairs.Main` |
 | 00.02.02 | `sandwich`、`sandwich_converse`、`sandwich_criterion` | `R00_02_02_Sandwich.Main` |
 
 - Subsection Tools：暂无

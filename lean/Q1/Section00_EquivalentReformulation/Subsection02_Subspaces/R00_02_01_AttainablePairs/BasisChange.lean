@@ -40,4 +40,30 @@ theorem rowMulEquiv_apply (Q : Matrix k k K) (hQ : IsUnit Q.det) (x : k → K) :
     rowMulEquiv Q hQ x = rowMul Q x :=
   rfl
 
+/-- [Claim 4] 可逆换基不改变行对空间的维数 `d₀`。 -/
+theorem finrank_freePairSpace_basis_change (N : Matrix n k K) (A : Matrix n n K)
+    (Q : Matrix k k K) (hQ : IsUnit Q.det) :
+    finrank K (freePairSpace (rowMul (N * Q)) (rowMul ((A * N) * Q)))
+      = finrank K (freePairSpace (rowMul N) (rowMul (A * N))) := by
+  have hpair : pairMap (rowMul (N * Q)) (rowMul ((A * N) * Q))
+      = ((rowMulEquiv Q hQ).prodCongr (rowMulEquiv Q hQ)).toLinearMap.comp
+          (pairMap (rowMul N) (rowMul (A * N))) := by
+    apply LinearMap.ext
+    intro x
+    apply Prod.ext
+    · funext j
+      show rowMul (N * Q) x j = (rowMulEquiv Q hQ) (rowMul N x) j
+      rw [rowMul_mul]
+      rfl
+    · funext j
+      show rowMul ((A * N) * Q) x j = (rowMulEquiv Q hQ) (rowMul (A * N) x) j
+      rw [rowMul_mul]
+      rfl
+  have hmap : freePairSpace (rowMul (N * Q)) (rowMul ((A * N) * Q))
+      = (freePairSpace (rowMul N) (rowMul (A * N))).map
+          ((rowMulEquiv Q hQ).prodCongr (rowMulEquiv Q hQ)).toLinearMap := by
+    rw [freePairSpace, freePairSpace, hpair, LinearMap.range_comp]
+  rw [hmap, LinearEquiv.finrank_map_eq]
+
+
 end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
