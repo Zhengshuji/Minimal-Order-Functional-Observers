@@ -76,4 +76,12 @@ theorem finrank_domain_le_freePairSpace (f g : E →ₗ[K] F)
   rw [hker, bot_inf_eq, finrank_bot, Nat.add_zero] at h
   omega
 
+/-- [Lemma] `d₀ ≤ 2k`：自由行对空间的维数不超过 `2 * dim F`。 -/
+theorem finrank_freePairSpace_le_two_mul (f g : E →ₗ[K] F) :
+    finrank K (freePairSpace f g) ≤ 2 * finrank K F := by
+  calc finrank K (freePairSpace f g)
+      ≤ finrank K (F × F) := Submodule.finrank_le _
+    _ = finrank K F + finrank K F := Module.finrank_prod
+    _ = 2 * finrank K F := by omega
+
 end Q1.Foundations.AttainablePairs
