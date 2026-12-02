@@ -48,6 +48,8 @@ def allowed(src: str, mod: str) -> bool:
     parts = mod.split(".")
     tgt = parts[1]
     if src == "All":
+        if tgt == "Tools":
+            return True
         if tgt.startswith("Section"):
             return len(parts) in (3, 4) and parts[-1] == "Main"
         return tgt in BRANCHES and len(parts) <= 3
