@@ -1,24 +1,12 @@
 # 03.02 固定阶多项式判定
 
-固定阶多项式判定（Section03）。
+- 03.02.01 固定阶判定与多项式时间上界：`03.02.01_固定阶判定与多项式时间上界.md` —— （见文档 2.4）
 
-## Result
+## 接口
 
-| 编号 | 名称 | Lean 状态 | 链接 |
-|---|---|---|---|
-| 03.02.01 | 固定阶判定与多项式时间上界 | 部分形式化 | [03.02.01](03.02.01_固定阶判定与多项式时间上界.md) |
+| Result | 核心接口 | Lean 入口 |
+|---|---|---|
+| 03.02.01 | `chart_count_le`、`chart_count_le_pow`、`exp_compose`、`beta_le_L_pow`、`PivotChartData`、`PivotFactorization` | `R03_02_01_FixedOrder.Main` |
 
-## Lean 接口
-
-- 03.02.01：未形式化或暂无独立接口
-本条 Subsection 暂无形式化接口。
-
-## 内部关系
-
-Subsection 内 Result 之间无直接依赖。
-
-## Tools
-Subsection 级 Tools 暂无。
-
-## Lean 入口
-`Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.Main`
+- Subsection Tools：暂无
+- Lean 入口：`Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.Main`

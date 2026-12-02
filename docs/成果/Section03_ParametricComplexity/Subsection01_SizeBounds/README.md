@@ -1,26 +1,14 @@
 # 03.01 规模界
 
-规模界（Section03）。
+- 03.01.01 系数规模界：`03.01.01_系数规模界.md` —— 结论 20（系数规模）。
+- 03.01.02 显式规模核算：`03.01.02_显式规模核算.md` —— 结论 28（输入数据）。
 
-## Result
+## 接口
 
-| 编号 | 名称 | Lean 状态 | 链接 |
-|---|---|---|---|
-| 03.01.01 | 系数规模界 | 部分形式化 | [03.01.01](03.01.01_系数规模界.md) |
-| 03.01.02 | 显式规模核算 | 未形式化 | [03.01.02](03.01.02_显式规模核算.md) |
+| Result | 核心接口 | Lean 入口 |
+|---|---|---|
+| 03.01.01 | `bitLenInt_mul_le`、`bitLenInt_sum_mul_le`、`nat_size_le_self`、`bitLenInt_sum_mul_le_rows`、`gramEntry_bitLen_le_of_rows`、`gramEntry_bitLen_le_of_rows_log` | `R03_01_01_CoefficientSize.Main` |
+| 03.01.02 | 未形式化 | — |
 
-## Lean 接口
-
-- 03.01.01：未形式化或暂无独立接口
-- 03.01.02：未形式化或暂无独立接口
-本条 Subsection 暂无形式化接口。
-
-## 内部关系
-
-- 03.01.02 依赖 03.01.01
-
-## Tools
-Subsection 级 Tools 暂无。
-
-## Lean 入口
-`Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.Main`
+- Subsection Tools：暂无
+- Lean 入口：`Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.Main`

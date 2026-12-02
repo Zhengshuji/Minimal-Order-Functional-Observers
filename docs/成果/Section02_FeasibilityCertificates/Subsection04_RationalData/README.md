@@ -1,25 +1,14 @@
 # 02.04 有理数据与位长
 
-有理数据与位长（Section02）。
+- 02.04.01 有理基与零化子的位长界：`02.04.01_有理基与零化子的位长界.md` —— 结论 18（有理基与零化子）。
+- 02.04.02 有理 chart 数据：`02.04.02_有理 chart 数据.md` —— 结论 19（有理 chart 数据）。
 
-## Result
+## 接口
 
-| 编号 | 名称 | Lean 状态 | 链接 |
-|---|---|---|---|
-| 02.04.01 | 有理基与零化子的位长界 | 已形式化 | [02.04.01](02.04.01_有理基与零化子的位长界.md) |
-| 02.04.02 | 有理 chart 数据 | 未形式化 | [02.04.02](02.04.02_有理 chart 数据.md) |
+| Result | 核心接口 | Lean 入口 |
+|---|---|---|
+| 02.04.01 | `BitLenAdd`、`bitLenMat_le_inputLen`、`mat_den_size_le_sum`、`exists_row_basis_bounded`、`exists_kernel_basis_bounded`、`exists_annihilator_bounded` | `R02_04_01_RationalBasis.Main` |
+| 02.04.02 | 未形式化 | — |
 
-## Lean 接口
-
-- 02.04.01：`BitLenAdd`
-- 02.04.02：未形式化或暂无独立接口
-
-## 内部关系
-
-- 02.04.02 依赖 02.04.01
-
-## Tools
-Subsection 级 Tools 暂无。
-
-## Lean 入口
-`Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.Main`
+- Subsection Tools：暂无
+- Lean 入口：`Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.Main`
