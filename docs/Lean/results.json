@@ -74,7 +74,7 @@
    ],
    "missing": [],
    "notes": [
-    "附注未形式化：T 与 row[N AN] 的矩阵桥、基变换（Claim 4）；已补 d0<=2k 与满射版 k<=d0"
+    "附注未形式化：基变换（Claim 4）；已补 d0<=2k、满射版 k<=d0 与矩阵桥 freePairSpace_eq_map_rowPairSpace"
    ]
   },
   {
