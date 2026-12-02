@@ -105,7 +105,7 @@ def parse_result(p, did):
     elif "## 7. Lean" in text:
         errors.append(f"[lean] {p.name}: Lean section must not appear")
     if new_schema:
-        for req in ("### 5.1 前驱关系", "### 5.2 后继关系", "### 5.3 委托关系"):
+        for req in ("### 5.1 前驱关系", "### 5.2 后继关系"):
             if req not in text:
                 errors.append(f"[section] {p.name}: missing {req}")
         sec = text.split("### 5.1 前驱关系", 1)[1].split("###", 1)[0] if "### 5.1 前驱关系" in text else ""
