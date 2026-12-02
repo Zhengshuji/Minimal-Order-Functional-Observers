@@ -1,0 +1,378 @@
+{
+ "schema": 1,
+ "results": [
+  {
+   "id": "00.01.01",
+   "branch": "Foundations",
+   "folder": "R00_01_01_RankIdentity",
+   "status": "complete",
+   "requires": [],
+   "claims": [
+    "rank_fromRows_eq_rank_add_rank_mul",
+    "rank_fromRows_add_map",
+    "finrank_range_prod",
+    "range_mulVecLin_eq_ker_of_forall",
+    "pairMap",
+    "commonKer",
+    "ker_pairMap"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.01.02",
+   "branch": "Foundations",
+   "folder": "R00_01_02_CompressionCriterion",
+   "status": "complete",
+   "requires": [
+    "00.01.01"
+   ],
+   "claims": [
+    "compression_criterion",
+    "rawAlgebraic_iff_compressed",
+    "rawSpectral_iff_compressed"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.01.03",
+   "branch": "Foundations",
+   "folder": "R00_01_03_Monotonicity",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "DEC",
+    "rawConditions_congr",
+    "DEC_succ"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.02.01",
+   "branch": "Foundations",
+   "folder": "R00_02_01_AttainablePairs",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "pairMap",
+    "freePairSpace",
+    "kappaObs",
+    "attainable_pairs"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.02.02",
+   "branch": "Foundations",
+   "folder": "R00_02_02_Sandwich",
+   "status": "complete",
+   "requires": [
+    "00.02.01"
+   ],
+   "claims": [
+    "rowSpace_mul_le",
+    "sandwich",
+    "sandwich_converse"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.02.03",
+   "branch": "Foundations",
+   "folder": "R00_02_03_RowSpaceForm",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "pairRowSpace",
+    "conditions_via_W"
+   ],
+   "missing": []
+  },
+  {
+   "id": "00.02.04",
+   "branch": "Foundations",
+   "folder": "R00_02_04_StructureBound",
+   "status": "partial",
+   "requires": [
+    "00.02.03"
+   ],
+   "claims": [
+    "structure_bound",
+    "projections_eq_and_contained_S"
+   ],
+   "missing": [
+    "附注（坐标变换）部分未迁"
+   ]
+  },
+  {
+   "id": "01.01.01",
+   "branch": "DEC",
+   "folder": "R01_01_01_RankConsistency",
+   "status": "complete",
+   "requires": [
+    "00.01.01"
+   ],
+   "claims": [
+    "rank_consistency",
+    "claim8_disjunction"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.02",
+   "branch": "DEC",
+   "folder": "R01_01_02_BezoutBound",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "exists_bezout_family_real"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.03",
+   "branch": "DEC",
+   "folder": "R01_01_03_RationalBasis",
+   "status": "complete",
+   "requires": [],
+   "claims": [
+    "exists_rational_bases_bounded",
+    "bitLenMat_le_inputLen",
+    "claim12_iff_gram"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.04",
+   "branch": "DEC",
+   "folder": "R01_01_04_WindowMatrix",
+   "status": "complete",
+   "requires": [
+    "01.01.02"
+   ],
+   "claims": [
+    "rowSpace_windowMatrix_eq_windowSet",
+    "mem_rowSpace_iff_exists_window"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.06",
+   "branch": "DEC",
+   "folder": "R01_01_06_ZeroFreeRows",
+   "status": "complete",
+   "requires": [
+    "00.01.02",
+    "01.01.02",
+    "01.01.04"
+   ],
+   "claims": [
+    "claim16_i_iff_iii",
+    "claim16_iii_implies_iv",
+    "claim16_iv_iff_v",
+    "spectral_iff_minors"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.07",
+   "branch": "DEC",
+   "folder": "R01_01_07_GramCertificate",
+   "status": "complete",
+   "requires": [
+    "01.01.02",
+    "01.01.04",
+    "01.01.06"
+   ],
+   "claims": [
+    "gram_certificate",
+    "claim11_iff_gram"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.08",
+   "branch": "DEC",
+   "folder": "R01_01_08_ExactDecision",
+   "status": "complete",
+   "requires": [
+    "01.01.06",
+    "01.01.07"
+   ],
+   "claims": [
+    "prop4_r0_iff_spectral",
+    "decR0_correct"
+   ],
+   "missing": []
+  },
+  {
+   "id": "01.01.09",
+   "branch": "DEC",
+   "folder": "R01_01_09_GramKernel",
+   "status": "partial",
+   "requires": [
+    "01.01.04"
+   ],
+   "claims": [
+    "gramKernelEval_eq_double_sum",
+    "gramKernelEval_eq_coeff_sum",
+    "windowGram_eq_compressed"
+   ],
+   "missing": [
+    "推论 16(1) 代价计数",
+    "推论 16(3) 复参数形式",
+    "结论 17 K_P = det(BBᵀ)K_Q"
+   ]
+  },
+  {
+   "id": "01.01.10",
+   "branch": "DEC",
+   "folder": "R01_01_10_CoefficientSize",
+   "status": "partial",
+   "requires": [
+    "01.01.03"
+   ],
+   "claims": [
+    "gramEntry_bitLen_le_of_rows",
+    "gramEntry_bitLen_le_of_rows_log"
+   ],
+   "missing": [
+    "结论 20(1) 输入派生有理数据的位长",
+    "结论 20(2) X,G 的次数与单项式计数",
+    "结论 20(4) β ≤ 240 q n^5 L"
+   ]
+  },
+  {
+   "id": "01.01.12",
+   "branch": "DEC",
+   "folder": "R01_01_12_FixedOrder",
+   "status": "partial",
+   "requires": [
+    "01.01.05",
+    "01.01.07",
+    "01.01.10"
+   ],
+   "claims": [
+    "chart_count_le",
+    "chart_count_le_pow",
+    "beta_le_L_pow"
+   ],
+   "missing": [
+    "01.01.05 的有理 chart 数据实例化",
+    "定理 1 的整体复杂度界（依赖 01.01.10 的 β 与 01.01.05 的 chart 数据）",
+    "pivot chart 数据（PivotChartData）"
+   ]
+  },
+  {
+   "id": "02.01.01",
+   "branch": "FibreGeometry",
+   "folder": "R02_01_01_FreeRowFibre",
+   "status": "complete",
+   "requires": [],
+   "claims": [
+    "fibre_nonempty_iff",
+    "fibre_eq_coset",
+    "fibre_prod_nonempty_iff",
+    "fibre_prod_coset"
+   ],
+   "missing": []
+  },
+  {
+   "id": "02.01.02",
+   "branch": "FibreGeometry",
+   "folder": "R02_01_02_Criterion",
+   "status": "partial",
+   "requires": [
+    "02.01.01"
+   ],
+   "claims": [
+    "le_rank_map_of_isUnit_gcd_minor",
+    "rank_lt_of_gcd_pos",
+    "specialized_common_factor"
+   ],
+   "missing": [
+    "结论 45 的纤维实例化（∃ G' ∈ F_U、F = ℂ(y) 与纤维参数化对接）"
+   ]
+  },
+  {
+   "id": "02.03.01",
+   "branch": "FibreGeometry",
+   "folder": "R02_03_01_FixedRowFibre",
+   "status": "partial",
+   "requires": [
+    "02.01.01"
+   ],
+   "claims": [
+    "fixedRowFibre_nonempty_iff",
+    "fixedRowFibre_eq_coset",
+    "finrank_fixedRowDir"
+   ],
+   "missing": [
+    "固定行模型（H_0/G_0/W_0）的实例化"
+   ]
+  },
+  {
+   "id": "03.02.01",
+   "branch": "Kronecker",
+   "folder": "R03_02_01_ColumnSelection",
+   "status": "partial",
+   "requires": [
+    "03.01.02"
+   ],
+   "claims": [
+    "tight_union",
+    "tight_inter",
+    "hall_sup_of_tight"
+   ],
+   "missing": [
+    "03.01.02 子丛表示与维数公式（未迁）",
+    "Rado 型完整选列判据（PinnedRado 未迁）"
+   ]
+  },
+  {
+   "id": "03.02.02",
+   "branch": "Kronecker",
+   "folder": "R03_02_02_PrefixCriterion",
+   "status": "partial",
+   "requires": [
+    "03.02.01"
+   ],
+   "claims": [
+    "hall_iff_prefix",
+    "hall_iff_prefix_columns",
+    "sup_eq_min"
+   ],
+   "missing": [
+    "结论 68 的 c(e_j)/g(e_j)/D_det 计数形式",
+    "PinnedDP / PinnedMaxLast（DP 与最大末项压缩）未迁"
+   ]
+  },
+  {
+   "id": "03.03.01",
+   "branch": "Kronecker",
+   "folder": "R03_03_01_RowSlotOrder",
+   "status": "partial",
+   "requires": [
+    "03.01.02",
+    "03.02.03"
+   ],
+   "claims": [
+    "exists_map_eq_finrank_of_le",
+    "finrank_comap_eq",
+    "union_sup"
+   ],
+   "missing": [
+    "03.01.02 子丛表示（未迁）",
+    "03.02.03 动态规划（未迁）",
+    "行槽模型最小阶公式"
+   ]
+  }
+ ]
+}

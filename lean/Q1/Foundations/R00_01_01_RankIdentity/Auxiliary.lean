@@ -62,6 +62,24 @@ def kerRestrictEquiv {E F G : Type*} [AddCommGroup E] [Module K E]
   left_inv x := by ext; rfl
   right_inv y := by ext; rfl
 
+/-- 配对映射 `x ↦ (f x, g x)`；对应旧工程的 `pairMap`，现由 `LinearMap.prod` 泛化承载。 -/
+abbrev pairMap {E F G : Type*} [AddCommGroup E] [Module K E]
+    [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
+    (f : E →ₗ[K] F) (g : E →ₗ[K] G) : E →ₗ[K] F × G := f.prod g
+
+/-- 公共核 `ker f ⊓ ker g`；对应旧工程的 `commonKer`。 -/
+abbrev commonKer {E F G : Type*} [AddCommGroup E] [Module K E]
+    [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
+    (f : E →ₗ[K] F) (g : E →ₗ[K] G) : Submodule K E := LinearMap.ker f ⊓ LinearMap.ker g
+
+/-- 配对映射的核是公共核；对应旧工程的 `ker_pairMap`。 -/
+theorem ker_pairMap {E F G : Type*} [AddCommGroup E] [Module K E]
+    [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
+    (f : E →ₗ[K] F) (g : E →ₗ[K] G) :
+    LinearMap.ker (pairMap f g) = commonKer f g := by
+  ext x
+  simp [pairMap, commonKer, LinearMap.mem_ker, Submodule.mem_inf]
+
 /-- 抽象形式：`finrank (range (f.prod g)) = finrank (range f) + finrank (g (ker f))`。 -/
 theorem finrank_range_prod {E F G : Type*} [AddCommGroup E] [Module K E]
     [AddCommGroup F] [Module K F] [AddCommGroup G] [Module K G]
@@ -69,9 +87,8 @@ theorem finrank_range_prod {E F G : Type*} [AddCommGroup E] [Module K E]
     Module.finrank K ↥(LinearMap.range (f.prod g)) =
       Module.finrank K ↥(LinearMap.range f) +
         Module.finrank K ↥(Submodule.map g (LinearMap.ker f)) := by
-  have hker : LinearMap.ker (f.prod g) = LinearMap.ker f ⊓ LinearMap.ker g := by
-    ext x
-    simp [LinearMap.mem_ker, Submodule.mem_inf]
+  have hker : LinearMap.ker (f.prod g) = LinearMap.ker f ⊓ LinearMap.ker g :=
+    ker_pairMap f g
   have h1 : Module.finrank K E =
       Module.finrank K ↥(LinearMap.range (f.prod g)) +
         Module.finrank K ↥(LinearMap.ker f ⊓ LinearMap.ker g) := by

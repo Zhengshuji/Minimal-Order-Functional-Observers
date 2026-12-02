@@ -1,5 +1,4 @@
 import Mathlib
-import Q1.Kronecker.R03_02_02_PrefixCriterion.PinnedPrefix
 
 
 /-!

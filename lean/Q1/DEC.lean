@@ -3,8 +3,7 @@ import Q1.DEC.R01_01_01_RankConsistency.Main
 import Q1.DEC.R01_01_12_FixedOrder.Main
 import Q1.DEC.R01_01_10_CoefficientSize.Main
 import Q1.DEC.R01_01_03_RationalBasis.Main
-import Q1.DEC.R01_01_08_ExactDecision.Prop4
-import Q1.DEC.R01_01_08_ExactDecision.Definitions
+import Q1.DEC.R01_01_08_ExactDecision.Main
 import Q1.DEC.R01_01_07_GramCertificate.Main
 import Q1.DEC.R01_01_06_ZeroFreeRows.Main
 import Q1.DEC.R01_01_04_WindowMatrix.Main

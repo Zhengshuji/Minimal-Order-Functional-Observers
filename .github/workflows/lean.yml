@@ -17,6 +17,10 @@ jobs:
       - name: Build every formal target
         working-directory: lean
         run: lake build Q1.Foundations Q1.DEC Q1.FibreGeometry Q1.Kronecker Q1.All
+      - name: Dependency closure
+        run: |
+          python scripts/lean/check_dependency_closure.py
+          python scripts/lean/check_dependency_closure.py --self-test
       - name: Mapping check
         run: python scripts/lean/check_mapping.py
       - name: Import policy

@@ -4,6 +4,7 @@ Lean 工程在 `lean/`，按「成果文件夹 → 逻辑分支」组织，与 `
 
 - 迁移台账（每篇文档 → 模块/声明，含未迁说明）：[迁移台账.md](迁移台账.md)
 
+- 成果依赖与覆盖审计（自动生成，含缺口）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
 - 形式化审计模板（文档命题 ↔ Lean 声明逐条核对）：[审计模板.md](审计模板.md)
 
 ## 结构
@@ -159,6 +160,7 @@ lake build Q1.All             # 整合构建
 ```bash
 python scripts/lean/check_import_graph.py --self-test   # 分支入口不得越界、不得 import Q1.All
 python scripts/lean/check_no_placeholders.py            # 正式区不得有 sorry/admit/axiom
+python scripts/lean/check_dependency_closure.py --self-test   # 依赖闭合：complete 不得依赖 partial；partial 必须写缺口
 python scripts/lean/check_mapping.py                   # 文档第 7 节引用的 Q1 模块必须存在
 ```
 
