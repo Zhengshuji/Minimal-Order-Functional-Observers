@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_01_RankIdentity.Main
 import Mathlib.LinearAlgebra.Prod
 
 /-!
@@ -13,25 +14,16 @@ set_option linter.unusedSectionVars false
 namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 
 open Module LinearMap
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity
 
 variable {K E F : Type*} [Field K]
   [AddCommGroup E] [Module K E] [FiniteDimensional K E]
   [AddCommGroup F] [Module K F] [FiniteDimensional K F]
 
-/-- [Definition] 行对映射 `x ↦ (f x, g x)`，即 `(N, A ∘ N)` 的抽象形式。 -/
-def pairMap (f g : E →ₗ[K] F) : E →ₗ[K] F × F :=
-  f.prod g
-
 @[simp]
 theorem pairMap_apply (f g : E →ₗ[K] F) (x : E) :
     pairMap f g x = (f x, g x) :=
   rfl
-
-/-- [Lemma] 行对映射的核是两个核的交。 -/
-theorem ker_pairMap (f g : E →ₗ[K] F) :
-    LinearMap.ker (pairMap f g) = LinearMap.ker f ⊓ LinearMap.ker g := by
-  ext x
-  simp [pairMap, LinearMap.mem_ker]
 
 /-- [Lemma] 秩–零化度（加法形式）。 -/
 theorem finrank_ker_add_finrank_range (T : E →ₗ[K] F) :
@@ -53,9 +45,10 @@ theorem mem_freePairSpace_iff (f g : E →ₗ[K] F) (y : F × F) :
 theorem finrank_freePairSpace_add_ker (f g : E →ₗ[K] F) :
     finrank K (freePairSpace f g)
         + finrank K ↥(LinearMap.ker f ⊓ LinearMap.ker g) = finrank K E := by
-  rw [freePairSpace]
   have h := finrank_ker_add_finrank_range (pairMap f g)
   rw [ker_pairMap] at h
+  simp only [commonKer] at h
+  rw [freePairSpace]
   omega
 
 /-- [Definition] 有效坐标数：`kappa_obs = r * dim (range pairMap)`。 -/

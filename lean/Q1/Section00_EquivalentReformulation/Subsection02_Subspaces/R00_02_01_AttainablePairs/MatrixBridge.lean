@@ -10,6 +10,7 @@ import Q1.Tools.RowSpace
 namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 
 open Module LinearMap Matrix
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity
 
 variable {K : Type*} [Field K]
 variable {n k : Type*} [Fintype n] [Fintype k]

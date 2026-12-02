@@ -67,7 +67,6 @@
     "00.01.02"
    ],
    "claims": [
-    "pairMap",
     "freePairSpace",
     "kappaObs",
     "attainable_pairs"
