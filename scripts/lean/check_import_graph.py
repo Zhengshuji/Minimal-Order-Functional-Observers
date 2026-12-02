@@ -54,6 +54,8 @@ def allowed(src: str, mod: str) -> bool:
     # 新树：Section/Subsection/Result 之间允许真实数学依赖（DAG 由审计记录），只禁循环
     if src.startswith("Section") or tgt.startswith("Section"):
         return True
+    if tgt == "Tools":
+        return True
     if tgt not in BRANCHES:
         return False
     return tgt == src or tgt in DEPS.get(src, set())
