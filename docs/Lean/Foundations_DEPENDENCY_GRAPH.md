@@ -19,9 +19,9 @@ Lean 的 `import` 只是工程实现：它同时包含以上三类，不能当�
 
 | 定义 | 所属成果 | 被谁使用 |
 |---|---|---|
-| `rawAlgebraic`、`rawSpectral`、`compressedAlgebraic`、`compressedSpectral`、`SpectralCondition` | 00.01.02 `Definitions.lean` | 00.01.03、00.02.02、00.03.01、00.03.02 |
-| `rowSpace`、`rowSpace_fromRows`、`rank_eq_finrank_rowSpace`、`rank_fromRows_eq_rank_iff`、`rank_fromRows_comm`、`finrank_sup_eq_iff_le` | 00.01.02 `RowSpace.lean` | 00.01.03、00.02.02、00.03.01、00.03.02、DEC 的 4 个模块 |
-| `DEC` | 00.01.03 `Definitions.lean` | 00.01.03（仅本成果） |
+| `rawAlgebraic`、`rawSpectral`、`compressedAlgebraic`、`compressedSpectral`、`SpectralCondition` | 00.01.02 `Definitions.lean` | 01.01.01、00.02.02、00.03.01、00.03.02 |
+| `rowSpace`、`rowSpace_fromRows`、`rank_eq_finrank_rowSpace`、`rank_fromRows_eq_rank_iff`、`rank_fromRows_comm`、`finrank_sup_eq_iff_le` | 00.01.02 `RowSpace.lean` | 01.01.01、00.02.02、00.03.01、00.03.02、DEC 的 4 个模块 |
+| `DEC` | 01.01.01 `Definitions.lean` | 01.01.01（仅本成果） |
 | `pairMap` | **两处重复**：00.01.01（`E →ₗ F × G`，一般）与 00.02.01（`E →ₗ F × F`，特例） | 各自内部 |
 | `freePairSpace`、`kappaObs` | 00.02.01 | 00.02.01 |
 | `pairRowSpace`、`pi1`、`pi2`、`piLam` | 00.03.01 | 00.03.02 |
@@ -32,7 +32,7 @@ Lean 的 `import` 只是工程实现：它同时包含以上三类，不能当�
 ```mermaid
 graph LR
   A[00.01.01 秩恒等式] --> B[00.01.02 压缩判据]
-  B --> C[00.01.03 阶数单调性]
+  B --> C[01.01.01 阶数单调性]
   B --> E[00.02.02 子空间夹逼]
   B --> F[00.03.01 条件的行空间形式]
   F --> G[00.03.02 结构界]
@@ -53,8 +53,8 @@ graph LR
 |---|---|---|---|
 | 00.01.01 → 00.01.02 | `rank_fromRows_add_map`（两处） | `Algebraic.lean:54,68` | 数学证明 |
 | 00.01.01 → 00.01.02 | `rank_fromRows_eq_rank_add_rank_mul` | `Auxiliary.lean:24` | 数学证明 |
-| 00.01.02 → 00.01.03 | `rawAlgebraic`、`rawSpectral`（定义） | `Monotonicity/Definitions.lean`、`Auxiliary.lean` | 定义 |
-| 00.01.02 → 00.01.03 | `rowSpace`、`rowSpace_fromRows`、`rank_eq_finrank_rowSpace`、`rank_fromRows_eq_rank_iff` | `Monotonicity/Auxiliary.lean` | 通用引理 |
+| 00.01.02 → 01.01.01 | `rawAlgebraic`、`rawSpectral`（定义） | `Monotonicity/Definitions.lean`、`Auxiliary.lean` | 定义 |
+| 00.01.02 → 01.01.01 | `rowSpace`、`rowSpace_fromRows`、`rank_eq_finrank_rowSpace`、`rank_fromRows_eq_rank_iff` | `Monotonicity/Auxiliary.lean` | 通用引理 |
 | 00.01.02 → 00.02.02 | `rowSpace`、`rowSpace_fromRows`、`rank_eq_finrank_rowSpace` | `Sandwich/Auxiliary.lean` | 通用引理（无 `rawAlgebraic` 使用） |
 | 00.01.02 → 00.03.01 | `rawAlgebraic`、`compressedAlgebraic`、`rawSpectral`、`compressedSpectral` | `RowSpaceForm/Auxiliary.lean` | 定义 |
 | 00.01.02 → 00.03.01 | `rowSpace`、`rank_fromRows_eq_rank_iff`、`rank_eq_finrank_rowSpace` | 同上 | 通用引理 |
@@ -68,7 +68,7 @@ graph LR
 |---|---|
 | 00.01.01 | 无（仅 Mathlib） |
 | 00.01.02 | `R00_01_01_RankIdentity.Main`、`Auxiliary` |
-| 00.01.03 | `R00_01_02_CompressionCriterion.RowSpace`、`.Definitions` |
+| 01.01.01 | `R00_01_02_CompressionCriterion.RowSpace`、`.Definitions` |
 | 00.02.01 | 无（仅 Mathlib） |
 | 00.02.02 | `R00_01_02_CompressionCriterion.RowSpace` |
 | 00.03.01 | `R00_01_02_CompressionCriterion.RowSpace`、`.Definitions` |
@@ -85,13 +85,13 @@ graph LR
 |---|---|---|
 | 00.02.01 | 00.02.02 的夹逼定理用于“可达行对”语境 | 索引 L=3 来自 00.02.01→00.02.02 的**应用**链；Lean 无 00.02.01 引用 |
 | 00.02.02 | 00.03.01 的条件用夹逼表述 | 索引把 00.02.02 列为 00.03.01 的前驱，但 00.03.01 的 Lean 未 import Sandwich |
-| 00.03.02 | 01.01.09、01.02.01、01.03.01 等 | 文档 5.2；Lean 中无反向引用 |
+| 00.03.02 | 02.02.03、03.03.01、04.01.01 等 | 文档 5.2；Lean 中无反向引用 |
 
 ## 7. 发现的问题
 
 1. **`pairMap` 重复定义且强度不同**：00.01.01 的版本是 `E →ₗ F × G`（一般），00.02.01 的版本是 `E →ₗ F × F`（特例）。
    建议删除 00.02.01 的窄版，改为复用 00.01.01（或公共模块）的版本；这是“一个结论唯一权威定义”的直接违反。
-2. **通用行空间 API 放在 00.01.02 内部**：`rowSpace` 等 6 条被 00.01.03、00.02.02–04 与 4 个 DEC 模块使用。
+2. **通用行空间 API 放在 00.01.02 内部**：`rowSpace` 等 6 条被 01.01.01、00.02.02–04 与 4 个 DEC 模块使用。
    建议抽出 `lean/Q1/Foundations/Shared/RowSpace.lean`（分支内公共模块，不占成果编号），00.01.02 与其余成果改为 import 它。
    影响面：7 条 import 行（Foundations 4 条 + DEC 3 条）。
 3. **索引的“证明依赖”列混入了应用边**：`00.02.02→00.02.01`、`00.03.01→00.02.02` 在 Lean 中没有证明引用；
@@ -108,7 +108,7 @@ graph LR
 |---|---|---|---|---|
 | 00.01.01 | — | 0 | 0 | — |
 | 00.01.02 | 00.01.01 | 1 | 1 | — |
-| 00.01.03 | 共享 API | 0（下沉后）/ 2（下沉前） | 2 | 下沉后只依赖定义与公共引理 |
+| 01.01.01 | 共享 API | 0（下沉后）/ 2（下沉前） | 2 | 下沉后只依赖定义与公共引理 |
 | 00.02.01 | — | 0 | 2 | 索引 L 由应用链得出，非证明 |
 | 00.02.02 | 共享 API | 0（下沉后）/ 2（下沉前） | 3 | 同上：索引含应用边 00.02.01 |
 | 00.03.01 | 共享 API | 0（下沉后）/ 2（下沉前） | 4 | 同上：索引含应用边 00.02.02 |
@@ -120,5 +120,5 @@ graph LR
 
 - 00.01.02 对 00.01.01 的依赖：证明直接使用秩恒等式，不能消除。
 - 00.03.01/00.03.02 对 `pi1/pi2/piLam` 的依赖：这是“条件 6”的定义层，00.03.02 的陈述本身需要这些对象，不能消除。
-- 00.01.03/00.02.02/00.03.01 对 `(5a)/(5b)` 定义的依赖：DEC 的定义与压缩条件同源，可下沉到公共 `Conditions.lean`，
+- 01.01.01/00.02.02/00.03.01 对 `(5a)/(5b)` 定义的依赖：DEC 的定义与压缩条件同源，可下沉到公共 `Conditions.lean`，
   但那会改变 00.01.02 的文档映射（定义属于哪条成果）；建议保留在 00.01.02，仅在图里标注为“定义依赖”。

@@ -48,7 +48,7 @@ lean/Q1/
 ```
 
 迁移期仍保留 `Q1/DEC/`、`Q1/MinOrder/`、`Q1/FibreGeometry/`、`Q1/Kronecker/` 与各自入口文件；
-`Q1/Foundations/` 已随 00.01.03、01.01.01 迁出而删除。
+`Q1/Foundations/` 已随 01.01.01、02.01.01 迁出而删除。
 
 ## 常用命令
 

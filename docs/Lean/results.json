@@ -41,7 +41,7 @@
    "audit": "conditional"
   },
   {
-   "id": "00.01.03",
+   "id": "01.01.01",
    "branch": "Section01_OrderProperties/Subsection01_Monotonicity",
    "folder": "R01_01_01_OrderMonotonicity",
    "status": "complete",
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "id": "01.01.01",
+   "id": "02.01.01",
    "branch": "Section02_FeasibilityCertificates/Subsection01_RankConsistency",
    "folder": "R02_01_01_RankConsistency",
    "status": "complete",
@@ -157,7 +157,7 @@
    "missing": []
   },
   {
-   "id": "01.01.02",
+   "id": "02.02.01",
    "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
    "folder": "R02_02_01_BezoutBound",
    "status": "complete",
@@ -170,7 +170,7 @@
    "missing": []
   },
   {
-   "id": "01.01.03",
+   "id": "02.04.01",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_RationalBasis",
    "status": "complete",
@@ -183,12 +183,12 @@
    "missing": []
   },
   {
-   "id": "01.01.04",
+   "id": "02.02.02",
    "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
    "folder": "R02_02_02_WindowMatrix",
    "status": "complete",
    "requires": [
-    "01.01.02"
+    "02.02.01"
    ],
    "claims": [
     "rowSpace_windowMatrix_eq_windowSet",
@@ -197,14 +197,14 @@
    "missing": []
   },
   {
-   "id": "01.01.06",
+   "id": "02.03.01",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_01_ZeroFreeRows",
    "status": "complete",
    "requires": [
     "00.01.02",
-    "01.01.02",
-    "01.01.04"
+    "02.02.01",
+    "02.02.02"
    ],
    "claims": [
     "claim16_i_iff_iii",
@@ -219,14 +219,14 @@
    "audit": "pass"
   },
   {
-   "id": "01.01.07",
+   "id": "02.03.02",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_02_GramCertificate",
    "status": "complete",
    "requires": [
-    "01.01.02",
-    "01.01.04",
-    "01.01.06"
+    "02.02.01",
+    "02.02.02",
+    "02.03.01"
    ],
    "claims": [
     "gram_certificate",
@@ -235,13 +235,13 @@
    "missing": []
   },
   {
-   "id": "01.01.08",
+   "id": "02.03.03",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_03_ExactDecision",
    "status": "complete",
    "requires": [
-    "01.01.06",
-    "01.01.07"
+    "02.03.01",
+    "02.03.02"
    ],
    "claims": [
     "prop4_r0_iff_spectral",
@@ -250,12 +250,12 @@
    "missing": []
   },
   {
-   "id": "01.01.09",
+   "id": "02.02.03",
    "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
    "folder": "R02_02_03_GramKernel",
    "status": "partial",
    "requires": [
-    "01.01.04"
+    "02.02.02"
    ],
    "claims": [
     "gramKernelEval_eq_double_sum",
@@ -269,12 +269,12 @@
    ]
   },
   {
-   "id": "01.01.10",
+   "id": "03.01.01",
    "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
    "folder": "R03_01_01_CoefficientSize",
    "status": "partial",
    "requires": [
-    "01.01.03"
+    "02.04.01"
    ],
    "claims": [
     "gramEntry_bitLen_le_of_rows",
@@ -287,14 +287,14 @@
    ]
   },
   {
-   "id": "01.01.12",
+   "id": "03.02.01",
    "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
    "folder": "R03_02_01_FixedOrder",
    "status": "partial",
    "requires": [
-    "01.01.05",
-    "01.01.07",
-    "01.01.10"
+    "02.04.02",
+    "02.03.02",
+    "03.01.01"
    ],
    "claims": [
     "chart_count_le",
@@ -308,7 +308,7 @@
    ]
   },
   {
-   "id": "02.01.01",
+   "id": "05.01.01",
    "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_01_FreeRowFibre",
    "status": "complete",
@@ -322,12 +322,12 @@
    "missing": []
   },
   {
-   "id": "02.01.02",
+   "id": "05.01.02",
    "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_02_Criterion",
    "status": "partial",
    "requires": [
-    "02.01.01"
+    "05.01.01"
    ],
    "claims": [
     "le_rank_map_of_isUnit_gcd_minor",
@@ -339,12 +339,12 @@
    ]
   },
   {
-   "id": "02.03.01",
+   "id": "05.03.01",
    "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_01_FixedRowFibre",
    "status": "partial",
    "requires": [
-    "02.01.01"
+    "05.01.01"
    ],
    "claims": [
     "fixedRowFibre_nonempty_iff",
@@ -356,12 +356,12 @@
    ]
   },
   {
-   "id": "03.02.01",
+   "id": "06.02.01",
    "branch": "Section06_Kronecker/Subsection02_Combinatorics",
    "folder": "R06_02_01_ColumnSelection",
    "status": "partial",
    "requires": [
-    "03.01.02"
+    "06.01.02"
    ],
    "claims": [
     "tight_union",
@@ -374,12 +374,12 @@
    ]
   },
   {
-   "id": "03.02.02",
+   "id": "06.02.02",
    "branch": "Section06_Kronecker/Subsection02_Combinatorics",
    "folder": "R06_02_02_PrefixCriterion",
    "status": "partial",
    "requires": [
-    "03.02.01"
+    "06.02.01"
    ],
    "claims": [
     "hall_iff_prefix",
@@ -392,13 +392,13 @@
    ]
   },
   {
-   "id": "03.03.01",
+   "id": "06.03.01",
    "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
    "folder": "R06_03_01_RowSlotOrder",
    "status": "partial",
    "requires": [
-    "03.01.02",
-    "03.02.03"
+    "06.01.02",
+    "06.02.03"
    ],
    "claims": [
     "exists_map_eq_finrank_of_le",

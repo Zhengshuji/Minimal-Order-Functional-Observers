@@ -139,7 +139,5 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 
 
 - `Section00_EquivalentReformulation` 已按新架构落地（6 个 Result、Section/Subsection Main、Tools/RowSpace、Tools/Complexification）；
-- 其余成果仍暂留旧分支目录（`DEC/`、`MinOrder/`、`FibreGeometry/`、`Kronecker/`、`Foundations/`），
-  待按 Section 01–06 迁移；迁移完成后再删除分支目录与旧检查逻辑；
-- `00.01.03 阶数单调性` 待迁入 Section 01；
+- 53 篇成果已全部迁入 Section00–06，旧分支目录与入口已删除；编号已按 `Section_MAP.md` 全局重编；
 - 00.03.01/00.03.02 的实数据、复谱版本（复化桥接）尚未形式化，已在 `results.json` 标为 partial。
