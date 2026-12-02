@@ -1,5 +1,6 @@
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.Auxiliary
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.MatrixBridge
+import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.BasisChange
 
 /-!
 Formalization of the Main Theorem of 00.02.01: attainable row pairs and the coordinate count.
