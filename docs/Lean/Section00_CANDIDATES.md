@@ -19,7 +19,7 @@ Section 00 的定位是“**原始问题的等价变形与结构刻画**”，�
 | 01.01.01 | 秩一致判据 | 把“存在 $b$ 使 $\mathcal M b=c$”改写成只关于 $\mathcal M,c$ 的秩/初等对称多项式条件（消去 $B$） | 是把“存在自由行坐标”这一步**等价变形**为无 $B$ 的条件；不判定、不算复杂度 | **00.04.01**（Subsection 00.04 约束消元与秩一致性） |
 | 01.01.04 | 次数窗口矩阵 | 把 Bézout 关系 $\sum g_i f_i=1$ 等价为 $e_0\in\operatorname{row}Z$（$Z$ 为系数窗口矩阵） | 谱条件的**有限窗口形式**，纯等价刻画 | **00.05.01**（Subsection 00.05 谱条件的有限形式） |
 | 01.01.07 | Gram 证书 | 谱条件 $\iff$ Gram 方程 $Z^{\mathsf T}Zx=e_0$ 可解 | 把全称量词谱条件化为**有限线性系统**，是等价变形 | **00.05.02** |
-| 01.01.09 | Cauchy–Binet 压缩 | Gram 核的 Cauchy–Binet 展开与 $K_P=\det(BB^{\mathsf T})K_Q$ | 恒等式/结构，不是判定；可作 00.05 的引理层 | **00.05.03** 或 `Shared/CauchyBinet.lean` |
+| 01.01.09 | Cauchy–Binet 压缩 | Gram 核的 Cauchy–Binet 展开与 $K_P=\det(BB^{\mathsf T})K_Q$ | 恒等式/结构，不是判定；可作 00.05 的引理层 | **00.05.03** 或 `Q1/Tools/CauchyBinet.lean` |
 
 ## 3. 不建议归入 00 的（及原因）
 

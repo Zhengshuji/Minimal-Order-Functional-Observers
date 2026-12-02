@@ -2,7 +2,7 @@
 
 > 新规范：`XX.YY.ZZ` = **Section / Subsection / Result**。编号表达**分类归属**，不表达数学依赖。
 > 成果组织是树：每个 Result 只有一个归属；数学证明依赖仍是 DAG，只作审计信息。
-> 取消“委托关系”：每个 Result 自己完整负责其定义、Claims、证明、边界；公共工具放 `Shared/`。
+> 取消“委托关系”：每个 Result 自己完整负责其定义、Claims、证明、边界；公共工具放 `Tools/`。
 
 ## 1. 新编号规则（全项目）
 
@@ -43,25 +43,25 @@
 
 ```text
 docs/成果/
-├── Section_00_原始问题等价变形/
-│   ├── Subsection_00_01_压缩空间与秩恒等式/
+├── Section00_原始问题等价变形/
+│   ├── Subsection00_01_压缩空间与秩恒等式/
 │   │   ├── 00.01.01_秩恒等式.md
 │   │   └── 00.01.02_压缩判据（代数与谱形式）.md
-│   ├── Subsection_00_02_子空间与可实现性/
+│   ├── Subsection00_02_子空间与可实现性/
 │   │   ├── 00.02.01_可达行对与坐标计数.md
 │   │   └── 00.02.02_子空间夹逼与可实现性.md
-│   └── Subsection_00_03_投影与结构界/
+│   └── Subsection00_03_投影与结构界/
 │       ├── 00.03.01_条件的行空间形式.md
 │       └── 00.03.02_结构界与投影落在 S.md
-└── Section_01_阶数判定基本性质/
-    └── Subsection_01_01_阶数单调性/
+└── Section01_阶数判定基本性质/
+    └── Subsection01_01_阶数单调性/
         └── 01.01.01_阶数单调性.md
 ```
 
 ## 5. 目标目录（Lean）
 
 ```text
-lean/Q1/Foundations/
+lean/Q1/
 ├── Section00_EquivalentReformulation/
 │   ├── Subsection00_01_Compression/
 │   │   ├── R00_01_01_RankIdentity/
@@ -75,11 +75,11 @@ lean/Q1/Foundations/
 ├── Section01_OrderProperties/
 │   └── Subsection01_01_Monotonicity/
 │       └── R01_01_01_OrderMonotonicity/
-└── Shared/
+└── Tools/
     └── RowSpace.lean
 ```
 
-`Shared/` 不占编号、不属任何 Section，不得 import 具体成果。
+`Tools/` 不占编号、不属任何 Section；`Q1/Tools/` 不得 import 具体成果。
 
 ## 6. 必须先解决的全局冲突
 
