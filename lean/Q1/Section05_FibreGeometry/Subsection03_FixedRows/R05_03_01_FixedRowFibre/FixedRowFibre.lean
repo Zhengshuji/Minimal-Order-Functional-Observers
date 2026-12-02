@@ -34,7 +34,7 @@ The dimension step `r · dim(T ⊓ U)` is `FixedRowFibreDim.lean`.
 
 open Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre
 
-namespace Q1.FibreGeometry.FixedRowFibre
+namespace Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre
 
 open Submodule
 
@@ -112,4 +112,4 @@ theorem fixedRowFibre_eq_coset {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin r0 �
     rw [h]
     exact ⟨G.2 i - gf i, h3 i, by abel⟩
 
-end Q1.FibreGeometry.FixedRowFibre
+end Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre

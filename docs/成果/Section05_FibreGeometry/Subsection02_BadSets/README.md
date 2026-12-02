@@ -11,4 +11,4 @@
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section05_FibreGeometry/Subsection02_BadSets/Main.lean`（待建）
-- 迁移状态：待迁。
+- 迁移状态：8/8 已迁入（编号待全局重排）。

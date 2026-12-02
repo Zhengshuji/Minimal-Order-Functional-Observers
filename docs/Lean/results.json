@@ -340,8 +340,8 @@
   },
   {
    "id": "02.03.01",
-   "branch": "FibreGeometry",
-   "folder": "R02_03_01_FixedRowFibre",
+   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "folder": "R05_03_01_FixedRowFibre",
    "status": "partial",
    "requires": [
     "02.01.01"

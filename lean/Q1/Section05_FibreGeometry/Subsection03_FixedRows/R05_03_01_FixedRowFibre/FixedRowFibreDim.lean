@@ -1,4 +1,4 @@
-import Q1.FibreGeometry.R02_03_01_FixedRowFibre.FixedRowFibre
+import Q1.Section05_FibreGeometry.Subsection03_FixedRows.R05_03_01_FixedRowFibre.FixedRowFibre
 
 
 /-!
@@ -18,7 +18,7 @@ The fibre itself is a product of `r` cosets of `T ⊓ U` (`FixedRowFibre.lean`,
 No `sorry`, no custom axiom.
 -/
 
-namespace Q1.FibreGeometry.FixedRowFibre
+namespace Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre
 
 open Submodule
 
@@ -79,4 +79,4 @@ theorem finrank_fixedRowDir {r0 r : ℕ} (T U : Submodule K E) [FiniteDimensiona
     nsmul_eq_mul]
   simp
 
-end Q1.FibreGeometry.FixedRowFibre
+end Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre

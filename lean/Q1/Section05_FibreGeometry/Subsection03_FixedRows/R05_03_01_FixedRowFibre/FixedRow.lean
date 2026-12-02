@@ -11,7 +11,7 @@ The fixed-row (prescribed `L_0`) layer of Theorem 13′: the fixed-row reduced p
 No `sorry`, no custom axiom.
 -/
 
-namespace Q1.FibreGeometry.FixedRowFibre
+namespace Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre
 
 open Matrix
 
@@ -47,5 +47,5 @@ theorem uniformBad_of_A0ker_univ (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
     Matrix.mulVec_zero]
   simp
 
-end Q1.FibreGeometry.FixedRowFibre
+end Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRowFibre
 
