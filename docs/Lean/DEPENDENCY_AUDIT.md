@@ -6,8 +6,8 @@
 | 成果 | 分支 | 状态 | 依赖 | 已形式化的主要声明 | 缺口 |
 |---|---|---|---|---|---|
 | 00.01.01 | Foundations | complete | — | `rank_fromRows_eq_rank_add_rank_mul`、`rank_fromRows_add_map`、`finrank_range_prod`、`range_mulVecLin_eq_ker_of_forall`、`pairMap`、`commonKer`、`ker_pairMap` | — |
-| 00.01.02 | Foundations | complete | 00.01.01 | `compression_criterion`、`rawAlgebraic_iff_compressed`、`rawSpectral_iff_compressed` | — |
-| 00.01.03 | Foundations | complete | 00.01.02 | `DEC`、`rawConditions_congr`、`DEC_succ` | — |
+| 00.01.02 | Foundations | complete | 00.01.01 | `compression_criterion`、`rawAlgebraic_iff_compressed`、`rawAlgebraic_iff_rowSpace_raw`、`compressedAlgebraic_iff_rowSpace`、`rawSpectral_iff_compressed`、`exists_factor_of_rawAlgebraic`、`rank_HA_eq_rank_H_of_rawSpectral` | — |
+| 00.01.03 | Foundations | complete | 00.01.02 | `DEC`、`DEC_succ`、`rawConditions_congr`、`rawAlgebraic_iff_rowSpace`、`rawSpectral_iff_finrank` | — |
 | 00.02.01 | Foundations | complete | 00.01.02 | `pairMap`、`freePairSpace`、`kappaObs`、`attainable_pairs` | — |
 | 00.02.02 | Foundations | complete | 00.02.01 | `rowSpace_mul_le`、`sandwich`、`sandwich_converse` | — |
 | 00.02.03 | Foundations | complete | 00.01.02 | `pairRowSpace`、`conditions_via_W` | — |

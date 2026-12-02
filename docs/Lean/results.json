@@ -30,10 +30,11 @@
    "claims": [
     "compression_criterion",
     "rawAlgebraic_iff_compressed",
+    "rawAlgebraic_iff_rowSpace_raw",
+    "compressedAlgebraic_iff_rowSpace",
     "rawSpectral_iff_compressed",
     "exists_factor_of_rawAlgebraic",
-    "rank_HA_eq_rank_H_of_rawSpectral",
-    "rank_fromRows_eq_rank_iff"
+    "rank_HA_eq_rank_H_of_rawSpectral"
    ],
    "missing": [],
    "audit": "conditional"

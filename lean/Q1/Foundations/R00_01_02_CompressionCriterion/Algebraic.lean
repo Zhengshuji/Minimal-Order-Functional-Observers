@@ -13,6 +13,22 @@ open Matrix
 
 variable {K : Type*} [Field K]
 
+/-- **(5a) 的行空间形式（原始数据版本）**：
+`rank [LA; L; CA; C] = rank [L; CA; C]` 当且仅当 `row LA ≤ row L ⊔ row CA ⊔ row C`。 -/
+theorem rawAlgebraic_iff_rowSpace_raw {p q n : Type*} [Fintype p] [Fintype q] [Fintype n]
+    (C CA : Matrix p n K) (L LA : Matrix q n K) :
+    rawAlgebraic C CA L LA ↔
+      rowSpace LA ≤ rowSpace L ⊔ rowSpace CA ⊔ rowSpace C := by
+  unfold rawAlgebraic
+  rw [rank_fromRows_eq_rank_iff, rowSpace_fromRows, rowSpace_fromRows, sup_assoc]
+
+/-- **(5a) 的行空间形式（压缩数据版本）**：`rank [H_A; H] = rank H ↔ row H_A ≤ row H`。 -/
+theorem compressedAlgebraic_iff_rowSpace {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k K) :
+    compressedAlgebraic H HA ↔ rowSpace HA ≤ rowSpace H := by
+  unfold compressedAlgebraic
+  exact rank_fromRows_eq_rank_iff HA H
+
 /-- **(5a) 的矩阵层等价。** -/
 theorem rawAlgebraic_iff_compressed {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k]
