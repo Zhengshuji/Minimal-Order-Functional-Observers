@@ -147,8 +147,8 @@ def main():
     if not it:
         errors.append("[index] missing")
     table = {}
-    for m in re.finditer(r"^\| \[(\d{2}\.\d{2}\.\d{2})\]\([^)]+\) \| .+? \| .+? \| .+? \| .+? \| (\d+) \| (.*?) \| .+? \|$", it, re.M):
-        table[m.group(1)] = (int(m.group(2)), re.findall(ID, m.group(3)) if m.group(3) != "—" else [])
+    for m in re.finditer(r"^\| (\d{2}\.\d{2}\.\d{2}) \| .*? \| .*? \| (.*?) \| \[文档\]\([^)]+\) \|$", it, re.M):
+        table[m.group(1)] = (-1, re.findall(ID, m.group(2)) if m.group(2) != "—" else [])
 
     graph = set()
     for a, b in re.findall(r"R(\d{6}) --> R(\d{6})", it):

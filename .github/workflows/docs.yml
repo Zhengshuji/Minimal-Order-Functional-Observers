@@ -14,3 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Check links, numbering, sections, coverage
         run: python scripts/check_docs.py
+      - name: Check structure (Section/Subsection/Result)
+        run: python scripts/check_structure.py

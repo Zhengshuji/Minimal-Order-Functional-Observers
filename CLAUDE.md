@@ -106,6 +106,7 @@ python scripts/check_docs.py
 python scripts/lean/check_dependency_closure.py
 python scripts/lean/check_mapping.py
 python scripts/lean/check_no_placeholders.py
+python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
 python scripts/lean/check_import_graph.py --self-test
 ```
@@ -132,12 +133,9 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 - `docs/Lean/results.json` 是 **LF** 行尾，改动时保持 LF，避免整文件 churn。
 - 新增成果优先加入已有 Section/Subsection，不轻易改外层结构。
 
-## 8. 迁移现状（2026-12）
+## 8. 当前结构（2026-12-03）
 
-全项目 Section/Subsection 目标结构与 53 篇成果的旧→新编号映射见
-`docs/Lean/Section_MAP.md`；迁移按该表逐 Subsection 进行。
-
-
-- `Section00_EquivalentReformulation` 已按新架构落地（6 个 Result、Section/Subsection Main、Tools/RowSpace、Tools/Complexification）；
-- 53 篇成果已全部迁入 Section00–06，旧分支目录与入口已删除；编号已按 `Section_MAP.md` 全局重编；
-- 00.03.01/00.03.02 的实数据、复谱版本（复化桥接）尚未形式化，已在 `results.json` 标为 partial。
+- 53 篇成果全部位于 `docs/成果/Section00–06/`，统一五节结构；
+- Lean 位于 `lean/Q1/Section00–06/` 与 `lean/Q1/Tools/`，入口 `Q1.All`；
+- 旧分支（Foundations/DEC/MinOrder/FibreGeometry/Kronecker）已删除；
+- 历史编号映射见 `docs/Lean/历史编号映射.md`。

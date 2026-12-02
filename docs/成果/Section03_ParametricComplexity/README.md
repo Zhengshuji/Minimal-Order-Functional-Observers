@@ -1,11 +1,22 @@
-# Section03_ParametricComplexity 参数化与复杂度
+# Section03 参数化与复杂度
 
-| Subsection | 主题 | Result（目标编号） |
+参数化与复杂度：本 Section 的 Result 与 Lean 入口如下。
+
+## Subsection 与 Result
+
+| Subsection | 主题 | Result |
 |---|---|---|
-| Subsection01_SizeBounds | 规模界 | 06.01.01、06.01.02 |
-| Subsection02_FixedOrder | 固定阶多项式判定 | 06.02.01 |
-| Subsection03_Parametric | 参数化与存在论 | 06.03.01、06.03.02 |
+| Subsection01_SizeBounds | 规模界 | 03.01.01、03.01.02 |
+| Subsection02_FixedOrder | 固定阶多项式判定 | 03.02.01 |
+| Subsection03_Parametric | 参数化与存在论 | 03.03.01、03.03.02 |
 
-- Section Tools：暂无
-- Lean 入口：`lean/Q1/Section03_ParametricComplexity/Main.lean`
-- 迁移状态：5/5 已迁入（编号待全局重排）。
+## Lean 入口
+`Q1.Section03_ParametricComplexity.Main`
+
+## 跨 Section 关系
+
+- 前驱 Section：00、01、02
+- 后继 Section：04
+
+## Tools
+Section 级 Tools 暂无；公共工具见 `lean/Q1/Tools/`。

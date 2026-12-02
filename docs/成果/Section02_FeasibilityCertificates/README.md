@@ -1,12 +1,23 @@
-# Section02_FeasibilityCertificates 可行性判定与证书
+# Section02 可行性判定与证书
 
-| Subsection | 主题 | Result（目标编号） |
+可行性判定与证书：本 Section 的 Result 与 Lean 入口如下。
+
+## Subsection 与 Result
+
+| Subsection | 主题 | Result |
 |---|---|---|
-| Subsection01_RankConsistency | 线性约束消元与秩一致性 | 05.01.01 |
-| Subsection02_SpectralForms | 谱条件的有限形式 | 05.02.01、05.02.02、05.02.03 |
-| Subsection03_Certificates | 证书与精确判定 | 05.03.01、05.03.02、05.03.03 |
+| Subsection01_RankConsistency | 线性约束消元与秩一致性 | 02.01.01 |
+| Subsection02_SpectralForms | 谱条件的有限形式 | 02.02.01、02.02.02、02.02.03 |
+| Subsection03_Certificates | 证书与精确判定 | 02.03.01、02.03.02、02.03.03 |
 | Subsection04_RationalData | 有理数据与位长 | 02.04.01、02.04.02 |
 
-- Section Tools：暂无
-- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Main.lean`（待建）
-- 迁移状态：9/9 已迁入（编号待全局重排）。
+## Lean 入口
+`Q1.Section02_FeasibilityCertificates.Main`
+
+## 跨 Section 关系
+
+- 前驱 Section：00
+- 后继 Section：03
+
+## Tools
+Section 级 Tools 暂无；公共工具见 `lean/Q1/Tools/`。

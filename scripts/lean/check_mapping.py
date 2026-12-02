@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Check that Lean module paths mentioned in result docs exist in lean/Q1.
 
-Every `Q1.X.Y...` token in a doc's §7 (证明状态与证据) must map to a real
-`lean/Q1/X/Y....lean` file.  This keeps the doc↔Lean mapping honest without
-duplicating a full declaration index.
-
-Exit 0 iff every referenced module exists.
+Only the 3.2 (Lean 形式化验证) section is scanned; tokens with `...` are
+abbreviations and are skipped.  Exit 0 iff every referenced module exists.
 """
 
 from __future__ import annotations
@@ -19,7 +16,6 @@ MOD_RE = re.compile(r"`(Q1\.[A-Za-z0-9_.]+)`")
 
 
 def resolve(root: Path, mod: str) -> bool:
-    """A module token may name a file or a result folder (with Main.lean)."""
     parts = mod.split(".")
     base = root / "Q1" / Path(*parts[1:])
     if base.with_suffix(".lean").exists():
@@ -38,9 +34,12 @@ def main() -> int:
     checked = 0
     for md in sorted(docs.rglob("*.md")):
         text = md.read_text(encoding="utf-8")
-        if "## 7. 证明状态与证据" not in text:
+        if "### 3.2" not in text:
             continue
-        for mod in sorted(set(MOD_RE.findall(text))):
+        sec = text.split("### 3.2", 1)[1].split("## ", 1)[0]
+        for mod in sorted(set(MOD_RE.findall(sec))):
+            if "..." in mod or mod.endswith(".lean"):
+                continue
             checked += 1
             if not resolve(lean, mod):
                 bad.append((md.relative_to(docs), mod))
