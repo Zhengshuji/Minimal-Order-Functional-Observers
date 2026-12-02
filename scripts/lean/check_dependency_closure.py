@@ -136,7 +136,7 @@ def self_test(root: Path, results):
     import copy
     mutated = copy.deepcopy(results)
     # plant: a complete result that requires a partial one
-    mutated["01.01.09"]["status"] = "partial"
+    mutated["02.02.03"]["status"] = "partial"
     mutated["01.01.07"]["requires"] = ["01.01.09"]
     errs = check(root, mutated, quiet=True)
     ok = any("R2" in e and "01.01.07" in e for e in errs)
