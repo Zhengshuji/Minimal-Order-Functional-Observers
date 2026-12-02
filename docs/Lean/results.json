@@ -184,11 +184,15 @@
    ],
    "claims": [
     "claim16_i_iff_iii",
+    "rank_eq_iff_no_common_complex_root",
+    "pencilMinors_gcd_isConst_iff_no_common_complex_root",
     "claim16_iii_implies_iv",
+    "claim16_ii_implies_iv",
     "claim16_iv_iff_v",
-    "spectral_iff_minors"
+    "claim16_iv_implies_i"
    ],
-   "missing": []
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "01.01.07",
