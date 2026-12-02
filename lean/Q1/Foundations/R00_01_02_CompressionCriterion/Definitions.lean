@@ -31,8 +31,8 @@ def compressedAlgebraic {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
   (Matrix.fromRows HA H).rank = H.rank
 
-/-- (5b) 压缩形式：对每个 `λ`，`rank (λH − H_A) = rank H`。 -/
-def compressedSpectral {q k : Type*} [Fintype q] [Fintype k]
+/-- (5b) 压缩形式（也用作论文的谱条件）：对每个 `λ`，`rank (λH − H_A) = rank H`。 -/
+def SpectralCondition {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
   ∀ lam : K, (lam • H - HA).rank = H.rank
 
@@ -56,9 +56,9 @@ def RankIndependentOfScalar {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
   ∀ z w : K, (z • H - HA).rank = (w • H - HA).rank
 
-/-- 论文的谱条件：秩恒等于 `rank H`。 -/
-def SpectralCondition {q k : Type*} [Fintype q] [Fintype k]
+/-- `compressedSpectral` 与 `SpectralCondition` 同义；保留旧名以免破坏已有引用。 -/
+abbrev compressedSpectral {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
-  ∀ z : K, (z • H - HA).rank = H.rank
+  SpectralCondition H HA
 
 end Q1.Foundations.CompressionCriterion

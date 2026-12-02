@@ -28,13 +28,14 @@
     "00.01.01"
    ],
    "claims": [
+    "algebraic_iff_rowSpace",
+    "compressed_algebraic_iff_rowSpace",
+    "exists_factor_of_algebraic",
+    "spectral_iff_pointwise",
+    "pencil_eq_of_factor",
+    "rank_eq_of_spectral",
     "compression_criterion",
-    "rawAlgebraic_iff_compressed",
-    "rawAlgebraic_iff_rowSpace_raw",
-    "compressedAlgebraic_iff_rowSpace",
-    "rawSpectral_iff_compressed",
-    "exists_factor_of_rawAlgebraic",
-    "rank_HA_eq_rank_H_of_rawSpectral"
+    "SpectralCondition"
    ],
    "missing": [],
    "audit": "conditional"
