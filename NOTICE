@@ -1,7 +1,0 @@
-本仓库包含从 Ralf Stephan 的 rwst/Subspace-Theorems 项目（Apache-2.0）
-移植的 Cauchy–Binet 恒等式代码，位于：
-
-  lean/Q1/DEC/R01_01_09_GramKernel/CauchyBinet.lean
-
-原始文件：ArithmeticHeights/Plucker.lean、ArithmeticHeights/RowSpace.lean、
-ArithmeticHeights/CauchyBinet.lean。按 Apache License 2.0 使用，保留原始署名。
