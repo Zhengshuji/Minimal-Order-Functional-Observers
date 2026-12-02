@@ -96,6 +96,8 @@ def parse_result(p, did):
         else:
             pos = j
     if new_schema:
+        if "### 3.2 Lean" not in text:
+            errors.append(f"[section] {p.name}: missing 3.2 Lean 形式化验证")
         for bad in ("## 7. 证明状态与证据", "## 8. 历史与修订记录", "## 9. 形式化审计"):
             if bad in text:
                 errors.append(f"[lean] {p.name}: 数学文档不得包含 {bad}")
