@@ -2,7 +2,7 @@ import Mathlib
 import Q1.Tools.RowSpace
 
 /-!
-`Q1/DEC/R01_01_04_WindowMatrix/Auxiliary.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_02_WindowMatrix/Auxiliary.lean`
 
 01.01.04 的辅助层：窗口矩阵 `Z`（行 `(i,j)`，列 `t`，元素 `c_{i,t−j}`），
 行 `(i,j)` 是 `λ^j f_i` 的系数窗口，以及 `row Z` = 这些窗口的张成。
@@ -15,7 +15,7 @@ open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCr
 
 set_option linter.unusedSectionVars false
 
-namespace Q1.DEC.WindowMatrix
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
@@ -71,4 +71,4 @@ theorem rowSpace_windowMatrix_eq_span_shift (f : ι → K[X]) (ω : ℕ) :
     funext (windowMatrix_row f ω)
   rw [h]
 
-end Q1.DEC.WindowMatrix
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix

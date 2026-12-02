@@ -158,8 +158,8 @@
   },
   {
    "id": "01.01.02",
-   "branch": "DEC",
-   "folder": "R01_01_02_BezoutBound",
+   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
+   "folder": "R02_02_01_BezoutBound",
    "status": "complete",
    "requires": [
     "00.01.02"
@@ -184,8 +184,8 @@
   },
   {
    "id": "01.01.04",
-   "branch": "DEC",
-   "folder": "R01_01_04_WindowMatrix",
+   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
+   "folder": "R02_02_02_WindowMatrix",
    "status": "complete",
    "requires": [
     "01.01.02"
@@ -251,8 +251,8 @@
   },
   {
    "id": "01.01.09",
-   "branch": "DEC",
-   "folder": "R01_01_09_GramKernel",
+   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
+   "folder": "R02_02_03_GramKernel",
    "status": "partial",
    "requires": [
     "01.01.04"

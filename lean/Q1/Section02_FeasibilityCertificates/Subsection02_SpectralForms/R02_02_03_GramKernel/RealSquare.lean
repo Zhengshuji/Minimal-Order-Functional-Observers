@@ -1,7 +1,7 @@
-import Q1.DEC.R01_01_09_GramKernel.Kernel
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Kernel
 
 /-!
-`Q1/DEC/R01_01_09_GramKernel/RealSquare.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/RealSquare.lean`
 
 01.01.09 推论 16(3) 的实参数版本：`K(α,α) = ∑ f_{I,J}(α)^2`，从而非负、
 且为零当且仅当全部极大子式在 `α` 处消失（实系数情形）。
@@ -10,7 +10,7 @@ import Q1.DEC.R01_01_09_GramKernel.Kernel
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 /-- 实参数处的 Gram 核是极大子式值的平方和。 -/
 theorem gramKernelEval_self_eq_sum_sq {q ℓ : ℕ} (ω : ℕ)
@@ -47,4 +47,4 @@ theorem gramKernelEval_self_eq_zero_iff {q ℓ : ℕ} (ω : ℕ)
     rw [h I J]
     ring
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel

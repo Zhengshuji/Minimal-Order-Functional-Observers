@@ -9,4 +9,4 @@
 
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Main.lean`（待建）
-- 迁移状态：1/9 已迁入（编号待全局重排）。
+- 迁移状态：4/9 已迁入（编号待全局重排）。

@@ -1,5 +1,5 @@
 import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverseAdjugate
-import Q1.DEC.R01_01_02_BezoutBound.BezoutFamily
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutFamily
 import Q1.DEC.R01_01_06_ZeroFreeRows.DegreeBounds
 
 set_option linter.deprecated false
@@ -69,7 +69,7 @@ theorem exists_leftInverse {Q : Matrix (Fin q) (Fin ω) K[X]}
     ∃ S : Matrix (Fin ω) (Fin q) K[X], S * Q = 1 := by
   classical
   obtain ⟨g, hbez, -⟩ :=
-    Q1.DEC.BezoutBound.exists_bezout_family (f := fun e : Fin ω ↪ Fin q => minors Q e) hω hdeg hminor
+    Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family (f := fun e : Fin ω ↪ Fin q => minors Q e) hω hdeg hminor
   exact ⟨_, leftInverse_of_bezout (Q := Q) hbez⟩
 
 omit [IsAlgClosed K] in
@@ -109,7 +109,7 @@ theorem exists_leftInverse_linear {q ω : ℕ} (hω : 1 ≤ ω)
       (fun i j => hlin (e i) j)
     simpa [minors] using this
   obtain ⟨g, hbez, hgdeg⟩ :=
-    Q1.DEC.BezoutBound.exists_bezout_family (f := fun e : Fin ω ↪ Fin q => minors Q e) hω hdeg hminor
+    Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family (f := fun e : Fin ω ↪ Fin q => minors Q e) hω hdeg hminor
   refine ⟨∑ e, g e • adjRowInverse (e : Fin ω → Fin q) Q,
     leftInverse_of_bezout (Q := Q) hbez, ?_⟩
   intro i j

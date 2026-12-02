@@ -1,6 +1,6 @@
 import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverseCoefficient
 import Q1.DEC.R01_01_06_ZeroFreeRows.LeftInverse
-import Q1.DEC.R01_01_02_BezoutBound.BezoutReal
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option linter.deprecated false

@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_09_GramKernel.GramCoefficients
-import Q1.DEC.R01_01_04_WindowMatrix.Main
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.GramCoefficients
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
 
 
 
@@ -15,7 +15,7 @@ column subsets and `Z` the window matrix of Claim 10, the `(t,t')` entry of
 -/
 
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 open Matrix Polynomial
 
@@ -29,17 +29,17 @@ noncomputable def windowMinorFamily {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) 
 /-- **Window Gram entry identity.** -/
 theorem windowGram_entry {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω : ℕ)
     (t t' : Fin (2 * ω)) :
-    ((Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
-      Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω) t t' =
+    ((Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
+      Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω) t t' =
       ∑ j : Fin ω,
         if (j : ℕ) ≤ (t : ℕ) ∧ (j : ℕ) ≤ (t' : ℕ) then
           coeffGram P ω ((t : ℕ) - (j : ℕ)) ((t' : ℕ) - (j : ℕ))
         else 0 := by
   classical
   let Z : Matrix ((Set.powersetCard (Fin q) ω × Set.powersetCard (Fin ℓ) ω) × Fin ω)
-      (Fin (2 * ω)) K := Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω
-  have hL : ((Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
-        Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω) t t'
+      (Fin (2 * ω)) K := Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω
+  have hL : ((Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
+        Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω) t t'
       = ∑ p : (Set.powersetCard (Fin q) ω × Set.powersetCard (Fin ℓ) ω) × Fin ω,
           Z p t * Z p t' := by
     rw [Matrix.mul_apply]
@@ -56,14 +56,14 @@ theorem windowGram_entry {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω :
             = minorCoeff P ω ((t : ℕ) - (j : ℕ)) i.1 i.2 *
               minorCoeff P ω ((t' : ℕ) - (j : ℕ)) i.1 i.2 := by
         intro i
-        simp [Z, Q1.DEC.WindowMatrix.windowMatrix, windowMinorFamily, minorCoeff, h1, h2]
+        simp [Z, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix, windowMinorFamily, minorCoeff, h1, h2]
       simp only [hsimp]
       rw [coeffGram, ← Finset.sum_product']
       simp
     · rw [ite_eq_right (by omega)]
-      simp [Z, Q1.DEC.WindowMatrix.windowMatrix, windowMinorFamily, h2]
+      simp [Z, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix, windowMinorFamily, h2]
   · rw [ite_eq_right (by omega)]
-    simp [Z, Q1.DEC.WindowMatrix.windowMatrix, windowMinorFamily, h1]
+    simp [Z, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix, windowMinorFamily, h1]
 
 /-- The compressed coefficient matrix of the window Gram form. -/
 noncomputable def compressedGram {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω : ℕ) :
@@ -74,11 +74,11 @@ noncomputable def compressedGram {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X
 
 /-- **The window Gram matrix is the compressed coefficient matrix.** -/
 theorem windowGram_eq_compressed {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω : ℕ) :
-    (Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
-      Q1.DEC.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω = compressedGram P ω := by
+    (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω)ᵀ *
+      Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.windowMatrix (windowMinorFamily P ω) ω = compressedGram P ω := by
   ext t t'
   rw [windowGram_entry]
   rfl
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 

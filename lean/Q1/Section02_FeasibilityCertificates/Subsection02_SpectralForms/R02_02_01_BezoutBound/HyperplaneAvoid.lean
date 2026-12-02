@@ -2,7 +2,7 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-Q1/DEC/R01_01_02_BezoutBound/HyperplaneAvoid.lean
+Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/HyperplaneAvoid.lean
 
 The linear-algebra primitive behind the degree-bounded Bezout lemma of the paper:
 
@@ -19,7 +19,7 @@ open Module LinearMap
 
 set_option linter.unusedSectionVars false
 
-namespace Q1.DEC.BezoutBound
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound
 
 variable {K V ι : Type*} [Field K] [Infinite K]
   [AddCommGroup V] [Module K V]
@@ -78,4 +78,4 @@ theorem exists_forall_apply_ne_zero (s : Finset ι) (ℓ : ι → V →ₗ[K] K)
         · exact hxa
         · exact hx i his
 
-end Q1.DEC.BezoutBound
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound

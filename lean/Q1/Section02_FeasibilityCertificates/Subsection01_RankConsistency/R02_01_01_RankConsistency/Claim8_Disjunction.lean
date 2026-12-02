@@ -50,7 +50,7 @@ open Matrix
 
 namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8Disjunction
 
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 
 variable {m n : ℕ}

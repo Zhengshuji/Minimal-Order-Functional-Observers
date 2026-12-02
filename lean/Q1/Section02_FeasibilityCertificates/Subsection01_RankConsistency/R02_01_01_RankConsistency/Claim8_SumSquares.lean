@@ -35,7 +35,7 @@ Route (Cauchy–Binet only — no eigenvalues, no spectral theorem):
    full-row-rank `j × n` block (`exists_invertible_cols`); the injective-indexed minor so
    obtained is moved to the increasing-enumeration-indexed one via the sign bridge
    (`det_submatrix_injective_eq_signed`, the real-valued analogue of
-   `Q1.DEC.GramKernel.maximalMinor_injective_eq_signed_subset` in `PaperI/MinorFamilyBridge.lean`).
+   `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel.maximalMinor_injective_eq_signed_subset` in `PaperI/MinorFamilyBridge.lean`).
 
 Index convention.  A `j`-element set of rows is an element of `Set.powersetCard (Fin m) j`
 (Mathlib's subtype `{S : Finset (Fin m) // S.card = j}` — the only form in which the
@@ -48,7 +48,7 @@ No `sorry`, no `admit`, no new axioms.  Check with
 
 
 open Matrix
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.DEC.GramKernel
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency Q1.DEC.ZeroFreeRows Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
 
@@ -188,7 +188,7 @@ theorem elemSymm_pos_iff_exists_det (M : Matrix (Fin m) (Fin n) ℝ) (j : ℕ) :
 
 /-! ## 4.  Sign bridge: injective-indexed minor → increasing-indexed minor -/
 
-/-- **Real-valued analogue of `Q1.DEC.GramKernel.maximalMinor_injective_eq_signed_subset`.**  The minor indexed
+/-- **Real-valued analogue of `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel.maximalMinor_injective_eq_signed_subset`.**  The minor indexed
 by two injections equals the product of the two reordering signs times the minor indexed by
 the increasing enumerations of their images (which are `Set.powersetCard` elements). -/
 theorem det_submatrix_injective_eq_signed {q ℓ j : ℕ} (M : Matrix (Fin q) (Fin ℓ) ℝ)

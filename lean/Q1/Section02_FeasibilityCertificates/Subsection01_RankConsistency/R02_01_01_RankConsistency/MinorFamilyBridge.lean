@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_09_GramKernel.GramCompression
-import Q1.DEC.R01_01_04_WindowMatrix.Main
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.GramCompression
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
 
 
 
@@ -27,7 +27,7 @@ Contents so far:
 -/
 
 
-open Q1.DEC.GramKernel Q1.DEC.WindowMatrix
+open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 namespace Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
 

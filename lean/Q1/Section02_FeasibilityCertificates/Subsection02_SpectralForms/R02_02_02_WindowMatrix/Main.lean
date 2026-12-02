@@ -1,7 +1,7 @@
-import Q1.DEC.R01_01_04_WindowMatrix.Auxiliary
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Auxiliary
 
 /-!
-`Q1/DEC/R01_01_04_WindowMatrix/Main.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_02_WindowMatrix/Main.lean`
 
 01.01.04 结论 12（窗口关系）：`row Z = {coef (∑ g_i f_i) : deg g_i < ω}`，
 以及窗口映射在次数 `< 2ω` 上的单射性。
@@ -13,7 +13,7 @@ open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCr
 
 set_option linter.unusedSectionVars false
 
-namespace Q1.DEC.WindowMatrix
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 variable {K : Type*} [Field K] {ι : Type*} [Fintype ι]
 
@@ -164,4 +164,4 @@ theorem toFn_injOn_degree_lt_two_mul (ω : ℕ) :
   intro p hp q hq h
   exact toFn_injective_of_natDegree_lt hp hq h
 
-end Q1.DEC.WindowMatrix
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix

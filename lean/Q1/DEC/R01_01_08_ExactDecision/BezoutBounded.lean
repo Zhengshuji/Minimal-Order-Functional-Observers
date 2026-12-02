@@ -1,7 +1,7 @@
 import Q1.DEC.R01_01_08_ExactDecision.RatDescent
 import Q1.DEC.R01_01_06_ZeroFreeRows.Claim16Gcd
 import Q1.DEC.R01_01_07_GramCertificate.Claim11_MinorsGram
-import Q1.DEC.R01_01_02_BezoutBound.BezoutReal
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
 
 
 
@@ -13,7 +13,7 @@ Paper I.
 
 The paper obtains, for a family `f : ι → ℚ[λ]` of polynomials of degree at most `ω`, the
 Bézout identity `∑ g i * f i = 1` with multipliers of degree `< ω` *over `ℝ`*
-(`Q1.DEC.BezoutBound.exists_bezout_family_real`).  Claim 16 needs the same over `ℚ`
+(`Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family_real`).  Claim 16 needs the same over `ℚ`
 (`claim16_iii_implies_iv` takes exactly that as its hypothesis).  Here the descent is proved:
 the coefficient vector of the real multipliers solves a **rational** linear system in the
 unknowns `c i k` (`g i = ∑_{k<ω} c i k * X^k`, `k < ω`), and
@@ -33,7 +33,7 @@ Main results:
 * `exists_rat_bounded_bezout_of_no_common_root_arb`,
   `exists_rat_bounded_bezout_of_no_common_root` : the same with the "no common complex root"
   hypothesis (equivalently: the gcd of the family is a nonzero constant), composed with
-  `Q1.DEC.BezoutBound.exists_bezout_family_real`.
+  `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family_real`.
 * `claim16_iii_implies_iv_of_gcd_isConst`, `claim16_ii_implies_iv_rat` : Claim 16,
   (iii) ⟹ (iv) and (ii) ⟹ (iv) over `ℚ`, with the degree bound `2ω−2` — i.e. the gap recorded
   at the end of `PaperI/Claim16.lean` and `PaperI/Claim16Gcd.lean` is closed.
@@ -45,7 +45,7 @@ No `sorry`, no `admit`, no new axioms.
 
 open scoped BigOperators
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.DEC.BezoutBound Polynomial
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound Polynomial
 
 namespace Q1.DEC.ExactDecision
 
@@ -313,7 +313,7 @@ theorem exists_rat_bounded_bezout_of_no_common_root_arb
     obtain ⟨i, hi⟩ := hroot z
     exact ⟨i, by rw [map_map_ratReal_realComplex]; exact hi⟩
   obtain ⟨g, hsum, hgd⟩ :=
-    Q1.DEC.BezoutBound.exists_bezout_family_real (f := fun i => (f i).map (algebraMap ℚ ℝ))
+    Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family_real (f := fun i => (f i).map (algebraMap ℚ ℝ))
       hω hdegR hrootR
   exact ⟨g, fun i => Or.inr (hgd i), hsum⟩
 

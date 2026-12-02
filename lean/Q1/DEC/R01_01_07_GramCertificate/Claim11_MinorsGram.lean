@@ -27,7 +27,7 @@ namespace Q1.DEC.GramCertificate
 
 open Matrix Polynomial
 open Q1.DEC.ZeroFreeRows
-open Q1.DEC.WindowMatrix
+open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 variable {K : Type*} [Field K]
 
@@ -101,7 +101,7 @@ theorem spectral_real_iff_minors {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ)
     (∀ z : ℂ, (z • H.map (algebraMap ℝ ℂ) - HA.map (algebraMap ℝ ℂ)).rank = ω) ↔
       ∀ z : ℂ, ∃ (ρ : Fin ω → Fin q) (κ : Fin ω → Fin k),
         Function.Injective ρ ∧ Function.Injective κ ∧
-          (Q1.DEC.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ)).eval z ≠ 0 := by
+          (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ)).eval z ≠ 0 := by
   have hc := spectral_iff_minors (K := ℂ) (ω := ω)
     (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))
     (by rw [rank_map_ofReal]; exact hω)
@@ -110,7 +110,7 @@ theorem spectral_real_iff_minors {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ)
   rw [hc]
   have hminor : ∀ (ρ : Fin ω → Fin q) (κ : Fin ω → Fin k),
       maximalMinor (pencil (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))) ρ κ
-        = Q1.DEC.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ) := by
+        = Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ) := by
     intro ρ κ
     rw [show pencil (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))
         = (pencil H HA).map (Polynomial.map (algebraMap ℝ ℂ)) from ?_]
@@ -150,9 +150,9 @@ theorem claim11_iff_gram {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ) {ω : �
   rw [spectral_real_iff_minors H HA hωr hF]
   have hiff : (∀ z : ℂ, ∃ (ρ : Fin ω → Fin q) (κ : Fin ω → Fin k),
         Function.Injective ρ ∧ Function.Injective κ ∧
-          (Q1.DEC.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ)).eval z ≠ 0)
+          (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (maximalMinor (pencil H HA) ρ κ)).eval z ≠ 0)
       ↔ ∀ z : ℂ, ∃ i : minorIndex q k ω,
-          (Q1.DEC.BezoutBound.complexify (minorFamily (q := q) (k := k) (ω := ω) H HA i)).eval z ≠ 0 := by
+          (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (minorFamily (q := q) (k := k) (ω := ω) H HA i)).eval z ≠ 0 := by
     constructor
     · intro h z
       obtain ⟨ρ, κ, hρ, hκ, hz⟩ := h z

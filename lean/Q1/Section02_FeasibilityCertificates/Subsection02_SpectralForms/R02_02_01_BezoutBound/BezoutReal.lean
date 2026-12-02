@@ -1,15 +1,15 @@
 
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import Q1.DEC.R01_01_02_BezoutBound.BezoutFamily
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutFamily
 
 /-!
-Q1/DEC/R01_01_02_BezoutBound/BezoutReal.lean
+Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutReal.lean
 
 The real-coefficient Bézout lemma of Paper I (Claim 9, labels `lem:bezout`, `sec:bezout`).
 
 Paper I needs multipliers `g_i` that are *real* polynomials, because the identity
 `∑ g_i f_i = 1` is substituted into a real system of polynomial equations.  The
-declarations in `Q1/DEC/R01_01_02_BezoutBound/BezoutDeg.lean` and `Q1/DEC/R01_01_02_BezoutBound/BezoutFamily.lean` are stated over an
+declarations in `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutDeg.lean` and `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutFamily.lean` are stated over an
 arbitrary algebraically closed field and therefore do not give this.
 
 Main results:
@@ -34,7 +34,7 @@ multipliers.
 
 open Polynomial
 
-namespace Q1.DEC.BezoutBound
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound
 
 noncomputable section
 
@@ -318,4 +318,4 @@ end family
 
 end
 
-end Q1.DEC.BezoutBound
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound

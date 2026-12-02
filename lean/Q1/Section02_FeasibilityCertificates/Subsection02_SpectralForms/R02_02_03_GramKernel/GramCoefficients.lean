@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_09_GramKernel.Kernel
-import Q1.DEC.R01_01_09_GramKernel.Degree
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Kernel
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Degree
 
 
 /-!
@@ -16,7 +16,7 @@ in the minor `f_i = maximalMinor P (rowEmb i.1) (colEmb i.2)`.
 -/
 
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 open Matrix Polynomial
 
@@ -106,5 +106,5 @@ theorem gramKernelEval_pencil_eq_coeff_sum {K : Type*} [Field K] {q k : ℕ}
   gramKernelEval_eq_coeff_sum ω (pencil H HA)
     (fun I J => natDegree_maximalMinor_le H HA (rowEmb I) (colEmb J)) lam mu
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 

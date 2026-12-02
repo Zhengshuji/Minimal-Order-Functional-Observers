@@ -1,15 +1,15 @@
 import Mathlib
-import Q1.DEC.R01_01_09_GramKernel.Auxiliary
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Auxiliary
 
 /-!
-`Q1/DEC/R01_01_09_GramKernel/Degree.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Degree.lean`
 
 01.01.09 的辅助层（二）：铅笔 `λH − H_A` 与极大子式的次数界。
 -/
 
 open Matrix Polynomial
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 variable {K : Type*} [Field K]
 
@@ -72,4 +72,4 @@ theorem natDegree_maximalMinor_le {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) 
   have := natDegree_det_le ((pencil H HA).submatrix ρ κ) h
   simpa using this
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel

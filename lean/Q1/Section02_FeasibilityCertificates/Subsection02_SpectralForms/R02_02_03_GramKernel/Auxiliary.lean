@@ -1,8 +1,8 @@
 import Mathlib
-import Q1.DEC.R01_01_09_GramKernel.CauchyBinet
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.CauchyBinet
 
 /-!
-`Q1/DEC/R01_01_09_GramKernel/Auxiliary.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Auxiliary.lean`
 
 01.01.09 的辅助层：多项式矩阵的极大子式、求值、列选择与行/列嵌入。
 -/
@@ -10,7 +10,7 @@ import Q1.DEC.R01_01_09_GramKernel.CauchyBinet
 open Matrix Polynomial
 open scoped BigOperators
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 variable {K : Type*} [Field K]
 
@@ -55,4 +55,4 @@ theorem selectedCols_apply {q ℓ ω : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X])
     (J : Set.powersetCard (Fin ℓ) ω) :
     selectedCols P J = P.submatrix id (colEmb J) := rfl
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel

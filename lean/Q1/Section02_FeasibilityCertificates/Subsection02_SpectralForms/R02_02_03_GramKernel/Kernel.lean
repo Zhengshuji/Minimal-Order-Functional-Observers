@@ -1,8 +1,8 @@
-import Q1.DEC.R01_01_09_GramKernel.Auxiliary
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Auxiliary
 
 
 /-!
-`Q1/DEC/R01_01_09_GramKernel/Kernel.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Kernel.lean`
 
 01.01.09 结论 15（Gram 核的 Cauchy–Binet 形式）：
 `K(λ,μ) = ∑_{I,J} f_{I,J}(λ) f_{I,J}(μ)`。
@@ -13,7 +13,7 @@ open scoped BigOperators
 
 set_option linter.style.haveILetI false
 
-namespace Q1.DEC.GramKernel
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
 
 variable {K : Type*} [Field K]
 
@@ -74,4 +74,4 @@ theorem gramKernelEval_eq_zero_of_lt {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q
       omega⟩
   simp [gramKernelEval]
 
-end Q1.DEC.GramKernel
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel

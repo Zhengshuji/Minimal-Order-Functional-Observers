@@ -88,7 +88,7 @@ an enumeration of the columns. -/
 noncomputable def elemSymmGen {m : ℕ} {ι : Type*} [Fintype ι]
     (M : Matrix (Fin m) ι ℝ) (j : ℕ) : ℝ :=
   ∑ S : Set.powersetCard (Fin m) j,
-    ((M * Mᵀ).submatrix (Q1.DEC.GramKernel.rowEmb S) (Q1.DEC.GramKernel.rowEmb S)).det
+    ((M * Mᵀ).submatrix (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel.rowEmb S) (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel.rowEmb S)).det
 
 /-- Reindexing the columns of `M` by `Fintype.equivFin ι` leaves the Gram matrix `M * Mᵀ`
 unchanged (the column index only labels the sum). -/

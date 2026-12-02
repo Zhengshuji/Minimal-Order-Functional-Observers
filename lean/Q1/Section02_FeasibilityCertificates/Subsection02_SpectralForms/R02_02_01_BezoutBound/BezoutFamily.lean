@@ -1,9 +1,9 @@
-import Q1.DEC.R01_01_02_BezoutBound.BezoutDeg
-import Q1.DEC.R01_01_02_BezoutBound.HyperplaneAvoid
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutDeg
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.HyperplaneAvoid
 
 
 /-!
-Q1/DEC/R01_01_02_BezoutBound/BezoutFamily.lean
+Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutFamily.lean
 
 The degree-bounded Bezout lemma for a family of polynomials (Lemma 4 of the paper),
 assembled from the pieces:
@@ -19,7 +19,7 @@ most `ω ≥ 1` has a Bezout relation with all multipliers of `natDegree < ω`.
 
 open Polynomial
 
-namespace Q1.DEC.BezoutBound
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound
 
 variable {K ι : Type*} [Field K] [Fintype ι]
 
@@ -165,4 +165,4 @@ theorem exists_bezout_family {f : ι → K[X]} {ω : ℕ}
                 _ ≤ 0 + V.natDegree := by rw [Polynomial.natDegree_C]
                 _ < ω := by omega
 
-end Q1.DEC.BezoutBound
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound

@@ -3,7 +3,7 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
-Q1/DEC/R01_01_02_BezoutBound/BezoutDeg.lean
+Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutDeg.lean
 
 Towards the degree-bounded Bezout lemma of the paper.
 
@@ -23,7 +23,7 @@ second polynomial.
 
 open Polynomial
 
-namespace Q1.DEC.BezoutBound
+namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound
 
 variable {K ι : Type*} [Field K] [Fintype ι]
 
@@ -189,4 +189,4 @@ theorem exists_bezout_deg_lt {F G : K[X]} {ω : ℕ}
           rw [hrF] at hupper
           omega
 
-end Q1.DEC.BezoutBound
+end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound

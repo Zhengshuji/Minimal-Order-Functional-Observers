@@ -1,5 +1,5 @@
-import Q1.DEC.R01_01_04_WindowMatrix.Main
-import Q1.DEC.R01_01_02_BezoutBound.BezoutReal
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
+import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01_BezoutBound.BezoutReal
 import Q1.DEC.R01_01_07_GramCertificate.GramSystem
 import Q1.DEC.R01_01_07_GramCertificate.Complexify
 import Q1.Tools.RowSpace
@@ -23,7 +23,7 @@ rank/minors equivalence and is not part of this file.
 namespace Q1.DEC.GramCertificate
 
 open Polynomial
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.WindowMatrix
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
 
 variable {K : Type*} [Field K]
 
@@ -46,12 +46,12 @@ theorem exists_bezout_iff_mem_rowSpace_window {ι : Type*} [Fintype ι]
   rw [windowOne_eq_toFn]
   constructor
   · rintro ⟨g, hg1, hgd⟩
-    refine (Q1.DEC.WindowMatrix.mem_rowSpace_iff_exists_window f hω _).mpr ⟨g, hgd, ?_⟩
+    refine (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.mem_rowSpace_iff_exists_window f hω _).mpr ⟨g, hgd, ?_⟩
     rw [hg1]
   · intro hmem
-    obtain ⟨g, hgd, hv⟩ := (Q1.DEC.WindowMatrix.mem_rowSpace_iff_exists_window f hω _).mp hmem
+    obtain ⟨g, hgd, hv⟩ := (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.mem_rowSpace_iff_exists_window f hω _).mp hmem
     refine ⟨g, ?_, hgd⟩
-    refine (Q1.DEC.WindowMatrix.toFn_injective_of_natDegree_lt ?_ ?_ hv).symm
+    refine (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix.toFn_injective_of_natDegree_lt ?_ ?_ hv).symm
     · have h0 : (1 : K[X]).natDegree = 0 := by simp
       omega
     · have hterm : ∀ i, (g i * f i).natDegree ≤ 2 * ω - 1 := by
@@ -71,32 +71,32 @@ theorem exists_bezout_iff_mem_rowSpace_window {ι : Type*} [Fintype ι]
 constant window lies in the row space (this is Claim 9 plus the window step). -/
 theorem mem_rowSpace_window_of_no_common_complex_root {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω)
-    (hroot : ∀ z : ℂ, ∃ i, (Q1.DEC.BezoutBound.complexify (f i)).eval z ≠ 0) :
+    (hroot : ∀ z : ℂ, ∃ i, (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i)).eval z ≠ 0) :
     windowOne (K := ℝ) ω ∈ rowSpace (windowMatrix f ω) :=
   (exists_bezout_iff_mem_rowSpace_window (K := ℝ) f hω hdeg).mp
-    (Q1.DEC.BezoutBound.exists_bezout_family_real hω hdeg hroot)
+    (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family_real hω hdeg hroot)
 
 /-- **Claim 11, Bézout side over `ℝ`, converse.**  If the constant window lies in
 the row space, the `f_i` have no common complex root. -/
 theorem no_common_complex_root_of_mem_rowSpace_window {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω)
     (hmem : windowOne (K := ℝ) ω ∈ rowSpace (windowMatrix f ω)) :
-    ∀ z : ℂ, ∃ i, (Q1.DEC.BezoutBound.complexify (f i)).eval z ≠ 0 := by
+    ∀ z : ℂ, ∃ i, (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i)).eval z ≠ 0 := by
   intro z
   obtain ⟨g, hg1, hgd⟩ :=
     (exists_bezout_iff_mem_rowSpace_window (K := ℝ) f hω hdeg).mpr hmem
   by_contra h
   push Not at h
-  have hmap : Q1.DEC.BezoutBound.complexify (∑ i, g i * f i)
-      = ∑ i, Q1.DEC.BezoutBound.complexify (g i) * Q1.DEC.BezoutBound.complexify (f i) := by
+  have hmap : Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (∑ i, g i * f i)
+      = ∑ i, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (g i) * Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i) := by
     change (∑ i, g i * f i).map (algebraMap ℝ ℂ)
       = ∑ i, (g i).map (algebraMap ℝ ℂ) * (f i).map (algebraMap ℝ ℂ)
     rw [Polynomial.map_sum]
     simp [Polynomial.map_mul]
-  have hsum : (∑ i, Q1.DEC.BezoutBound.complexify (g i) * Q1.DEC.BezoutBound.complexify (f i)) = (1 : ℂ[X]) := by
+  have hsum : (∑ i, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (g i) * Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i)) = (1 : ℂ[X]) := by
     rw [← hmap, hg1]
-    simp [Q1.DEC.BezoutBound.complexify]
-  have hz : (∑ i, Q1.DEC.BezoutBound.complexify (g i) * Q1.DEC.BezoutBound.complexify (f i)).eval z = 0 := by
+    simp [Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify]
+  have hz : (∑ i, Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (g i) * Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i)).eval z = 0 := by
     rw [Polynomial.eval_finsetSum]
     simp [h]
   rw [hsum] at hz
@@ -107,7 +107,7 @@ in the row space of `Z` exactly when the `f_i` have no common complex root. -/
 theorem mem_rowSpace_window_iff_no_common_complex_root {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω) :
     windowOne (K := ℝ) ω ∈ rowSpace (windowMatrix f ω) ↔
-      ∀ z : ℂ, ∃ i, (Q1.DEC.BezoutBound.complexify (f i)).eval z ≠ 0 :=
+      ∀ z : ℂ, ∃ i, (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.complexify (f i)).eval z ≠ 0 :=
   ⟨no_common_complex_root_of_mem_rowSpace_window f hω hdeg,
     mem_rowSpace_window_of_no_common_complex_root f hω hdeg⟩
 
