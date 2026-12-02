@@ -17,16 +17,18 @@
 
 | 分支 | 目录 | 内容 |
 |---|---|---|
-| Foundations | `成果/Foundations/` | 秩恒等式、压缩判据、阶数单调性、行空间与子空间结构 |
-| DEC | `成果/DEC/` | 判定条件、证书、固定阶与参数化复杂度 |
-| MinOrder | `成果/MinOrder/` | 最小阶定理、谱下界、二分与构造 |
-| FibreGeometry | `成果/FibreGeometry/` | 自由行纤维、坏集与闭性、固定行与反例 |
-| Kronecker | `成果/Kronecker/` | 结构约化、选列与动态规划、最小阶与复杂度 |
+| Section00 | `成果/Section00_EquivalentReformulation/` | 压缩、子空间与结构界 |
+| Section01 | `成果/Section01_OrderProperties/` | 阶数单调性 |
+| Section02 | `成果/Section02_FeasibilityCertificates/` | 判定条件、证书、有理数据与位长 |
+| Section03 | `成果/Section03_ParametricComplexity/` | 规模界、固定阶与参数化复杂度 |
+| Section04 | `成果/Section04_MinimalOrder/` | 最小阶定理、谱下界、二分与构造 |
+| Section05 | `成果/Section05_FibreGeometry/` | 纤维、坏集与闭性、固定行与反例 |
+| Section06 | `成果/Section06_Kronecker/` | 结构约化、选列与 DP、行槽与复杂度 |
 
 ## 组织原则
 
 - **一个文件一个核心成果**：定理、判据、构造、算法、反例。证明中的辅助引理原则上留在主成果文件；只有具备独立假设、独立证明与独立用途时才单独成文。
-- **编号 `XX.YY.ZZ`**：XX 研究方向，YY 主题子类，ZZ 子类内永久序号。**编号是稳定身份，目录是数学归属**，二者不必一致（例如 `04.01.01` 归入 MinOrder 而非 DEC）。
+- **编号 `XX.YY.ZZ`**：XX = Section，YY = Subsection，ZZ = Result；编号只表达分类归属、不表达数学依赖，每个 Result 树形唯一归属。
 - **依赖层级 L 单独计算**：L=0 表示无项目内证明依赖，否则 L=1+max(直接证明依赖的 L)；它只出现在第 1 节与索引，不进入文件名。
 - **五种关系分开登记**：证明依赖（`直接证明依赖`）、后续应用（由反向依赖生成）、模型关系（`所属模型` + `相关成果`）、论文来源（`来源论文位置`）、替代路线（`相关成果`，如 Paper II 与 Kronecker）。
 - **Lean 不参与成果分类**：成果文件不按 Lean 组织；Lean 在 `lean/` 中按同名逻辑分支组织，形式化状态记在对应成果文档的第 7 节，使用说明见 [Lean/README.md](Lean/README.md)。

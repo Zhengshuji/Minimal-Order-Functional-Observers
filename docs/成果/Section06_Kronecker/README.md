@@ -1,4 +1,4 @@
-# Section06_Kronecker 结构约化
+# Section06_Kronecker Kronecker 结构约化
 
 Section 06 汇总：Kronecker 结构约化、组合判据与动态规划，以及行槽模型与复杂度。
 

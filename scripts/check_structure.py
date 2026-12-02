@@ -67,6 +67,28 @@ def main() -> int:
                         hit = list(folder.glob(f"R{a}_{b}_{c}_*")) if folder.is_dir() else []
                         if not hit:
                             errors.append(f"[lean] {rid} claims formalized but no R{a}_{b}_{c}_* in {folder}")
+    # README 必须包含统一的章节/要素
+    sec_need = ["## 主要内容", "## 符号约定", "## Subsection 摘要", "## 与其他 Section 的关系"]
+    sub_need = ["## 接口", "- Subsection Tools", "- Lean 入口"]
+    for sec in sorted(p for p in res.iterdir() if p.is_dir() and p.name.startswith("Section")):
+        rp = sec / "README.md"
+        if not rp.exists():
+            errors.append(f"[readme] {sec.name}/README.md missing")
+            continue
+        rt = rp.read_text(encoding="utf-8")
+        for h in sec_need:
+            if h not in rt:
+                errors.append(f"[readme] {sec.name}/README.md lacks {h}")
+        for sub in sorted(p for p in sec.iterdir() if p.is_dir()):
+            sp = sub / "README.md"
+            if not sp.exists():
+                errors.append(f"[readme] {sec.name}/{sub.name}/README.md missing")
+                continue
+            st = sp.read_text(encoding="utf-8")
+            for h in sub_need:
+                if h not in st:
+                    errors.append(f"[readme] {sec.name}/{sub.name}/README.md lacks {h}")
+
     # README 声明的接口必须能在 Lean 文件中找到声明
     decl_re_cache = {}
     def has_decl(name, sec_dir):

@@ -11,6 +11,10 @@ Section 00 汇总：原始功能观测器问题的等价变形与结构刻画。
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section00_EquivalentReformulation/Main.lean`
 
+## 主要内容
+
+Section 00 把原始观测器问题改写为压缩形式。00.01 沿 $\ker[C;CA]$ 压缩，得到秩恒等式与压缩判据（行空间、因子化、每点秩、秩相等四种形式）。00.02 把自由行换成行对空间 $\mathcal T$ 与子空间 $W$，给出夹逼 $W_0\subseteq W\subseteq\mathcal T$、商维数界与逆向可实现性，以及坐标计数 $\kappa_{\mathrm{obs}}=r\,d_0$。00.03 把两条压缩条件翻译为投影条件 $\pi_2(W)\subseteq\pi_1(W)$、$\dim\pi_\lambda(W)=\dim\pi_1(W)$，并给出结构界 $\omega+1\le\dim W\le 2\omega$ 与投影落在 $S$ 的结论。
+
 ## 符号约定（Section 00 内统一）
 
 | 符号 | 含义 | 定义处 | 备注 |
