@@ -16,7 +16,7 @@ No `sorry`, no axioms beyond Lean's three standard ones.
 
 set_option maxHeartbeats 800000
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 /-- Evaluation of a minor equals the minor of the evaluation. -/
 theorem eval_det_submatrix {K : Type*} [Field K] {q k d : ℕ}
@@ -30,4 +30,4 @@ theorem eval_det_submatrix {K : Type*} [Field K] {q k d : ℕ}
     ((M.map (Polynomial.evalRingHom x)).submatrix e f).det
   rw [← Matrix.submatrix_map]
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

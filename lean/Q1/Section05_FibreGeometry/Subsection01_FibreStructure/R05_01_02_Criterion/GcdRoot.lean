@@ -36,7 +36,7 @@ No `sorry`, no axioms beyond Lean's three standard ones.
 
 open Polynomial
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 variable {K : Type*}
 
@@ -153,4 +153,4 @@ theorem exists_common_root_of_not_isUnit {K : Type*} [Field K] [IsAlgClosed K]
 
 end Field
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

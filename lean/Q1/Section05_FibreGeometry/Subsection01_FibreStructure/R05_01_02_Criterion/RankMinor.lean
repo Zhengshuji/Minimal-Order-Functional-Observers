@@ -20,7 +20,7 @@ No `sorry`, no axioms beyond Lean's three standard ones.
 
 set_option maxHeartbeats 800000
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 /-- In a matrix over a field, rank at least `d` means some `d × d` submatrix has nonzero
 determinant. -/
@@ -94,4 +94,4 @@ theorem le_rank_of_det_submatrix_ne_zero {K : Type*} [Field K] {q k d : ℕ}
   exact hle
 
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

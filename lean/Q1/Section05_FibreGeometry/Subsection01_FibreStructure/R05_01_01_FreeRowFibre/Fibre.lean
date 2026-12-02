@@ -29,7 +29,7 @@ The direction `T` of the fibre (`T = {l A N : l N = 0}`) is intrinsic; see
 `Q1Paper.PaperV.fibre_of_mem` for the shape used in the paper's proof of Theorem 6.
 -/
 
-namespace Q1.FibreGeometry.FreeRowFibre
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre
 
 open Submodule
 
@@ -113,4 +113,4 @@ theorem fibre_prod_coset {q : ℕ} (T U : Submodule K E) (y : Fin q → E)
     exact ⟨x i - g i, hx i, by abel⟩
 
 
-end Q1.FibreGeometry.FreeRowFibre
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre

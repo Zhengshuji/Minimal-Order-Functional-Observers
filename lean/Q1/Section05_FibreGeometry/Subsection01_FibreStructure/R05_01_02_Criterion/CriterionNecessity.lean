@@ -1,6 +1,6 @@
 import Mathlib
-import Q1.FibreGeometry.R02_01_02_Criterion.Criterion
-import Q1.FibreGeometry.R02_01_02_Criterion.Gauss
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Criterion
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Gauss
 
 
 /-!
@@ -28,7 +28,7 @@ open Polynomial MvPolynomial
 
 set_option maxHeartbeats 800000
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 variable {σ : Type*}
 
@@ -77,4 +77,4 @@ theorem rank_lt_of_gcd_pos
   rw [hdet_eq, hψ] at hdet
   exact hdet rfl
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

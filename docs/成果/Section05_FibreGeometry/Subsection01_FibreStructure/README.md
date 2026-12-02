@@ -7,4 +7,4 @@
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section05_FibreGeometry/Subsection01_FibreStructure/Main.lean`（待建）
-- 迁移状态：待迁。
+- 迁移状态：4/4 已迁入（编号待全局重排）。

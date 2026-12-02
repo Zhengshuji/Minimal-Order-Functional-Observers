@@ -1,4 +1,4 @@
-import Q1.FibreGeometry.R02_01_01_FreeRowFibre.Fibre
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowFibre.Fibre
 
 
 /-!
@@ -32,7 +32,7 @@ Contents.
 The dimension step `r · dim(T ⊓ U)` is `FixedRowFibreDim.lean`.
 -/
 
-open Q1.FibreGeometry.FreeRowFibre
+open Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre
 
 namespace Q1.FibreGeometry.FixedRowFibre
 

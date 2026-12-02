@@ -1,5 +1,5 @@
 import Mathlib
-import Q1.FibreGeometry.R02_01_02_Criterion.Specialize
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Specialize
 
 
 /-!
@@ -30,7 +30,7 @@ No `sorry`, no axioms beyond Lean's three standard ones.
 
 open Polynomial MvPolynomial
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 variable {σ : Type*}
 
@@ -66,4 +66,4 @@ theorem exists_common_root_of_divisor
     _ = (h.map (MvPolynomial.eval t0)).eval α * q.eval α := by rw [Polynomial.eval_mul]
     _ = 0 := by rw [hα]; ring
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

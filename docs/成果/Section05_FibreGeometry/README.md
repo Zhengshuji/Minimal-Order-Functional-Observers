@@ -8,4 +8,4 @@
 
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section05_FibreGeometry/Main.lean`（待建）
-- 迁移状态：本 Section 尚未迁入，成果清单见 `docs/Lean/Section_MAP.md`。
+- 迁移状态：4/18 已迁入（Subsection01 完成；编号待全局重排）。

@@ -24,7 +24,7 @@ open Polynomial
 
 attribute [local instance] Classical.decEq
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 /-- **Theorem 4, family form.** For a finite family of nonzero polynomials over an algebraically
 closed field, the gcd of the family is a unit iff the family has no common root. -/
@@ -87,4 +87,4 @@ theorem not_isUnit_gcd_of_forall_eval_eq_zero {K : Type*} [Field K] [IsAlgClosed
   exact hnot hunit
 
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

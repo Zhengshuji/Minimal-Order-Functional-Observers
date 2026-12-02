@@ -309,8 +309,8 @@
   },
   {
    "id": "02.01.01",
-   "branch": "FibreGeometry",
-   "folder": "R02_01_01_FreeRowFibre",
+   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "folder": "R05_01_01_FreeRowFibre",
    "status": "complete",
    "requires": [],
    "claims": [
@@ -323,8 +323,8 @@
   },
   {
    "id": "02.01.02",
-   "branch": "FibreGeometry",
-   "folder": "R02_01_02_Criterion",
+   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "folder": "R05_01_02_Criterion",
    "status": "partial",
    "requires": [
     "02.01.01"

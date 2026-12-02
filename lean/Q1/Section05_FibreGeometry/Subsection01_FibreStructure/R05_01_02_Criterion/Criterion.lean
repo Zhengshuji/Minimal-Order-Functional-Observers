@@ -1,7 +1,7 @@
 import Mathlib
-import Q1.FibreGeometry.R02_01_02_Criterion.FamilyGcd
-import Q1.FibreGeometry.R02_01_02_Criterion.MinorEval
-import Q1.FibreGeometry.R02_01_02_Criterion.RankMinor
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.FamilyGcd
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.MinorEval
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.RankMinor
 
 
 /-!
@@ -29,7 +29,7 @@ set_option maxHeartbeats 800000
 -- field is derived through an instance that requires decidable equality.
 attribute [local instance] Classical.decEq
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
@@ -53,4 +53,4 @@ theorem le_rank_map_of_isUnit_gcd_minor {q k d : ℕ}
     exact hpx
   exact le_rank_of_det_submatrix_ne_zero _ p.1 p.2 hdet
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

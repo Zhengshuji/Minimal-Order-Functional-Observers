@@ -24,7 +24,7 @@ is the specialisation.  No `sorry`, no axioms beyond Lean's three standard ones.
 
 open Polynomial MvPolynomial
 
-namespace Q1.FibreGeometry.Criterion
+namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
 variable {σ : Type*}
 
@@ -59,4 +59,4 @@ theorem specialized_common_factor
   rw [natDegree_map_eval_of_leadingCoeff_const h t0 c hlc hc]
   exact hdeg
 
-end Q1.FibreGeometry.Criterion
+end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
