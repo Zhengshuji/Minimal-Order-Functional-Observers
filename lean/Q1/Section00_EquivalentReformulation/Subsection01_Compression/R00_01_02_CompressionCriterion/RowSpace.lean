@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-`Q1/Foundations/R00_01_02_CompressionCriterion/RowSpace.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/RowSpace.lean`
 
 行空间工具：`rank [A; B] = rank B ↔ row A ⊆ row B`，以及行堆叠交换不改变秩。
 00.01.02 的 (5a) 与因子化都用它。
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Module
 
@@ -141,4 +141,4 @@ theorem mem_rowSpace_iff_exists_vecMul [DecidableEq m] (M : Matrix m n K) (w : n
 
 end VecMul
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

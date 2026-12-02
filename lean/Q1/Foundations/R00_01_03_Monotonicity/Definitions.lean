@@ -9,7 +9,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 namespace Q1.Foundations.Monotonicity
 
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 

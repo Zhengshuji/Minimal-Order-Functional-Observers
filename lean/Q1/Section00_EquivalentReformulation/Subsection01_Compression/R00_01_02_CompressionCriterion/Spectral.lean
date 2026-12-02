@@ -2,13 +2,13 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
 
 /-!
-`Q1/Foundations/R00_01_02_CompressionCriterion/Spectral.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Spectral.lean`
 
 00.01.02 的谱部分：(5b) 的压缩等价、常数秩的两种说法、
 以及 (5b) ⟹ `rank H_A = rank H`。
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Matrix
 
@@ -119,4 +119,4 @@ theorem claim4_rank_eq {p q n k : Type*}
     (LA * N).rank = (L * N).rank :=
   rank_HA_eq_rank_H_of_rawSpectral C CA L LA N hN h
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

@@ -1,18 +1,18 @@
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Auxiliary
 
 /-!
-`Q1/Foundations/R00_02_02_Sandwich/Sandwich.lean`
+`Q1/Section00_EquivalentReformulation/Subsection02_Subspaces/R00_02_02_Sandwich/Sandwich.lean`
 
 00.02.02 的 Claims：夹逼（Claim 1）、可实现性（Claim 2）与 `r = 0` 的边界。
 -/
 
 set_option linter.unnecessarySimpa false
 
-namespace Q1.Foundations.Sandwich
+namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
 
 open Module LinearMap
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -138,4 +138,4 @@ theorem sandwich_converse_zero {r0 n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
       rowSpace (Matrix.fromRows L0 R * M) = W :=
   sandwich_converse L0 M W hW0 hWT (by simpa using hdim)
 
-end Q1.Foundations.Sandwich
+end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich

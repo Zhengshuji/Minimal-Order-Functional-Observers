@@ -50,7 +50,7 @@ No `sorry`, no `admit`, no new axioms.
 
 
 open Matrix
-open Q1.Foundations.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.DEC.BezoutBound Polynomial
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.DEC.BezoutBound Polynomial
 open scoped BigOperators
 
 namespace Q1.DEC.ExactDecision
@@ -172,12 +172,12 @@ columns (i.e. we are in the full-column-rank, "no free rows" coordinates of Prop
 else.  The hypothesis `H.rank = ω` is precisely the paper's `ω = rank H`. -/
 theorem prop4_compressed {q ω : ℕ} (hω : 1 ≤ ω) (H HA : Matrix (Fin q) (Fin ω) ℚ)
     (hH : H.rank = ω) :
-    Q1.Foundations.CompressionCriterion.compressedSpectral (H.map (algebraMap ℚ ℂ)) (HA.map (algebraMap ℚ ℂ)) ↔
+    Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.compressedSpectral (H.map (algebraMap ℚ ℂ)) (HA.map (algebraMap ℚ ℂ)) ↔
       (∃ S : Fin (2 * ω - 2 + 1) → Matrix (Fin ω) (Fin q) ℚ,
         S 0 * HA = -1 ∧
         (∀ j : Fin (2 * ω - 2), S (Fin.castSucc j) * H - S (Fin.succ j) * HA = 0) ∧
         S (Fin.last (2 * ω - 2)) * H = 0) := by
-  unfold Q1.Foundations.CompressionCriterion.compressedSpectral Q1.Foundations.CompressionCriterion.SpectralCondition
+  unfold Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.compressedSpectral Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.SpectralCondition
   rw [rank_map_ratComplex H, hH]
   exact (prop4_r0_iff_spectral hω H HA).symm
 
@@ -185,7 +185,7 @@ theorem prop4_compressed {q ω : ℕ} (hω : 1 ≤ ω) (H HA : Matrix (Fin q) (F
 theorem decR0_iff_compressedSpectral {q ω : ℕ} (hω : 1 ≤ ω) (H HA : Matrix (Fin q) (Fin ω) ℚ)
     (hH : H.rank = ω) :
     decR0 q ω H HA = true ↔
-      Q1.Foundations.CompressionCriterion.compressedSpectral (H.map (algebraMap ℚ ℂ)) (HA.map (algebraMap ℚ ℂ)) :=
+      Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.compressedSpectral (H.map (algebraMap ℚ ℂ)) (HA.map (algebraMap ℚ ℂ)) :=
   (decR0_correct hω H HA).trans
     ((prop4_compressed hω H HA hH).trans (prop4_r0_iff_spectral hω H HA)).symm
 

@@ -2,13 +2,13 @@ import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_S
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Projection
 
 /-!
-Formalization of the Main Theorem of 00.02.04: the structure bound `ω + 1 ≤ dim W ≤ 2ω`.
+Formalization of the Main Theorem of 00.03.02: the structure bound `ω + 1 ≤ dim W ≤ 2ω`.
 -/
 
-namespace Q1.Foundations.StructureBound
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
 
 open Module LinearMap
-open Q1.Foundations.RowSpaceForm
+open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 
 variable {K : Type*} [Field K]
 
@@ -26,4 +26,4 @@ theorem structure_bound {F : Type*} [AddCommGroup F] [Module K F]
   have h0 := hspec 0
   exact finrank_le_two_mul_of_pi1_eq_pi2 W (pi1_eq_pi2_of_spectral hle h0)
 
-end Q1.Foundations.StructureBound
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

@@ -3,7 +3,7 @@ import Q1.DEC.R01_01_08_ExactDecision.Definitions
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Algebraic
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 
 /-!
@@ -11,7 +11,7 @@ open Q1.Foundations.CompressionCriterion
 
 Mathlib has `Matrix.mulVec_surjective_iff_rank_eq_card` (surjectivity of `x ↦ A x`), but no
 criterion for a *single* right-hand side.  This file supplies it, reducing everything to the
-project's row-space bridge `Q1.Foundations.CompressionCriterion.rank_fromRows_eq_rank_iff`
+project's row-space bridge `Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rank_fromRows_eq_rank_iff`
 (`Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean`), i.e. `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`.
 
 ## The shape of the statement (why the transpose appears)
@@ -46,7 +46,7 @@ section Blocks
 variable {m n m₁ m₂ : Type*} [Fintype m] [Fintype n] [Fintype m₁] [Fintype m₂]
 
 /-! The block-swap identity `rank [A; B] = rank [B; A]` already exists in the project as
-`Q1.Foundations.CompressionCriterion.rank_fromRows_comm` (`Q1Paper/PaperI/CompressionMatrix.lean`); it is reused
+`Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rank_fromRows_comm` (`Q1Paper/PaperI/CompressionMatrix.lean`); it is reused
 below instead of being reproved. -/
 
 /-- Stacking a block on top cannot lower the rank of the lower block. -/
@@ -86,7 +86,7 @@ theorem exists_mulVec_eq_iff_rank_fromRows (A : Matrix m n K) (b : m → K) :
       (Matrix.fromRows A.transpose (fun _ : PUnit => b)).rank = A.rank := by
   have h1 : (Matrix.fromRows A.transpose (fun _ : PUnit => b)).rank = A.rank
       ↔ (Matrix.fromRows (fun _ : PUnit => b) A.transpose).rank = A.rank := by
-    rw [Q1.Foundations.CompressionCriterion.rank_fromRows_comm (A := A.transpose) (B := fun _ : PUnit => b)]
+    rw [Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rank_fromRows_comm (A := A.transpose) (B := fun _ : PUnit => b)]
   have h2 : (Matrix.fromRows (fun _ : PUnit => b) A.transpose).rank = A.rank
       ↔ rowSpace (fun _ : PUnit => b) ≤ rowSpace A.transpose := by
     rw [← Matrix.rank_transpose (A := A)]
@@ -102,7 +102,7 @@ theorem exists_mulVec_eq_iff_rank_fromRows (A : Matrix m n K) (b : m → K) :
   exact (exists_mulVec_eq_iff_mem_rowSpace A b).trans (h3.symm.trans (h2.symm.trans h1.symm))
 
 /-- **The rank criterion as a membership test**, matching
-`Q1.Foundations.CompressionCriterion.mem_rowSpace_iff_exists_vecMul`. -/
+`Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.mem_rowSpace_iff_exists_vecMul`. -/
 theorem rank_fromRows_eq_rank_iff_mem (A : Matrix m n K) (b : m → K) :
     (Matrix.fromRows A.transpose (fun _ : PUnit => b)).rank = A.rank
       ↔ b ∈ rowSpace A.transpose :=
@@ -119,7 +119,7 @@ theorem not_exists_mulVec_iff_rank_lt (A : Matrix m n K) (b : m → K) :
     have h1 : Matrix.rank A.transpose
         ≤ Matrix.rank (Matrix.fromRows (fun _ : PUnit => b) A.transpose) :=
       rank_le_rank_fromRows_right (fun _ : PUnit => b) A.transpose
-    have h2 := Q1.Foundations.CompressionCriterion.rank_fromRows_comm (A := A.transpose) (B := fun _ : PUnit => b)
+    have h2 := Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rank_fromRows_comm (A := A.transpose) (B := fun _ : PUnit => b)
     rw [Matrix.rank_transpose (A := A)] at h1
     rw [← h2] at h1
     exact h1

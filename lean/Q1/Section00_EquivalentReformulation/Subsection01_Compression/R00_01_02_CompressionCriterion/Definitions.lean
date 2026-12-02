@@ -1,13 +1,13 @@
 import Mathlib
 
 /-!
-`Q1/Foundations/R00_01_02_CompressionCriterion/Definitions.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Definitions.lean`
 
 00.01.02 的定义层：(5a)/(5b) 的原始形式与压缩形式、压缩块、以及铅笔常秩的三种说法。
 只含定义，不含证明。
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Matrix
 
@@ -61,4 +61,4 @@ abbrev compressedSpectral {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
   SpectralCondition H HA
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

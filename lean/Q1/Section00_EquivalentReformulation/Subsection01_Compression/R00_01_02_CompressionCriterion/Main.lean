@@ -5,7 +5,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 Formalization of the Main Theorem of 00.01.02: the compression criterion for (5a) and (5b).
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Matrix
 
@@ -35,4 +35,4 @@ theorem compression_criterion {p q n k : Type*}
    rawSpectral_iff_compressed C CA L LA N hN,
    claim4_rank_eq C CA L LA N hN⟩
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

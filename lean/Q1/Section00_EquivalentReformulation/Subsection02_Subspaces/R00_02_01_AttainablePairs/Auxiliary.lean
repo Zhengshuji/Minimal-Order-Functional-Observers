@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Prod
 
 /-!
-`Q1/Foundations/R00_02_01_AttainablePairs/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection02_Subspaces/R00_02_01_AttainablePairs/Auxiliary.lean`
 
 00.02.01 的抽象层：行对映射 `x ↦ (f x, g x)`、自由行对空间
 `range (pairMap f g)`、有效坐标数 `kappaObs r f g = r * finrank (range pairMap)`。
@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.Prod
 
 set_option linter.unusedSectionVars false
 
-namespace Q1.Foundations.AttainablePairs
+namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 
 open Module LinearMap
 
@@ -67,14 +67,30 @@ theorem kappaObs_eq_mul_freePairSpace (r : ℕ) (f g : E →ₗ[K] F) :
     kappaObs r f g = r * finrank K (freePairSpace f g) :=
   rfl
 
-/-- [Lemma] `f` 单射（例如 `N` 列满秩）时，状态维数不超过自由行对维数。 -/
-theorem finrank_domain_le_freePairSpace (f g : E →ₗ[K] F)
-    (hf : Function.Injective f) :
-    finrank K E ≤ finrank K (freePairSpace f g) := by
-  have hker : LinearMap.ker f = ⊥ := (LinearMap.ker_eq_bot).mpr hf
-  have h := finrank_freePairSpace_add_ker f g
-  rw [hker, bot_inf_eq, finrank_bot, Nat.add_zero] at h
-  omega
+/-- [Lemma] `range f` 的维数不超过自由行对空间的维数。 -/
+theorem finrank_range_le_freePairSpace (f g : E →ₗ[K] F) :
+    finrank K (LinearMap.range f) ≤ finrank K (freePairSpace f g) := by
+  have h : LinearMap.range f = (freePairSpace f g).map (LinearMap.fst K F F) := by
+    ext y
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨(f x, g x), ⟨x, rfl⟩, rfl⟩
+    · rintro ⟨p, hp, rfl⟩
+      rcases hp with ⟨x, rfl⟩
+      exact ⟨x, rfl⟩
+  rw [h]
+  exact Submodule.finrank_map_le _ _
+
+/-- [Lemma] `f` 满射（例如 `N` 列满秩）时，`dim F ≤ d₀`（即 `k ≤ d₀`）。 -/
+theorem finrank_le_freePairSpace_of_surjective (f g : E →ₗ[K] F)
+    (hf : Function.Surjective f) :
+    finrank K F ≤ finrank K (freePairSpace f g) := by
+  have htop : LinearMap.range f = ⊤ := LinearMap.range_eq_top.mpr hf
+  have h : finrank K F = finrank K (LinearMap.range f) := by
+    rw [htop]
+    exact (finrank_top K F).symm
+  rw [h]
+  exact finrank_range_le_freePairSpace f g
 
 /-- [Lemma] `d₀ ≤ 2k`：自由行对空间的维数不超过 `2 * dim F`。 -/
 theorem finrank_freePairSpace_le_two_mul (f g : E →ₗ[K] F) :
@@ -84,4 +100,4 @@ theorem finrank_freePairSpace_le_two_mul (f g : E →ₗ[K] F) :
     _ = finrank K F + finrank K F := Module.finrank_prod
     _ = 2 * finrank K F := by omega
 
-end Q1.Foundations.AttainablePairs
+end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs

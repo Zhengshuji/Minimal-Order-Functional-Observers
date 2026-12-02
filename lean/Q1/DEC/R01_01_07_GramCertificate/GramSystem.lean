@@ -18,7 +18,7 @@ open Matrix Module
 
 namespace Q1.DEC.GramCertificate
 
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 /-- `Z` 的行空间是 `Zᵀ` 的乘法的像。 -/
 theorem rowSpace_eq_range_transpose {m k : Type*} [Fintype m] [Fintype k] [DecidableEq m]

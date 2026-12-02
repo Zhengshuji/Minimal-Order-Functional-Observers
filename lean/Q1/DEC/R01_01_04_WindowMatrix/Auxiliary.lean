@@ -11,7 +11,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 
 open Polynomial Matrix
 open scoped BigOperators
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 set_option linter.unusedSectionVars false
 

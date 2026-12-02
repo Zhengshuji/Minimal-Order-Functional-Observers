@@ -2,12 +2,12 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
 
 /-!
-`Q1/Foundations/R00_01_02_CompressionCriterion/Algebraic.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Algebraic.lean`
 
 00.01.02 的代数部分：(5a) 的压缩等价，以及 (5a) ⟹ `H_A = F H`。
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Matrix
 
@@ -51,7 +51,7 @@ theorem rawAlgebraic_iff_compressed {p q n k : Type*}
           Module.finrank K ↥(Submodule.map LA.mulVecLin
             (Matrix.fromRows L (Matrix.fromRows CA C)).mulVecLin.ker) := by
       rw [rank_fromRows_comm (A := LA) (B := Matrix.fromRows L (Matrix.fromRows CA C))]
-      exact Q1.Foundations.RankIdentity.rank_fromRows_add_map
+      exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity.rank_fromRows_add_map
         (Matrix.fromRows L (Matrix.fromRows CA C)) LA
     unfold rawAlgebraic
     rw [hrank]
@@ -65,7 +65,7 @@ theorem rawAlgebraic_iff_compressed {p q n k : Type*}
         (L * N).rank +
           Module.finrank K ↥(Submodule.map (LA * N).mulVecLin ((L * N).mulVecLin.ker)) := by
       rw [rank_fromRows_comm (A := LA * N) (B := L * N)]
-      exact Q1.Foundations.RankIdentity.rank_fromRows_add_map (L * N) (LA * N)
+      exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity.rank_fromRows_add_map (L * N) (LA * N)
     unfold compressedAlgebraic
     rw [hrank]
     constructor
@@ -151,4 +151,4 @@ theorem claim2_factor {p q n k : Type*}
     ∃ F : Matrix q q K, LA * N = F * (L * N) :=
   exists_factor_of_rawAlgebraic C CA L LA N hN h
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

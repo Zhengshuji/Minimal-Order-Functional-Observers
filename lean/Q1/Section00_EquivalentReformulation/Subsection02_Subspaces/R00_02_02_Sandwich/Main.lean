@@ -6,11 +6,11 @@ Formalization of the Main Theorem of 00.02.02: the compressed row space of `L = 
 
 set_option linter.unnecessarySimpa false
 
-namespace Q1.Foundations.Sandwich
+namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
 
 open Module LinearMap
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -42,4 +42,4 @@ theorem sandwich_criterion {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
   ⟨fun R => by simpa using sandwich L0 R M,
    fun W hW0 hWT hdim => sandwich_converse L0 M W hW0 hWT hdim⟩
 
-end Q1.Foundations.Sandwich
+end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich

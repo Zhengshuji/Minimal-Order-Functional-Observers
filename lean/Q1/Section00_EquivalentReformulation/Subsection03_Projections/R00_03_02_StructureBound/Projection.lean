@@ -3,15 +3,15 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Auxiliary
 
 /-!
-`Q1/Foundations/R00_02_04_StructureBound/Projection.lean`
+`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_02_StructureBound/Projection.lean`
 
-00.02.04 的 Claim 3（推论 8）：可行时 `row H_A = row H`，且 `row H_A ≤ row(AN)`。
+00.03.02 的 Claim 3（推论 8）：可行时 `row H_A = row H`，且 `row H_A ≤ row(AN)`。
 -/
 
-namespace Q1.Foundations.StructureBound
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
 
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -35,6 +35,6 @@ theorem projections_eq_and_contained_S {q n k : Type*}
     exact hrank
   refine ⟨Submodule.eq_of_le_of_finrank_eq hle hfin, ?_⟩
   rw [Matrix.mul_assoc]
-  exact Q1.Foundations.Sandwich.rowSpace_mul_le L (A * N)
+  exact Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.rowSpace_mul_le L (A * N)
 
-end Q1.Foundations.StructureBound
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

@@ -74,7 +74,7 @@
    ],
    "missing": [],
    "notes": [
-    "附注未形式化：T 与 row[N AN] 的等同、基变换（Claim 4）；d0<=2k 已补 finrank_freePairSpace_le_two_mul"
+    "附注未形式化：T 与 row[N AN] 的矩阵桥、基变换（Claim 4）；已补 d0<=2k 与满射版 k<=d0"
    ]
   },
   {

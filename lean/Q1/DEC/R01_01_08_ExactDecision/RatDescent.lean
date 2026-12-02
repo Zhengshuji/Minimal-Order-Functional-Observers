@@ -36,7 +36,7 @@ No unfinished proofs and no new axioms.
 
 open scoped BigOperators
 open Matrix
-open Q1.Foundations.CompressionCriterion Q1.DEC.ZeroFreeRows
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows
 
 /-! ## Rank is preserved by scalar extension `ℚ → ℝ` -/
 

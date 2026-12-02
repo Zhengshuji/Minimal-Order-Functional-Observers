@@ -1,17 +1,17 @@
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
 /-!
-`Q1/Foundations/R00_02_02_Sandwich/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection02_Subspaces/R00_02_02_Sandwich/Auxiliary.lean`
 
 00.02.02 的辅助层：右乘不放大行空间；给定一族自由行对的原像，可把它们
 同时实现为一个 `R` 的压缩行。
 -/
 
-namespace Q1.Foundations.Sandwich
+namespace Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
 
 open Module LinearMap
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -45,4 +45,4 @@ theorem exists_rows_mul_eq {t m n : Type*} [Fintype t] [Fintype m] [Fintype n]
   rw [h1]
   exact hu i
 
-end Q1.Foundations.Sandwich
+end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich

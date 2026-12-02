@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-`Q1/Foundations/R00_01_01_RankIdentity/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_01_RankIdentity/Auxiliary.lean`
 
 00.01.01（秩恒等式）的辅助层：抽象秩–零化度形式
 
@@ -12,7 +12,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 以及 `fromRows` 所用的索引分裂。矩阵形式在 `Main.lean`。
 -/
 
-namespace Q1.Foundations.RankIdentity
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity
 
 variable {K : Type*} [Field K]
 
@@ -148,4 +148,4 @@ theorem range_mulVecLin_eq_ker_of_forall {m n r : Type*} [Fintype m] [Fintype n]
   simp only [LinearMap.mem_range, LinearMap.mem_ker, Matrix.mulVecLin_apply]
   exact (hN v).symm
 
-end Q1.Foundations.RankIdentity
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity

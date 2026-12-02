@@ -1,16 +1,16 @@
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
 
 /-!
-`Q1/Foundations/R00_02_04_StructureBound/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_02_StructureBound/Auxiliary.lean`
 
-00.02.04 的通用引理层：`π_λ` 在 `λ = 0` 处是 `π₂`；代数条件 + `λ = 0` 的谱条件给出
+00.03.02 的通用引理层：`π_λ` 在 `λ = 0` 处是 `π₂`；代数条件 + `λ = 0` 的谱条件给出
 `π₁ = π₂`；`W` 嵌入两个投影的积，故 `dim W ≤ dim π₁ + dim π₂`。
 -/
 
-namespace Q1.Foundations.StructureBound
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
 
 open Module LinearMap
-open Q1.Foundations.RowSpaceForm
+open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 
 variable {K F : Type*} [Field K] [AddCommGroup F] [Module K F]
 
@@ -65,4 +65,4 @@ theorem finrank_le_pi1_add_pi2 [FiniteDimensional K F] (W : Submodule K (F × F)
       ≤ Module.finrank K ↥((pi1 W).prod (pi2 W)) := Submodule.finrank_mono hle
     _ = Module.finrank K ↥(pi1 W) + Module.finrank K ↥(pi2 W) := hprod
 
-end Q1.Foundations.StructureBound
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

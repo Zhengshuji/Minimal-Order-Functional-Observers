@@ -1,17 +1,17 @@
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
 /-!
-`Q1/Foundations/R00_02_03_RowSpaceForm/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_01_RowSpaceForm/Auxiliary.lean`
 
-00.02.03 的辅助层：乘积空间上的三个投影 `π₁, π₂, π_λ`，行对子空间
+00.03.01 的辅助层：乘积空间上的三个投影 `π₁, π₂, π_λ`，行对子空间
 `W = span {(H i, H_A i)}`，以及投影的像就是相应的行空间。
 -/
 
-namespace Q1.Foundations.RowSpaceForm
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 
 open Module LinearMap
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -78,4 +78,4 @@ theorem piLam_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
       exact ⟨(H i, HA i), ⟨i, rfl⟩, by ext j; simp [Matrix.sub_apply, Matrix.smul_apply]⟩
   rw [pairRowSpace, piLam, Submodule.map_span, hset, rowSpace]
 
-end Q1.Foundations.RowSpaceForm
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

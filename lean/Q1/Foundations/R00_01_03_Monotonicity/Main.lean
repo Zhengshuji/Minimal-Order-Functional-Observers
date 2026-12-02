@@ -8,7 +8,7 @@ Formalization of the Main Theorem of 00.01.03: `DEC(r) → DEC(r+1)` by adding a
 namespace Q1.Foundations.Monotonicity
 
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 

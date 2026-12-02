@@ -45,7 +45,7 @@ No `sorry`, no `admit`, no new axioms.
 
 open scoped BigOperators
 open Matrix
-open Q1.Foundations.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.DEC.BezoutBound Polynomial
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.ZeroFreeRows Q1.DEC.GramCertificate Q1.DEC.BezoutBound Polynomial
 
 namespace Q1.DEC.ExactDecision
 

@@ -14,7 +14,7 @@ open Matrix
 
 namespace Q1.DEC.ExactDecision
 
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 

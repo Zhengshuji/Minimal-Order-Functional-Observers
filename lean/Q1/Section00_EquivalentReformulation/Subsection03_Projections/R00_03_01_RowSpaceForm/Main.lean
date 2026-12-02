@@ -2,14 +2,14 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
 
 /-!
-Formalization of the Main Theorem of 00.02.03: the conditions (5a) and (5b) depend only on `W = row [H  H_A]`.
+Formalization of the Main Theorem of 00.03.01: the conditions (5a) and (5b) depend only on `W = row [H  H_A]`.
 -/
 
-namespace Q1.Foundations.RowSpaceForm
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 
 open Module LinearMap
 open Matrix
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 
@@ -40,4 +40,4 @@ theorem conditions_via_W {q k : Type*} [Fintype q] [Fintype k]
         ← rank_eq_finrank_rowSpace H] at hlam
       exact hlam
 
-end Q1.Foundations.RowSpaceForm
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

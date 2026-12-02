@@ -1,15 +1,15 @@
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Auxiliary
 
 /-!
-`Q1/Foundations/R00_02_04_StructureBound/Bound.lean`
+`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_02_StructureBound/Bound.lean`
 
-00.02.04 的 Claim 1（上界 `dim W ≤ 2ω`）与 Claim 2（下界 `ω + 1 ≤ dim W`）。
+00.03.02 的 Claim 1（上界 `dim W ≤ 2ω`）与 Claim 2（下界 `ω + 1 ≤ dim W`）。
 -/
 
-namespace Q1.Foundations.StructureBound
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
 
 open Module LinearMap
-open Q1.Foundations.RowSpaceForm
+open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 
 variable {K F : Type*} [Field K] [AddCommGroup F] [Module K F]
 
@@ -92,4 +92,4 @@ theorem finrank_add_one_le_of_spectral [FiniteDimensional K F] [IsAlgClosed K]
     rw [← hrangeT, hspec μ, ← hdim]
   omega
 
-end Q1.Foundations.StructureBound
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

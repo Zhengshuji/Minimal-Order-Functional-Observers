@@ -8,7 +8,7 @@ Formalization of the Main Theorem of 00.01.01: the rank identity.
 
 open Matrix
 
-namespace Q1.Foundations.RankIdentity
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity
 
 variable {K : Type*} [Field K]
 
@@ -31,4 +31,4 @@ theorem rank_fromRows_eq_rank_add_rank_mul {m n p r : Type*}
   have hrank : (M * N).rank = Module.finrank K ↥((M * N).mulVecLin.range) := rfl
   rw [hrank, hrange]
 
-end Q1.Foundations.RankIdentity
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity

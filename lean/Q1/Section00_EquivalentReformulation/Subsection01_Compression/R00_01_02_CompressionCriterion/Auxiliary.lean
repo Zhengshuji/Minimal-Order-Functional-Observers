@@ -2,13 +2,13 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_01_R
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
 /-!
-`Q1/Foundations/R00_01_02_CompressionCriterion/Auxiliary.lean`
+`Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Auxiliary.lean`
 
 压缩判据的辅助层：行堆叠形式的秩恒等式、`ker [L; P] = N (ker (L N))`、
 以及两个 `Submodule.map` 的复合。全部结论复用 00.01.01 的秩恒等式。
 -/
 
-namespace Q1.Foundations.CompressionCriterion
+namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 open Matrix
 
@@ -21,7 +21,7 @@ theorem rank_fromRows_eq_rank_add_mul {m n p k : Type*}
     (hN : N.mulVecLin.range = P.mulVecLin.ker) :
     (Matrix.fromRows X P).rank = P.rank + (X * N).rank := by
   rw [rank_fromRows_comm (A := X) (B := P)]
-  exact Q1.Foundations.RankIdentity.rank_fromRows_eq_rank_add_rank_mul P X N hN
+  exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity.rank_fromRows_eq_rank_add_rank_mul P X N hN
 
 /-- `ker [L; P] = N (ker (L N))`。 -/
 theorem ker_fromRows_eq_map {m p n k : Type*}
@@ -90,4 +90,4 @@ theorem map_ker_eq {m n k : Type*} [Fintype m] [Fintype n] [Fintype k]
   rw [← Submodule.map_comp (f := N.mulVecLin) (g := LA.mulVecLin)]
   rw [Matrix.mulVecLin_mul]
 
-end Q1.Foundations.CompressionCriterion
+end Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion

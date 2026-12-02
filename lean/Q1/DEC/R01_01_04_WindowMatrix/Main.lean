@@ -9,7 +9,7 @@ import Q1.DEC.R01_01_04_WindowMatrix.Auxiliary
 
 open Polynomial Matrix
 open scoped BigOperators
-open Q1.Foundations.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 set_option linter.unusedSectionVars false
 

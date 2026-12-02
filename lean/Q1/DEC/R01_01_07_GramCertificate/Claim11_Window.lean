@@ -23,7 +23,7 @@ rank/minors equivalence and is not part of this file.
 namespace Q1.DEC.GramCertificate
 
 open Polynomial
-open Q1.Foundations.CompressionCriterion Q1.DEC.WindowMatrix
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion Q1.DEC.WindowMatrix
 
 variable {K : Type*} [Field K]
 
