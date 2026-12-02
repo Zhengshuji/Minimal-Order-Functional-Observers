@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_03_RationalBasis.BitLenAdd
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.BitLenAdd
 
 
 
@@ -36,7 +36,7 @@ Check with `lake env lean Q1Paper/PaperI/InputLen.lean`.
 
 open Matrix
 
-namespace Q1.DEC.RationalBasis
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 /-! ## 1.  Bit size of a nonempty product -/
 
@@ -269,4 +269,4 @@ theorem bitLenMat_le_inputLen {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) (hmn 
         have h := mat_bitLenInt_num_le_sum A p.1 p.2
         omega
 
-end Q1.DEC.RationalBasis
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis

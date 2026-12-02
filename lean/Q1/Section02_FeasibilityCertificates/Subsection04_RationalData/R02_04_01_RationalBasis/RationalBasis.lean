@@ -1,6 +1,6 @@
-import Q1.DEC.R01_01_03_RationalBasis.InputLen
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.InputLen
 import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
-import Q1.DEC.R01_01_03_RationalBasis.Claim12
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.Claim12
 
 
 
@@ -52,7 +52,7 @@ set_option linter.unusedSimpArgs false
 
 open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows
 
-namespace Q1.DEC.RationalBasis
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 /-! ## 1.  Bit-length toolbox -/
 
@@ -636,4 +636,4 @@ theorem exists_rational_bases_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) �
   exact ⟨N, R, D, hN1, ker_eq_range_of_kernel_basis MM N hN1 hN2, hN2, hR1, hR2, hD1,
     hN3, hR3, hD2⟩
 
-end Q1.DEC.RationalBasis
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis

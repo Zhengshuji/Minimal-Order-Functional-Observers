@@ -28,7 +28,7 @@ Self-contained: a single `import Mathlib`, no `sorry`, no new axioms.  Check wit
 
 open Matrix
 
-namespace Q1.DEC.RationalBasis
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 /-! ## 1.  Bit length of an integer -/
 
@@ -368,4 +368,4 @@ theorem mat_num_entries_bounded {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
     (∀ i j, |A.num i j| < (2 : ℤ) ^ bitLenMat A) ∧ A.den.size ≤ bitLenMat A :=
   ⟨fun i j => mat_abs_num_lt_two_pow_bitLenMat A i j, mat_den_size_le_bitLenMat A⟩
 
-end Q1.DEC.RationalBasis
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis

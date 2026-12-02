@@ -21,7 +21,7 @@ The proof is the instantiation of Claim 11 (`claim11_iff_gram`) at
 
 open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
 
-namespace Q1.DEC.RationalBasis
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 open Matrix Polynomial
 
@@ -60,4 +60,4 @@ theorem claim12_iff_gram {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) ℝ)
     ⟨G * X_L, by rw [Matrix.mul_assoc, hXL, Matrix.mul_one]⟩
   exact claim11_iff_gram X G hω hrank hF
 
-end Q1.DEC.RationalBasis
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis

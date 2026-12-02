@@ -39,7 +39,7 @@ open Matrix
 
 open scoped BigOperators
 
-open Q1.DEC.RationalBasis
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 namespace Q1.DEC.CoefficientSize
 

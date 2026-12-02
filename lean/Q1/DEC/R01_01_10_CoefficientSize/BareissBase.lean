@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_03_RationalBasis.BitLenAdd
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.BitLenAdd
 
 
 
@@ -45,7 +45,7 @@ No `sorry`, no new axioms.  Check with
 
 open Matrix
 
-open Q1.DEC.RationalBasis
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 namespace Q1.DEC.CoefficientSize
 

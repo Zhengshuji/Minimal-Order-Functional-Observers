@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_03_RationalBasis.BitLen
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.BitLen
 
 
 
@@ -32,7 +32,7 @@ axioms.  Check with `lake env lean Q1Paper/PaperI/BitLenAdd.lean`.
 
 open Matrix
 
-namespace Q1.DEC.RationalBasis
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 /-! ## 5.  Additive growth of the rational bit length -/
 
@@ -209,4 +209,4 @@ theorem bitLenInt_det_num_le_bitLenMat {ω : ℕ} (A : Matrix (Fin ω) (Fin ω) 
     bitLenInt A.num.det ≤ ω * bitLenMat A + bitLenInt (ω.factorial) :=
   bitLenInt_det_le A.num (fun i j => mat_abs_num_lt_two_pow_bitLenMat A i j)
 
-end Q1.DEC.RationalBasis
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
