@@ -5,6 +5,7 @@ X.YY.ZZ: X direction, YY topic subclass, ZZ permanent number. Dependency level L
 metadata only. Lean is NOT part of the result files.
 """
 import pathlib, re, sys
+from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -15,7 +16,7 @@ LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 TITLES = ["## 1. 成果信息", "## 2. 问题设置与假设", "## 3. 核心陈述", "## 4. 证明",
           "## 5. 推论与边界", "## 6. 成果关系", "## 7. 证明状态与证据", "## 8. 历史与修订记录"]
 
-TITLES_NEW = ["## 1. 成果信息", "## 2. 核心陈述", "## 3. 证明", "## 4. 推论、边界与成果关系"]
+TITLES_NEW = ["## 1. 证明状态", "## 2. 核心陈述", "## 3. 证明", "## 4. 边界", "## 5. 关系"]
 STATUS = {"proved", "conditional", "candidate", "conjecture", "refuted", "open"}
 errors = []
 
@@ -40,7 +41,7 @@ def check_links():
             target, _, frag = t.partition("#")
             if not target and not frag:
                 continue
-            path = (md.parent / target).resolve() if target else md
+            path = (md.parent / unquote(target)).resolve() if target else md
             if target and not path.exists():
                 errors.append(f"[link] {md.relative_to(ROOT)} -> {t}")
             elif frag and path == md and slug(frag) not in heads:
@@ -84,7 +85,7 @@ def parse_result(p, did):
     if not lines or not lines[0].startswith(f"# {did} "):
         errors.append(f"[title] {p.name}")
     text = "\n".join(lines)
-    new_schema = "## 2. 核心陈述" in text
+    new_schema = "## 1. 证明状态" in text
     titles = TITLES_NEW if new_schema else TITLES
     pos = -1
     for s in titles:
@@ -103,6 +104,13 @@ def parse_result(p, did):
                 errors.append(f"[lean] {p.name}: 数学文档不得包含 {bad}")
     elif "## 7. Lean" in text:
         errors.append(f"[lean] {p.name}: Lean section must not appear")
+    if new_schema:
+        for req in ("### 5.1 前驱关系", "### 5.2 后继关系", "### 5.3 委托关系"):
+            if req not in text:
+                errors.append(f"[section] {p.name}: missing {req}")
+        sec = text.split("### 5.1 前驱关系", 1)[1].split("###", 1)[0] if "### 5.1 前驱关系" in text else ""
+        deps = sorted(set(re.findall(ID, sec)))
+        return deps, -1
     def field(k):
         m = re.search(rf"- {k}：(.+)", text)
         return m.group(1).strip() if m else ""
@@ -148,7 +156,7 @@ def main():
             errors.append(f"[index] {did} missing")
             continue
         tL, tdeps = table[did]
-        if tL != L:
+        if L >= 0 and tL != L:
             errors.append(f"[L] {did}: file {L} != table {tL}")
         if sorted(deps) != sorted(tdeps):
             errors.append(f"[deps] {did}: file {deps} != table {tdeps}")
@@ -168,7 +176,7 @@ def main():
         deps = res.get(n, (None, [], 0))[1]
         return 0 if not deps else 1 + max(lvl(d, stack + (n,)) for d in deps)
     for did, (p, deps, L) in res.items():
-        if lvl(did) != L:
+        if L >= 0 and lvl(did) != L:
             errors.append(f"[L] {did}: declared {L}, computed {lvl(did)}")
 
     print(f"results: {len(res)}  links: {links}  text-paths: {paths}")
