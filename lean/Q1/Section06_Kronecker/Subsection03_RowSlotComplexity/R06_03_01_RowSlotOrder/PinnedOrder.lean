@@ -1,5 +1,5 @@
 import Mathlib
-import Q1.Kronecker.R03_03_01_RowSlotOrder.PinnedRankSurplus
+import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.PinnedRankSurplus
 
 
 /-!
@@ -16,7 +16,7 @@ rank–nullity for `ρ` restricted to `L`, together with
 `ρ⁻¹(W')` attains `dim W' + κ`, and a section over `W'` attains `dim W'`.
 -/
 
-namespace Q1.Kronecker.RowSlotOrder
+namespace Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder
 
 open Module
 
@@ -46,7 +46,7 @@ theorem finrank_le_map_add_ker (ρ : V →ₗ[K] W) (L : Submodule K V) :
   have hfin : finrank K ↥(LinearMap.ker (ρ.comp L.subtype))
       = finrank K ↥(L ⊓ LinearMap.ker ρ) := by
     rw [hker]
-    exact Q1.Kronecker.RowSlotOrder.finrank_comap_subtype_of_le inf_le_left
+    exact Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder.finrank_comap_subtype_of_le inf_le_left
   rw [hrange, hfin] at hrank
   have hle : finrank K ↥(L ⊓ LinearMap.ker ρ) ≤ finrank K ↥(LinearMap.ker ρ) :=
     Submodule.finrank_mono inf_le_right
@@ -97,7 +97,7 @@ theorem finrank_add_le_of_disjoint_ker (ρ : V →ₗ[K] W) (W' : Submodule K W)
     have hfin : finrank K ↥(LinearMap.ker (ρ.comp P.subtype))
         = finrank K ↥(LinearMap.ker ρ) := by
       rw [hker]
-      exact Q1.Kronecker.RowSlotOrder.finrank_comap_subtype_of_le hker_le_P
+      exact Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder.finrank_comap_subtype_of_le hker_le_P
     rw [hrange, hfin] at hrank
     exact hrank.symm
   have hsup_le : L ⊔ C ≤ P := sup_le hLP hCP
@@ -130,7 +130,7 @@ theorem finrank_comap_eq (ρ : V →ₗ[K] W) (W' : Submodule K W)
   have hfin : finrank K ↥(LinearMap.ker (ρ.comp P.subtype))
       = finrank K ↥(LinearMap.ker ρ) := by
     rw [hker]
-    exact Q1.Kronecker.RowSlotOrder.finrank_comap_subtype_of_le (fun x hx => by
+    exact Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder.finrank_comap_subtype_of_le (fun x hx => by
       show ρ x ∈ W'
       rw [LinearMap.mem_ker.mp hx]
       exact W'.zero_mem)
@@ -250,7 +250,7 @@ theorem exists_map_eq_finrank_of_le (ρ : V →ₗ[K] W) (W' : Submodule K W)
     have hfin : finrank K ↥(LinearMap.ker (ρ.comp L0.subtype))
         = finrank K ↥(L0 ⊓ LinearMap.ker ρ) := by
       rw [hker]
-      exact Q1.Kronecker.RowSlotOrder.finrank_comap_subtype_of_le inf_le_left
+      exact Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder.finrank_comap_subtype_of_le inf_le_left
     rw [hrange, hfin] at hrn
     have hzero : finrank K ↥(L0 ⊓ LinearMap.ker ρ) = 0 := by omega
     exact Submodule.finrank_eq_zero.mp hzero
@@ -280,5 +280,5 @@ theorem exists_map_eq_finrank_of_le (ρ : V →ₗ[K] W) (W' : Submodule K W)
     rw [hsum, hL0dim, hK'dim]
     omega
 
-end Q1.Kronecker.RowSlotOrder
+end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder
 

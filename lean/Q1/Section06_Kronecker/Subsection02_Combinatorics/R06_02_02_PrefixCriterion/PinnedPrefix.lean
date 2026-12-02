@@ -15,7 +15,7 @@ form lands in degree `e-1`), Hall for all label subsets is equivalent to
 The paper writes this as `c(e_j) ≥ j` after sorting the labels decreasingly.
 -/
 
-namespace Q1.Kronecker.PrefixCriterion
+namespace Q1.Section06_Kronecker.Subsection02_Combinatorics.PrefixCriterion
 
 open Module
 
@@ -67,5 +67,5 @@ theorem hall_iff_prefix (L : Finset ℕ) {V : ℕ → Submodule K W}
     rw [sup_eq_min hmono J hJne]
     exact le_trans hcard hpref'
 
-end Q1.Kronecker.PrefixCriterion
+end Q1.Section06_Kronecker.Subsection02_Combinatorics.PrefixCriterion
 

@@ -18,7 +18,7 @@ the strict surplus used to prove `dim (q_B (S J)) ≥ |J| + 1` after quotienting
 by `S B` (the quotient–dimension identity is the next Lean step).
 -/
 
-namespace Q1.Kronecker.RowSlotOrder
+namespace Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder
 
 open Module
 
@@ -136,5 +136,5 @@ theorem strict_surplus_quotient {E : ι → Submodule K V} {B J : Finset ι}
   have hBtight : finrank K (S E B) = B.card := hB.1
   omega
 
-end Q1.Kronecker.RowSlotOrder
+end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder
 

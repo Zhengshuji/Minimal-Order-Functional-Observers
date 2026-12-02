@@ -1,5 +1,5 @@
 import Mathlib
-import Q1.Kronecker.R03_02_02_PrefixCriterion.PinnedPrefix
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_02_PrefixCriterion.PinnedPrefix
 
 
 /-!
@@ -16,7 +16,7 @@ Hall for every subset of columns is equivalent to the prefix counts
 This is the multiplicity-aware version of `PinnedPrefix.hall_iff_prefix`.
 -/
 
-namespace Q1.Kronecker.PrefixCriterion
+namespace Q1.Section06_Kronecker.Subsection02_Combinatorics.PrefixCriterion
 
 open Module
 
@@ -58,5 +58,5 @@ theorem hall_iff_prefix_columns {ι : Type*} [Fintype ι] (d : ι → ℕ)
     have h := hpref m
     exact le_trans hcard h
 
-end Q1.Kronecker.PrefixCriterion
+end Q1.Section06_Kronecker.Subsection02_Combinatorics.PrefixCriterion
 

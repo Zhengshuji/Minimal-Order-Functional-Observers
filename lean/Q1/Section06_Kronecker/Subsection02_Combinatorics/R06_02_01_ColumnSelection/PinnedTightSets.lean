@@ -11,7 +11,7 @@ tight set `B` used by the fixed-type criterion).  The proof is submodularity of
 the rank function: `dim (U ⊔ V) + dim (U ⊓ V) = dim U + dim V`.
 -/
 
-namespace Q1.Kronecker.ColumnSelection
+namespace Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 
 open Module
 
@@ -75,5 +75,5 @@ theorem hall_sup_of_tight (E : ι → Submodule K V)
   have hcard : (S ∪ J).card = S.card + J.card := Finset.card_union_of_disjoint hdisj
   omega
 
-end Q1.Kronecker.ColumnSelection
+end Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 

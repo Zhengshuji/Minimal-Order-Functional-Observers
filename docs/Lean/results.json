@@ -357,8 +357,8 @@
   },
   {
    "id": "03.02.01",
-   "branch": "Kronecker",
-   "folder": "R03_02_01_ColumnSelection",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_01_ColumnSelection",
    "status": "partial",
    "requires": [
     "03.01.02"
@@ -375,8 +375,8 @@
   },
   {
    "id": "03.02.02",
-   "branch": "Kronecker",
-   "folder": "R03_02_02_PrefixCriterion",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_02_PrefixCriterion",
    "status": "partial",
    "requires": [
     "03.02.01"
@@ -393,8 +393,8 @@
   },
   {
    "id": "03.03.01",
-   "branch": "Kronecker",
-   "folder": "R03_03_01_RowSlotOrder",
+   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "folder": "R06_03_01_RowSlotOrder",
    "status": "partial",
    "requires": [
     "03.01.02",

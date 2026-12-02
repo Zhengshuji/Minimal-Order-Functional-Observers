@@ -7,4 +7,4 @@
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section06_Kronecker/Subsection03_RowSlotComplexity/Main.lean`（待建）
-- 迁移状态：待迁。
+- 迁移状态：已迁入（编号待全局重排）。
