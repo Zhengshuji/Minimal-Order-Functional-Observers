@@ -7,6 +7,7 @@
 - 迁移台账（每篇文档 → 模块/声明，含未迁说明）：[迁移台账.md](迁移台账.md)
 - 迁移与审查原则（旧 Lean 是素材，不是必须保留的资产）：[迁移原则.md](迁移原则.md)
 - 成果与 Lean 形式化组织规范：[组织规范.md](组织规范.md)
+- 全项目 Section 映射与迁移总表：[Section_MAP.md](Section_MAP.md)
 - Foundations 依赖审计：[Foundations_DEPENDENCY_GRAPH.md](Foundations_DEPENDENCY_GRAPH.md)；编号审计：[Foundations_RENUMBERING.md](Foundations_RENUMBERING.md)
 
 - 成果依赖与覆盖审计（自动生成，含缺口）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)

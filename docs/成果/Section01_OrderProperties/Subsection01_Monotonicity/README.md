@@ -1,0 +1,7 @@
+# Subsection01_Monotonicity 阶数单调性
+
+- 01.01.01 阶数单调性（现 00.01.03，待迁）
+
+- Subsection Tools：暂无
+- Lean 入口：`lean/Q1/Section01_OrderProperties/Subsection01_Monotonicity/Main.lean`（待建）
+- 迁移状态：待迁。
