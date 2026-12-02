@@ -270,8 +270,8 @@
   },
   {
    "id": "01.01.10",
-   "branch": "DEC",
-   "folder": "R01_01_10_CoefficientSize",
+   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
+   "folder": "R03_01_01_CoefficientSize",
    "status": "partial",
    "requires": [
     "01.01.03"
@@ -288,8 +288,8 @@
   },
   {
    "id": "01.01.12",
-   "branch": "DEC",
-   "folder": "R01_01_12_FixedOrder",
+   "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
+   "folder": "R03_02_01_FixedOrder",
    "status": "partial",
    "requires": [
     "01.01.05",

@@ -47,7 +47,7 @@ open Matrix
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
-namespace Q1.DEC.CoefficientSize
+namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
 /-! ## 1.  Minors and the Bareiss step -/
 
@@ -236,4 +236,4 @@ theorem bitLenInt_bMinor_le_size {N : ℕ} (M : Matrix (Fin N) (Fin N) ℤ) {ω 
   have h := bitLenInt_factorial_le N
   omega
 
-end Q1.DEC.CoefficientSize
+end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

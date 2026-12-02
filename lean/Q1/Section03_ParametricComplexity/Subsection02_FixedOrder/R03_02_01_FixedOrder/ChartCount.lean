@@ -42,7 +42,7 @@ No `sorry`, no `admit`, no new axioms.  Check with
 -/
 
 
-namespace Q1.DEC.FixedOrder
+namespace Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.FixedOrder
 
 /-- `n ≤ 2 ^ n` for every `n : ℕ`: induction, using `2 ^ m ≥ 1` to double. -/
 private theorem le_two_pow (n : ℕ) : n ≤ 2 ^ n := by
@@ -134,4 +134,4 @@ theorem beta_le_L_pow (β n q L : ℕ) (hβ : β ≤ 240 * q * n ^ 5 * L) (hn : 
     _ ≤ 240 * L ^ 7 := Nat.mul_le_mul (le_refl 240) h
 
 
-end Q1.DEC.FixedOrder
+end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.FixedOrder

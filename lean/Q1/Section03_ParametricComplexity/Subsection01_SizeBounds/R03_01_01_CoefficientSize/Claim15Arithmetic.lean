@@ -1,4 +1,4 @@
-import Q1.DEC.R01_01_10_CoefficientSize.BareissBase
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.BareissBase
 
 
 
@@ -41,9 +41,9 @@ open scoped BigOperators
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
-namespace Q1.DEC.CoefficientSize
+namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
-open Q1.DEC.CoefficientSize
+open Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
 /-! ## 1.  Generic bit-length arithmetic -/
 
@@ -388,4 +388,4 @@ theorem blockProduct_bitLen_le_38 {n L : ℕ} {x y : ℤ}
   have heq : 18 * n ^ 2 * L + 20 * n ^ 2 * L = 38 * n ^ 2 * L := by ring
   omega
 
-end Q1.DEC.CoefficientSize
+end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

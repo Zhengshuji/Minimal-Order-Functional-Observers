@@ -2,6 +2,7 @@ import Q1.Tools.Complexification
 import Q1.Section00_EquivalentReformulation.Main
 import Q1.Section01_OrderProperties.Main
 import Q1.Section02_FeasibilityCertificates.Main
+import Q1.Section03_ParametricComplexity.Main
 import Q1.DEC
 import Q1.FibreGeometry
 import Q1.Kronecker
