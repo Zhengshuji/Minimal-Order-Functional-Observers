@@ -1,7 +1,7 @@
 import Mathlib
 import Q1.DEC.R01_01_08_ExactDecision.Definitions
-import Q1.Foundations.R00_01_02_CompressionCriterion.Algebraic
-import Q1.Foundations.R00_01_02_CompressionCriterion.RowSpace
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Algebraic
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.RowSpace
 
 open Q1.Foundations.CompressionCriterion
 

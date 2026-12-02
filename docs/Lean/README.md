@@ -14,139 +14,31 @@
 
 ## 结构
 
-```
+迁移目标（2026-12-02 起，见 [组织规范.md](组织规范.md)）：
+
+```text
 lean/Q1/
-  Foundations.lean                 # 分支构建入口：import 本分支各成果 Main
-  Foundations/
-    R00_01_01_RankIdentity/
-      Auxiliary.lean
-      Main.lean                    # 一条成果的正式结论入口
-    R00_01_02_CompressionCriterion/
-      Definitions.lean
-      RowSpace.lean
-      Auxiliary.lean
-      Algebraic.lean
-      Spectral.lean
-      Main.lean
-    R00_01_03_Monotonicity/
-      Definitions.lean
-      Auxiliary.lean
-      Main.lean
-    R00_02_01_AttainablePairs/
-      Auxiliary.lean
-      Main.lean
-    R00_02_02_Sandwich/
-      Auxiliary.lean
-      Sandwich.lean                # Claim 1–2
-      Main.lean                    # [Main Theorem]
-    R00_02_03_RowSpaceForm/
-      Auxiliary.lean
-      Main.lean                    # [Main Theorem]
-    R00_02_04_StructureBound/
-      Auxiliary.lean
-      Bound.lean                   # Claim 1–2
-      Projection.lean              # Claim 3
-      Main.lean                    # [Main Theorem]
-  DEC.lean                         # DEC 分支入口
-  DEC/
-    R01_01_01_RankConsistency/
-      Auxiliary.lean
-      MinorFamilyBridge.lean
-      Claim8_SumSquares.lean
-      Claim8_Disjunction.lean
-      Claim8_ElemSymm.lean
-      Main.lean
-    R01_01_02_BezoutBound/
-      BezoutDeg.lean
-      HyperplaneAvoid.lean
-      BezoutFamily.lean
-      BezoutReal.lean
-      Main.lean
-    R01_01_03_RationalBasis/
-      BitLen.lean
-      BitLenAdd.lean
-      InputLen.lean
-      Claim12.lean
-      RationalBasis.lean
-      Main.lean
-    R01_01_04_WindowMatrix/
-      Auxiliary.lean
-      Main.lean
-    R01_01_06_ZeroFreeRows/
-      BasisExtraction.lean
-      MinorRank.lean
-      DegreeBounds.lean
-      LeftInverseAdjugate.lean
-      LeftInverse.lean
-      LeftInverseCoefficient.lean
-      Claim16.lean
-      Claim16Gcd.lean
-      Main.lean
-    R01_01_12_FixedOrder/
-      ChartCount.lean
-      Main.lean
-    R01_01_08_ExactDecision/
-      Definitions.lean
-      SolveCriterion.lean
-      RatDescent.lean
-      BezoutBounded.lean
-      Prop4.lean
-    R01_01_07_GramCertificate/
-      GramSystem.lean
-      SpectralMinor.lean
-      Complexify.lean
-      Claim11_Window.lean
-      Claim11_MinorsGram.lean
-      Main.lean
-    R01_01_09_GramKernel/
-      CauchyBinet.lean
-      Auxiliary.lean
-      Kernel.lean
-      Degree.lean
-      GramCoefficients.lean
-      GramCompression.lean
-      RealSquare.lean
-      Main.lean
-  FibreGeometry.lean               # FibreGeometry 分支入口
-  FibreGeometry/
-    R02_01_01_FreeRowFibre/
-      Fibre.lean
-      Main.lean
-    R02_01_02_Criterion/
-      FamilyGcd.lean
-      GcdRoot.lean
-      MinorEval.lean
-      RankMinor.lean
-      Criterion.lean
-      Necessity.lean
-      Gauss.lean
-      CriterionNecessity.lean
-      Specialize.lean
-      Main.lean
-    R02_03_01_FixedRowFibre/
-      FixedRow.lean
-      FixedRowFibre.lean
-      FixedRowFibreDim.lean
-      Main.lean
-  Kronecker.lean                   # Kronecker 分支入口
-  Kronecker/
-    R03_02_01_ColumnSelection/
-      PinnedTightSets.lean
-      Main.lean
-    R03_02_02_PrefixCriterion/
-      PinnedPrefix.lean
-      PinnedPrefixColumns.lean
-      Main.lean
-    R03_03_01_RowSlotOrder/
-      PinnedRankSurplus.lean
-      PinnedOrder.lean
-      Main.lean
-  All.lean                         # 整合入口：只 import 各分支入口
+├── All.lean
+├── Tools/
+├── Section00_EquivalentReformulation/
+│   ├── Main.lean
+│   ├── Subsection01_Compression/
+│   │   ├── Main.lean
+│   │   ├── R00_01_01_RankIdentity/
+│   │   └── R00_01_02_CompressionCriterion/
+│   ├── Subsection02_Subspaces/
+│   │   ├── Main.lean
+│   │   ├── R00_02_01_AttainablePairs/
+│   │   └── R00_02_02_Sandwich/
+│   └── Subsection03_Projections/
+│       ├── Main.lean
+│       ├── R00_03_01_RowSpaceForm/
+│       └── R00_03_02_StructureBound/
+└── （Section01+ 待迁移）
 ```
 
-- 一条成果一个文件夹，文件夹名 `R` + 编号（点改下划线）+ 英文短名。Lean 模块名不能含数字开头、点或中文，所以不能直接用文档名；对应关系写在成果文档第 7 节。
-- 分支入口只 import 本分支成果，不写证明；不另设分支 `Main.lean`，也不设 `Core`/`Models`/`API`。
-- 通用引理放在首次需要它的成果文件夹（如 `Auxiliary.lean`），后来者直接 import 该文件夹。
+迁移期仍保留 `Q1/Foundations/`（仅阶数单调性）、`Q1/DEC/`、`Q1/MinOrder/`、
+`Q1/FibreGeometry/`、`Q1/Kronecker/` 与各自入口文件。
 
 ## 常用命令
 

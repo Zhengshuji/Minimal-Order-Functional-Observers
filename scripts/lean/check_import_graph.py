@@ -48,7 +48,12 @@ def allowed(src: str, mod: str) -> bool:
     parts = mod.split(".")
     tgt = parts[1]
     if src == "All":
+        if tgt.startswith("Section"):
+            return len(parts) in (3, 4) and parts[-1] == "Main"
         return tgt in BRANCHES and len(parts) <= 3
+    # 新树：Section/Subsection/Result 之间允许真实数学依赖（DAG 由审计记录），只禁循环
+    if src.startswith("Section") or tgt.startswith("Section"):
+        return True
     if tgt not in BRANCHES:
         return False
     return tgt == src or tgt in DEPS.get(src, set())

@@ -1,5 +1,5 @@
-import Q1.Foundations.R00_01_02_CompressionCriterion.Definitions
-import Q1.Foundations.R00_01_02_CompressionCriterion.Main
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
 
 /-!
 `Q1/DEC/R01_01_08_ExactDecision/Definitions.lean`

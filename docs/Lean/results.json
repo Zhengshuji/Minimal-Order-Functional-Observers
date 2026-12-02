@@ -3,7 +3,7 @@
  "results": [
   {
    "id": "00.01.01",
-   "branch": "Foundations",
+   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
    "folder": "R00_01_01_RankIdentity",
    "status": "complete",
    "requires": [],
@@ -21,7 +21,7 @@
   },
   {
    "id": "00.01.02",
-   "branch": "Foundations",
+   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
    "folder": "R00_01_02_CompressionCriterion",
    "status": "complete",
    "requires": [
@@ -60,7 +60,7 @@
   },
   {
    "id": "00.02.01",
-   "branch": "Foundations",
+   "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_01_AttainablePairs",
    "status": "complete",
    "requires": [
@@ -73,11 +73,13 @@
     "attainable_pairs"
    ],
    "missing": [],
-   "notes": ["附注未形式化：T 与 row[N AN] 的等同、d0<=2k、基变换（Claim 4）"]
+   "notes": [
+    "附注未形式化：T 与 row[N AN] 的等同、d0<=2k、基变换（Claim 4）"
+   ]
   },
   {
    "id": "00.02.02",
-   "branch": "Foundations",
+   "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_02_Sandwich",
    "status": "complete",
    "requires": [
@@ -92,9 +94,9 @@
    "missing": []
   },
   {
-   "id": "00.02.03",
-   "branch": "Foundations",
-   "folder": "R00_02_03_RowSpaceForm",
+   "id": "00.03.01",
+   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
+   "folder": "R00_03_01_RowSpaceForm",
    "status": "complete",
    "requires": [
     "00.01.02"
@@ -106,9 +108,9 @@
    "missing": []
   },
   {
-   "id": "00.02.04",
-   "branch": "Foundations",
-   "folder": "R00_02_04_StructureBound",
+   "id": "00.03.02",
+   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
+   "folder": "R00_03_02_StructureBound",
    "status": "partial",
    "requires": [
     "00.02.03"

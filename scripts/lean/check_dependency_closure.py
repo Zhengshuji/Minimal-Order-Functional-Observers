@@ -59,9 +59,9 @@ def check(root: Path, results, quiet=False):
     for branch_dir in (root / "lean/Q1").glob("*"):
         if not branch_dir.is_dir():
             continue
-        for d in branch_dir.iterdir():
+        for d in branch_dir.rglob("R[0-9][0-9]_*"):
             if d.is_dir() and FOLDER_RE.match(d.name):
-                disk.add((branch_dir.name, d.name))
+                disk.add((str(d.parent.relative_to(root / "lean/Q1")), d.name))
     reg = {(r["branch"], r["folder"]) for r in results.values()}
     for b, f in sorted(reg - disk):
         errors.append(f"R1: registry entry {b}/{f} has no folder")

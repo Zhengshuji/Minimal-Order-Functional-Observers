@@ -1,4 +1,4 @@
-import Q1.Foundations.R00_01_02_CompressionCriterion.Definitions
+import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
 
 /-!
 `Q1/Foundations/R00_01_03_Monotonicity/Definitions.lean`

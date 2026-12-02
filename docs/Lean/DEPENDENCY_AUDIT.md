@@ -10,8 +10,8 @@
 | 00.01.03 | Foundations | complete | 00.01.02 | `DEC`、`DEC_succ`、`rawConditions_congr`、`rawAlgebraic_iff_rowSpace`、`rawSpectral_iff_finrank` | — |
 | 00.02.01 | Foundations | complete | 00.01.02 | `pairMap`、`freePairSpace`、`kappaObs`、`attainable_pairs` | — |
 | 00.02.02 | Foundations | complete | 00.02.01 | `rowSpace_mul_le`、`sandwich`、`sandwich_converse` | — |
-| 00.02.03 | Foundations | complete | 00.01.02 | `pairRowSpace`、`conditions_via_W` | — |
-| 00.02.04 | Foundations | partial | 00.02.03 | `structure_bound`、`projections_eq_and_contained_S` | 附注（坐标变换）部分未迁 |
+| 00.03.01 | Foundations | complete | 00.01.02 | `pairRowSpace`、`conditions_via_W` | — |
+| 00.03.02 | Foundations | partial | 00.03.01 | `structure_bound`、`projections_eq_and_contained_S` | 附注（坐标变换）部分未迁 |
 | 01.01.01 | DEC | complete | 00.01.01 | `rank_consistency`、`claim8_disjunction` | — |
 | 01.01.02 | DEC | complete | 00.01.02 | `exists_bezout_family_real` | — |
 | 01.01.03 | DEC | complete | — | `exists_rational_bases_bounded`、`bitLenMat_le_inputLen`、`claim12_iff_gram` | — |
