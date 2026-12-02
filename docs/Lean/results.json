@@ -16,7 +16,8 @@
     "commonKer",
     "ker_pairMap"
    ],
-   "missing": []
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "00.01.02",
@@ -47,10 +48,13 @@
    ],
    "claims": [
     "DEC",
+    "DEC_succ",
     "rawConditions_congr",
-    "DEC_succ"
+    "rawAlgebraic_iff_rowSpace",
+    "rawSpectral_iff_finrank"
    ],
-   "missing": []
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "00.02.01",
