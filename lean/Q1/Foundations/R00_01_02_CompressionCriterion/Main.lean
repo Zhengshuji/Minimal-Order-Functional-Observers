@@ -1,4 +1,5 @@
-import Q1.Foundations.R00_01_02_CompressionCriterion.Claims
+import Q1.Foundations.R00_01_02_CompressionCriterion.Algebraic
+import Q1.Foundations.R00_01_02_CompressionCriterion.Spectral
 
 /-!
 Formalization of the Main Theorem of 00.01.02: the compression criterion for (5a) and (5b).

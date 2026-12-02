@@ -77,4 +77,46 @@ theorem spectralCondition_hasConstantRank {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) (h : SpectralCondition H HA) : HasConstantRank H HA :=
   ⟨H.rank, h⟩
 
+
+/--
+[Claim 3] (5b) 的每点秩形式。
+
+数学内容：`(5b) ↔ ∀ λ, rank (λH − H_A) = rank H`（同域版本）。
+
+对应文档：00.01.02，Claim 3。
+-/
+theorem claim3_pointwise {p q n k : Type*}
+    [Fintype p] [Fintype q] [Fintype n] [Fintype k]
+    (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
+    (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker) :
+    rawSpectral C CA L LA ↔ SpectralCondition (L * N) (LA * N) :=
+  rawSpectral_iff_compressed C CA L LA N hN
+
+/--
+[Claim 3] 铅笔分解 `P(λ) = (λI − F)H`。
+
+数学内容：由 `H_A = F H` 得 `λH − F H = (λI − F) H`。
+
+对应文档：00.01.02，Claim 3（第二句）。
+-/
+theorem claim3_pencil_eq {q k : Type*} [Fintype q] [Fintype k] [DecidableEq q]
+    (F : Matrix q q K) (H : Matrix q k K) (lam : K) :
+    lam • H - F * H = (lam • (1 : Matrix q q K) - F) * H := by
+  rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul]
+
+/--
+[Claim 4] (5b) 蕴涵 `rank H_A = rank H`。
+
+数学内容：若 (5b) 成立，则 `rank H_A = rank H`（不需要 (5a)）。
+
+对应文档：00.01.02，Claim 4。
+-/
+theorem claim4_rank_eq {p q n k : Type*}
+    [Fintype p] [Fintype q] [Fintype n] [Fintype k]
+    (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
+    (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker)
+    (h : rawSpectral C CA L LA) :
+    (LA * N).rank = (L * N).rank :=
+  rank_HA_eq_rank_H_of_rawSpectral C CA L LA N hN h
+
 end Q1.Foundations.CompressionCriterion
