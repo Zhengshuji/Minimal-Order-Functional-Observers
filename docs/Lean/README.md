@@ -5,6 +5,7 @@ Lean 工程在 `lean/`，按「成果文件夹 → 逻辑分支」组织，与 `
 - 迁移台账（每篇文档 → 模块/声明，含未迁说明）：[迁移台账.md](迁移台账.md)
 - 迁移与审查原则（旧 Lean 是素材，不是必须保留的资产）：[迁移原则.md](迁移原则.md)
 - 成果与 Lean 形式化组织规范：[组织规范.md](组织规范.md)
+- Foundations 依赖审计：[Foundations_DEPENDENCY_GRAPH.md](Foundations_DEPENDENCY_GRAPH.md)；编号审计：[Foundations_RENUMBERING.md](Foundations_RENUMBERING.md)
 
 - 成果依赖与覆盖审计（自动生成，含缺口）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
 - 形式化审计模板（文档命题 ↔ Lean 声明逐条核对）：[审计模板.md](审计模板.md)
