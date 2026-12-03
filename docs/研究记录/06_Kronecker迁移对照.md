@@ -30,7 +30,7 @@
 | 06.01.02 | H1/H3 待迁 | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
 | 06.02.01 | S3/S4 待迁 | `PinnedTightSets` | 迁移 SELECTION_PROOF（两条证明，取一条为主） |
 | 06.02.02 | G1（前缀拼接）待迁 | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |
-| 06.02.03 | G2（$D_{\det}$）待迁 | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
+| 06.02.03 | G2 已迁；G1 待补 | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
 | 06.03.01 | 见证四步已迁（待复核） | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
 | 06.03.02 | 完整 | `OrderConvention` | 仅需核对与 06.03.01 的接口 |
 | 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
