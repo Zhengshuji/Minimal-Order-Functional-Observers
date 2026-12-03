@@ -7,7 +7,7 @@ Section 02 汇总：线性约束消元与秩一致性、谱条件的有限形式
 | Subsection01_RankConsistency | 线性约束消元与秩一致性 | 02.01.01 |
 | Subsection02_SpectralForms | 谱条件的有限形式 | 02.02.01、02.02.02、02.02.03 |
 | Subsection03_Certificates | 证书与精确判定 | 02.03.01、02.03.02、02.03.03 |
-| Subsection04_RationalData | 有理数据与位长 | 02.04.01、02.04.02 |
+| Subsection04_RationalData | 有理数据与位长 | 02.04.01 |
 
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Main.lean`
@@ -34,7 +34,7 @@ Section 02 把"存在观测器"的判定拆成四层。第一层把线性系统 
 - **Subsection01_RankConsistency**（线性约束消元与秩一致性）：结论 9 给出 $\exists b:\ Mb=c\iff\operatorname{rank}(MM^{\mathsf T})=\operatorname{rank}(MM^{\mathsf T}+cc^{\mathsf T})$；结论 10 用初等对称函数给出同一判据的多项式形式。
 - **Subsection02_SpectralForms**（谱条件的有限形式）：结论 11 给出 Bézout 次数界，结论 12 给出次数窗口矩阵 $W_\omega$，结论 15 把 Gram 核写成 Cauchy–Binet 形式，结论 17 说明它与约化铅笔一致。
 - **Subsection03_Certificates**（证书与精确判定）：结论 24 给出零自由行情形的五条等价；结论 13/14 给出 Gram 证书；结论 25（Proposition 4）给出精确有理判定。
-- **Subsection04_RationalData**（有理数据与位长）：结论 18 给出有理基与零化子的位长界，结论 19 给出有理 chart 数据。
+- **Subsection04_RationalData**（有理数据与位长）：结论 18 给出有理基与零化子的位长界，结论 19 给出有理 chart 数据（同在本条）。
 
 ## 与其他 Section 的关系
 
