@@ -116,10 +116,12 @@
     "pi2_pairComplex",
     "projections_eq_and_contained_S",
     "real_structure_bound",
-    "structure_bound"
+    "structure_bound",
+    "rowSpace_mul_eq_map",
+    "finrank_rowSpace_mul_isUnit"
    ],
    "missing": [
-    "坐标变换到 S 的 Y_S 与位长估计（算法层，未形式化）"
+    "坐标变换到 S 的 Y_S 的具体构造与位长估计（算法层）"
    ],
    "audit": "conditional",
    "notes": [

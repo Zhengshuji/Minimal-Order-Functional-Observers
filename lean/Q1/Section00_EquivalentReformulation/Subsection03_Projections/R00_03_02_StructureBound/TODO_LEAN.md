@@ -13,6 +13,7 @@
 - Main Theorem（结构界） ｜ `Main.lean` / `structure_bound` ｜ 已形式化
 - 复化重排子空间 ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1/pi2_pairComplex`、`pairComplexEquiv`、`finrank_pairComplex` ｜ 完整
 - 实数据/复谱结构界 ｜ `...RealComplex` / `real_structure_bound` ｜ 完整
+- 坐标变换到 `S`（代数核心） ｜ `...CoordinateChange` / `rowSpace_mul_eq_map`、`finrank_rowSpace_mul_isUnit` ｜ 部分（换基协变；`Y_S` 构造/位长未接）
 - 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1_pairComplex`、`pi2_pairComplex` ｜ 部分（投影相容；维数未接）
 - 复化维数（工具层） ｜ `Q1.Tools.Complexification` / `finrank_complexification`、`finrank_complexifySubmodule` ｜ 完整（工具）
 
