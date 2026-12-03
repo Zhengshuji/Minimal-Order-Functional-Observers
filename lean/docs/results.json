@@ -322,7 +322,7 @@
    "id": "05.01.01",
    "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_01_FreeRowFibre",
-   "status": "complete",
+   "status": "partial",
    "requires": [],
    "claims": [
     "fibre_nonempty_iff",
@@ -330,7 +330,10 @@
     "fibre_prod_nonempty_iff",
     "fibre_prod_coset"
    ],
-   "missing": []
+   "missing": [
+    "结论 43（行对与可达集）未形式化",
+    "维数 q·a 与 F_U≅∏(U∩T) 未形式化"
+   ]
   },
   {
    "id": "05.01.02",
