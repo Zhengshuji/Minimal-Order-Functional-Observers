@@ -41,4 +41,22 @@ theorem finrank_rowSpace_mul_isUnit (X : Matrix n k K) (Q : Matrix k k K)
   rw [rowSpace_mul_eq_map]
   exact LinearEquiv.finrank_map_eq (rowMulEquiv Q hQ) (rowSpace X)
 
+
+/-- 由行向量空间的线性等价 `e` 得到的换基矩阵 `Y`（满足 `rowMul Y = e`）。 -/
+noncomputable def matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
+    Matrix k k K :=
+  (LinearMap.toMatrix' e.toLinearMap)ᵀ
+
+/-- `matrixOfLinearEquiv e` 通过 `rowMul` 实现的正是 `e`。 -/
+@[simp] theorem rowMul_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
+    rowMul (matrixOfLinearEquiv e) = e.toLinearMap := by
+  ext x
+  simp [matrixOfLinearEquiv, rowMul]
+
+/-- 用 `e` 的矩阵作 `Y_S` 时，行空间按 `e` 协变。 -/
+theorem rowSpace_mul_matrixOfLinearEquiv (X : Matrix n k K)
+    (e : (k → K) ≃ₗ[K] (k → K)) :
+    rowSpace (X * matrixOfLinearEquiv e) = (rowSpace X).map e.toLinearMap := by
+  rw [rowSpace_mul_eq_map, rowMul_matrixOfLinearEquiv]
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
