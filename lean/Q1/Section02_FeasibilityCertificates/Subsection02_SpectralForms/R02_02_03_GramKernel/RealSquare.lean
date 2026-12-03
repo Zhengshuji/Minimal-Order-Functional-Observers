@@ -69,4 +69,19 @@ theorem maximalMinor_map {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (ω
   exact (RingHom.map_det (Polynomial.mapRingHom (algebraMap ℝ ℂ)) _).symm
 
 
+
+/-- **推论 16(3) 的复参数形式**：实系数铅笔的 Gram 核在 `(α, star α)` 处
+等于全部极大子式模长的平方和。 -/
+theorem gramKernelEval_complex {q ℓ : ℕ} (ω : ℕ)
+    (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (α : ℂ) :
+    gramKernelEval ω (P.map (Polynomial.map (algebraMap ℝ ℂ))) α (star α)
+      = ∑ I : Set.powersetCard (Fin q) ω,
+          ∑ J : Set.powersetCard (Fin ℓ) ω,
+            (Complex.normSq
+              (((maximalMinor P (rowEmb I) (colEmb J)).map (algebraMap ℝ ℂ)).eval α) : ℂ) := by
+  rw [gramKernelEval_eq_double_sum]
+  refine Finset.sum_congr rfl fun I _ => Finset.sum_congr rfl fun J _ => ?_
+  rw [maximalMinor_map, eval_map_conj]
+  exact Complex.mul_conj _
+
 end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
