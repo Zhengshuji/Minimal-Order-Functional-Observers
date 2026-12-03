@@ -41,7 +41,8 @@ theorem rowSpace_rowPairMatrix_map (N : Matrix (Fin n) (Fin k) K)
 
 
 /-- 任意行块 `L` 乘 `rowPairMatrix N A` 后，行空间经拆分就是对应的行对空间。 -/
-theorem rowSpace_mul_rowPairMatrix_map (L : Matrix (Fin r) (Fin n) K)
+theorem rowSpace_mul_rowPairMatrix_map {ι : Type*} [Fintype ι]
+    (L : Matrix ι (Fin n) K)
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K) :
     (rowSpace (L * rowPairMatrix N A)).map splitEquiv.toLinearMap
       = pairRowSpace (L * N) (L * (A * N)) := by

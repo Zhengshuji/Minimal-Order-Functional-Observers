@@ -377,7 +377,8 @@
     "relativeDim_eq_zero_iff",
     "splitEquiv",
     "rowSpace_rowPairMatrix_map",
-    "rowSpace_mul_rowPairMatrix_map"
+    "rowSpace_mul_rowPairMatrix_map",
+    "DEC_rowSpace_conditions"
    ],
    "missing": [
     "饱和性（Claim 4）",

@@ -14,6 +14,7 @@ namespace Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrde
 open Matrix
 open Module
 open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
+open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
@@ -306,5 +307,29 @@ theorem relativeDim_eq_zero_iff {V : Type*} [AddCommGroup V] [Module K V]
     exact (Submodule.eq_of_le_of_finrank_eq h0 heq).symm
   · rintro rfl
     simp [relativeDim]
+
+
+
+
+
+
+/-- `DEC` 见证在矩阵行空间形式下的投影可行性。 -/
+theorem DEC_rowSpace_conditions {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (h : DEC C A L0 r) :
+    ∃ R : Matrix (Fin r) (Fin n) K,
+      let L := Matrix.fromRows L0 R
+      let W := (rowSpace (L * rowPairMatrix N A)).map splitEquiv.toLinearMap
+      pi2 W ≤ pi1 W ∧
+      (∀ lam : K,
+        finrank K ↥(piLam lam W) = finrank K ↥(pi1 W)) := by
+  obtain ⟨R, hR⟩ := DEC_pairRowSpace_conditions C A L0 N hN r h
+  refine ⟨R, ?_⟩
+  dsimp only
+  rw [rowSpace_mul_rowPairMatrix_map]
+  convert hR using 2 <;> rw [Matrix.mul_assoc]
 
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
