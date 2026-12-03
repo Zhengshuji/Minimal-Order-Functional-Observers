@@ -176,10 +176,11 @@
    "claims": [
     "gramKernelEval_eq_double_sum",
     "gramKernelEval_eq_coeff_sum",
-    "windowGram_eq_compressed"
+    "windowGram_eq_compressed",
+    "card_powersetCard_univ",
+    "card_powersetCard_le_two_pow"
    ],
    "missing": [
-    "推论 16(1) 代价计数",
     "推论 16(3) 复参数形式",
     "结论 17 K_P = det(BBᵀ)K_Q"
    ]
