@@ -59,4 +59,14 @@ theorem rowSpace_mul_matrixOfLinearEquiv (X : Matrix n k K)
     rowSpace (X * matrixOfLinearEquiv e) = (rowSpace X).map e.toLinearMap := by
   rw [rowSpace_mul_eq_map, rowMul_matrixOfLinearEquiv]
 
+
+/-- `matrixOfLinearEquiv e` 的行列式是可逆元。 -/
+theorem isUnit_det_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
+    IsUnit (matrixOfLinearEquiv e).det := by
+  rw [matrixOfLinearEquiv, Matrix.det_transpose, ← Matrix.isUnit_iff_isUnit_det]
+  rw [isUnit_iff_exists_inv]
+  refine ⟨LinearMap.toMatrix' e.symm.toLinearMap, ?_⟩
+  rw [← LinearMap.toMatrix'_comp]
+  simp
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

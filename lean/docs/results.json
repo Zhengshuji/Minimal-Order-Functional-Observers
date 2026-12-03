@@ -134,7 +134,8 @@
     "rowSpace_mul_isUnit",
     "matrixOfLinearEquiv",
     "rowMul_matrixOfLinearEquiv",
-    "rowSpace_mul_matrixOfLinearEquiv"
+    "rowSpace_mul_matrixOfLinearEquiv",
+    "isUnit_det_matrixOfLinearEquiv"
    ],
    "missing": [
     "坐标变换到 S 的 Y_S 的具体构造与位长估计（算法层）"
