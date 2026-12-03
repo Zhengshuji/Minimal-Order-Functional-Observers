@@ -26,7 +26,7 @@
 
 | Result | 纸面 | Lean | 备注 |
 |---|---|---|---|
-| 06.01.01 | conditional（G3 配对步待补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3/G4/G6 已迁；G3 配对步待补 |
+| 06.01.01 | 完整（G3 已补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3/G4/G6 已迁 |
 | 06.01.02 | conditional（H1 构造待复核；H3 已补） | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
 | 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` | 迁移 SELECTION_PROOF 的关联簇证明 |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |

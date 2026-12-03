@@ -39,7 +39,7 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 
 | Result | 纸面 | Lean |
 |---|---|---|
-| 06.01.01 | conditional（G3 配对步待补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） |
+| 06.01.01 | 完整（G3 已补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） |
 | 06.01.02 | conditional（H1 构造待复核；H3 已补） | `sectionDimension` |
 | 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` |
