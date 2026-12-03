@@ -352,7 +352,8 @@
     "rawSpectral_iff_finrank",
     "rowSpace_fromRows_zero",
     "rowSpace_mul_congr",
-    "rowSpace_pencil_congr"
+    "rowSpace_pencil_congr",
+    "exists_minimal_DEC"
    ],
    "missing": [
     "饱和性（Claim 4）",

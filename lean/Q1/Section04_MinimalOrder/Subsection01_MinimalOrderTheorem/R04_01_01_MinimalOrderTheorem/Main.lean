@@ -79,4 +79,16 @@ theorem exists_DEC_le_iff {p r₀ n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     exact DEC_of_le C A L₀ hr h
   · exact fun h => ⟨t, le_rfl, h⟩
 
+
+/-- 若存在可行的自由行数，则存在最小的可行自由行数。 -/
+theorem exists_minimal_DEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) :
+    ∃ r, DEC C A L0 r ∧ ∀ s, s < r → ¬ DEC C A L0 s := by
+  classical
+  obtain ⟨r, hr⟩ := h
+  refine ⟨Nat.find ⟨r, hr⟩, Nat.find_spec ⟨r, hr⟩, ?_⟩
+  intro s hs
+  exact Nat.find_min ⟨r, hr⟩ hs
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
