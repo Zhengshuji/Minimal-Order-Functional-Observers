@@ -250,4 +250,17 @@ theorem feasible_dimW_le_two {F : Type*} [AddCommGroup F] [Module ℝ F]
   (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.real_structure_bound
     (F := F) hle hω hspec).2
 
+
+/-- `DEC` 见证的 `W` 同时满足 `dim W ≤ dim T`。 -/
+theorem DEC_exists_sandwich_W_finrank_le_T {p r0 n m : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) (Fin m) K)
+    (r : ℕ) (h : DEC C A L0 r) :
+    ∃ W : Submodule K (Fin m → K),
+      rowSpace (L0 * M) ≤ W ∧ W ≤ rowSpace M ∧
+        finrank K W ≤ finrank K (rowSpace (L0 * M)) + r ∧
+        finrank K W ≤ finrank K (rowSpace M) := by
+  obtain ⟨W, h0, hT, hdim⟩ := DEC_exists_sandwich_W C A L0 M r h
+  exact ⟨W, h0, hT, hdim, Submodule.finrank_mono hT⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

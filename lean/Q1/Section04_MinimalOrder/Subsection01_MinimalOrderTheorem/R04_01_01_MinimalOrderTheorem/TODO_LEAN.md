@@ -17,7 +17,7 @@
 - 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
 - 最小自由行数 `minFreeRows` ｜ `Main.lean` / `minFreeRows`、`DEC_minFreeRows`、`minFreeRows_le` ｜ 已形式化（定义与基本性质）
 - 最小总行数 `qMin` ｜ `Main.lean` / `qMin`、`DEC_qMin`、`qMin_le` ｜ 部分（定义、可行性与最小性；上界未接）
-- `DEC` 见证的夹逼 `W` ｜ `Main.lean` / `DEC_exists_sandwich_W` ｜ 部分（夹逼与维数界；可行性未接）
+- `DEC` 见证的夹逼 `W` ｜ `Main.lean` / `DEC_exists_sandwich_W`、`DEC_exists_sandwich_W_finrank_le_T` ｜ 部分（夹逼与维数界；可行性未接）
 - `DEC` 见证的投影可行性 ｜ `Main.lean` / `DEC_pairRowSpace_conditions` ｜ 部分（同域投影条件；结构界未接）
 - 可行 `W` 的维数上界 ｜ `Main.lean` / `feasible_dimW_le_two` ｜ 部分（调用 00.03.02 的 `real_structure_bound`）
 - `MINDEC` 在 `qMin` 处成立 ｜ `Main.lean` / `MINDEC_qMin` ｜ 部分（需 `qMin ≤ n`）
