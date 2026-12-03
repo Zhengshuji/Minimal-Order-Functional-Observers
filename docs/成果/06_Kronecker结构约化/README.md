@@ -40,10 +40,10 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 | Result | 纸面 | Lean |
 |---|---|---|
 | 06.01.01 | conditional（G3 配对步待补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） |
-| 06.01.02 | conditional（H1 待补；H3 已补） | `sectionDimension` |
+| 06.01.02 | conditional（H1 构造待复核；H3 已补） | `sectionDimension` |
 | 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` |
-| 06.02.03 | conditional（D_det 有限点已证；无穷远/接口待核） | DP 压缩骨架 |
+| 06.02.03 | conditional（D_det 有限点+饱和化已写；无穷远待核） | DP 压缩骨架 |
 | 06.03.01 | conditional（见证四步待补） | `PinnedOrder`、`SlotMinimum` |
 | 06.03.02 | 完整 | `OrderConvention` |
 | 06.03.03 | 73A 迁移稿（统一资源界未证）；定量 $n^{17}$ 待补 | `bitBudget` |
