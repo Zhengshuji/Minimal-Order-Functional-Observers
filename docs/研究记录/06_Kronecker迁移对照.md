@@ -33,8 +33,8 @@
 | 06.02.03 | G2（$D_{\det}$）待迁 | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
 | 06.03.01 | 见证四步待迁 | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
 | 06.03.02 | 完整 | `OrderConvention` | 仅需核对与 06.03.01 的接口 |
-| 06.03.03 | 定性位界待迁；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
-| 06.03.04 | 状态待更新 | `truncateSlotMinimum` | 按迁移结果更新 candidate/conditional |
+| 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
+| 06.03.04 | 状态已更新（G3/G4/G6 已补） | `truncateSlotMinimum` | 按迁移结果更新 candidate/conditional |
 
 ## 3. Lean 与文档对应
 

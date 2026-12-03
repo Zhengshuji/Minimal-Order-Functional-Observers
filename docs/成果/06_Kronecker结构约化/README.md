@@ -46,8 +46,8 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 | 06.02.03 | $D_{\det}$ 待迁 | DP 压缩骨架 |
 | 06.03.01 | 见证四步待迁 | `PinnedOrder`、`SlotMinimum` |
 | 06.03.02 | 完整 | `OrderConvention` |
-| 06.03.03 | 定性位界待迁；定量 $n^{17}$ 待补 | `bitBudget` |
-| 06.03.04 | 状态待更新 | `truncateSlotMinimum` |
+| 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` |
+| 06.03.04 | 状态已更新（G3/G4/G6 已补） | `truncateSlotMinimum` |
 
 ## 与其他 Section 的关系
 
