@@ -13,7 +13,7 @@
 - Claim 1（(5a) 的行空间形式） ｜ `Main.lean` / `conditions_via_W`（第一分量）` ｜ 已形式化
 - Claim 2（(5b) 的投影形式） ｜ `Main.lean` / `conditions_via_W`（第二分量）` ｜ 已形式化
 - Main Theorem（两部分合取） ｜ `Main.lean` / `conditions_via_W` ｜ 已形式化
-- 复化与像交换（映射层） ｜ `...ProjectionComplex` / `complexifyLinear`、`complexifyProdEquiv`、`complexifySubmodule_map`、`complexifySubmodule_mono`、`complexifySubmodule_inf`、`complexifySubmodule_bot/top`、`complexifySubmodule_eq_bot_iff` ｜ 部分（实频率）
+- 复化与像交换（映射层） ｜ `...ProjectionComplex` / `complexifyLinear`、`complexifyProdEquiv`（含 apply/symm_apply）、`complexifySubmodule_map`、`complexifySubmodule_mono`、`complexifySubmodule_inf`、`complexifySubmodule_bot/top`、`complexifySubmodule_eq_bot_iff` ｜ 部分（实频率）
 - 原始 (5a)(5b) ↔ 投影条件 ｜ `Main.lean` / `raw_conditions_via_W` ｜ 已形式化
 
 ## 待补的 Lean 内容

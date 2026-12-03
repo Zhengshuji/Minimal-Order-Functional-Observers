@@ -102,4 +102,14 @@ def complexifyProdEquiv :
   map_smul' c p := by
     ext <;> simp [Complexification.smul_fst, Complexification.smul_snd]
 
+
+@[simp] theorem complexifyProdEquiv_apply (p : Complexification (E × F)) :
+    complexifyProdEquiv (E := E) (F := F) p
+      = ((p.1.1, p.2.1), (p.1.2, p.2.2)) := rfl
+
+@[simp] theorem complexifyProdEquiv_symm_apply
+    (p : Complexification E × Complexification F) :
+    (complexifyProdEquiv (E := E) (F := F)).symm p
+      = ((p.1.1, p.2.1), (p.1.2, p.2.2)) := rfl
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
