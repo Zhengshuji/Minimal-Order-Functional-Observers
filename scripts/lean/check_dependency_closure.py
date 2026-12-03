@@ -60,7 +60,7 @@ def check(root: Path, results, quiet=False):
         if not branch_dir.is_dir():
             continue
         for d in branch_dir.rglob("R[0-9][0-9]_*"):
-            if d.is_dir() and FOLDER_RE.match(d.name):
+            if d.is_dir() and FOLDER_RE.match(d.name) and any(d.glob("*.lean")):
                 disk.add((str(d.parent.relative_to(root / "lean/Q1")), d.name))
     reg = {(r["branch"], r["folder"]) for r in results.values()}
     for b, f in sorted(reg - disk):
