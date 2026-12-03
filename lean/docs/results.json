@@ -53,9 +53,7 @@
     "kappaObs",
     "attainable_pairs",
     "rowPairMatrix_basis_change",
-    "attainable_pairs_matrix",
-    "pairCoordinates",
-    "unique_pair_coordinates"
+    "attainable_pairs_matrix"
    ],
    "missing": [],
    "notes": [
@@ -74,9 +72,7 @@
     "rowSpace_mul_le",
     "sandwich",
     "sandwich_converse",
-    "sandwich_criterion",
-    "pairCoordinates",
-    "unique_pair_coordinates"
+    "sandwich_criterion"
    ],
    "missing": [],
    "notes": [
@@ -335,9 +331,7 @@
     "fibre_prod_coset",
     "rowFibre_eq_coset",
     "rowFibre_prod_eq_coset",
-    "matrix_rowFibre_eq_coset",
-    "fibreCoordinates",
-    "fibreDirection_finrank"
+    "matrix_rowFibre_eq_coset"
    ],
    "missing": []
   },
