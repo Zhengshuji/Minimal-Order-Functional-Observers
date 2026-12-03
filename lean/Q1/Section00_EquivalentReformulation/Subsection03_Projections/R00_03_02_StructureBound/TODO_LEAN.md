@@ -36,6 +36,8 @@
 - `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
 
+- **表示卡点**：`Complexification E = E×E` 上 `π₁/π₂` 不是 `ℂ`-线性，不能直接把 `structure_bound` 套到 `complexifySubmodule W`；复谱结构界需改用 `ℂ ⊗[ℝ] E` 与 `Submodule.baseChange` 表示。
+
 ## 从已有声明接续
 
 先在实投影上使用 structure_bound，再利用复化的投影相容性逐个 λ 搬运秩。坐标压缩需为 S 选有理枢轴基并记录逆子阵分母；维数相等本身不能提供位长界。

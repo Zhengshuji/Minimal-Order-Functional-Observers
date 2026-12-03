@@ -37,4 +37,11 @@ theorem complexifySubmodule_map (W : Submodule ℝ E) (f : E →ₗ[ℝ] F) :
     exact ⟨Submodule.mem_map.mpr ⟨q.1, hq.1, rfl⟩,
       Submodule.mem_map.mpr ⟨q.2, hq.2, rfl⟩⟩
 
+
+/-- 复化保持子空间包含关系。 -/
+theorem complexifySubmodule_mono {W V : Submodule ℝ E} (h : W ≤ V) :
+    Complexification.complexifySubmodule W ≤ Complexification.complexifySubmodule V := by
+  rintro ⟨p1, p2⟩ ⟨hp1, hp2⟩
+  exact ⟨h hp1, h hp2⟩
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
