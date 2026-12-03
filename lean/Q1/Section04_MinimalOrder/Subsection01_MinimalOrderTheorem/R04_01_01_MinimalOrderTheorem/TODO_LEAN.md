@@ -16,6 +16,7 @@
 - Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff` ｜ 已形式化
 - 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
 - 最小自由行数 `minFreeRows` ｜ `Main.lean` / `minFreeRows`、`DEC_minFreeRows`、`minFreeRows_le` ｜ 已形式化（定义与基本性质）
+- 最小总行数 `qMin` ｜ `Main.lean` / `qMin`、`DEC_qMin`、`qMin_le` ｜ 部分（定义、可行性与最小性；上界未接）
 
 ## 待补的 Lean 内容
 

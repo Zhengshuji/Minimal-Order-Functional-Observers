@@ -358,7 +358,10 @@
     "MINDEC_iff",
     "minFreeRows",
     "DEC_minFreeRows",
-    "minFreeRows_le"
+    "minFreeRows_le",
+    "qMin",
+    "DEC_qMin",
+    "qMin_le"
    ],
    "missing": [
     "饱和性（Claim 4）",

@@ -128,4 +128,27 @@ theorem minFreeRows_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   classical
   exact Nat.find_min' h hr
 
+
+/-- 最小总行数 `q_min = r₀ + t_min`（在存在可行解时）。 -/
+noncomputable def qMin {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) : ℕ :=
+  r0 + minFreeRows C A L0 h
+
+/-- `qMin` 对应的自由行数可行。 -/
+theorem DEC_qMin {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) :
+    DEC C A L0 (qMin C A L0 h - r0) := by
+  simpa [qMin] using DEC_minFreeRows C A L0 h
+
+/-- `qMin` 不超过任何可行总行数。 -/
+theorem qMin_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) {q : ℕ} (hr0 : r0 ≤ q) (hq : DEC C A L0 (q - r0)) :
+    qMin C A L0 h ≤ q := by
+  have hle := minFreeRows_le C A L0 h hq
+  simp only [qMin]
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
