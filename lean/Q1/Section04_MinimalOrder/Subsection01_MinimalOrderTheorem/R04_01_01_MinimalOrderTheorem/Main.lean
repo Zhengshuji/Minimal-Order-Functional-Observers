@@ -1,3 +1,4 @@
+import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.RealComplex
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
@@ -233,5 +234,20 @@ theorem DEC_pairRowSpace_conditions {p r0 n k : ℕ}
   have hW := raw_conditions_via_W C (C * A) (Matrix.fromRows L0 R)
     ((Matrix.fromRows L0 R) * A) N hN
   exact ⟨hW.1.mp hcond.1, hW.2.mp hcond.2⟩
+
+
+/-- 可行压缩行空间的维数上界：`dim W ≤ 2 dim π₁(W)`。 -/
+theorem feasible_dimW_le_two {F : Type*} [AddCommGroup F] [Module ℝ F]
+    [FiniteDimensional ℝ F] {W : Submodule ℝ (F × F)}
+    (hle : pi2 (K := ℝ) W ≤ pi1 (K := ℝ) W)
+    (hω : 0 < Module.finrank ℝ ↥(pi1 (K := ℝ) W))
+    (hspec : ∀ z : ℂ,
+      Module.finrank ℂ ↥(piLam (K := ℂ) z
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))
+        = Module.finrank ℂ ↥(pi1 (K := ℂ)
+          (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))) :
+    Module.finrank ℝ ↥W ≤ 2 * Module.finrank ℝ ↥(pi1 (K := ℝ) W) :=
+  (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.real_structure_bound
+    (F := F) hle hω hspec).2
 
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
