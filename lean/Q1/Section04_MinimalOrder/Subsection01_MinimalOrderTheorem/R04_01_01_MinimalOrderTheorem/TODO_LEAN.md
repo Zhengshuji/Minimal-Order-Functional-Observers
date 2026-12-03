@@ -95,4 +95,4 @@ dec_iff_exists_feasibleSpace : DECOriginal input (r₀+r) ↔
 4. **逐层检查**
 
    在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
-- **矩阵桥接卡点**：把 `DEC_pairRowSpace_conditions` 重述到 `rowSpace (L * rowPairMatrix N A)` 时，目标里是 `↑splitEquiv`，桥接定理里是 `splitEquiv.toLinearMap`，`rw` 不匹配；下一步先把桥接定理的陈述改成强制转换形式，或在证明中 `change`。
+- **矩阵桥接卡点**：把 `DEC_pairRowSpace_conditions` 重述到 `rowSpace (L * rowPairMatrix N A)` 时，目标里是 `↑splitEquiv`，桥接定理里是 `splitEquiv.toLinearMap`，`rw` 不匹配；已把桥接定理陈述改成强制转换形式；从 `Main` 复用该等式时仍因隐式 `splitEquiv` 参数与目标中的 `↑splitEquiv` 不匹配而失败，下一步在证明中先 `change` 到桥接等式的精确形式。
