@@ -171,4 +171,28 @@ noncomputable def complexifyPi {ι : Type*} :
 
 end ComplexPair
 
+
+/-- 复化子空间是 `(x, 0)`（`x ∈ W`）在 `ℂ` 上的张成。 -/
+theorem complexifySubmodule_eq_span {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (W : Submodule ℝ E) :
+    Complexification.complexifySubmodule W =
+      Submodule.span ℂ (Set.range (fun x : W => ((x : E), (0 : E)))) := by
+  apply le_antisymm
+  · intro p hp
+    have h1 : ((p.1, 0) : E × E) ∈
+        Submodule.span ℂ (Set.range (fun x : W => ((x : E), (0 : E)))) :=
+      Submodule.subset_span ⟨⟨p.1, hp.1⟩, rfl⟩
+    have h2 : ((p.2, 0) : E × E) ∈
+        Submodule.span ℂ (Set.range (fun x : W => ((x : E), (0 : E)))) :=
+      Submodule.subset_span ⟨⟨p.2, hp.2⟩, rfl⟩
+    have hi : (Complex.I • ((p.2, 0) : E × E)) ∈
+        Submodule.span ℂ (Set.range (fun x : W => ((x : E), (0 : E)))) :=
+      Submodule.smul_mem _ _ h2
+    have hsum := Submodule.add_mem _ h1 hi
+    convert hsum using 1
+    ext <;> simp [Complexification.smul_fst, Complexification.smul_snd]
+  · rw [Submodule.span_le]
+    rintro q ⟨⟨x, hx⟩, rfl⟩
+    exact ⟨hx, W.zero_mem⟩
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
