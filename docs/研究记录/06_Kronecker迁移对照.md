@@ -26,7 +26,7 @@
 
 | Result | 纸面 | Lean | 备注 |
 |---|---|---|---|
-| 06.01.01 | G4、G6 已迁；G3 待迁 | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3 需把 Vandermonde 维数恒等式写清 |
+| 06.01.01 | 完整（G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3/G4/G6 已迁 |
 | 06.01.02 | H1/H3 待迁 | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
 | 06.02.01 | S3/S4 待迁 | `PinnedTightSets` | 迁移 SELECTION_PROOF（两条证明，取一条为主） |
 | 06.02.02 | G1（前缀拼接）待迁 | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |
