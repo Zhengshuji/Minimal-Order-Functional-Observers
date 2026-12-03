@@ -18,7 +18,7 @@
 - **推论 16(1)** 代价计数 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Cost` ｜ 完整
 - (ZᵀZ)_{t,t'} 的压缩形式 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.GramCompression` ｜ 完整
 - **推论 16(3)** 实参数版（平方和） ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.RealSquare` ｜ 完整（实参数）
-- 结论 17 的单块恒等式 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Reduction` ｜ 部分（单块）
+- 结论 17 的代数组件（单块恒等式、Cauchy–Binet 平方和） ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Reduction` ｜ 部分
 
 ## 待补的 Lean 内容
 
