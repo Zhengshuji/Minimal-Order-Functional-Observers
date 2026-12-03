@@ -59,4 +59,14 @@ theorem eval_map_conj (p : ℝ[X]) (α : ℂ) :
       rw [star_add]
   | monomial n a => simp
 
+
+/-- 极大子式与系数环映射交换。 -/
+theorem maximalMinor_map {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (ω : ℕ)
+    (I : Set.powersetCard (Fin q) ω) (J : Set.powersetCard (Fin ℓ) ω) :
+    maximalMinor (P.map (Polynomial.map (algebraMap ℝ ℂ))) (rowEmb I) (colEmb J)
+      = (maximalMinor P (rowEmb I) (colEmb J)).map (algebraMap ℝ ℂ) := by
+  simp only [maximalMinor, Matrix.map]
+  exact (RingHom.map_det (Polynomial.mapRingHom (algebraMap ℝ ℂ)) _).symm
+
+
 end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
