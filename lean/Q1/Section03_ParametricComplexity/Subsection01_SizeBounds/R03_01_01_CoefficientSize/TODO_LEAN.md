@@ -3,7 +3,7 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/03_参数化与复杂度/03.01_规模界/03.01.01_系数规模界.md`。
 
 - 当前状态：**partial**
-- 已形式化：3 行；待补：6 行
+- 已形式化：6 行；待补：4 行
 
 ## 已形式化
 
@@ -12,15 +12,13 @@
 - Gram 矩阵元素的位长 ｜ `...GramBitLength` ｜ 已形式化
 - 结论 20(1) 的核基/行基/零化子位长 ｜ `...InputDerivedBitLength` / `tauM_le_sixteen`、`exists_rational_bases_bitLen_le_sixteen` ｜ 部分
 - 结论 20(2) 的极大子式次数/support ｜ `...MinorShape` / `varPencil_minor_totalDegree_le`、`varPencil_minor_support_card_le` ｜ 部分（变量铅笔）
+- 结论 20(3) 的乘积次数/support ｜ `...MinorShape` / `varPencil_minor_mul_totalDegree_le`、`varPencil_minor_mul_support_card_le` ｜ 部分（乘积层）
 
 ## 待补的 Lean 内容
 
-- 结论 20(1)：输入派生有理数据的位长 ｜ — ｜ 本条缺口，见 4.2
-- 结论 20(2)：$X,G$ 的极大子式次数与单项式计数 ｜ — ｜ 本条缺口，见 4.2
 - 结论 20(3)：$Z^{\mathsf T}Z$ 的元素 ｜ — ｜ 本条缺口，见 4.2
 - 结论 20(4)：$\beta\le240q\,n^5\mathcal L$ ｜ — ｜ 本条缺口，见 4.2
 - 附录 A（结论 28–34） ｜ — ｜ 本条缺口，见 4.2
-- 结论 20(1)(2)(3)(4) 未形式化 ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口
 

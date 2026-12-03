@@ -374,4 +374,38 @@ theorem varPencilMul_minor_support_card_le (B : Matrix (Fin ω) (Fin k) (Polynom
           Nat.mul_le_mul (varPencil_minor_support_card_le r id) hc
     _ = ω.factorial * 2 ^ ω := by ring
 
+
+/-- 两个极大子式乘积的次数不超过 `2ω`（对应 `ZᵀZ` 元素的次数界）。 -/
+theorem varPencil_minor_mul_totalDegree_le {R : Type*} [CommRing R] {q ω : ℕ}
+    (r₁ r₂ : Fin ω → Fin q) (c₁ c₂ : Fin ω → Fin ω) :
+    (minorPoly (varPencil (R := R) q ω) r₁ c₁ *
+      minorPoly (varPencil (R := R) q ω) r₂ c₂).totalDegree ≤ 2 * ω := by
+  have h := MvPolynomial.totalDegree_mul
+    (minorPoly (varPencil (R := R) q ω) r₁ c₁)
+    (minorPoly (varPencil (R := R) q ω) r₂ c₂)
+  have h₁ := varPencil_minor_totalDegree_le (R := R) r₁ c₁
+  have h₂ := varPencil_minor_totalDegree_le (R := R) r₂ c₂
+  omega
+
+/-- 两个极大子式乘积的 support 基数不超过 `(ω!·2^ω)^2`。 -/
+theorem varPencil_minor_mul_support_card_le {R : Type*} [CommRing R] {q ω : ℕ}
+    [DecidableEq (PencilVar q ω)]
+    (r₁ r₂ : Fin ω → Fin q) (c₁ c₂ : Fin ω → Fin ω) :
+    (minorPoly (varPencil (R := R) q ω) r₁ c₁ *
+      minorPoly (varPencil (R := R) q ω) r₂ c₂).support.card
+      ≤ (ω.factorial * 2 ^ ω) ^ 2 := by
+  have hsub := MvPolynomial.support_mul
+    (minorPoly (varPencil (R := R) q ω) r₁ c₁)
+    (minorPoly (varPencil (R := R) q ω) r₂ c₂)
+  have hcard := Finset.card_le_card hsub
+  have hadd := Finset.card_add_le (s := (minorPoly (varPencil (R := R) q ω) r₁ c₁).support)
+    (t := (minorPoly (varPencil (R := R) q ω) r₂ c₂).support)
+  have h₁ := varPencil_minor_support_card_le (R := R) r₁ c₁
+  have h₂ := varPencil_minor_support_card_le (R := R) r₂ c₂
+  calc _ ≤ _ := hcard
+    _ ≤ _ := hadd
+    _ ≤ (ω.factorial * 2 ^ ω) ^ 2 := by
+        rw [pow_two]
+        exact Nat.mul_le_mul h₁ h₂
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
