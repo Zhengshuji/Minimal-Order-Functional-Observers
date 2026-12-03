@@ -6,7 +6,7 @@ Section 05 汇总：纤维的仿射结构、坏集的闭性，以及固定行模
 |---|---|---|
 | Subsection01_FibreStructure | 纤维结构与谱判据 | 05.01.01、05.01.02、05.01.03 |
 | Subsection02_BadSets | 坏集与分层几何 | 05.02.01、05.02.02 |
-| Subsection03_FixedRows | 固定行与反例 | 05.03.01、05.03.02、05.03.03、05.03.04、05.03.05、05.03.06 |
+| Subsection03_FixedRows | 规定行模型与反例 | 05.03.01、05.03.02、05.03.03 |
 
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section05_FibreGeometry/Main.lean`
