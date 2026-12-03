@@ -269,11 +269,14 @@
    ],
    "claims": [
     "gramEntry_bitLen_le_of_rows",
-    "gramEntry_bitLen_le_of_rows_log"
+    "gramEntry_bitLen_le_of_rows_log",
+    "varPencil_minor_mul_totalDegree_le",
+    "varPencil_minor_mul_support_card_le"
    ],
    "missing": [
-    "结论 20(1)(2)(3)(4) 未形式化",
-    "附录 A（结论 28–34）未形式化"
+    "结论 20(3) 的输入建模",
+    "结论 20(4) 的显式 β 界",
+    "附录 A（结论 28–34）"
    ]
   },
   {
