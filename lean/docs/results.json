@@ -139,10 +139,15 @@
     "isUnit_matrixOfLinearEquiv",
     "rowMulEquiv_matrixOfLinearEquiv",
     "exists_linearEquiv_map_le_of_finrank_eq",
-    "exists_linearEquiv_map_eq_of_finrank_eq"
+    "exists_linearEquiv_map_eq_of_finrank_eq",
+    "firstCoordMap",
+    "firstCoordSubmodule",
+    "finrank_firstCoordSubmodule",
+    "exists_linearEquiv_map_eq_firstCoord",
+    "exists_matrix_rowSpace_eq_firstCoord"
    ],
    "missing": [
-    "坐标变换到 S 的 Y_S 的具体构造与位长估计（算法层）"
+    "坐标变换到 S 的 Y_S 的位长估计（算法层）"
    ],
    "audit": "conditional",
    "notes": [

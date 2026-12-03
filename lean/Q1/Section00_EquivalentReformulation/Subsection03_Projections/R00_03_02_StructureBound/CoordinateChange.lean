@@ -130,4 +130,55 @@ theorem exists_linearEquiv_map_eq_of_finrank_eq (S T : Submodule K V)
 
 end ExistsEquiv
 
+
+section FirstCoord
+
+variable {m : ℕ}
+
+/-- 把 `Fin ℓ → K` 放进 `Fin m → K` 的前 `ℓ` 个坐标。 -/
+noncomputable def firstCoordMap (ℓ : ℕ) (h : ℓ ≤ m) :
+    (Fin ℓ → K) →ₗ[K] (Fin m → K) where
+  toFun y i := if hi : i.val < ℓ then y ⟨i.val, hi⟩ else 0
+  map_add' x y := by
+    ext i
+    by_cases hi : i.val < ℓ <;> simp [hi]
+  map_smul' c x := by
+    ext i
+    by_cases hi : i.val < ℓ <;> simp [hi]
+
+/-- 前 `ℓ` 个坐标构成的子空间。 -/
+noncomputable def firstCoordSubmodule (ℓ : ℕ) (h : ℓ ≤ m) :
+    Submodule K (Fin m → K) :=
+  LinearMap.range (firstCoordMap (K := K) (m := m) ℓ h)
+
+/-- 前 `ℓ` 个坐标子空间的维数是 `ℓ`。 -/
+theorem finrank_firstCoordSubmodule (ℓ : ℕ) (h : ℓ ≤ m) :
+    finrank K (firstCoordSubmodule (K := K) (m := m) ℓ h) = ℓ := by
+  rw [firstCoordSubmodule, LinearMap.finrank_range_of_inj]
+  · simp
+  · intro x y hxy
+    ext i
+    have hcongr := congrFun hxy ⟨i.val, Nat.lt_of_lt_of_le i.isLt h⟩
+    simpa [firstCoordMap] using hcongr
+
+/-- 任意 `ℓ` 维子空间都可被某个环境等价精确送到前 `ℓ` 个坐标。 -/
+theorem exists_linearEquiv_map_eq_firstCoord (S : Submodule K (Fin m → K))
+    (ℓ : ℕ) (hℓ : ℓ ≤ m) (hS : finrank K S = ℓ) :
+    ∃ e : (Fin m → K) ≃ₗ[K] (Fin m → K),
+      S.map e.toLinearMap = firstCoordSubmodule (K := K) (m := m) ℓ hℓ := by
+  refine exists_linearEquiv_map_eq_of_finrank_eq S
+    (firstCoordSubmodule (K := K) (m := m) ℓ hℓ) ?_
+  rw [finrank_firstCoordSubmodule, hS]
+
+/-- 行空间版本的 `Y_S` 存在性：右乘可逆矩阵可把行空间放到前 `ℓ` 个坐标。 -/
+theorem exists_matrix_rowSpace_eq_firstCoord (X : Matrix n (Fin m) K)
+    (ℓ : ℕ) (hℓ : ℓ ≤ m) (hX : finrank K (rowSpace X) = ℓ) :
+    ∃ Y : Matrix (Fin m) (Fin m) K, IsUnit Y.det ∧
+      rowSpace (X * Y) = firstCoordSubmodule (K := K) (m := m) ℓ hℓ := by
+  obtain ⟨e, he⟩ := exists_linearEquiv_map_eq_firstCoord (rowSpace X) ℓ hℓ hX
+  refine ⟨matrixOfLinearEquiv e, isUnit_det_matrixOfLinearEquiv e, ?_⟩
+  rw [rowSpace_mul_matrixOfLinearEquiv, he]
+
+end FirstCoord
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

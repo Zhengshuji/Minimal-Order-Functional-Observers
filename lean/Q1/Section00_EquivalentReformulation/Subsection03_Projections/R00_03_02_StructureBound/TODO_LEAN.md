@@ -15,7 +15,7 @@
 - 实数据/复谱结构界 ｜ `...RealComplex` / `real_structure_bound` ｜ 完整
 - 坐标变换到 `S`（代数核心） ｜ `...CoordinateChange` / `rowSpace_mul_eq_map`、`finrank_rowSpace_mul_isUnit` ｜ 部分（换基协变；`Y_S` 构造/位长未接）
 - `Y_S` 的矩阵接口 ｜ `...CoordinateChange` / `matrixOfLinearEquiv`、`rowSpace_mul_matrixOfLinearEquiv`、`isUnit_det_matrixOfLinearEquiv`、`isUnit_matrixOfLinearEquiv`、`rowMulEquiv_matrixOfLinearEquiv` ｜ 部分（换基等价→可逆矩阵及其 rowMulEquiv 已完成）
-- `Y_S` 的存在性 ｜ `...CoordinateChange` / `exists_linearEquiv_map_le_of_finrank_eq`、`exists_linearEquiv_map_eq_of_finrank_eq` ｜ 部分（等维子空间→环境等价，精确送到；尚未实例化到前 ℓ 坐标）
+- `Y_S` 的存在性 ｜ `...CoordinateChange` / `exists_linearEquiv_map_le_of_finrank_eq`、`exists_linearEquiv_map_eq_of_finrank_eq`、`firstCoordSubmodule`、`exists_matrix_rowSpace_eq_firstCoord` ｜ 完整（行空间版本）
 - 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1_pairComplex`、`pi2_pairComplex` ｜ 部分（投影相容；维数未接）
 - 复化维数（工具层） ｜ `Q1.Tools.Complexification` / `finrank_complexification`、`finrank_complexifySubmodule` ｜ 完整（工具）
 
