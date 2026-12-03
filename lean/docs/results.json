@@ -94,7 +94,9 @@
     "complexifyPi",
     "complexifySubmodule_eq_span",
     "complexifyPi_apply_re",
-    "complexifyPi_apply_im"
+    "complexifyPi_apply_im",
+    "complexifyPi_fst",
+    "complexifyPi_snd"
    ],
    "missing": [
     "实数据、复谱版本（λ∈ℂ 的投影条件）的复化桥接"

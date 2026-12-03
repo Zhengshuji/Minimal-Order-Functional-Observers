@@ -202,4 +202,13 @@ theorem complexifySubmodule_eq_span {E : Type*} [AddCommGroup E] [Module ℝ E]
 @[simp] theorem complexifyPi_apply_im {ι : Type*} (p : Complexification (ι → ℝ)) (i : ι) :
     (complexifyPi p i).im = p.2 i := by simp
 
+
+@[simp] theorem complexifyPi_fst {ι : Type*} (x : ι → ℝ) :
+    complexifyPi (x, 0) = fun i => (x i : ℂ) := by
+  ext i <;> simp
+
+@[simp] theorem complexifyPi_snd {ι : Type*} (y : ι → ℝ) :
+    complexifyPi (0, y) = fun i => Complex.I * (y i : ℂ) := by
+  ext i <;> simp
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
