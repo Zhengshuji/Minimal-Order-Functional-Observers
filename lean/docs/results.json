@@ -379,7 +379,8 @@
     "rowSpace_rowPairMatrix_map",
     "rowSpace_mul_rowPairMatrix_map",
     "DEC_rowSpace_conditions",
-    "exists_rows_realizing_W"
+    "exists_rows_realizing_W",
+    "rowSpace_mul_rowPairMatrix_map'"
    ],
    "missing": [
     "饱和性（Claim 4）",

@@ -56,4 +56,13 @@ theorem rowSpace_mul_rowPairMatrix_map {ι : Type*} [Fintype ι]
     exact ⟨(L * rowPairMatrix N A) i, ⟨i, rfl⟩, by
       ext j <;> simp [splitEquiv, rowPairMatrix, Matrix.mul_apply]⟩
 
+
+/-- 与 `rowSpace_mul_rowPairMatrix_map` 相同，但把 `L*(A*N)` 写成 `(L*A)*N`。 -/
+theorem rowSpace_mul_rowPairMatrix_map' {ι : Type*} [Fintype ι]
+    (L : Matrix ι (Fin n) K)
+    (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K) :
+    (rowSpace (L * rowPairMatrix N A)).map splitEquiv.toLinearMap
+      = pairRowSpace (L * N) ((L * A) * N) := by
+  rw [rowSpace_mul_rowPairMatrix_map, Matrix.mul_assoc]
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
