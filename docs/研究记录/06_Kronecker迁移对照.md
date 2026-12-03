@@ -26,9 +26,9 @@
 
 | Result | 纸面 | Lean | 备注 |
 |---|---|---|---|
-| 06.01.01 | 完整（G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3/G4/G6 已迁 |
-| 06.01.02 | 完整（H1/H3 已补） | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
-| 06.02.01 | 完整（Rado 引用） | `PinnedTightSets` | 迁移 SELECTION_PROOF 的关联簇证明 |
+| 06.01.01 | conditional（G3 配对步待补；G1 引用） | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3/G4/G6 已迁；G3 配对步待补 |
+| 06.01.02 | conditional（H1 待补；H3 已补） | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
+| 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` | 迁移 SELECTION_PROOF 的关联簇证明 |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |
 | 06.02.03 | 完整（G2/G1 已补） | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
 | 06.03.01 | 见证四步已迁（待复核） | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
@@ -51,3 +51,13 @@
 3. 每迁一条：跑 `scripts/check_docs.py`、`check_structure.py`、`check_dependency_closure.py`；
    只提交本 Result 的文档（避免与并行 Lean 改动混在一起）。
 4. 纸面状态与 Lean 状态分开记；不得因纸面已补而改 Lean 覆盖。
+
+## 5. ChatGPT 复核意见（2026-12-04，部分）
+
+- **G3**：Lagrange 行空间等式成立；零化配对需要与频率无关的共同同构
+  $\rho(\mathcal O_2(tI-A)^{-1})\cong\ker P(t)$，未证；$m_0=0$ 需 $\kappa=\dim\mathcal O_2-d_3$（已由 06.01.01 的 (ii) 补）；相邻差分顺序已按“较小阈值减较大阈值”改写。G3 仍为条件性。
+- **H1**：限制铅笔只含右块成立；但由两个截面满射到同一个丛态射还需乘法交换图与求值正合列，原稿未写出。H1 仍为缺口。
+- **H3**：核心推导成立；已把“$K$ 上乘法单射”改为“$F$ 上乘法单射，对偶得 $W\to U$ 满射”。
+- **S3/S4**：维数论证成立；已补“$B$ 的列处处独立 $\Rightarrow W_\lambda=\sum_{j\in B}\mathrm{ev}_\lambda(V_j)$ 且 $\dim W_\lambda=|B|$”。
+- **D_det、见证四步、引理 73A**：ChatGPT 生成中断，尚未返回意见；保持“待复核”。
+
