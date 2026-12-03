@@ -13,7 +13,7 @@
 
 ## 待补的 Lean 内容
 
-- 行槽模型最小阶公式 ｜ — ｜ 未迁
+- 行槽模型最小阶公式（维数/行数形式） ｜ `...SlotMinimum` / `slot_cost`、`slot_min_formula`、`min_slotCost` ｜ 完整（DP 侧未接）
 - 06.01.02 子丛表示（未迁） ｜ — ｜ 未形式化（registry 登记）
 - 06.02.03 动态规划（未迁） ｜ — ｜ 未形式化（registry 登记）
 
