@@ -1,11 +1,11 @@
-import Q1.Section01_OrderProperties.Subsection01_Monotonicity.R01_01_01_OrderMonotonicity.Auxiliary
-import Q1.Section01_OrderProperties.Subsection01_Monotonicity.R01_01_01_OrderMonotonicity.Definitions
+import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
+import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Definitions
 
 /-!
-Formalization of the Main Theorem of 01.01.01: `DEC(r) → DEC(r+1)` by adding a zero row.
+Formalization of the Main Theorem of 04.01.01: `DEC(r) → DEC(r+1)` by adding a zero row.
 -/
 
-namespace Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
+namespace Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
 
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
@@ -63,4 +63,4 @@ theorem DEC_succ {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   refine ⟨R', ?_⟩
   exact (rawConditions_congr L L' A D hLR.symm hLAmul.symm (fun z => (hpen z).symm)).mp hcond
 
-end Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
+end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

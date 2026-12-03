@@ -7,7 +7,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection01_RankConsistency/R02_01_01_RankConsistency/Main.lean`
 
-01.01.01 结论 9（秩一致判据）：`∃ b, M b = c` 当且仅当
+04.01.01 结论 9（秩一致判据）：`∃ b, M b = c` 当且仅当
 `rank (MMᵀ) = rank (MMᵀ + ccᵀ)`；等价地，接一列 `c` 不升秩。
 -/
 

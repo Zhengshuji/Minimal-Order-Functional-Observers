@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection01_RankConsistency/R02_01_01_RankConsistency/Auxiliary.lean`
 
-01.01.01 的辅助层（实矩阵）：增广列 `[M  c]`、其 Gram 矩阵 `MMᵀ + ccᵀ`，
+04.01.01 的辅助层（实矩阵）：增广列 `[M  c]`、其 Gram 矩阵 `MMᵀ + ccᵀ`，
 以及"增广列不升秩 ⟺ c 在 M 的像中"。
 -/
 

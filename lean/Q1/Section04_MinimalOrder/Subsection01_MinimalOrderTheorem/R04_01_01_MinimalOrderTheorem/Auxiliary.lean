@@ -4,11 +4,11 @@ import Q1.Tools.RowSpace
 /-!
 `Q1/Section01_OrderProperties/Subsection01_Monotonicity/R01_01_01_OrderMonotonicity/Auxiliary.lean`
 
-01.01.01 的辅助层：补零行不改变秩/行空间；两个条件只依赖
+04.01.01 的辅助层：补零行不改变秩/行空间；两个条件只依赖
 `rowSpace L`、`rowSpace (L * A)`、`rowSpace (z • L − L * A)`。
 -/
 
-namespace Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
+namespace Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
 
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
@@ -192,4 +192,4 @@ theorem rawConditions_congr {q q' d n : Type*} [Fintype q] [Fintype q']
       rw [hpen z, hL]
       exact h2 z
 
-end Q1.Section01_OrderProperties.Subsection01_Monotonicity.Monotonicity
+end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

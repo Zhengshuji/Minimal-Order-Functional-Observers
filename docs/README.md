@@ -18,7 +18,6 @@
 | 分支 | 目录 | 内容 |
 |---|---|---|
 | Section00 | `成果/Section00_EquivalentReformulation/` | 压缩、子空间与结构界 |
-| Section01 | `成果/Section01_OrderProperties/` | 阶数单调性 |
 | Section02 | `成果/Section02_FeasibilityCertificates/` | 判定条件、证书、有理数据与位长 |
 | Section03 | `成果/Section03_ParametricComplexity/` | 规模界、固定阶与参数化复杂度 |
 | Section04 | `成果/Section04_MinimalOrder/` | 最小阶定理、谱下界、二分与构造 |

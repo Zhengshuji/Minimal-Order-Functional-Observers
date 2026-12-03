@@ -4,12 +4,12 @@ Section 04 汇总：最小阶定理、谱下界与紧性，以及最小阶的判
 
 | Subsection | 主题 | Result |
 |---|---|---|
-| Subsection01_MinimalOrderTheorem | 最小阶定理 | 04.01.01 |
+| Subsection01_MinimalOrderTheorem | 最小阶定理 | 04.01.01（单调性、饱和性、最小阶） |
 | Subsection02_SpectralBounds | 谱下界与紧性 | 04.02.01、04.02.02 |
 | Subsection03_Construction | 判定接口与构造 | 04.03.01、04.03.02 |
 
 - Section Tools：暂无
-- Lean 入口：（本 Section 暂无形式化结果）
+- Lean 入口：`lean/Q1/Section04_MinimalOrder/Main.lean`
 
 ## 主要内容
 
