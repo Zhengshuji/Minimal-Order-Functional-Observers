@@ -104,4 +104,28 @@ theorem MINDEC_iff {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     MINDEC C A L0 Q ↔ DEC C A L0 (min Q n - r0) :=
   exists_DEC_le_iff C A L0 _
 
+
+/-- 存在可行自由行数时的最小自由行数。 -/
+noncomputable def minFreeRows {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) : ℕ := by
+  classical
+  exact Nat.find h
+
+/-- `minFreeRows` 确实可行。 -/
+theorem DEC_minFreeRows {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) :
+    DEC C A L0 (minFreeRows C A L0 h) := by
+  classical
+  exact Nat.find_spec h
+
+/-- `minFreeRows` 不超过任何可行自由行数。 -/
+theorem minFreeRows_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) {r : ℕ} (hr : DEC C A L0 r) :
+    minFreeRows C A L0 h ≤ r := by
+  classical
+  exact Nat.find_min' h hr
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -15,6 +15,7 @@
 - Claim 3（单调性） ｜ `Main.lean` / `DEC_succ` ｜ 已形式化（无界行槽版，强于原始范围）
 - Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff` ｜ 已形式化
 - 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
+- 最小自由行数 `minFreeRows` ｜ `Main.lean` / `minFreeRows`、`DEC_minFreeRows`、`minFreeRows_le` ｜ 已形式化（定义与基本性质）
 
 ## 待补的 Lean 内容
 

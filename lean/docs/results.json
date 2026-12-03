@@ -355,7 +355,10 @@
     "rowSpace_pencil_congr",
     "exists_minimal_DEC",
     "MINDEC",
-    "MINDEC_iff"
+    "MINDEC_iff",
+    "minFreeRows",
+    "DEC_minFreeRows",
+    "minFreeRows_le"
    ],
    "missing": [
     "饱和性（Claim 4）",
