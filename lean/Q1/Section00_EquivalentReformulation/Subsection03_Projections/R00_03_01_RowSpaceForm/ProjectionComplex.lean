@@ -44,4 +44,17 @@ theorem complexifySubmodule_mono {W V : Submodule ℝ E} (h : W ≤ V) :
   rintro ⟨p1, p2⟩ ⟨hp1, hp2⟩
   exact ⟨h hp1, h hp2⟩
 
+
+/-- 复化保持 `⊥`。 -/
+@[simp] theorem complexifySubmodule_bot :
+    Complexification.complexifySubmodule (⊥ : Submodule ℝ E) = ⊥ := by
+  ext p
+  simp [Complexification.complexifySubmodule, Prod.ext_iff]
+
+/-- 复化保持 `⊤`。 -/
+@[simp] theorem complexifySubmodule_top :
+    Complexification.complexifySubmodule (⊤ : Submodule ℝ E) = ⊤ := by
+  ext p
+  simp [Complexification.complexifySubmodule, Prod.ext_iff]
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
