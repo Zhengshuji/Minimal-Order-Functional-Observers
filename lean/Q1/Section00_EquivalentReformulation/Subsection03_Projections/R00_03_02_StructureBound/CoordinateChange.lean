@@ -196,6 +196,20 @@ theorem mem_firstCoordSubmodule_iff (ℓ : ℕ) (h : ℓ ≤ m) (x : Fin m → K
     · have htail : ℓ ≤ i.val := by omega
       simp [firstCoordMap, hi, hx i htail]
 
+
+/-- `Y_S` 的显式效果：右乘后可逆矩阵使所有行的尾坐标为零。 -/
+theorem exists_matrix_rows_tail_zero (X : Matrix n (Fin m) K)
+    (ℓ : ℕ) (hℓ : ℓ ≤ m) (hX : finrank K (rowSpace X) = ℓ) :
+    ∃ Y : Matrix (Fin m) (Fin m) K, IsUnit Y.det ∧
+      ∀ i : n, ∀ j : Fin m, ℓ ≤ j.val → (X * Y) i j = 0 := by
+  obtain ⟨Y, hY, hspace⟩ := exists_matrix_rowSpace_eq_firstCoord X ℓ hℓ hX
+  refine ⟨Y, hY, ?_⟩
+  intro i j hj
+  have hrow : (X * Y) i ∈ rowSpace (X * Y) :=
+    Submodule.subset_span ⟨i, rfl⟩
+  rw [hspace] at hrow
+  exact (mem_firstCoordSubmodule_iff ℓ hℓ ((X * Y) i)).mp hrow j hj
+
 end FirstCoord
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound

@@ -145,7 +145,8 @@
     "finrank_firstCoordSubmodule",
     "exists_linearEquiv_map_eq_firstCoord",
     "exists_matrix_rowSpace_eq_firstCoord",
-    "mem_firstCoordSubmodule_iff"
+    "mem_firstCoordSubmodule_iff",
+    "exists_matrix_rows_tail_zero"
    ],
    "missing": [
     "坐标变换到 S 的 Y_S 的位长估计（算法层）"
