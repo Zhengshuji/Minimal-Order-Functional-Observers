@@ -130,7 +130,8 @@
     "real_structure_bound",
     "structure_bound",
     "rowSpace_mul_eq_map",
-    "finrank_rowSpace_mul_isUnit"
+    "finrank_rowSpace_mul_isUnit",
+    "rowSpace_mul_isUnit"
    ],
    "missing": [
     "坐标变换到 S 的 Y_S 的具体构造与位长估计（算法层）"
