@@ -90,7 +90,8 @@
    "claims": [
     "conditions_via_W",
     "pairRowSpace",
-    "raw_conditions_via_W"
+    "raw_conditions_via_W",
+    "complexifyPi"
    ],
    "missing": [
     "实数据、复谱版本（λ∈ℂ 的投影条件）的复化桥接"

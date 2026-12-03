@@ -141,6 +141,34 @@ def complexifyPairSubmodule (W : Submodule ℝ (E × F)) :
     complexifyProdLinear (E := E) (F := F) p
       = ((p.1.1, p.2.1), (p.1.2, p.2.2)) := rfl
 
+
+/-- 复化 `E × E` 到标准复向量空间 `ι → ℂ` 的线性等价：
+`(x, y) ↦ x + i y`。这是把实行对搬到复谱投影的坐标桥。 -/
+noncomputable def complexifyPi {ι : Type*} :
+    Complexification (ι → ℝ) ≃ₗ[ℂ] (ι → ℂ) where
+  toFun p i := (p.1 i : ℂ) + Complex.I * (p.2 i : ℂ)
+  invFun z := (fun i => (z i).re, fun i => (z i).im)
+  left_inv p := by
+    ext i <;> simp
+  right_inv z := by
+    ext i
+    apply Complex.ext <;> simp
+  map_add' p q := by
+    ext i
+    simp
+    ring
+  map_smul' c p := by
+    ext i
+    apply Complex.ext <;>
+      simp [Complexification.smul_fst, Complexification.smul_snd,
+        Complex.mul_re, Complex.mul_im] <;> ring
+
+@[simp] theorem complexifyPi_apply {ι : Type*} (p : Complexification (ι → ℝ)) (i : ι) :
+    complexifyPi p i = (p.1 i : ℂ) + Complex.I * (p.2 i : ℂ) := rfl
+
+@[simp] theorem complexifyPi_symm_apply {ι : Type*} (z : ι → ℂ) :
+    (complexifyPi (ι := ι)).symm z = (fun i => (z i).re, fun i => (z i).im) := rfl
+
 end ComplexPair
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
