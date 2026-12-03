@@ -334,8 +334,9 @@ theorem DEC_rowSpace_conditions {p r0 n k : ℕ}
 
 
 /-- 夹逼区间内的任意 `W` 都可用 `t(T)=dim(T/W₀)` 行实现。 -/
-theorem exists_rows_realizing_W {r0 n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
-    (M : Matrix (Fin n) (Fin m) K) (W : Submodule K (Fin m → K))
+theorem exists_rows_realizing_W {r0 n : ℕ} {m : Type*} [Fintype m]
+    (L0 : Matrix (Fin r0) (Fin n) K)
+    (M : Matrix (Fin n) m K) (W : Submodule K (m → K))
     (h0 : rowSpace (L0 * M) ≤ W) (hT : W ≤ rowSpace M) :
     ∃ R : Matrix (Fin (relativeDim (K := K) (rowSpace M) (rowSpace (L0 * M)))) (Fin n) K,
       rowSpace (Matrix.fromRows L0 R * M) = W := by
@@ -345,5 +346,9 @@ theorem exists_rows_realizing_W {r0 n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     simp only [relativeDim]
     omega
   exact sandwich_converse L0 M W h0 hT hdim
+
+
+
+
 
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

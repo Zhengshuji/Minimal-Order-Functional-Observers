@@ -98,4 +98,4 @@ dec_iff_exists_feasibleSpace : DECOriginal input (r₀+r) ↔
 
    在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
 - **矩阵桥接卡点**：把 `DEC_pairRowSpace_conditions` 重述到 `rowSpace (L * rowPairMatrix N A)` 时，目标里是 `↑splitEquiv`，桥接定理里是 `splitEquiv.toLinearMap`，`rw` 不匹配；已把桥接定理陈述改成强制转换形式；从 `Main` 复用该等式时仍因隐式 `splitEquiv` 参数与目标中的 `↑splitEquiv` 不匹配而失败，下一步在证明中先 `change` 到桥接等式的精确形式。
-- **Claim 4 的索引障碍**：`rowPairMatrix N A` 的列索引是 `Fin k ⊕ Fin k`，而 `sandwich_converse` / `exists_rows_realizing_W` 要求列索引 `Fin m`；因此不能直接代入 `M = rowPairMatrix N A`。两条路线：把 00.02.02 的 `sandwich_converse` 推广到任意 `Fintype` 列索引，或用 `finSumFinEquiv` 重标列并搬运 `W`。
+- **Claim 4 的索引障碍（已解决）**：`sandwich_converse` 与 `exists_rows_realizing_W` 已推广到任意 `Fintype` 列索引，故 `M = rowPairMatrix N A` 可直接代入。剩余是 `hpair` 第二合取（`piLam` 下的 finrank）在 `L*A*N` 与 `L*(A*N)` 间的重写。

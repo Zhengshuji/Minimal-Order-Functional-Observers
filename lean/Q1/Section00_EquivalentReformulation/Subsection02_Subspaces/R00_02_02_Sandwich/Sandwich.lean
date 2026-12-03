@@ -49,8 +49,9 @@ theorem sandwich {n0 r m n : Type*} [Fintype n0] [Fintype r] [Fintype m] [Fintyp
 /-- [Claim 2] **结论 5，逆向（可实现性）**：若 `W₀ ⊆ W ⊆ row M` 且
 `dim W ≤ dim W₀ + r`，则存在恰有 `r` 行的 `R`，使
 `row ([L₀;R] M) = W`。 -/
-theorem sandwich_converse {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
-    (M : Matrix (Fin n) (Fin m) K) (W : Submodule K (Fin m → K))
+theorem sandwich_converse {r0 r n : ℕ} {m : Type*} [Fintype m]
+    (L0 : Matrix (Fin r0) (Fin n) K)
+    (M : Matrix (Fin n) m K) (W : Submodule K (m → K))
     (hW0 : rowSpace (L0 * M) ≤ W)
     (hWT : W ≤ rowSpace M)
     (hdim : Module.finrank K W ≤ Module.finrank K (rowSpace (L0 * M)) + r) :
@@ -83,12 +84,12 @@ theorem sandwich_converse {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
   let d := Module.finrank K ↥(W ⊓ V)
   have hdr' : d ≤ r := hdr
   let b : Basis (Fin d) K ↥(W ⊓ V) := Module.finBasis K ↥(W ⊓ V)
-  let w : Fin r → (Fin m → K) := fun i =>
-    if h : (i : ℕ) < d then ((b ⟨i, h⟩) : Fin m → K) else 0
+  let w : Fin r → (m → K) := fun i =>
+    if h : (i : ℕ) < d then ((b ⟨i, h⟩) : m → K) else 0
   have hw : ∀ i : Fin r, w i ∈ rowSpace M := by
     intro i
     by_cases h : (i : ℕ) < d
-    · have hmem : ((b ⟨i, h⟩) : Fin m → K) ∈ W :=
+    · have hmem : ((b ⟨i, h⟩) : m → K) ∈ W :=
         (Submodule.mem_inf.mp (b ⟨i, h⟩).2).1
       simpa [w, h] using hWT hmem
     · simp [w, h]
@@ -104,7 +105,7 @@ theorem sandwich_converse {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
       · simpa [w, h] using (b ⟨i, h⟩).2
       · simp [w, h]
     · have himg : ⇑(W ⊓ V).subtype '' (Set.range ⇑b)
-          = Set.range (fun i : Fin d => ((b i) : Fin m → K)) := by
+          = Set.range (fun i : Fin d => ((b i) : m → K)) := by
         ext x
         constructor
         · rintro ⟨y, ⟨i, rfl⟩, rfl⟩
@@ -112,15 +113,15 @@ theorem sandwich_converse {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
         · rintro ⟨i, rfl⟩
           exact ⟨_, ⟨i, rfl⟩, rfl⟩
       have hspan : Submodule.span K
-          (Set.range (fun i : Fin d => ((b i) : Fin m → K))) = W ⊓ V := by
+          (Set.range (fun i : Fin d => ((b i) : m → K))) = W ⊓ V := by
         have h := congrArg (Submodule.map (W ⊓ V).subtype) b.span_eq
         rw [Submodule.map_span, Submodule.map_top, Submodule.range_subtype, himg] at h
         exact h
       rw [← hspan, Submodule.span_le]
       rintro _ ⟨i, rfl⟩
-      change ((b i) : Fin m → K) ∈ rowSpace (R * M)
+      change ((b i) : m → K) ∈ rowSpace (R * M)
       have hi : (i : ℕ) < r := lt_of_lt_of_le i.isLt hdr'
-      have hrow : (R * M) ⟨i, hi⟩ = ((b i) : Fin m → K) := by
+      have hrow : (R * M) ⟨i, hi⟩ = ((b i) : m → K) := by
         rw [hR]
         simp [w, i.isLt]
       rw [← hrow]
