@@ -60,4 +60,20 @@ theorem raw_conditions_via_W {p q n k : Type*}
     exact (conditions_via_W (L * N) (LA * N)).2
 
 
+
+/-- **实数据的复谱版本**：把实矩阵 `H, H_A` 视为复矩阵后，
+(5a)/(5b) 的投影形式对所有 `z : ℂ` 成立。 -/
+theorem conditions_via_W_complex {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) :
+    (compressedAlgebraic (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) ↔
+      pi2 (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)))
+        ≤ pi1 (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)))) ∧
+    (compressedSpectral (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) ↔
+      ∀ z : ℂ,
+        Module.finrank ℂ ↥(piLam z (pairRowSpace (H.map (algebraMap ℝ ℂ))
+          (HA.map (algebraMap ℝ ℂ))))
+          = Module.finrank ℂ ↥(pi1 (pairRowSpace (H.map (algebraMap ℝ ℂ))
+            (HA.map (algebraMap ℝ ℂ))))) :=
+  conditions_via_W (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

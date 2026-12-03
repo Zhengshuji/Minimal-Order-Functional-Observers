@@ -15,6 +15,7 @@
 - Main Theorem（两部分合取） ｜ `Main.lean` / `conditions_via_W` ｜ 已形式化
 - 复化与像交换（映射层） ｜ `...ProjectionComplex` / `complexifyLinear`、`complexifyProdEquiv`（含 apply/symm_apply）、`complexifyProdLinear`（含 apply）、`complexifyPairSubmodule`、`complexifySubmodule_map`、`complexifySubmodule_mono`、`complexifySubmodule_inf`、`complexifySubmodule_bot/top`、`complexifySubmodule_eq_bot_iff` ｜ 部分（实频率）
 - 原始 (5a)(5b) ↔ 投影条件 ｜ `Main.lean` / `raw_conditions_via_W` ｜ 已形式化
+- 实数据复谱形式（复矩阵特化） ｜ `Main.lean` / `conditions_via_W_complex` ｜ 部分
 
 ## 待补的 Lean 内容
 
