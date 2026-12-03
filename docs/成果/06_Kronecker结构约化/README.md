@@ -43,8 +43,8 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 | 06.01.02 | conditional（H1 待补；H3 已补） | `sectionDimension` |
 | 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` |
-| 06.02.03 | 完整（D_det/G1 已补） | DP 压缩骨架 |
-| 06.03.01 | 见证四步已迁（待复核） | `PinnedOrder`、`SlotMinimum` |
+| 06.02.03 | conditional（D_det 有限点已证；无穷远/接口待核） | DP 压缩骨架 |
+| 06.03.01 | conditional（见证四步待补） | `PinnedOrder`、`SlotMinimum` |
 | 06.03.02 | 完整 | `OrderConvention` |
 | 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` |
 | 06.03.04 | 状态已同步（仅见证待复核与定量） | `truncateSlotMinimum` |

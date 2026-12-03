@@ -30,8 +30,8 @@
 | 06.01.02 | conditional（H1 待补；H3 已补） | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
 | 06.02.01 | 完整（Rado 引用；S3/S4 条件已补） | `PinnedTightSets` | 迁移 SELECTION_PROOF 的关联簇证明 |
 | 06.02.02 | 完整（G1 已补） | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |
-| 06.02.03 | 完整（G2/G1 已补） | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
-| 06.03.01 | 见证四步已迁（待复核） | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
+| 06.02.03 | conditional（D_det 有限点已证；无穷远/接口待核） | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
+| 06.03.01 | conditional（见证四步待补） | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
 | 06.03.02 | 完整 | `OrderConvention` | 仅需核对与 06.03.01 的接口 |
 | 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
 | 06.03.04 | 状态已同步（仅见证待复核与定量） | `truncateSlotMinimum` | 按迁移结果更新 candidate/conditional |
@@ -59,5 +59,7 @@
 - **H1**：限制铅笔只含右块成立；但由两个截面满射到同一个丛态射还需乘法交换图与求值正合列，原稿未写出。H1 仍为缺口。
 - **H3**：核心推导成立；已把“$K$ 上乘法单射”改为“$F$ 上乘法单射，对偶得 $W\to U$ 满射”。
 - **S3/S4**：维数论证成立；已补“$B$ 的列处处独立 $\Rightarrow W_\lambda=\sum_{j\in B}\mathrm{ev}_\lambda(V_j)$ 且 $\dim W_\lambda=|B|$”。
-- **D_det、见证四步、引理 73A**：ChatGPT 生成中断，尚未返回意见；保持“待复核”。
+- **D_det**：有限点商环恒等式成立；无穷远截断需 $B\ge\max_i\nu_i$（本文取 $B=A+1$）；DP 使用的 $D(e)=\deg S_e$ 饱和化接口未证。06.02.03 降为 conditional。
+- **见证四步**：一般判定器需对任意有理基子空间成立；超平面因子计数还需统一证书 $P$ 的非零性与 $\deg P\le 2D_*$；限缩后的位界/统一高度待补。06.03.01 保持 conditional。
+- **引理 73A**：ChatGPT 回复在 §6.2 处中断，未返回意见；保持“待复核”。
 
