@@ -372,7 +372,8 @@
     "feasible_dimW_le_two",
     "DEC_exists_sandwich_W_finrank_le_T",
     "relativeDim",
-    "relativeDim_le_of_le"
+    "relativeDim_le_of_le",
+    "DEC_exists_sandwich_W_relativeDim_le"
    ],
    "missing": [
     "饱和性（Claim 4）",

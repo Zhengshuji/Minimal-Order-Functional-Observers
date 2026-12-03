@@ -278,4 +278,17 @@ theorem relativeDim_le_of_le {V : Type*} [AddCommGroup V] [Module K V]
   simp only [relativeDim]
   omega
 
+
+/-- `DEC` 见证的 `W` 的相对维数不超过 `T` 的相对维数（Claim 4 的维数比较）。 -/
+theorem DEC_exists_sandwich_W_relativeDim_le {p r0 n m : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) (Fin m) K)
+    (r : ℕ) (h : DEC C A L0 r) :
+    ∃ W : Submodule K (Fin m → K),
+      rowSpace (L0 * M) ≤ W ∧ W ≤ rowSpace M ∧
+        relativeDim (K := K) W (rowSpace (L0 * M)) ≤
+          relativeDim (K := K) (rowSpace M) (rowSpace (L0 * M)) := by
+  obtain ⟨W, h0, hT, _⟩ := DEC_exists_sandwich_W_finrank_le_T C A L0 M r h
+  exact ⟨W, h0, hT, relativeDim_le_of_le h0 hT⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
