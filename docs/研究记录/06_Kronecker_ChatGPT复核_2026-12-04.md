@@ -23,8 +23,10 @@
 
 ## 处理
 
-- G3/H1 保持 conditional；H3 已按意见改用 $F$ 上乘法单射。
-- 06.02.01 保持存在性判据完整，§4.2 增加“支撑枚举指数、非多项式算法”的边界。
-- 06.02.03 保持 conditional，§4.2 记录无穷远截断与 $D(e)=\deg S_e$ 的待核项。
-- 06.03.01 保持 conditional，§4.2 记录判定器适用域、逐列证书、持久高度、提升接口。
-- 06.03.03 的 73A 标为迁移稿，§4.2 记录统一资源界缺口；定量 $n^{17}$ 仍为 candidate。
+- **G3 已闭合**：共同同构由 $l\mapsto lM$ 给出——$l(tI-A)\in\mathcal O_2\Rightarrow t\,lN-lAN=0$，故 $lM\in\ker P(t)$；核为 $\ker\rho$，像维数 $\dim\mathcal O_2-\kappa=\dim\ker P(t)$，故满射；求和得 $\dim\sum\ker P(t_i)=\dim\mathcal O_{s+1}-\kappa$。
+- **H1**：求值正合列构造已写出（$q_0\circ m_\ell^E=m_\ell^F\circ q_{-1}$，余核上诱导 $\phi$），自然性待复核；06.01.02 保持 conditional。
+- **H3**：已按意见改用 $F$ 上乘法单射。
+- **S3/S4**：已补 $W_\lambda=\sum_B\mathrm{ev}_\lambda(V_j)$、$\dim W_\lambda=|B|$；§4.2 记录支撑枚举指数、只证存在性。
+- **D_det**：有限点恒等式 + 饱和化接口 $D(e)=\deg S_e=ge+\deg g_g+v_\infty$ 已补；无穷远 $B=A+1$ 的界已写明；06.02.03 保持 conditional。
+- **FIND**：06.03.01 已补判定器适用域、逐列证书 $\deg_{s_j}P\le2D_*$、持久整数基；提升接口另列。仍为 conditional。
+- **73A**：统一资源界（节点输入位长、拟阵交预言机、Schur 树、重启次数、Hadamard 中间对象）仍是缺口；06.03.03 标迁移稿。
