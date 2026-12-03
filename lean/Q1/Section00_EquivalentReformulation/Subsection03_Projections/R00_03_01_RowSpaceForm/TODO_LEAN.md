@@ -87,3 +87,5 @@ real_raw_spectral_iff :
 4. **逐层检查**
 
    在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
+
+- **已知卡点（复化行对）**：`(ι→ℂ)×(ι→ℂ)` 与 `Complexification (ι→ℂ)` 是同一个类型表达式，`Prod.instModule` 与 `Complexification.instModuleComplexProd` 在 `rowPairLinear` 的类型处冲突；`rowPairComplexEquiv` 仅在局部 `Prod.instModule` 下可用。下一步需用类型同义词并补齐 `AddCommGroup`/`Module` 实例，或把相关定理全部放在同一个局部实例 section 内。
