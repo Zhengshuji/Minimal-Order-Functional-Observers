@@ -3,28 +3,40 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.01_自由行纤维的仿射结构.md`。
 
 - 当前状态：**partial**
-- 已形式化：4 行；待补：2 行
+- 已形式化：4 行；待补：3 行
 
 ## 已形式化
 
-- 纤维 `{x ｜ x ∈ T ∧ x+y ∈ U}` ｜ `Q1.05_纤维几何与固定行模型.05.01_纤维结构与谱判据.R05_01_01_FreeRowFibre.Fibre`
-- 非空判据 ｜ 同上 ｜ `fibre_nonempty_iff`
-- 仿射结构（陪集） ｜ 同上 ｜ `fibre_eq_coset`
-- 乘积纤维 ｜ 同上 ｜ `fibre_prod_nonempty_iff`、`fibre_prod_coset`
+- 纤维 `{x ｜ `x ∈ T ∧ x+y ∈ U}` ｜ 完整
+- 非空判据 ｜ `同上` ｜ 完整
+- 仿射结构（陪集） ｜ `同上` ｜ 完整
+- 乘积纤维 ｜ `同上` ｜ 完整
 
 ## 待补的 Lean 内容
 
-- 结论 43（行对与可达集） ｜ — ｜ —
-- 维数 $q\,a$ 与 $\mathcal F_U\cong\prod(U\cap T)$ ｜ — ｜ —
+- 结论 43（行对与可达集） ｜ — ｜ 未形式化（本条缺口）
+- 维数 $q\,a$ 与 $\mathcal F_U\cong\prod(U\cap T)$ ｜ — ｜ 未形式化（本条缺口）
+- 维数 q·a 与 F_U≅∏(U∩T) 未形式化 ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口
 
 - 结论 43（行对与可达集）未形式化
 - 维数 q·a 与 F_U≅∏(U∩T) 未形式化
 
+## 已知困难与边界（摘自 §4.1/§4.2）
+
+- **Lean 覆盖是部分的（见 3.2）。** 已形式化的是抽象纤维（任意域 `K` 上向量空间 `E`）的陪集结构、非空判据与乘积纤维；**结论 43 与维数 $q\,a$ 没有对应声明**，把 $N$、$Z''$、$U$、$H$ 代入的模型层陈述也未迁。因此维数结论与 $\mathcal F_U\cong\prod(U\cap T)$ 目前只有纸面证明。
+- **不含判定算法。** 本条只刻画可行集的结构（陪集、维数、非空判据），不给出判定过程或复杂度界；谱判据见 05.01.02，有理见证见 05.01.03。
+- **$U$ 固定是前提。** 结论 44 以 $U=\operatorname{row}H$ 固定为前提；$U$ 变动时坏集的闭性与分层不在本条范围（见 05.02）。
+- **不覆盖实设计。** 复数化带来的限制见 4.1；本条不声称复纤维的结构自动给出实观测器或实设计存在性。
+
 ## 验收标准
 
-- `lake build Q1.05_纤维几何与固定行模型.Main`（或对应 Section 入口）通过；
+- `lake build Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowFibre.Main` 通过（或对应 Section 入口）；
 - 3.2 表的对应行改为「已形式化」并写明声明名；
-- `python3 scripts/lean/check_mapping.py`、`check_structure.py`、`check_dependency_closure.py` 全绿；
+- `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
+
+## 从已有声明接续
+
+从 fibre_prod_nonempty_iff 选一个基点，逐行减基点得到到方向空间乘积的映射；逆映射逐行加回。将 q 个 U∩T 的维数相加，从而得到 q·a，同时保留纤维为空的分支。
