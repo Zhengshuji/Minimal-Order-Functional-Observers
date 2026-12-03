@@ -92,7 +92,7 @@ lean/Q1/
 
 - `status` 只有 `complete` / `partial`；`partial` 必须列 `missing`；`complete` 不得有 `missing`；
 - `complete` 不得依赖 `partial`（依赖闭包检查强制）；
-- 文档、Lean、`results.json`、台账、审计五者必须一致；改一处要同步其余；
+- 文档、Lean、`results.json`、索引四者必须一致；改一处要同步其余；
 - `missing` 只记真正的数学缺口，不记"旧文件未迁"。
 
 ## 6. 自动化检查与构建
@@ -133,6 +133,22 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 
 ## 8. 当前结构（2026-12-03）
 
-- 53 篇成果全部位于 `docs/成果/Section00–06/`，统一五节结构；
-- Lean 位于 `lean/Q1/Section00–06/` 与 `lean/Q1/Tools/`，入口 `Q1.All`；
+- 40 篇成果位于 `docs/成果/Section00/`、`Section02–06/`，统一五节结构；
+- Section01（阶数单调性）已并入 04.01.01，编号保留缺号；
+- Lean 位于 `lean/Q1/Section00/`、`Section02–06/` 与 `lean/Q1/Tools/`，入口 `Q1.All`；
 - 旧分支（Foundations/DEC/MinOrder/FibreGeometry/Kronecker）已删除；
+- 未形式化/部分形式化的 Result 在对应 Lean 文件夹有 `TODO_LEAN.md`；
+- 降级内容在 `docs/研究记录/`，不进成果索引。
+
+## 9. 成果准入标准
+
+独立 Result 至少满足之一：
+
+1. 有独立、明确的数学陈述和非平凡证明；
+2. 是多个后续成果共同使用的关键接口；
+3. 有独立数学价值，可被外部直接引用；
+4. 是对明确普遍命题的严格反例；
+5. 是完整算法定理，含正确性与复杂度。
+
+不单独占编号：直接代入的简单推论、证明中的普通辅助引理、仅解释定理的数值例子、未证明的猜想、
+无复杂度保证的搜索启发式、对其他成果的重复表述、仅有限数值验证的观察。
