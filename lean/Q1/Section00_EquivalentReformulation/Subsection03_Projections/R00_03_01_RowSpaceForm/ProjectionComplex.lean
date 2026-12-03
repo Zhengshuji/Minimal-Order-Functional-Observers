@@ -57,4 +57,16 @@ theorem complexifySubmodule_mono {W V : Submodule ℝ E} (h : W ≤ V) :
   ext p
   simp [Complexification.complexifySubmodule, Prod.ext_iff]
 
+
+/-- 复化保持交。 -/
+theorem complexifySubmodule_inf (W V : Submodule ℝ E) :
+    Complexification.complexifySubmodule (W ⊓ V)
+      = Complexification.complexifySubmodule W ⊓ Complexification.complexifySubmodule V := by
+  ext p
+  constructor
+  · rintro ⟨hp1, hp2⟩
+    exact ⟨⟨hp1.1, hp2.1⟩, ⟨hp1.2, hp2.2⟩⟩
+  · rintro ⟨⟨hp1, hp2⟩, ⟨hq1, hq2⟩⟩
+    exact ⟨⟨hp1, hq1⟩, ⟨hp2, hq2⟩⟩
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
