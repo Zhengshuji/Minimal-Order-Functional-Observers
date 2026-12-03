@@ -109,10 +109,16 @@
    ],
    "claims": [
     "structure_bound",
-    "projections_eq_and_contained_S"
+    "projections_eq_and_contained_S",
+    "pairComplex",
+    "mem_pairComplex",
+    "pi1_pairComplex",
+    "pi2_pairComplex",
+    "pairComplexEquiv",
+    "finrank_pairComplex",
+    "real_structure_bound"
    ],
    "missing": [
-    "实数据/复谱的复化桥接（dim_ℂ Wℂ = dim_ℝ W 与投影相容）",
     "坐标变换到 S 的 Y_S 与位长估计（算法层，未形式化）"
    ],
    "audit": "conditional",
