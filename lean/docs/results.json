@@ -365,7 +365,8 @@
     "MINDEC_mono",
     "MINDEC_iff_qMin_le",
     "MINDEC_qMin",
-    "DEC_exists_sandwich_W"
+    "DEC_exists_sandwich_W",
+    "DEC_pairRowSpace_conditions"
    ],
    "missing": [
     "饱和性（Claim 4）",

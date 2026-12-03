@@ -1,3 +1,4 @@
+import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Definitions
@@ -11,6 +12,7 @@ namespace Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrde
 open Matrix
 open Module
 open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
+open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
@@ -210,5 +212,26 @@ theorem DEC_exists_sandwich_W {p r0 n m : ℕ}
   have hs := sandwich L0 R M
   refine ⟨rowSpace (Matrix.fromRows L0 R * M), hs.1, hs.2.1, ?_⟩
   simpa using hs.2.2.1
+
+
+/-- `DEC` 见证给出的压缩行对空间满足投影可行性条件。 -/
+theorem DEC_pairRowSpace_conditions {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (h : DEC C A L0 r) :
+    ∃ R : Matrix (Fin r) (Fin n) K,
+      let L := Matrix.fromRows L0 R
+      pi2 (pairRowSpace (L * N) (L * A * N)) ≤
+        pi1 (pairRowSpace (L * N) (L * A * N)) ∧
+      (∀ lam : K,
+        finrank K ↥(piLam lam (pairRowSpace (L * N) (L * A * N)))
+          = finrank K ↥(pi1 (pairRowSpace (L * N) (L * A * N)))) := by
+  obtain ⟨R, hcond⟩ := h
+  refine ⟨R, ?_⟩
+  have hW := raw_conditions_via_W C (C * A) (Matrix.fromRows L0 R)
+    ((Matrix.fromRows L0 R) * A) N hN
+  exact ⟨hW.1.mp hcond.1, hW.2.mp hcond.2⟩
 
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
