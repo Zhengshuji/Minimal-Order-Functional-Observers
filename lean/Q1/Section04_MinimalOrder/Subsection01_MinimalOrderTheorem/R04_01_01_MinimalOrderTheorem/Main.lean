@@ -163,4 +163,27 @@ theorem MINDEC_mono {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     le_min (le_trans (min_le_left _ _) hQQ') (min_le_right _ _)
   omega
 
+
+/-- 在原始范围 `r₀ ≤ Q ≤ n` 内，`MINDEC Q` 等价于 `qMin ≤ Q`。 -/
+theorem MINDEC_iff_qMin_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) {Q : ℕ} (hr0 : r0 ≤ Q) (hQn : Q ≤ n) :
+    MINDEC C A L0 Q ↔ qMin C A L0 h ≤ Q := by
+  have hmin : min Q n = Q := min_eq_left hQn
+  constructor
+  · rintro ⟨r, hr, hDEC⟩
+    rw [hmin] at hr
+    have hle := minFreeRows_le C A L0 h hDEC
+    simp only [qMin]
+    omega
+  · intro hle
+    have hle' : minFreeRows C A L0 h ≤ Q - r0 := by
+      simp only [qMin] at hle
+      omega
+    have hDEC : DEC C A L0 (Q - r0) :=
+      DEC_of_le C A L0 hle' (DEC_minFreeRows C A L0 h)
+    unfold MINDEC
+    rw [hmin]
+    exact ⟨Q - r0, le_rfl, hDEC⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
