@@ -186,4 +186,12 @@ theorem MINDEC_iff_qMin_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     rw [hmin]
     exact ⟨Q - r0, le_rfl, hDEC⟩
 
+
+/-- 在 `qMin ≤ n` 时，`MINDEC` 在 `qMin` 处成立。 -/
+theorem MINDEC_qMin {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) (hq : qMin C A L0 h ≤ n) :
+    MINDEC C A L0 (qMin C A L0 h) := by
+  rw [MINDEC_iff_qMin_le C A L0 h (by simp only [qMin]; omega) hq]
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
