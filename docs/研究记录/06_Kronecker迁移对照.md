@@ -1,0 +1,53 @@
+# 06 Kronecker 线迁移对照（2026-12-04）
+
+> 用途：把旧工作仓库 `？？？/workspace/kronecker/PINNED_*` 的纸面成果，按本仓库的
+> Section / Subsection / Result 结构逐条迁移。本文只作迁移账本，不是可引用成果；
+> 数学内容以对应 Result 文档为准。
+
+## 1. 映射
+
+| 旧文档（工作仓库） | 目标 Result | 迁移内容 |
+|---|---|---|
+| PINNED_ORIGINAL_DEC | 06.01.01、06.03.02 | 原始输入到行对空间、G3/G4/G6、提升区间 |
+| PINNED_GEOMETRY_CLOSURE | 06.01.02、06.02.01 | 子丛双向对应（H1/H3）、坏参数有理参数化 |
+| PINNED_FIXED_SPLITTING | 06.02.01 | 固定型选列判据（Hall、紧集） |
+| PINNED_SELECTION_PROOF | 06.02.01 | 选列充分性（S3/S4）的两条证明 |
+| PINNED_SPLITTING_DP | 06.02.02、06.02.03 | 前缀判据、DP 与最大末项压缩 |
+| PINNED_MAX_MINOR_GCD | 06.02.03 | $D_{\det}$ 的商环公式 |
+| PINNED_WITNESS | 06.03.01 | 见证构造四步（FIND ∈ FP 定性） |
+| PINNED_HYPERPLANE_RESTRICTION | 06.03.01 | 超平面因子计数引理 |
+| PINNED_BIT_CLOSURE | 06.03.03 | 判定器定性位界、跨轮高度 |
+| PINNED_END_TO_END_COMPLEXITY | 06.03.03、06.03.04 | 三层计数、DEC/OPT/FIND 定理 |
+| PINNED_MAIN_THEOREM | 06.03.04 | 主定理陈述与状态 |
+| PINNED_FORMAL | 06.01.01 | 截断核链、坐标恢复（G6） |
+| Lean `Pinned*.lean`（14 模块） | `lean/Q1/Section06/...` | 分模块 port，见 §3 |
+
+## 2. 逐 Result 状态
+
+| Result | 纸面 | Lean | 备注 |
+|---|---|---|---|
+| 06.01.01 | G4、G6 已迁；G3 待迁 | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） | G3 需把 Vandermonde 维数恒等式写清 |
+| 06.01.02 | H1/H3 待迁 | `sectionDimension` | 迁移 GEOMETRY_CLOSURE §2–3 |
+| 06.02.01 | S3/S4 待迁 | `PinnedTightSets` | 迁移 SELECTION_PROOF（两条证明，取一条为主） |
+| 06.02.02 | G1（前缀拼接）待迁 | `PinnedPrefix`、`PinnedPrefixColumns` | 迁移 SPLITTING_DP 的前缀充分性 |
+| 06.02.03 | G2（$D_{\det}$）待迁 | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
+| 06.03.01 | 见证四步待迁 | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
+| 06.03.02 | 完整 | `OrderConvention` | 仅需核对与 06.03.01 的接口 |
+| 06.03.03 | 定性位界待迁；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
+| 06.03.04 | 状态待更新 | `truncateSlotMinimum` | 按迁移结果更新 candidate/conditional |
+
+## 3. Lean 与文档对应
+
+- 每个 Result 的 Lean 目录为 `lean/Q1/Section06_Kronecker/SubsectionYY/.../RXX_YY_ZZ_名称/`；
+  `Main.lean` 只做接口，未完成项写 `TODO_LEAN.md`。
+- 旧仓库 14 个 `Pinned*` 模块按 Result 拆分 port；迁移一个 Result 的纸面证明时，
+  同步更新其 `TODO_LEAN.md` 与 `lean/docs/results.json` 的 `claims`/`missing`。
+- 文档 §3.2 的 Lean 表必须与实际声明一致；纸面已迁但 Lean 未迁的项写“本条缺口，见 4.2”。
+
+## 4. 迁移规则
+
+1. 只在既有 Result 内补内容；确需新 Result 时先定编号并同步索引、`results.json`、`DEPENDENCY_AUDIT.md`。
+2. 源证明按本仓库记号重写，不保留外部仓库路径或 `PINNED_*` 链接。
+3. 每迁一条：跑 `scripts/check_docs.py`、`check_structure.py`、`check_dependency_closure.py`；
+   只提交本 Result 的文档（避免与并行 Lean 改动混在一起）。
+4. 纸面状态与 Lean 状态分开记；不得因纸面已补而改 Lean 覆盖。

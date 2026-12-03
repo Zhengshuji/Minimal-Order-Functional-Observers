@@ -32,6 +32,23 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 - **06.02_组合判据与动态规划**（组合判据与动态规划）：固定分裂型下的选列判据与前缀判据，以及动态规划压缩。
 - **06.03_行槽模型与复杂度**（行槽模型与复杂度）：行槽模型的最小阶、三种阶数约定、位复杂度账本与主定理状态。
 
+## 迁移状态（2026-12-04）
+
+> 来源：旧工作仓库的 `PINNED_*` 文档；逐条对照与规则见 `docs/研究记录/06_Kronecker迁移对照.md`。
+> 纸面与 Lean 分开记；纸面已迁不等于 Lean 已覆盖。
+
+| Result | 纸面 | Lean |
+|---|---|---|
+| 06.01.01 | G4、G6 已迁；G3 待迁 | 辅助引理（`kernel_le_of_preimage`、`outputInjection_*`） |
+| 06.01.02 | H1/H3 待迁 | `sectionDimension` |
+| 06.02.01 | S3/S4 待迁 | `PinnedTightSets` |
+| 06.02.02 | G1 待迁 | `PinnedPrefix`、`PinnedPrefixColumns` |
+| 06.02.03 | $D_{\det}$ 待迁 | DP 压缩骨架 |
+| 06.03.01 | 见证四步待迁 | `PinnedOrder`、`SlotMinimum` |
+| 06.03.02 | 完整 | `OrderConvention` |
+| 06.03.03 | 定性位界待迁；定量 $n^{17}$ 待补 | `bitBudget` |
+| 06.03.04 | 状态待更新 | `truncateSlotMinimum` |
+
 ## 与其他 Section 的关系
 
 | 方向 | 关系 |
