@@ -118,6 +118,16 @@ theorem exists_linearEquiv_map_le_of_finrank_eq (S T : Submodule K V)
   simp only [LinearMap.coprod_apply]
   simpa using Submodule.add_mem T (eS ⟨s, hs⟩).2 (Submodule.zero_mem R)
 
+/-- 两个等维子空间之间存在环境空间的线性等价，把一个**精确**送到另一个。 -/
+theorem exists_linearEquiv_map_eq_of_finrank_eq (S T : Submodule K V)
+    (h : finrank K S = finrank K T) :
+    ∃ e : V ≃ₗ[K] V, S.map e.toLinearMap = T := by
+  obtain ⟨e, he⟩ := exists_linearEquiv_map_le_of_finrank_eq S T h
+  refine ⟨e, ?_⟩
+  have hdim : finrank K ↥(S.map e.toLinearMap) = finrank K ↥T := by
+    rw [LinearEquiv.finrank_map_eq e S, h]
+  exact Submodule.eq_of_le_of_finrank_eq he hdim
+
 end ExistsEquiv
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
