@@ -3,7 +3,7 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/02_可行性判定与证书/02.02_谱条件的有限形式/02.02.03_Cauchy–Binet 压缩.md`。
 
 - 当前状态：**partial**
-- 已形式化：11 行；待补：2 行
+- 已形式化：12 行；待补：2 行
 
 ## 已形式化
 
@@ -18,6 +18,7 @@
 - **推论 16(1)** 代价计数 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Cost` ｜ 完整
 - (ZᵀZ)_{t,t'} 的压缩形式 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.GramCompression` ｜ 完整
 - **推论 16(3)** 实参数版（平方和） ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.RealSquare` ｜ 完整（实参数）
+- 结论 17 的单块恒等式 ｜ `Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03_GramKernel.Reduction` ｜ 部分（单块）
 
 ## 待补的 Lean 内容
 
