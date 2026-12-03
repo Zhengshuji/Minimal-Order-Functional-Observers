@@ -212,4 +212,12 @@ theorem exists_matrix_rows_tail_zero (X : Matrix n (Fin m) K)
 
 end FirstCoord
 
+
+/-- 右乘 `Y_S = matrixOfLinearEquiv e` 保持行空间维数。 -/
+theorem finrank_rowSpace_mul_matrixOfLinearEquiv (X : Matrix n k K)
+    (e : (k → K) ≃ₗ[K] (k → K)) :
+    finrank K (rowSpace (X * matrixOfLinearEquiv e)) = finrank K (rowSpace X) := by
+  rw [rowSpace_mul_matrixOfLinearEquiv]
+  exact LinearEquiv.finrank_map_eq e (rowSpace X)
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
