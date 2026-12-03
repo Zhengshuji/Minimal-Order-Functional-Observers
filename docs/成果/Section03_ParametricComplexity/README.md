@@ -38,4 +38,4 @@ Section 03 给出复杂度的参数化账本。03.01 估计系数与中间量的
 |---|---|
 | 前驱 | Section02（秩一致判据、窗口矩阵、位长界） |
 | 后继 | Section04（最小阶判定接口使用本 Section 的复杂度结论） |
-| 被依赖的接口 | `chart_count_le`、`exp_compose`、`PivotChartData`、`PivotFactorization` |
+| 被依赖的接口 | `chart_count_le`、`exp_compose` |
