@@ -242,6 +242,45 @@ noncomputable def rowPairComplexEquiv {ι : Type*} :
     rowPairComplexEquiv p
       = (complexifyPi (p.1.1, p.2.1), complexifyPi (p.1.2, p.2.2)) := rfl
 
+
+/-- 复化行对子空间在 `rowPairComplexEquiv` 下的像，恰是复矩阵的行对子空间。 -/
+theorem map_complexifySubmodule_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) :
+    (Complexification.complexifySubmodule (pairRowSpace H HA)).map
+        (rowPairComplexEquiv (ι := k)).toLinearMap
+      = pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) := by
+  rw [complexifySubmodule_eq_span, Submodule.map_span]
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro z ⟨x, hx, rfl⟩
+    obtain ⟨w, rfl⟩ := hx
+    exact Submodule.span_induction
+      (s := Set.range (fun i : q => (H i, HA i)))
+      (p := fun y _ => rowPairComplexEquiv (ι := k) ((y, 0)) ∈
+        pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)))
+      (fun y hy => by
+        obtain ⟨i, rfl⟩ := hy
+        exact Submodule.subset_span ⟨i, by
+          apply Prod.ext <;> ext j <;> simp [rowPairComplexEquiv, complexifyPi]⟩)
+      (by
+        convert Submodule.zero_mem
+          (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))) using 1 <;>
+          ext i <;> simp [rowPairComplexEquiv])
+      (by
+        intro y z hy hz ihy ihz
+        convert Submodule.add_mem _ ihy ihz using 1 <;>
+          ext i <;> simp [rowPairComplexEquiv])
+      (by
+        intro a y hy ihy
+        convert Submodule.smul_mem _ (a : ℂ) ihy using 1 <;>
+          ext i <;> simp [rowPairComplexEquiv, complexifyPi, Pi.smul_apply, smul_eq_mul])
+      w.property
+  · rw [pairRowSpace, Submodule.span_le]
+    rintro z ⟨i, rfl⟩
+    exact Submodule.subset_span ⟨((H i, HA i), 0),
+      ⟨⟨(H i, HA i), Submodule.subset_span ⟨i, rfl⟩⟩, rfl⟩, by
+        apply Prod.ext <;> ext j <;> simp [rowPairComplexEquiv, complexifyPi]⟩
+
 end ComplexRowPair
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
