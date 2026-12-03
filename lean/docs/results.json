@@ -378,7 +378,8 @@
     "splitEquiv",
     "rowSpace_rowPairMatrix_map",
     "rowSpace_mul_rowPairMatrix_map",
-    "DEC_rowSpace_conditions"
+    "DEC_rowSpace_conditions",
+    "exists_rows_realizing_W"
    ],
    "missing": [
     "饱和性（Claim 4）",

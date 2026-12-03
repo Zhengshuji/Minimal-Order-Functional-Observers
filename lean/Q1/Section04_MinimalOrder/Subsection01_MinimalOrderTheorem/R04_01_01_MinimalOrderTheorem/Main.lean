@@ -332,4 +332,18 @@ theorem DEC_rowSpace_conditions {p r0 n k : ℕ}
   rw [rowSpace_mul_rowPairMatrix_map]
   convert hR using 2 <;> rw [Matrix.mul_assoc]
 
+
+/-- 夹逼区间内的任意 `W` 都可用 `t(T)=dim(T/W₀)` 行实现。 -/
+theorem exists_rows_realizing_W {r0 n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
+    (M : Matrix (Fin n) (Fin m) K) (W : Submodule K (Fin m → K))
+    (h0 : rowSpace (L0 * M) ≤ W) (hT : W ≤ rowSpace M) :
+    ∃ R : Matrix (Fin (relativeDim (K := K) (rowSpace M) (rowSpace (L0 * M)))) (Fin n) K,
+      rowSpace (Matrix.fromRows L0 R * M) = W := by
+  have hdim : finrank K W ≤ finrank K (rowSpace (L0 * M)) +
+      relativeDim (K := K) (rowSpace M) (rowSpace (L0 * M)) := by
+    have hle : finrank K W ≤ finrank K (rowSpace M) := Submodule.finrank_mono hT
+    simp only [relativeDim]
+    omega
+  exact sandwich_converse L0 M W h0 hT hdim
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
