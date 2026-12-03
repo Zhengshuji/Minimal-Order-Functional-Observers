@@ -33,7 +33,7 @@
 | 06.02.03 | conditional（D_det 有限点已证；无穷远/接口待核） | DP 压缩骨架 | 迁移 MAX_MINOR_GCD 的商环公式 |
 | 06.03.01 | conditional（见证四步待补） | `PinnedOrder`、`SlotMinimum` | 迁移 WITNESS §FIND ∈ FP、HYPERPLANE 引理 |
 | 06.03.02 | 完整 | `OrderConvention` | 仅需核对与 06.03.01 的接口 |
-| 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
+| 06.03.03 | 73A 迁移稿（统一资源界未证）；定量 $n^{17}$ 待补 | `bitBudget` | 迁移 BIT_CLOSURE 的判定器引理 |
 | 06.03.04 | 状态已同步（仅见证待复核与定量） | `truncateSlotMinimum` | 按迁移结果更新 candidate/conditional |
 
 ## 3. Lean 与文档对应
@@ -52,14 +52,15 @@
    只提交本 Result 的文档（避免与并行 Lean 改动混在一起）。
 4. 纸面状态与 Lean 状态分开记；不得因纸面已补而改 Lean 覆盖。
 
-## 5. ChatGPT 复核意见（2026-12-04，部分）
+## 5. ChatGPT 复核意见（2026-12-04）
 
-- **G3**：Lagrange 行空间等式成立；零化配对需要与频率无关的共同同构
-  $\rho(\mathcal O_2(tI-A)^{-1})\cong\ker P(t)$，未证；$m_0=0$ 需 $\kappa=\dim\mathcal O_2-d_3$（已由 06.01.01 的 (ii) 补）；相邻差分顺序已按“较小阈值减较大阈值”改写。G3 仍为条件性。
-- **H1**：限制铅笔只含右块成立；但由两个截面满射到同一个丛态射还需乘法交换图与求值正合列，原稿未写出。H1 仍为缺口。
-- **H3**：核心推导成立；已把“$K$ 上乘法单射”改为“$F$ 上乘法单射，对偶得 $W\to U$ 满射”。
-- **S3/S4**：维数论证成立；已补“$B$ 的列处处独立 $\Rightarrow W_\lambda=\sum_{j\in B}\mathrm{ev}_\lambda(V_j)$ 且 $\dim W_\lambda=|B|$”。
-- **D_det**：有限点商环恒等式成立；无穷远截断需 $B\ge\max_i\nu_i$（本文取 $B=A+1$）；DP 使用的 $D(e)=\deg S_e$ 饱和化接口未证。06.02.03 降为 conditional。
-- **见证四步**：一般判定器需对任意有理基子空间成立；超平面因子计数还需统一证书 $P$ 的非零性与 $\deg P\le 2D_*$；限缩后的位界/统一高度待补。06.03.01 保持 conditional。
-- **引理 73A**：ChatGPT 回复在 §6.2 处中断，未返回意见；保持“待复核”。
+完整逐条意见见 [06_Kronecker_ChatGPT复核_2026-12-04](06_Kronecker_ChatGPT%E5%A4%8D%E6%A0%B8_2026-12-04.md)。摘要：
+
+- **G3**：Lagrange 行空间等式成立；零化配对需要与频率无关的共同同构，未证；$m_0=0$ 已用 $\kappa=\dim\mathcal O_2-d_3$ 补；差分顺序已改为较小阈值减较大阈值。
+- **H1**：限制铅笔只含右块成立；由两个截面满射到同一个丛态射还需乘法交换图与求值正合列，仍缺口。
+- **H3**：核心推导成立；已改用 $F$ 上乘法单射，对偶得 $W\to U$ 满射。
+- **S3/S4**：维数论证成立；已补 $W_\lambda=\sum_B\mathrm{ev}_\lambda(V_j)$、$\dim W_\lambda=|B|$；支撑枚举指数，只证存在性。
+- **D_det**：有限点恒等式成立；无穷远需 $B\ge\max\nu_i$；$D(e)=\deg S_e$ 的饱和化接口未证。
+- **FIND**：判定器适用域、逐列证书 $2D_*$、持久整数基、提升接口均有缺口。
+- **73A**：统一资源界（节点输入位长、拟阵交预言机、Schur 树、重启次数、Hadamard 中间对象）未证。
 

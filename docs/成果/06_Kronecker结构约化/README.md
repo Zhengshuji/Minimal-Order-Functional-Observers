@@ -46,7 +46,7 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 | 06.02.03 | conditional（D_det 有限点已证；无穷远/接口待核） | DP 压缩骨架 |
 | 06.03.01 | conditional（见证四步待补） | `PinnedOrder`、`SlotMinimum` |
 | 06.03.02 | 完整 | `OrderConvention` |
-| 06.03.03 | 定性 73A 已迁（待复核）；定量 $n^{17}$ 待补 | `bitBudget` |
+| 06.03.03 | 73A 迁移稿（统一资源界未证）；定量 $n^{17}$ 待补 | `bitBudget` |
 | 06.03.04 | 状态已同步（仅见证待复核与定量） | `truncateSlotMinimum` |
 
 ## 与其他 Section 的关系
