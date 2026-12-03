@@ -13,6 +13,7 @@
 - Claim 1（(5a) 的行空间形式） ｜ `Main.lean` / `conditions_via_W`（第一分量）` ｜ 已形式化
 - Claim 2（(5b) 的投影形式） ｜ `Main.lean` / `conditions_via_W`（第二分量）` ｜ 已形式化
 - Main Theorem（两部分合取） ｜ `Main.lean` / `conditions_via_W` ｜ 已形式化
+- 复化与像交换（映射层） ｜ `...ProjectionComplex` / `complexifyLinear`、`complexifySubmodule_map` ｜ 部分（实频率）
 - 原始 (5a)(5b) ↔ 投影条件 ｜ `Main.lean` / `raw_conditions_via_W` ｜ 已形式化
 
 ## 待补的 Lean 内容
@@ -40,3 +41,48 @@
 ## 从已有声明接续
 
 先为两实投影证明复化与取像可交换；对 λ=u+iv，以实部虚部展开 λπ₁−π₂，再将所得实线性方程与复核对应。最后用秩零度将逐频核条件送回 conditions_via_W。
+
+## Lean 实施框架
+
+现有入口为 `Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main`。 可用声明包括 `pairRowSpace`、`conditions_via_W`、`raw_conditions_via_W`。 待证目标见[数学陈述与证明](<../../../../../docs/成果/00_原始问题的等价变形/00.03_投影与结构界/00.03.01_条件的行空间形式.md>)的 §2.4 和 §3.1。
+
+### 接口与表示
+
+`BaseChange.lean` 接在 `Auxiliary.lean` 后。定义实矩阵到复矩阵的映射，证明 `complexify (pairRowSpace H G) = pairRowSpace (H.map ofReal) (G.map ofReal)`，其中等号通过现有复化模型与标准复坐标的线性等价解释。
+
+### 声明草图
+
+下列是目标类型的草图。大写辅助谓词、数据类型和未绑定记号按上面的表示补齐，已有声明沿用现有签名。
+
+```text
+pairRowSpace_complexify (H G : Matrix I J ℝ) :
+  complexifyInCoords (pairRowSpace H G) = pairRowSpace (toComplex H) (toComplex G)
+real_raw_spectral_iff :
+  RealDataComplexSpectrum H G ↔ ∀ z : ℂ, Module.finrank ℂ (piLam z WComplex) = H.rank
+```
+
+### 证明顺序
+
+先为单个实生成向量证明其复数倍可拆成实部、虚部。推广到有限张成，建立两个投影在复化后与实投影的像相容。逐频直接在复空间调用 `piLam_pairRowSpace`，然后用秩在基变换下不变回到实数据的目标秩。
+
+### 验收
+
+最终声明应量化所有 `z : ℂ`，并用实秩作为右端。选纯虚频率做类型检查，确认没有把频率误限为实数。
+
+## 分步实现与验证
+
+1. **先拆出可独立验证的引理**
+
+   在 `Q1.Tools.Complexification` 的现有实例下先写实线性映射 `f` 的复化：`toFun p := (f p.1,f p.2)`；加法用 `Prod.ext`，齐次性用 `simp [Complexification.smul_fst, Complexification.smul_snd, map_smul]` 并分别处理加减。证明其在 `complexifySubmodule W` 上的像等于 `complexifySubmodule (W.map f)`，逆向分别从两分量的 `Submodule.mem_map` 取原像。
+
+2. **衔接到本成果的核心证明**
+
+   实现 `((I → ℝ) × (I → ℝ)) ≃ₗ[ℂ] (I → ℂ)`，正向逐点 `Complex.mk`，逆向逐点实虚部。`ext i <;> apply Complex.ext <;> simp` 证明交换。有限张成桥用同一行系数：从复系数取实虚部，从两份实系数逐项组装复系数。
+
+3. **收束到可验收的声明**
+
+   用两次投影像交换和 `piLam_pairRowSpace`，先证明矩阵铅笔行等式 `z • Hℂ - Gℂ`，再搬维数。用 `change` 或有类型的 `show` 固定复数标量作用，避免 Lean 把 `(E×E)` 上的实 `SMul` 当作复作用。
+
+4. **逐层检查**
+
+   在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。

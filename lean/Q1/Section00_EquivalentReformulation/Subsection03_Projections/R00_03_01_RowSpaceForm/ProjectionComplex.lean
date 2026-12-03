@@ -1,0 +1,40 @@
+import Q1.Tools.Complexification
+import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
+
+/-!
+00.03.01 的复化桥接（映射层）：实线性映射 `f` 的复化与子空间复化相容：
+`(W.map f)ℂ = (Wℂ).map fℂ`。这是把实投影 `π₁,π₂,π_λ` 搬到复空间的第一步。
+-/
+
+namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+
+open Module LinearMap
+open Q1.Tools
+
+variable {E F : Type*} [AddCommGroup E] [Module ℝ E]
+  [AddCommGroup F] [Module ℝ F]
+
+/-- 实线性映射的复化：`(x + iy) ↦ f x + i f y`。 -/
+def complexifyLinear (f : E →ₗ[ℝ] F) : Complexification E →ₗ[ℂ] Complexification F where
+  toFun p := (f p.1, f p.2)
+  map_add' p q := by ext <;> simp
+  map_smul' c p := by
+    ext <;> simp [Complexification.smul_fst, Complexification.smul_snd,
+      map_sub, map_add, map_smul]
+
+/-- **复化与像交换**：`(W.map f)ℂ = (Wℂ).map fℂ`。 -/
+theorem complexifySubmodule_map (W : Submodule ℝ E) (f : E →ₗ[ℝ] F) :
+    Complexification.complexifySubmodule (W.map f)
+      = (Complexification.complexifySubmodule W).map (complexifyLinear f) := by
+  ext p
+  constructor
+  · rintro ⟨hp1, hp2⟩
+    obtain ⟨x, hxW, hx⟩ := Submodule.mem_map.mp hp1
+    obtain ⟨y, hyW, hy⟩ := Submodule.mem_map.mp hp2
+    refine ⟨(x, y), ⟨hxW, hyW⟩, ?_⟩
+    ext <;> simp [complexifyLinear, hx, hy]
+  · rintro ⟨q, hq, rfl⟩
+    exact ⟨Submodule.mem_map.mpr ⟨q.1, hq.1, rfl⟩,
+      Submodule.mem_map.mpr ⟨q.2, hq.2, rfl⟩⟩
+
+end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
