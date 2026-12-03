@@ -279,14 +279,16 @@
    "id": "02.04.01",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_RationalBasis",
-   "status": "complete",
+   "status": "partial",
    "requires": [],
    "claims": [
     "bitLenMat_le_inputLen",
     "claim12_iff_gram",
     "exists_rational_bases_bounded"
    ],
-   "missing": []
+   "missing": [
+    "结论 19（chart 数据）的位长界未形式化"
+   ]
   },
   {
    "id": "03.01.01",
