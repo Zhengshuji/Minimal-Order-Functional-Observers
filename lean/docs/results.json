@@ -51,12 +51,12 @@
    "claims": [
     "freePairSpace",
     "kappaObs",
-    "attainable_pairs"
+    "attainable_pairs",
+    "rowPairMatrix_basis_change"
    ],
    "missing": [
     "唯一坐标表示（T ≅ K^{d0}，每个行对的坐标唯一）",
-    "矩阵版本主定理（attainable_pairs 的矩阵实例化）",
-    "基变换的精确行空间等式（T' = T·diag(Q,Q)）"
+    "矩阵版本主定理（attainable_pairs 的矩阵实例化）"
    ],
    "notes": [
     "维数计数、矩阵桥、d0 不变已形式化；唯一坐标与矩阵版主定理待补"
