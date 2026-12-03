@@ -8,6 +8,7 @@
 ## 已形式化
 
 - 证明起点 ｜ `OrderConvention` ｜ 辅助声明已编译，主定理待证
+- 行槽接受条件与单调性 ｜ `acceptsDimension_slot_iff`、`acceptsDimension_slot_succ`、`acceptsDimension_independentRows_imp_slot` ｜ 已形式化（部分）
 
 ## 待补的 Lean 内容
 
