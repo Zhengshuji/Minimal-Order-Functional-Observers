@@ -11,7 +11,7 @@
 - Claim 2（下界：$\omega+1\le\dim W$） ｜ `Bound.lean` / `finrank_add_one_le_of_spectral` ｜ 已形式化
 - Claim 3（投影落在 $S$） ｜ `Projection.lean` / `projections_eq_and_contained_S` ｜ 已形式化
 - Main Theorem（结构界） ｜ `Main.lean` / `structure_bound` ｜ 已形式化
-- 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex` ｜ 部分
+- 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1_pairComplex`、`pi2_pairComplex` ｜ 部分（投影相容；维数未接）
 - 复化维数（工具层） ｜ `Q1.Tools.Complexification` / `finrank_complexification`、`finrank_complexifySubmodule` ｜ 完整（工具）
 
 ## 待补的 Lean 内容
