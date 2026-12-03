@@ -91,6 +91,12 @@ theorem complexifySubmodule_eq_bot_iff {W : Submodule ℝ E} :
     exact complexifySubmodule_bot
 
 
+section ComplexPair
+
+/-- 局部固定外层直积的标准 `Module ℂ` 实例，避免与 `Complexification` 的实例冲突。 -/
+local instance complexPairModule :
+    Module ℂ (Complexification E × Complexification F) := Prod.instModule
+
 /-- 复化与直积相容：`(E × F)ℂ ≃ Eℂ × Fℂ`，只重排四个实坐标。 -/
 def complexifyProdEquiv :
     Complexification (E × F) ≃ₗ[ℂ] (Complexification E × Complexification F) where
@@ -111,5 +117,25 @@ def complexifyProdEquiv :
     (p : Complexification E × Complexification F) :
     (complexifyProdEquiv (E := E) (F := F)).symm p
       = ((p.1.1, p.2.1), (p.1.2, p.2.2)) := rfl
+
+
+
+/-- 显式使用标准直积模结构的重排线性映射。 -/
+def complexifyProdLinear : @LinearMap ℂ ℂ _ _ (RingHom.id ℂ)
+    (Complexification (E × F)) (Complexification E × Complexification F)
+    _ _ (Complexification.instModuleComplexProd) (Prod.instModule) where
+  toFun p := ((p.1.1, p.2.1), (p.1.2, p.2.2))
+  map_add' p q := rfl
+  map_smul' c p := by
+    ext <;> simp [Complexification.smul_fst, Complexification.smul_snd]
+
+/-- 实子空间 `W ≤ E×F` 的复化，重排到标准直积模结构 `Eℂ × Fℂ`。 -/
+def complexifyPairSubmodule (W : Submodule ℝ (E × F)) :
+    @Submodule ℂ (Complexification E × Complexification F) _ _
+      Prod.instModule :=
+  (Complexification.complexifySubmodule W).map
+    (complexifyProdLinear (E := E) (F := F))
+
+end ComplexPair
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

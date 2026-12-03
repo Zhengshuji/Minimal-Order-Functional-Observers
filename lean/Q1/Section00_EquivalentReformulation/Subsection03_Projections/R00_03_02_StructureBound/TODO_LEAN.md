@@ -36,7 +36,7 @@
 - `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
 
-- **表示路线**（与 ChatGPT 讨论后）：保留 `E×E` 复化模型，用 `complexifyProdEquiv : (E×F)ℂ ≃ Eℂ × Fℂ` 重排坐标，把 `W` 的复化送到 `Fℂ × Fℂ`，使 `π₁/π₂` 成为复线性投影；剩余是 `(F×F)ℂ` 与 `Fℂ×Fℂ` 外层 `Module ℂ` 实例的 diamond，需要类型同义词或显式实例。
+- **表示路线**（与 ChatGPT 讨论后）：保留 `E×E` 复化模型，用 `complexifyProdEquiv : (E×F)ℂ ≃ Eℂ × Fℂ` 重排坐标，把 `W` 的复化送到 `Fℂ × Fℂ`，使 `π₁/π₂` 成为复线性投影；外层 diamond 已用显式 `@LinearMap`/`@Submodule ... Prod.instModule` 解决（`complexifyProdLinear`、`complexifyPairSubmodule`）；剩余是下游 `mem/π₁/π₂` 的实例对齐与 `real_structure_bound`。
 
 ## 从已有声明接续
 
