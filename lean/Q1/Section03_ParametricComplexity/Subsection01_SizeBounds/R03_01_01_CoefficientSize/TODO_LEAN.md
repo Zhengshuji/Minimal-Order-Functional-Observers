@@ -10,6 +10,7 @@
 - 位长算术（和、积、nat_size） ｜ `...R03_01_01_CoefficientSize.Claim15Arithmetic` ｜ 已形式化
 - Bareiss 基础 ｜ `...BareissBase` ｜ 已形式化
 - Gram 矩阵元素的位长 ｜ `...GramBitLength` ｜ 已形式化
+- 结论 20(1) 的核基/行基/零化子位长 ｜ `...InputDerivedBitLength` / `tauM_le_sixteen`、`exists_rational_bases_bitLen_le_sixteen` ｜ 部分
 
 ## 待补的 Lean 内容
 

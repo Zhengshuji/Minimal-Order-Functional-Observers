@@ -2,9 +2,11 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowF
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Criterion
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.CriterionNecessity
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Specialize
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.FibreInstance
 
 /-!
 `Q1/Section05_FibreGeometry/Subsection01_FibreStructure/R05_01_02_Criterion/Main.lean`
 
-05.01.02 的入口：函数域上的子式 gcd 判据、必要性方向与特化引理。
+05.01.02 的入口：函数域上的子式 gcd 判据、必要性方向、特化引理
+与结论 45 的纤维实例化。
 -/

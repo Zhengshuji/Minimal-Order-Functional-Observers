@@ -12,6 +12,7 @@
 - 判据充分方向 ｜ `...Criterion` ｜ 已形式化
 - 判据必要方向 ｜ `...CriterionNecessity` / `Gauss` ｜ 已形式化
 - 结论 46（特化引理） ｜ `...Specialize` ｜ 已形式化
+- 结论 45 的纤维参数化 ｜ `...FibreInstance` / `rowFibreDirection`、`matrix_rowFibre_eq_fibre_prod`、`exists_fibre_iff_exists_param` ｜ 部分（$\exists G'\in\mathcal F_U$、铅笔形式；$F=\mathbb C(y)$ 未接）
 
 ## 待补的 Lean 内容
 
