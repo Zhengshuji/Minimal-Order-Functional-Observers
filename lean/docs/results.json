@@ -44,7 +44,7 @@
    "id": "00.02.01",
    "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_01_AttainablePairs",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.01.02"
    ],
@@ -52,12 +52,12 @@
     "freePairSpace",
     "kappaObs",
     "attainable_pairs",
-    "rowPairMatrix_basis_change"
+    "rowPairMatrix_basis_change",
+    "attainable_pairs_matrix",
+    "pairCoordinates",
+    "unique_pair_coordinates"
    ],
-   "missing": [
-    "唯一坐标表示（T ≅ K^{d0}，每个行对的坐标唯一）",
-    "矩阵版本主定理（attainable_pairs 的矩阵实例化）"
-   ],
+   "missing": [],
    "notes": [
     "维数计数、矩阵桥、d0 不变已形式化；唯一坐标与矩阵版主定理待补"
    ]
@@ -66,7 +66,7 @@
    "id": "00.02.02",
    "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_02_Sandwich",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.02.01"
    ],
@@ -74,11 +74,11 @@
     "rowSpace_mul_le",
     "sandwich",
     "sandwich_converse",
-    "sandwich_criterion"
+    "sandwich_criterion",
+    "pairCoordinates",
+    "unique_pair_coordinates"
    ],
-   "missing": [
-    "坐标接口（唯一坐标表示）依赖 00.02.01 的补齐"
-   ],
+   "missing": [],
    "notes": [
     "夹逼与可实现性本体已形式化；坐标接口随 00.02.01 待补"
    ]
@@ -326,18 +326,20 @@
    "id": "05.01.01",
    "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_01_FreeRowFibre",
-   "status": "partial",
+   "status": "complete",
    "requires": [],
    "claims": [
     "fibre_nonempty_iff",
     "fibre_eq_coset",
     "fibre_prod_nonempty_iff",
-    "fibre_prod_coset"
+    "fibre_prod_coset",
+    "rowFibre_eq_coset",
+    "rowFibre_prod_eq_coset",
+    "matrix_rowFibre_eq_coset",
+    "fibreCoordinates",
+    "fibreDirection_finrank"
    ],
-   "missing": [
-    "结论 43（行对与可达集）未形式化",
-    "维数 q·a 与 F_U≅∏(U∩T) 未形式化"
-   ]
+   "missing": []
   },
   {
    "id": "05.01.02",
