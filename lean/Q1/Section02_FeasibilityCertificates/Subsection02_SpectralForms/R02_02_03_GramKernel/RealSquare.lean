@@ -47,4 +47,16 @@ theorem gramKernelEval_self_eq_zero_iff {q ℓ : ℕ} (ω : ℕ)
     rw [h I J]
     ring
 
+
+/-- 实系数多项式在共轭频率处的值等于原值的共轭。 -/
+theorem eval_map_conj (p : ℝ[X]) (α : ℂ) :
+    Polynomial.eval (star α) (p.map (algebraMap ℝ ℂ))
+      = star (Polynomial.eval α (p.map (algebraMap ℝ ℂ))) := by
+  rw [Polynomial.eval_map, Polynomial.eval_map]
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+      simp only [Polynomial.eval₂_add, hp, hq]
+      rw [star_add]
+  | monomial n a => simp
+
 end Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKernel
