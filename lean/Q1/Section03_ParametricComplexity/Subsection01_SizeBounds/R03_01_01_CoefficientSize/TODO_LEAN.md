@@ -13,6 +13,7 @@
 - 结论 20(1) 的核基/行基/零化子位长 ｜ `...InputDerivedBitLength` / `tauM_le_sixteen`、`exists_rational_bases_bitLen_le_sixteen` ｜ 部分
 - 结论 20(2) 的极大子式次数/support ｜ `...MinorShape` / `varPencil_minor_totalDegree_le`、`varPencil_minor_support_card_le` ｜ 部分（变量铅笔）
 - 结论 20(3) 的乘积次数/support ｜ `...MinorShape` / `varPencil_minor_mul_totalDegree_le`、`varPencil_minor_mul_support_card_le` ｜ 部分（乘积层）
+- 结论 20(4) 的 β 接口 ｜ `...Beta` / `BetaWitness`、`BetaWitness.le_L_pow` ｜ 部分（接口 + L^7 推论；输入构造未接）
 
 ## 待补的 Lean 内容
 

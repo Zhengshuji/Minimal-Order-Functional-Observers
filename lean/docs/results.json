@@ -302,7 +302,9 @@
     "gramEntry_bitLen_le_of_rows",
     "gramEntry_bitLen_le_of_rows_log",
     "varPencil_minor_mul_support_card_le",
-    "varPencil_minor_mul_totalDegree_le"
+    "varPencil_minor_mul_totalDegree_le",
+    "BetaWitness",
+    "BetaWitness.le_L_pow"
    ],
    "missing": [
     "结论 20(3) 的输入建模",
