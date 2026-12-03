@@ -39,6 +39,8 @@
 
 - **表示路线**（与 ChatGPT 讨论后）：保留 `E×E` 复化模型，用 `complexifyProdEquiv : (E×F)ℂ ≃ Eℂ × Fℂ` 重排坐标，把 `W` 的复化送到 `Fℂ × Fℂ`，使 `π₁/π₂` 成为复线性投影；外层 diamond 已用显式 `@LinearMap`/`@Submodule ... Prod.instModule` 解决（`complexifyProdLinear`、`complexifyPairSubmodule`）；剩余是下游 `mem/π₁/π₂` 的实例对齐与 `real_structure_bound`。
 
+- **π₁/π₂ 对齐细节**：证 `pi1_pairComplex` 时，`complexifySubmodule (pi1 W)` 的元素类型被 Lean 推成 `F×F`（应为 `F`）；需在 `pi1` 上显式给出 `(F := F) (G := F)` 或先 `change` 固定类型，再写成员证明。
+
 ## 从已有声明接续
 
 先在实投影上使用 structure_bound，再利用复化的投影相容性逐个 λ 搬运秩。坐标压缩需为 S 选有理枢轴基并记录逆子阵分母；维数相等本身不能提供位长界。
