@@ -195,4 +195,11 @@ theorem complexifySubmodule_eq_span {E : Type*} [AddCommGroup E] [Module ℝ E]
     rintro q ⟨⟨x, hx⟩, rfl⟩
     exact ⟨hx, W.zero_mem⟩
 
+
+@[simp] theorem complexifyPi_apply_re {ι : Type*} (p : Complexification (ι → ℝ)) (i : ι) :
+    (complexifyPi p i).re = p.1 i := by simp
+
+@[simp] theorem complexifyPi_apply_im {ι : Type*} (p : Complexification (ι → ℝ)) (i : ι) :
+    (complexifyPi p i).im = p.2 i := by simp
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

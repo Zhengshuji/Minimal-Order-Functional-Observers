@@ -92,7 +92,9 @@
     "pairRowSpace",
     "raw_conditions_via_W",
     "complexifyPi",
-    "complexifySubmodule_eq_span"
+    "complexifySubmodule_eq_span",
+    "complexifyPi_apply_re",
+    "complexifyPi_apply_im"
    ],
    "missing": [
     "实数据、复谱版本（λ∈ℂ 的投影条件）的复化桥接"
