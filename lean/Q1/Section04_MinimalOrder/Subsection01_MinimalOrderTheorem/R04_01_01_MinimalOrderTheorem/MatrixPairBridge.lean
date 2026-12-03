@@ -39,4 +39,20 @@ theorem rowSpace_rowPairMatrix_map (N : Matrix (Fin n) (Fin k) K)
   · rintro ⟨i, rfl⟩
     exact ⟨rowPairMatrix N A i, ⟨i, rfl⟩, by ext j <;> rfl⟩
 
+
+/-- 任意行块 `L` 乘 `rowPairMatrix N A` 后，行空间经拆分就是对应的行对空间。 -/
+theorem rowSpace_mul_rowPairMatrix_map (L : Matrix (Fin r) (Fin n) K)
+    (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K) :
+    (rowSpace (L * rowPairMatrix N A)).map splitEquiv.toLinearMap
+      = pairRowSpace (L * N) (L * (A * N)) := by
+  rw [rowSpace, Submodule.map_span, pairRowSpace]
+  congr 1
+  ext z
+  constructor
+  · rintro ⟨y, ⟨i, rfl⟩, rfl⟩
+    exact ⟨i, by ext j <;> simp [splitEquiv, rowPairMatrix, Matrix.mul_apply]⟩
+  · rintro ⟨i, rfl⟩
+    exact ⟨(L * rowPairMatrix N A) i, ⟨i, rfl⟩, by
+      ext j <;> simp [splitEquiv, rowPairMatrix, Matrix.mul_apply]⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

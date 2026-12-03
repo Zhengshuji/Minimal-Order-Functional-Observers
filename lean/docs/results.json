@@ -376,7 +376,8 @@
     "DEC_exists_sandwich_W_relativeDim_le",
     "relativeDim_eq_zero_iff",
     "splitEquiv",
-    "rowSpace_rowPairMatrix_map"
+    "rowSpace_rowPairMatrix_map",
+    "rowSpace_mul_rowPairMatrix_map"
    ],
    "missing": [
     "饱和性（Claim 4）",
