@@ -19,6 +19,7 @@
 - 最小总行数 `qMin` ｜ `Main.lean` / `qMin`、`DEC_qMin`、`qMin_le` ｜ 部分（定义、可行性与最小性；上界未接）
 - `DEC` 见证的夹逼 `W` ｜ `Main.lean` / `DEC_exists_sandwich_W`、`DEC_exists_sandwich_W_finrank_le_T` ｜ 部分（夹逼与维数界；可行性未接）
 - `DEC` 见证的投影可行性 ｜ `Main.lean` / `DEC_pairRowSpace_conditions` ｜ 部分（同域投影条件；结构界未接）
+- 矩阵行空间与行对空间 ｜ `MatrixPairBridge.lean` / `splitEquiv`、`rowSpace_rowPairMatrix_map` ｜ 已形式化
 - 相对维数 `t(W)` ｜ `Main.lean` / `relativeDim`、`relativeDim_le_of_le`、`relativeDim_eq_zero_iff` ｜ 部分（定义、单调性与零判定）
 - `DEC` 见证的 `t(W) ≤ t(T)` ｜ `Main.lean` / `DEC_exists_sandwich_W_relativeDim_le` ｜ 部分（Claim 4 维数比较）
 - 可行 `W` 的维数上界 ｜ `Main.lean` / `feasible_dimW_le_two` ｜ 部分（调用 00.03.02 的 `real_structure_bound`）
