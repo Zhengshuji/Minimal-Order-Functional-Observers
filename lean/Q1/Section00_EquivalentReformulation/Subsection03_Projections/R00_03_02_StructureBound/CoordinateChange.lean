@@ -69,4 +69,17 @@ theorem isUnit_det_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
   rw [← LinearMap.toMatrix'_comp]
   simp
 
+
+/-- `matrixOfLinearEquiv e` 作为矩阵是单位。 -/
+theorem isUnit_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
+    IsUnit (matrixOfLinearEquiv e) := by
+  rw [Matrix.isUnit_iff_isUnit_det]
+  exact isUnit_det_matrixOfLinearEquiv e
+
+/-- `matrixOfLinearEquiv e` 给出的 `rowMulEquiv` 正是 `e`。 -/
+theorem rowMulEquiv_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
+    rowMulEquiv (matrixOfLinearEquiv e) (isUnit_det_matrixOfLinearEquiv e) = e := by
+  ext x
+  simp [rowMulEquiv, rowMul_matrixOfLinearEquiv]
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
