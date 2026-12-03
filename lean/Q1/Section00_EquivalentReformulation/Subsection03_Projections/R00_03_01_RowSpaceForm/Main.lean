@@ -10,6 +10,7 @@ namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpace
 
 open Module LinearMap
 open Matrix
+open Q1.Tools
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
@@ -75,5 +76,26 @@ theorem conditions_via_W_complex {q k : Type*} [Fintype q] [Fintype k]
           = Module.finrank ℂ ↥(pi1 (pairRowSpace (H.map (algebraMap ℝ ℂ))
             (HA.map (algebraMap ℝ ℂ))))) :=
   conditions_via_W (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))
+
+
+/-- **实数据的真实复化版本**：复矩阵的行对空间恰是实行对空间在 `rowPairLinear` 下的像，
+因此 (5a)/(5b) 的复谱投影条件可以直接写成该像上的条件。 -/
+theorem conditions_via_W_complex_of_real {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) :
+    (compressedAlgebraic (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) ↔
+      pi2 ((Complexification.complexifySubmodule (pairRowSpace H HA)).map
+          (rowPairLinear (ι := k)))
+        ≤ pi1 ((Complexification.complexifySubmodule (pairRowSpace H HA)).map
+          (rowPairLinear (ι := k)))) ∧
+    (compressedSpectral (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) ↔
+      ∀ z : ℂ,
+        Module.finrank ℂ ↥(piLam z
+          ((Complexification.complexifySubmodule (pairRowSpace H HA)).map
+            (rowPairLinear (ι := k))))
+          = Module.finrank ℂ ↥(pi1
+            ((Complexification.complexifySubmodule (pairRowSpace H HA)).map
+              (rowPairLinear (ι := k))))) := by
+  rw [map_complexifySubmodule_pairRowSpace']
+  exact conditions_via_W_complex H HA
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

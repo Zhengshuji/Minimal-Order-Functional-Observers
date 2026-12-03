@@ -212,6 +212,68 @@ theorem complexifySubmodule_eq_span {E : Type*} [AddCommGroup E] [Module ℝ E]
   ext i <;> simp
 
 
+
+/-- 复行对空间的类型别名；用高优先级 `Prod.instModule` 固定直积模结构。 -/
+abbrev ComplexRowPair (ι : Type*) := (ι → ℂ) × (ι → ℂ)
+
+instance (priority := 10000) {ι : Type*} : Module ℂ (ComplexRowPair ι) :=
+  Prod.instModule
+
+/-- 复化行对到复行对的显式线性映射。 -/
+noncomputable def rowPairLinear {ι : Type*} :
+    Complexification ((ι → ℝ) × (ι → ℝ)) →ₗ[ℂ] ComplexRowPair ι where
+  toFun p := (complexifyPi (p.1.1, p.2.1), complexifyPi (p.1.2, p.2.2))
+  map_add' p q := by
+    apply Prod.ext <;> ext i <;> simp <;> ring
+  map_smul' c p := by
+    apply Prod.ext <;> ext i <;> apply Complex.ext <;>
+      simp [Complexification.smul_fst, Complexification.smul_snd,
+        Complex.mul_re, Complex.mul_im] <;> ring
+
+@[simp] theorem rowPairLinear_apply {ι : Type*}
+    (p : Complexification ((ι → ℝ) × (ι → ℝ))) :
+    rowPairLinear p
+      = (complexifyPi (p.1.1, p.2.1), complexifyPi (p.1.2, p.2.2)) := rfl
+
+
+/-- 复化行对子空间在 `rowPairLinear` 下的像，恰是复矩阵的行对子空间。 -/
+theorem map_complexifySubmodule_pairRowSpace' {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) :
+    (Complexification.complexifySubmodule (pairRowSpace H HA)).map
+        (rowPairLinear (ι := k))
+      = pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) := by
+  rw [complexifySubmodule_eq_span, Submodule.map_span]
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro z ⟨x, hx, rfl⟩
+    obtain ⟨w, rfl⟩ := hx
+    exact Submodule.span_induction
+      (s := Set.range (fun i : q => (H i, HA i)))
+      (p := fun y _ => rowPairLinear (ι := k) ((y, 0)) ∈
+        pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)))
+      (fun y hy => by
+        obtain ⟨i, rfl⟩ := hy
+        exact Submodule.subset_span ⟨i, by
+          apply Prod.ext <;> ext j <;> simp [rowPairLinear, complexifyPi]⟩)
+      (by
+        convert Submodule.zero_mem
+          (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))) using 1 <;>
+          ext i <;> simp [rowPairLinear])
+      (by
+        intro y z hy hz ihy ihz
+        convert Submodule.add_mem _ ihy ihz using 1 <;>
+          ext i <;> simp [rowPairLinear])
+      (by
+        intro a y hy ihy
+        convert Submodule.smul_mem _ (a : ℂ) ihy using 1 <;>
+          ext i <;> simp [rowPairLinear, complexifyPi, Pi.smul_apply, smul_eq_mul])
+      w.property
+  · rw [pairRowSpace, Submodule.span_le]
+    rintro z ⟨i, rfl⟩
+    exact Submodule.subset_span ⟨((H i, HA i), 0),
+      ⟨⟨(H i, HA i), Submodule.subset_span ⟨i, rfl⟩⟩, rfl⟩, by
+        apply Prod.ext <;> ext j <;> simp [rowPairLinear, complexifyPi]⟩
+
 section ComplexRowPair
 
 /-- 行对空间的标准复直积结构（避免与 `Complexification` 的外层实例冲突）。 -/

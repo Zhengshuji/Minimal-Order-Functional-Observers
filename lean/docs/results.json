@@ -83,7 +83,7 @@
    "id": "00.03.01",
    "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_01_RowSpaceForm",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.01.02"
    ],
@@ -99,11 +99,14 @@
     "complexifyPi_snd",
     "rowPairComplexEquiv",
     "rowPairComplexEquiv_apply",
-    "map_complexifySubmodule_pairRowSpace"
+    "map_complexifySubmodule_pairRowSpace",
+    "ComplexRowPair",
+    "rowPairLinear",
+    "rowPairLinear_apply",
+    "map_complexifySubmodule_pairRowSpace'",
+    "conditions_via_W_complex_of_real"
    ],
-   "missing": [
-    "实数据、复谱版本（λ∈ℂ 的投影条件）的复化桥接"
-   ],
+   "missing": [],
    "notes": [
     "同域抽象版本 conditions_via_W / raw_conditions_via_W 已形式化；实复版本待补"
    ]
