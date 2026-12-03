@@ -3,7 +3,7 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/00_原始问题的等价变形/00.02_子空间与可实现性/00.02.01_可达行对与坐标计数.md`。
 
 - 当前状态：**partial**
-- 已形式化：10 行；待补：2 行
+- 已形式化：10 行；待补：1 行
 
 ## 已形式化
 
@@ -15,18 +15,16 @@
 - Claim 3 之 $d_0\le r\,d_0$（$r\ge1$） ｜ `Main.lean` / `attainable_pairs`（第 4 部分）` ｜ 已形式化
 - Claim 3 之 $d_0\le2k$ ｜ `Auxiliary.lean` / `finrank_freePairSpace_le_two_mul` ｜ 已形式化
 - Claim 3 的矩阵桥（$\mathcal T=\operatorname{row}[N\ \ AN]$） ｜ `MatrixBridge.lean` / `freePairSpace_eq_map_rowPairSpace` ｜ 已形式化
-- Claim 4（基变换） ｜ `BasisChange.lean` / `rowMul_mul`、`rowMulEquiv`、`finrank_freePairSpace_basis_change` ｜ 已形式化
+- Claim 4（基变换） ｜ `BasisChange.lean` / `rowMul_mul`、`rowMulEquiv`、`finrank_freePairSpace_basis_change`；`MatrixBridge.lean` / `rowPairMatrix_basis_change`（矩阵形式 `T' = T·diag(Q,Q)`）` ｜ 已形式化
 - Main Theorem（三部分打包） ｜ `Main.lean` / `attainable_pairs` ｜ 已形式化（抽象形式）
 
 ## 待补的 Lean 内容
 
 - 矩阵版本主定理（attainable_pairs 的矩阵实例化） ｜ — ｜ 未形式化（registry 登记）
-- 基变换的精确行空间等式（T' = T·diag(Q,Q)） ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口
 
 - 矩阵版本主定理（attainable_pairs 的矩阵实例化）
-- 基变换的精确行空间等式（T' = T·diag(Q,Q)）
 
 ## 已知困难与边界（摘自 §4.1/§4.2）
 

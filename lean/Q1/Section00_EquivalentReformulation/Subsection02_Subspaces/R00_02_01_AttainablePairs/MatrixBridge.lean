@@ -57,4 +57,18 @@ theorem freePairSpace_eq_map_rowPairSpace (N : Matrix n k K) (A : Matrix n n K) 
       simp [pairMap, Matrix.mulVecLin, Matrix.vecMul, dotProduct, rowPairMatrix, Matrix.mul_apply, mul_comm]
   rw [hmap]
 
+
+/-- **Claim 4（矩阵形式）**：换基 `N ↦ N * Q` 对应行对矩阵右乘分块对角矩阵
+`diag(Q,Q)`，即 `T' = T · diag(Q,Q)`。 -/
+theorem rowPairMatrix_basis_change (N : Matrix n k K) (A : Matrix n n K)
+    (Q : Matrix k k K) :
+    rowPairMatrix (N * Q) A
+      = rowPairMatrix N A * Matrix.fromBlocks Q 0 0 Q := by
+  ext i j
+  rcases j with j | j
+  · simp [rowPairMatrix, Matrix.mul_apply, Matrix.fromBlocks]
+  · change (A * (N * Q)) i j = (rowPairMatrix N A * Matrix.fromBlocks Q 0 0 Q) i (Sum.inr j)
+    rw [← Matrix.mul_assoc]
+    simp [rowPairMatrix, Matrix.mul_apply, Matrix.fromBlocks]
+
 end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
