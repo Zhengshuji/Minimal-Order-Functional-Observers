@@ -90,4 +90,16 @@ theorem complexifySubmodule_eq_bot_iff {W : Submodule ℝ E} :
     rw [hW]
     exact complexifySubmodule_bot
 
+
+/-- 复化与直积相容：`(E × F)ℂ ≃ Eℂ × Fℂ`，只重排四个实坐标。 -/
+def complexifyProdEquiv :
+    Complexification (E × F) ≃ₗ[ℂ] (Complexification E × Complexification F) where
+  toFun p := ((p.1.1, p.2.1), (p.1.2, p.2.2))
+  invFun p := ((p.1.1, p.2.1), (p.1.2, p.2.2))
+  left_inv p := rfl
+  right_inv p := rfl
+  map_add' p q := rfl
+  map_smul' c p := by
+    ext <;> simp [Complexification.smul_fst, Complexification.smul_snd]
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

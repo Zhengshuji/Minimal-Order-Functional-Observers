@@ -36,7 +36,7 @@
 - `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
 
-- **表示卡点**：`Complexification E = E×E` 上 `π₁/π₂` 不是 `ℂ`-线性，不能直接把 `structure_bound` 套到 `complexifySubmodule W`；复谱结构界需改用 `ℂ ⊗[ℝ] E` 与 `Submodule.baseChange` 表示。
+- **表示路线**（与 ChatGPT 讨论后）：保留 `E×E` 复化模型，用 `complexifyProdEquiv : (E×F)ℂ ≃ Eℂ × Fℂ` 重排坐标，把 `W` 的复化送到 `Fℂ × Fℂ`，使 `π₁/π₂` 成为复线性投影；剩余是 `(F×F)ℂ` 与 `Fℂ×Fℂ` 外层 `Module ℂ` 实例的 diamond，需要类型同义词或显式实例。
 
 ## 从已有声明接续
 
