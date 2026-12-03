@@ -11,12 +11,13 @@
 - Claim 2（下界：$\omega+1\le\dim W$） ｜ `Bound.lean` / `finrank_add_one_le_of_spectral` ｜ 已形式化
 - Claim 3（投影落在 $S$） ｜ `Projection.lean` / `projections_eq_and_contained_S` ｜ 已形式化
 - Main Theorem（结构界） ｜ `Main.lean` / `structure_bound` ｜ 已形式化
+- 复化重排子空间 ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1/pi2_pairComplex`、`pairComplexEquiv`、`finrank_pairComplex` ｜ 完整
+- 实数据/复谱结构界 ｜ `...RealComplex` / `real_structure_bound` ｜ 完整
 - 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1_pairComplex`、`pi2_pairComplex` ｜ 部分（投影相容；维数未接）
 - 复化维数（工具层） ｜ `Q1.Tools.Complexification` / `finrank_complexification`、`finrank_complexifySubmodule` ｜ 完整（工具）
 
 ## 待补的 Lean 内容
 
-- 实数据/复谱的复化桥接（dim_ℂ Wℂ = dim_ℝ W 与投影相容） ｜ — ｜ 未形式化（registry 登记）
 - 坐标变换到 S 的 Y_S 与位长估计（算法层，未形式化） ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口
