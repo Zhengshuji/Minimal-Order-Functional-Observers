@@ -263,4 +263,19 @@ theorem DEC_exists_sandwich_W_finrank_le_T {p r0 n m : ℕ}
   obtain ⟨W, h0, hT, hdim⟩ := DEC_exists_sandwich_W C A L0 M r h
   exact ⟨W, h0, hT, hdim, Submodule.finrank_mono hT⟩
 
+
+/-- 相对维数 `t(W) = dim W - dim W₀`（在 `W₀ ≤ W` 时即 `dim(W/W₀)`）。 -/
+noncomputable def relativeDim {V : Type*} [AddCommGroup V] [Module K V]
+    (W W0 : Submodule K V) : ℕ :=
+  finrank K W - finrank K W0
+
+/-- 若 `W₀ ≤ W ≤ T`，则相对维数 `t(W) ≤ t(T)`。 -/
+theorem relativeDim_le_of_le {V : Type*} [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] {W W0 T : Submodule K V}
+    (h0 : W0 ≤ W) (hWT : W ≤ T) :
+    relativeDim (K := K) W W0 ≤ relativeDim (K := K) T W0 := by
+  have hdim : finrank K W ≤ finrank K T := Submodule.finrank_mono hWT
+  simp only [relativeDim]
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

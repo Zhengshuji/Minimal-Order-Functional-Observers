@@ -370,7 +370,9 @@
     "DEC_exists_sandwich_W",
     "DEC_pairRowSpace_conditions",
     "feasible_dimW_le_two",
-    "DEC_exists_sandwich_W_finrank_le_T"
+    "DEC_exists_sandwich_W_finrank_le_T",
+    "relativeDim",
+    "relativeDim_le_of_le"
    ],
    "missing": [
     "饱和性（Claim 4）",
