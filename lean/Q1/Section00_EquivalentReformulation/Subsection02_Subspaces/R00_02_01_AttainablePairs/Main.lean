@@ -34,4 +34,29 @@ theorem attainable_pairs (r : ℕ) (f g : E →ₗ[K] F) (hf : Function.Surjecti
     rw [kappaObs_eq_mul_freePairSpace]
     exact Nat.le_mul_of_pos_left _ hr
 
+
+/-- **结论 3（矩阵版）**：取 `f = rowMul N`、`g = rowMul (A*N)`，把 `attainable_pairs`
+翻译成行对矩阵 `T = row[N AN]` 的行空间陈述。 -/
+theorem attainable_pairs_matrix (r : ℕ) (N : Matrix (Fin n) (Fin k) K)
+    (A : Matrix (Fin n) (Fin n) K) (hN : Function.Surjective (rowMul N)) :
+    kappaObs r (rowMul N) (rowMul (A * N))
+        = r * finrank K (Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace (rowPairMatrix N A)) ∧
+    finrank K (Fin k → K)
+        ≤ finrank K (Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace (rowPairMatrix N A)) ∧
+    (1 ≤ r → finrank K (Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace (rowPairMatrix N A))
+        ≤ kappaObs r (rowMul N) (rowMul (A * N))) := by
+  have hdim0 : finrank K (freePairSpace (N.transpose.mulVecLin) ((A * N).transpose.mulVecLin))
+      = finrank K (Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace (rowPairMatrix N A)) := by
+    rw [freePairSpace_eq_map_rowPairSpace]
+    exact LinearEquiv.finrank_map_eq _ _
+  have hdim : finrank K (freePairSpace (rowMul N) (rowMul (A * N)))
+      = finrank K (Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace (rowPairMatrix N A)) := hdim0
+  have h := attainable_pairs r (rowMul N) (rowMul (A * N)) hN
+  refine ⟨?_, ?_, ?_⟩
+  · rw [h.1, hdim]
+  · simpa [hdim] using h.2.2.1
+  · intro hr
+    rw [← hdim]
+    exact h.2.2.2 hr
+
 end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
