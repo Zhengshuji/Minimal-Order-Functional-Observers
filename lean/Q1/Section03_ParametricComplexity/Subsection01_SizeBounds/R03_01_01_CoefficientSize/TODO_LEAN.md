@@ -1,6 +1,6 @@
 # TODO_LEAN：03.01.01 系数规模界
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/Section03_ParametricComplexity/Subsection01_SizeBounds/03.01.01_系数规模界.md`。
+> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/03_参数化与复杂度/03.01_规模界/03.01.01_系数规模界.md`。
 
 - 当前状态：**partial**
 - 已形式化：3 行；待补：5 行
@@ -35,7 +35,7 @@
 
 ## 验收标准
 
-- `lake build Q1.Section05_FibreGeometry.Main`（或对应 Section 入口）通过；
+- `lake build Q1.05_纤维几何与固定行模型.Main`（或对应 Section 入口）通过；
 - 3.2 表的对应行改为「已形式化」并写明声明名；
 - `python3 scripts/lean/check_mapping.py`、`check_structure.py`、`check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。

@@ -1,6 +1,6 @@
 # TODO_LEAN：02.04.01 有理基与零化子的位长界
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/Section02_FeasibilityCertificates/Subsection04_RationalData/02.04.01_有理基与零化子的位长界.md`。
+> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.01_有理基与零化子的位长界.md`。
 
 - 当前状态：**complete**
 - 已形式化：5 行；待补：1 行
@@ -28,7 +28,7 @@
 
 ## 验收标准
 
-- `lake build Q1.Section05_FibreGeometry.Main`（或对应 Section 入口）通过；
+- `lake build Q1.05_纤维几何与固定行模型.Main`（或对应 Section 入口）通过；
 - 3.2 表的对应行改为「已形式化」并写明声明名；
 - `python3 scripts/lean/check_mapping.py`、`check_structure.py`、`check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。

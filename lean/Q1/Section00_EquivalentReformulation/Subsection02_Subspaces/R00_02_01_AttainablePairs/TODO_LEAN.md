@@ -1,6 +1,6 @@
 # TODO_LEAN：00.02.01 可达行对与坐标计数
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/Section00_EquivalentReformulation/Subsection02_Subspaces/00.02.01_可达行对与坐标计数.md`。
+> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/00_原始问题的等价变形/00.02_子空间与可实现性/00.02.01_可达行对与坐标计数.md`。
 
 - 当前状态：**partial**
 - 已形式化：9 行；待补：0 行
@@ -38,7 +38,7 @@
 
 ## 验收标准
 
-- `lake build Q1.Section05_FibreGeometry.Main`（或对应 Section 入口）通过；
+- `lake build Q1.05_纤维几何与固定行模型.Main`（或对应 Section 入口）通过；
 - 3.2 表的对应行改为「已形式化」并写明声明名；
 - `python3 scripts/lean/check_mapping.py`、`check_structure.py`、`check_dependency_closure.py` 全绿；
 - 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。

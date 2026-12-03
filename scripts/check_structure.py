@@ -17,6 +17,16 @@ from pathlib import Path
 ID_RE = re.compile(r"^(\d{2})\.(\d{2})\.(\d{2})_")
 
 
+
+def _lean_dir(lean: Path, sec_num: str, sub_num: str) -> str:
+    secs = [p for p in lean.iterdir() if p.is_dir() and p.name.startswith(f"Section{sec_num}_")]
+    if not secs:
+        return f"Section{sec_num}_missing"
+    subs = [p for p in secs[0].iterdir() if p.is_dir() and p.name.startswith(f"Subsection{sub_num}_")]
+    if not subs:
+        return f"{secs[0].name}/Subsection{sub_num}_missing"
+    return f"{secs[0].name}/{subs[0].name}"
+
 def main() -> int:
     root = Path(".")
     res = root / "docs/成果"
@@ -25,8 +35,8 @@ def main() -> int:
     if not res.is_dir():
         print("missing docs/成果")
         return 1
-    for sec in sorted(p for p in res.iterdir() if p.is_dir() and p.name.startswith("Section")):
-        m = re.match(r"Section(\d{2})_", sec.name)
+    for sec in sorted(p for p in res.iterdir() if p.is_dir() and re.match(r"^\d{2}_", p.name)):
+        m = re.match(r"(\d{2})_", sec.name)
         if not m:
             errors.append(f"[name] {sec.name}")
             continue
@@ -35,7 +45,7 @@ def main() -> int:
         sec_readme = sec / "README.md"
         sec_text = sec_readme.read_text(encoding="utf-8") if sec_readme.exists() else ""
         for sub in sorted(p for p in sec.iterdir() if p.is_dir()):
-            sm = re.match(r"Subsection(\d{2})_", sub.name)
+            sm = re.match(r"\d{2}\.(\d{2})_", sub.name)
             if not sm:
                 errors.append(f"[name] {sec.name}/{sub.name}")
                 continue
@@ -63,14 +73,14 @@ def main() -> int:
                 if "### 3.2" in text:
                     part = text.split("### 3.2", 1)[1].split("## ", 1)[0]
                     if "已形式化" in part or "部分形式化" in part:
-                        folder = lean / sec.name / sub.name
+                        folder = lean / _lean_dir(lean, sec_num, sub_num)
                         hit = list(folder.glob(f"R{a}_{b}_{c}_*")) if folder.is_dir() else []
                         if not hit:
                             errors.append(f"[lean] {rid} claims formalized but no R{a}_{b}_{c}_* in {folder}")
     # README 必须包含统一的章节/要素
     sec_need = ["## 主要内容", "## 符号约定", "## Subsection 摘要", "## 与其他 Section 的关系"]
     sub_need = ["## 接口", "- Subsection Tools", "- Lean 入口"]
-    for sec in sorted(p for p in res.iterdir() if p.is_dir() and p.name.startswith("Section")):
+    for sec in sorted(p for p in res.iterdir() if p.is_dir() and re.match(r"^\d{2}_", p.name)):
         rp = sec / "README.md"
         if not rp.exists():
             errors.append(f"[readme] {sec.name}/README.md missing")
@@ -98,7 +108,7 @@ def main() -> int:
                 return True
         return False
     idpat = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*$")
-    for sec in sorted(p for p in res.iterdir() if p.is_dir() and p.name.startswith("Section")):
+    for sec in sorted(p for p in res.iterdir() if p.is_dir() and re.match(r"^\d{2}_", p.name)):
         for sub in sorted(p for p in sec.iterdir() if p.is_dir()):
             rp = sub / "README.md"
             if not rp.exists():

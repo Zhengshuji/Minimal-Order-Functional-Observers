@@ -65,23 +65,24 @@ def check_text_paths():
 BRANCHES = ["Foundations", "DEC", "MinOrder", "FibreGeometry", "Kronecker"]
 
 def check_layout():
-    """成果/索引.md + 旧分支平铺，或 Section/Subsection/Result 三级树。"""
+    """成果/索引.md + 三位树：XX_名称 / XX.YY_名称 / XX.YY.ZZ_名称.md。"""
     for p in RES.iterdir():
         if p.is_file():
             if p.name != "索引.md":
                 errors.append(f"[layout] stray file {p.name}")
             continue
-        if p.name not in BRANCHES and not p.name.startswith("Section"):
+        if not re.match(r"^\d{2}_", p.name):
             errors.append(f"[layout] unknown top dir {p.name}")
             continue
         for q in p.rglob("*"):
+            rel = q.relative_to(RES)
             if q.is_dir():
-                if p.name in BRANCHES:
-                    errors.append(f"[layout] nested dir {q.relative_to(RES)}")
+                if not re.match(r"^\d{2}\.\d{2}_", q.name):
+                    errors.append(f"[layout] nested dir {rel}")
                 continue
             if q.name == "README.md" or NAME_RE.match(q.name):
                 continue
-            errors.append(f"[layout] {q.relative_to(RES)}")
+            errors.append(f"[layout] {rel}")
 
 def parse_result(p, did):
     lines = p.read_text(encoding="utf-8").split("\n")
@@ -132,7 +133,7 @@ def main():
     for d in sorted(RES.iterdir()):
         if not d.is_dir():
             continue
-        if d.name not in BRANCHES and not d.name.startswith("Section"):
+        if not re.match(r"^\d{2}_", d.name):
             continue
         for p in sorted(d.rglob("*.md")):
             m = NAME_RE.match(p.name)
