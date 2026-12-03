@@ -8,13 +8,13 @@
    "status": "complete",
    "requires": [],
    "claims": [
-    "rank_fromRows_eq_rank_add_rank_mul",
-    "rank_fromRows_add_map",
-    "finrank_range_prod",
-    "range_mulVecLin_eq_ker_of_forall",
-    "pairMap",
     "commonKer",
-    "ker_pairMap"
+    "finrank_range_prod",
+    "ker_pairMap",
+    "pairMap",
+    "range_mulVecLin_eq_ker_of_forall",
+    "rank_fromRows_add_map",
+    "rank_fromRows_eq_rank_add_rank_mul"
    ],
    "missing": [],
    "audit": "pass"
@@ -28,14 +28,14 @@
     "00.01.01"
    ],
    "claims": [
+    "SpectralCondition",
     "claim1_rowSpace",
     "claim1_rowSpace_compressed",
     "claim2_factor",
-    "claim3_pointwise",
     "claim3_pencil_eq",
+    "claim3_pointwise",
     "claim4_rank_eq",
-    "compression_criterion",
-    "SpectralCondition"
+    "compression_criterion"
    ],
    "missing": [],
    "audit": "conditional"
@@ -49,11 +49,11 @@
     "00.01.02"
    ],
    "claims": [
+    "attainable_pairs",
+    "attainable_pairs_matrix",
     "freePairSpace",
     "kappaObs",
-    "attainable_pairs",
-    "rowPairMatrix_basis_change",
-    "attainable_pairs_matrix"
+    "rowPairMatrix_basis_change"
    ],
    "missing": [],
    "notes": [
@@ -88,8 +88,8 @@
     "00.01.02"
    ],
    "claims": [
-    "pairRowSpace",
     "conditions_via_W",
+    "pairRowSpace",
     "raw_conditions_via_W"
    ],
    "missing": [
@@ -108,15 +108,15 @@
     "00.03.01"
    ],
    "claims": [
-    "structure_bound",
-    "projections_eq_and_contained_S",
-    "pairComplex",
+    "finrank_pairComplex",
     "mem_pairComplex",
+    "pairComplex",
+    "pairComplexEquiv",
     "pi1_pairComplex",
     "pi2_pairComplex",
-    "pairComplexEquiv",
-    "finrank_pairComplex",
-    "real_structure_bound"
+    "projections_eq_and_contained_S",
+    "real_structure_bound",
+    "structure_bound"
    ],
    "missing": [
     "坐标变换到 S 的 Y_S 与位长估计（算法层，未形式化）"
@@ -135,8 +135,8 @@
     "00.01.01"
    ],
    "claims": [
-    "rank_consistency",
-    "claim8_disjunction"
+    "claim8_disjunction",
+    "rank_consistency"
    ],
    "missing": []
   },
@@ -162,8 +162,8 @@
     "02.02.01"
    ],
    "claims": [
-    "rowSpace_windowMatrix_eq_windowSet",
-    "mem_rowSpace_iff_exists_window"
+    "mem_rowSpace_iff_exists_window",
+    "rowSpace_windowMatrix_eq_windowSet"
    ],
    "missing": []
   },
@@ -176,18 +176,18 @@
     "02.02.02"
    ],
    "claims": [
-    "gramKernelEval_eq_double_sum",
-    "gramKernelEval_eq_coeff_sum",
-    "windowGram_eq_compressed",
-    "card_powersetCard_univ",
     "card_powersetCard_le_two_pow",
-    "gramKernelEval_self",
-    "selectedCols_mul_map_C",
+    "card_powersetCard_univ",
     "det_gram_factor",
-    "gramKernel_factor",
     "eval_map_conj",
+    "gramKernelEval_complex",
+    "gramKernelEval_eq_coeff_sum",
+    "gramKernelEval_eq_double_sum",
+    "gramKernelEval_self",
+    "gramKernel_factor",
     "maximalMinor_map",
-    "gramKernelEval_complex"
+    "selectedCols_mul_map_C",
+    "windowGram_eq_compressed"
    ],
    "missing": []
   },
@@ -203,12 +203,12 @@
    ],
    "claims": [
     "claim16_i_iff_iii",
-    "rank_eq_iff_no_common_complex_root",
-    "pencilMinors_gcd_isConst_iff_no_common_complex_root",
-    "claim16_iii_implies_iv",
     "claim16_ii_implies_iv",
+    "claim16_iii_implies_iv",
     "claim16_iv_iff_v",
-    "claim16_iv_implies_i"
+    "claim16_iv_implies_i",
+    "pencilMinors_gcd_isConst_iff_no_common_complex_root",
+    "rank_eq_iff_no_common_complex_root"
    ],
    "missing": [],
    "audit": "pass"
@@ -224,8 +224,8 @@
     "02.03.01"
    ],
    "claims": [
-    "gram_certificate",
-    "claim11_iff_gram"
+    "claim11_iff_gram",
+    "gram_certificate"
    ],
    "missing": []
   },
@@ -239,8 +239,8 @@
     "02.03.02"
    ],
    "claims": [
-    "prop4_r0_iff_spectral",
-    "decR0_correct"
+    "decR0_correct",
+    "prop4_r0_iff_spectral"
    ],
    "missing": []
   },
@@ -251,9 +251,9 @@
    "status": "complete",
    "requires": [],
    "claims": [
-    "exists_rational_bases_bounded",
     "bitLenMat_le_inputLen",
-    "claim12_iff_gram"
+    "claim12_iff_gram",
+    "exists_rational_bases_bounded"
    ],
    "missing": []
   },
@@ -270,8 +270,8 @@
    "claims": [
     "gramEntry_bitLen_le_of_rows",
     "gramEntry_bitLen_le_of_rows_log",
-    "varPencil_minor_mul_totalDegree_le",
-    "varPencil_minor_mul_support_card_le"
+    "varPencil_minor_mul_support_card_le",
+    "varPencil_minor_mul_totalDegree_le"
    ],
    "missing": [
     "结论 20(3) 的输入建模",
@@ -290,9 +290,9 @@
     "03.01.01"
    ],
    "claims": [
+    "beta_le_L_pow",
     "chart_count_le",
-    "chart_count_le_pow",
-    "beta_le_L_pow"
+    "chart_count_le_pow"
    ],
    "missing": [
     "02.04.01 的有理 chart 数据实例化",
@@ -313,13 +313,13 @@
     "DEC_succ",
     "fromRows_zero_mul",
     "fromRows_zero_pencil",
-    "rowSpace_fromRows_zero",
     "rank_fromRows_zero",
-    "rowSpace_mul_congr",
-    "rowSpace_pencil_congr",
     "rawAlgebraic_iff_rowSpace",
+    "rawConditions_congr",
     "rawSpectral_iff_finrank",
-    "rawConditions_congr"
+    "rowSpace_fromRows_zero",
+    "rowSpace_mul_congr",
+    "rowSpace_pencil_congr"
    ],
    "missing": [
     "饱和性（Claim 4）",
@@ -335,13 +335,13 @@
    "status": "complete",
    "requires": [],
    "claims": [
-    "fibre_nonempty_iff",
     "fibre_eq_coset",
-    "fibre_prod_nonempty_iff",
+    "fibre_nonempty_iff",
     "fibre_prod_coset",
+    "fibre_prod_nonempty_iff",
+    "matrix_rowFibre_eq_coset",
     "rowFibre_eq_coset",
-    "rowFibre_prod_eq_coset",
-    "matrix_rowFibre_eq_coset"
+    "rowFibre_prod_eq_coset"
    ],
    "missing": []
   },
@@ -354,15 +354,15 @@
     "05.01.01"
    ],
    "claims": [
+    "admissibleFibre",
+    "admissibleFibre_independent_of_preimage",
+    "fibreParam",
+    "fibre_criterion_independent_of_preimage",
+    "intrinsic_criterion",
     "le_rank_map_of_isUnit_gcd_minor",
     "rank_lt_of_gcd_pos",
-    "specialized_common_factor",
     "reachableFibre",
-    "admissibleFibre",
-    "fibreParam",
-    "admissibleFibre_independent_of_preimage",
-    "intrinsic_criterion",
-    "fibre_criterion_independent_of_preimage"
+    "specialized_common_factor"
    ],
    "missing": [
     "结论 45 的纤维实例化（∃ G'∈F_U）未迁",
@@ -378,9 +378,9 @@
     "05.01.01"
    ],
    "claims": [
-    "fixedRowFibre_nonempty_iff",
+    "finrank_fixedRowDir",
     "fixedRowFibre_eq_coset",
-    "finrank_fixedRowDir"
+    "fixedRowFibre_nonempty_iff"
    ],
    "missing": [
     "固定行模型（H_0/G_0/W_0）的实例化"
@@ -395,9 +395,9 @@
     "06.01.02"
    ],
    "claims": [
-    "tight_union",
+    "hall_sup_of_tight",
     "tight_inter",
-    "hall_sup_of_tight"
+    "tight_union"
    ],
    "missing": [
     "03.01.02 子丛表示与维数公式（未迁）",
@@ -452,16 +452,240 @@
     "06.02.01"
    ],
    "claims": [
-    "PrefixState",
-    "LegalSuffix",
-    "legalSuffix_of_le_last",
     "Allowed",
+    "LegalSuffix",
+    "PrefixState",
     "Reachable",
+    "compressedFrontier_eq",
+    "exists_dominant_compressed",
+    "image_compressedFrontier_eq",
+    "legalSuffix_of_le_last",
+    "mem_frontier",
+    "mem_nextStates",
+    "nextStates_compress",
+    "prefix_sourceDimensions",
+    "reachable_congr",
     "reachable_of_le_last",
-    "reachable_congr"
+    "traceback"
    ],
    "missing": [
     "实际前缀判据的实例化、有限 DP 表与回溯、D_det 的商环公式"
+   ]
+  },
+  {
+   "id": "03.03.01",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_01_Parametric",
+   "status": "partial",
+   "requires": [
+    "04.01.01",
+    "00.02.02",
+    "00.03.02",
+    "02.02.03",
+    "03.01.01",
+    "02.03.03"
+   ],
+   "claims": [
+    "ChartIndex"
+   ],
+   "missing": [
+    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的图卡。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一图卡。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
+   ]
+  },
+  {
+   "id": "03.03.02",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_02_Parametric",
+   "status": "partial",
+   "requires": [
+    "02.03.03",
+    "03.02.01",
+    "03.03.01"
+   ],
+   "claims": [
+    "threshold_iff_at_cap"
+   ],
+   "missing": [
+    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的图卡多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
+   ]
+  },
+  {
+   "id": "04.02.01",
+   "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
+   "folder": "R04_02_01_SpectralBounds",
+   "status": "partial",
+   "requires": [
+    "00.03.01",
+    "00.03.02",
+    "04.01.01"
+   ],
+   "claims": [
+    "extension_lower_bound"
+   ],
+   "missing": [
+    "从 W 的两投影包含 U₀、V₀ 推出第一条秩界；用非零 W₀ 和复谱条件排除投影与 W 等维，得到严格上界。代入本引理，再通过最小阶定理把 t 换为自由行数。"
+   ]
+  },
+  {
+   "id": "04.02.02",
+   "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
+   "folder": "R04_02_02_SpectralBounds",
+   "status": "partial",
+   "requires": [
+    "00.03.02",
+    "04.02.01"
+   ],
+   "claims": [
+    "graphWithInput"
+   ],
+   "missing": [
+    "取 E 为 U₀+V₀ 的子类型。先证明此集合对加法及标量乘法封闭，并在 b≠0 时计算维数。正向从紧的 W 的一维垂直核选 b 和线性截面；反向用复化后的 PBH 满秩条件验证每个频率，再应用夹逼判据。"
+   ]
+  },
+  {
+   "id": "04.03.01",
+   "branch": "Section04_MinimalOrder/Subsection03_Construction",
+   "folder": "R04_03_01_Construction",
+   "status": "partial",
+   "requires": [
+    "00.02.02",
+    "04.01.01"
+   ],
+   "claims": [
+    "bisectStep"
+   ],
+   "missing": [
+    "先判空区间与最大允许阶是否可行。在含首个可行值的闭区间上使用 bisectStep；用 DEC 单调性证明首个可行值仍在新区间，再由 midpoint_bounds 建立区间长度递减。调用计数要证明每次长度至少减半。"
+   ]
+  },
+  {
+   "id": "04.03.02",
+   "branch": "Section04_MinimalOrder/Subsection03_Construction",
+   "folder": "R04_03_02_Construction",
+   "status": "partial",
+   "requires": [
+    "00.02.02",
+    "03.03.01",
+    "04.03.01"
+   ],
+   "claims": [
+    "liftRows"
+   ],
+   "missing": [
+    "令 I=Fin t、ρ 为乘 [N AN] 的行映射，用图卡行属于行空间构造 hz。此处给出存在性提升；精确算法需选定有理枢轴并解 t 个系统，追踪共享实代数参数的分母、次数与输出位长。"
+   ]
+  },
+  {
+   "id": "05.01.03",
+   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "folder": "R05_01_03_OneSidedTest",
+   "status": "partial",
+   "requires": [
+    "05.01.02"
+   ],
+   "claims": [
+    "accept_sound"
+   ],
+   "missing": [
+    "取 D 为固定尺寸的 Sylvester 行列式。利用公共根证明 vanishes，再以不掉次的首成员排除特化退化。对可行纤维分别控制坏系数和坏特化点的网格计数，假设两个网格非空且独立抽取。"
+   ]
+  },
+  {
+   "id": "05.02.01",
+   "branch": "Section05_FibreGeometry/Subsection02_BadSets",
+   "folder": "R05_02_01_BadSetAlgebra",
+   "status": "partial",
+   "requires": [
+    "05.01.01",
+    "05.01.02"
+   ],
+   "claims": [
+    "uniform_implies_pointwise"
+   ],
+   "missing": [
+    "令 F 为非空相容纤维、K=ℂ，drops 表示所有最大子式消失。将子式按纤维变量展开以建立一致坏的系数判据。困难方向需使用 q>d′ 及共通方向假设，证明公共因子与纤维参数无关，再选其复根。"
+   ]
+  },
+  {
+   "id": "05.02.02",
+   "branch": "Section05_FibreGeometry/Subsection02_BadSets",
+   "folder": "R05_02_02_StratifiedClosure",
+   "status": "partial",
+   "requires": [
+    "05.01.01",
+    "05.02.01"
+   ],
+   "claims": [
+    "no_feasible_iff_subset"
+   ],
+   "missing": [
+    "以常交维数层的子类型为 X。用系数判据描述坏集，在局部图卡上证明其闭性并粘合；再在相容层取补，最后在每个相交的不可约分支上应用非空开集稠密性。"
+   ]
+  },
+  {
+   "id": "05.03.02",
+   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "folder": "R05_03_02_FixedRows",
+   "status": "partial",
+   "requires": [
+    "05.02.01",
+    "05.03.01"
+   ],
+   "claims": [
+    "fixedIncidence"
+   ],
+   "missing": [
+    "把 P 实例化为固定行约化铅笔。这里 v 是非零代表元；证明对非零标量不变后才下降到射影空间。用射影关联簇的维数严格小于自由行数排除移动根，再推出一致坏。维数假设必须在射影化后使用。"
+   ]
+  },
+  {
+   "id": "05.03.03",
+   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "folder": "R05_03_03_Examples",
+   "status": "partial",
+   "requires": [
+    "05.01.01",
+    "05.02.01",
+    "05.02.02"
+   ],
+   "claims": [
+    "example25_no_common_root"
+   ],
+   "missing": [
+    "例 25 取文中的两个 1 阶子式并应用本引理，再验证相容性。例 23、24、26、27 分别建立显式矩阵，每次从最大子式给出 Bézout 证书或公共根；涉及闭性的例子还需证明参数族退化到所述极限点。"
+   ]
+  },
+  {
+   "id": "06.01.01",
+   "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
+   "folder": "R06_01_01_GeometricReduction",
+   "status": "partial",
+   "requires": [
+    "00.01.02",
+    "00.03.01"
+   ],
+   "claims": [
+    "kernel_le_of_preimage",
+    "outputInjection_mul_annihilator",
+    "outputInjection_annihilator_iff"
+   ],
+   "missing": [
+    "用共享行对映射实例化 ρ。先建立可观测行空间 O 的像等于右块和，再证明完整原像等式，才可调用本引理。对块逐一计算秩增量差，分别排除正则块和左块贡献。"
+   ]
+  },
+  {
+   "id": "06.01.02",
+   "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
+   "folder": "R06_01_02_GeometricReduction",
+   "status": "partial",
+   "requires": [
+    "06.01.01"
+   ],
+   "claims": [
+    "sectionDimension"
+   ],
+   "missing": [
+    "用非负分裂次数列表表示核丛，每个 O(e) 的全局截面维数为 e+1；利用直和对列表归纳。几何步骤需在 P¹ 上验证两次截面满射及核丛分裂，最后以正合列维数相减。"
    ]
   },
   {
@@ -477,6 +701,41 @@
    ],
    "missing": [
     "对所有可达维数 w 取存在量词。固定行独立性分别实例化为 rank L₀=r₀ 与 rank [C;L₀]=p+r₀；提升商基给下端，核内补独立行给上端。另行与原始 q≤n 范围相交。"
+   ]
+  },
+  {
+   "id": "06.03.03",
+   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "folder": "R06_03_03_RowSlotComplexity",
+   "status": "partial",
+   "requires": [
+    "06.01.02",
+    "06.02.03",
+    "06.03.01"
+   ],
+   "claims": [
+    "bitBudget"
+   ],
+   "missing": [
+    "先给各子程序定义按位成本，以 n 和最大输入系数位长 H₀ 统一支配。先乘调用次数、追踪跨轮高度，再以 budget_add 合并顺序执行的成本。行满秩与行槽的提升和回溯分别核算。"
+   ]
+  },
+  {
+   "id": "06.03.04",
+   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "folder": "R06_03_04_RowSlotComplexity",
+   "status": "partial",
+   "requires": [
+    "06.02.03",
+    "06.03.01",
+    "06.03.03"
+   ],
+   "claims": [
+    "truncateSlotMinimum",
+    "truncate_minimum_spec"
+   ],
+   "missing": [
+    "用无界行槽算法的最小性与有理见证证明截回后的 OPT/FIND 正确。多项式位界需单独依赖行槽版位账本；在账本闭合前保留为候选。其他两种约定需搜索全部可达维数。"
    ]
   }
  ]

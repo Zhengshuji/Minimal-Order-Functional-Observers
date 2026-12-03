@@ -113,4 +113,31 @@ theorem fibre_prod_coset {q : ℕ} (T U : Submodule K E) (y : Fin q → E)
     exact ⟨x i - g i, hx i, by abel⟩
 
 
+/-- 选定基点后，逐行平移给出纤维与其方向空间的双射。 -/
+def fibreCoordinates {q : ℕ} (T U : Submodule K E) (y g : Fin q → E)
+    (hg : ∀ i, g i ∈ fibre T U (y i)) :
+    {x : Fin q → E // ∀ i, x i ∈ fibre T U (y i)} ≃ (Fin q → ↥(T ⊓ U)) where
+  toFun x i := ⟨x.val i - g i, by
+    obtain ⟨hxT, hxU⟩ := x.property i
+    obtain ⟨hgT, hgU⟩ := hg i
+    refine ⟨T.sub_mem hxT hgT, ?_⟩
+    rw [show x.val i - g i = (x.val i + y i) - (g i + y i) by abel]
+    exact U.sub_mem hxU hgU⟩
+  invFun v := ⟨fun i => g i + v i, fun i => by
+    rw [fibre_eq_coset T U (y i) (hg i)]
+    exact ⟨v i, (v i).property, rfl⟩⟩
+  left_inv x := by
+    ext i
+    change g i + (x.val i - g i) = x.val i
+    abel
+  right_inv v := by
+    funext i
+    apply Subtype.ext
+    change g i + (v i : E) - g i = (v i : E)
+    abel
+
+theorem fibreDirection_finrank (q : ℕ) (T U : Submodule K E) [FiniteDimensional K E] :
+    Module.finrank K (Fin q → ↥(T ⊓ U)) = q * Module.finrank K ↥(T ⊓ U) := by
+  simp [Module.finrank_pi_fintype]
+
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre

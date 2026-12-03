@@ -35,6 +35,17 @@ theorem attainable_pairs (r : ℕ) (f g : E →ₗ[K] F) (hf : Function.Surjecti
     exact Nat.le_mul_of_pos_left _ hr
 
 
+/-- 可达行对空间的有限维基坐标。 -/
+noncomputable def pairCoordinates (f g : E →ₗ[K] F) :
+    freePairSpace f g ≃ₗ[K] (Fin (finrank K (freePairSpace f g)) → K) :=
+  (Module.finBasis K (freePairSpace f g)).equivFun
+
+theorem unique_pair_coordinates (f g : E →ₗ[K] F) (z : freePairSpace f g) :
+    ∃! c, (pairCoordinates f g).symm c = z := by
+  refine ⟨pairCoordinates f g z, (pairCoordinates f g).symm_apply_apply z, ?_⟩
+  intro c hc
+  rw [← hc, LinearEquiv.apply_symm_apply]
+
 /-- **结论 3（矩阵版）**：取 `f = rowMul N`、`g = rowMul (A*N)`，把 `attainable_pairs`
 翻译成行对矩阵 `T = row[N AN]` 的行空间陈述。 -/
 theorem attainable_pairs_matrix (r : ℕ) (N : Matrix (Fin n) (Fin k) K)

@@ -63,4 +63,20 @@ theorem DEC_succ {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   refine ⟨R', ?_⟩
   exact (rawConditions_congr L L' A D hLR.symm hLAmul.symm (fun z => (hpen z).symm)).mp hcond
 
+/-- 通过逐次补零，将见证延伸到任意更大的自由行数。 -/
+theorem DEC_of_le {p r₀ n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L₀ : Matrix (Fin r₀) (Fin n) K)
+    {r t : ℕ} (hrt : r ≤ t) (h : DEC C A L₀ r) : DEC C A L₀ t := by
+  induction t, hrt using Nat.le_induction with
+  | base => exact h
+  | succ k _ ih => exact DEC_succ C A L₀ k ih
+
+theorem exists_DEC_le_iff {p r₀ n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L₀ : Matrix (Fin r₀) (Fin n) K) (t : ℕ) :
+    (∃ r ≤ t, DEC C A L₀ r) ↔ DEC C A L₀ t := by
+  constructor
+  · rintro ⟨r, hr, h⟩
+    exact DEC_of_le C A L₀ hr h
+  · exact fun h => ⟨t, le_rfl, h⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
