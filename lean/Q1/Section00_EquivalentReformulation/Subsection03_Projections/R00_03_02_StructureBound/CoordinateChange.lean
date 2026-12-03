@@ -179,6 +179,23 @@ theorem exists_matrix_rowSpace_eq_firstCoord (X : Matrix n (Fin m) K)
   refine ⟨matrixOfLinearEquiv e, isUnit_det_matrixOfLinearEquiv e, ?_⟩
   rw [rowSpace_mul_matrixOfLinearEquiv, he]
 
+
+/-- 前 `ℓ` 个坐标子空间的成员刻画：尾坐标全为零。 -/
+theorem mem_firstCoordSubmodule_iff (ℓ : ℕ) (h : ℓ ≤ m) (x : Fin m → K) :
+    x ∈ firstCoordSubmodule (K := K) (m := m) ℓ h ↔
+      ∀ i : Fin m, ℓ ≤ i.val → x i = 0 := by
+  constructor
+  · rintro ⟨y, rfl⟩ i hi
+    have hlt : ¬ i.val < ℓ := by omega
+    simp [firstCoordMap, hlt]
+  · intro hx
+    refine ⟨fun j => x ⟨j.val, Nat.lt_of_lt_of_le j.isLt h⟩, ?_⟩
+    ext i
+    by_cases hi : i.val < ℓ
+    · simp [firstCoordMap, hi]
+    · have htail : ℓ ≤ i.val := by omega
+      simp [firstCoordMap, hi, hx i htail]
+
 end FirstCoord
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
