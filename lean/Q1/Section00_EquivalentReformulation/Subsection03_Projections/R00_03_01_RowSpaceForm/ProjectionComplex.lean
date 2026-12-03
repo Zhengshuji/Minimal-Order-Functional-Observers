@@ -211,4 +211,37 @@ theorem complexifySubmodule_eq_span {E : Type*} [AddCommGroup E] [Module ℝ E]
     complexifyPi (0, y) = fun i => Complex.I * (y i : ℂ) := by
   ext i <;> simp
 
+
+section ComplexRowPair
+
+/-- 行对空间的标准复直积结构（避免与 `Complexification` 的外层实例冲突）。 -/
+local instance complexRowPairModule {ι : Type*} : Module ℂ ((ι → ℂ) × (ι → ℂ)) :=
+  Prod.instModule
+
+/-- 复化行对空间到复行对空间的线性等价：
+`((h₁,h₂),(g₁,g₂)) ↦ (h₁ + i g₁, h₂ + i g₂)`。 -/
+noncomputable def rowPairComplexEquiv {ι : Type*} :
+    Complexification ((ι → ℝ) × (ι → ℝ)) ≃ₗ[ℂ] ((ι → ℂ) × (ι → ℂ)) where
+  toFun p := (complexifyPi (p.1.1, p.2.1), complexifyPi (p.1.2, p.2.2))
+  invFun z :=
+    ((fun i => (z.1 i).re, fun i => (z.2 i).re),
+     (fun i => (z.1 i).im, fun i => (z.2 i).im))
+  left_inv p := by
+    apply Prod.ext <;> ext i <;> simp
+  right_inv z := by
+    apply Prod.ext <;> ext i <;> apply Complex.ext <;> simp
+  map_add' p q := by
+    apply Prod.ext <;> ext i <;> simp <;> ring
+  map_smul' c p := by
+    apply Prod.ext <;> ext i <;> apply Complex.ext <;>
+      simp [Complexification.smul_fst, Complexification.smul_snd,
+        Complex.mul_re, Complex.mul_im] <;> ring
+
+@[simp] theorem rowPairComplexEquiv_apply {ι : Type*}
+    (p : Complexification ((ι → ℝ) × (ι → ℝ))) :
+    rowPairComplexEquiv p
+      = (complexifyPi (p.1.1, p.2.1), complexifyPi (p.1.2, p.2.2)) := rfl
+
+end ComplexRowPair
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
