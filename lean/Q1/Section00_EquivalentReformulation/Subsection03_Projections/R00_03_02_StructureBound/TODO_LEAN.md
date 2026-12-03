@@ -92,3 +92,4 @@ real_structure_bound (hW : W ≠ ⊥) (hAlg : pi2 W ≤ pi1 W)
 4. **逐层检查**
 
    在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
+- **`firstCoordSubmodule` 卡点**：用 `Submodule.span` 定义前 `ℓ` 个标准基向量后，`finrank` 的类型类实例仍指向旧子类型，`change`/`rw` 触发 `isDefEq` 心跳超时；下一步改用 `LinearMap.ker` 的尾坐标投影 + 秩-零化度，或显式构造 `firstCoordSubmodule ≃ₗ (Fin ℓ → K)`。
