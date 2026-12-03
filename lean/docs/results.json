@@ -178,11 +178,14 @@
     "gramKernelEval_eq_coeff_sum",
     "windowGram_eq_compressed",
     "card_powersetCard_univ",
-    "card_powersetCard_le_two_pow"
+    "card_powersetCard_le_two_pow",
+    "gramKernelEval_self",
+    "selectedCols_mul_map_C",
+    "det_gram_factor",
+    "gramKernel_factor"
    ],
    "missing": [
-    "推论 16(3) 复参数形式",
-    "结论 17 K_P = det(BBᵀ)K_Q"
+    "推论 16(3) 复参数形式"
    ]
   },
   {
@@ -347,11 +350,16 @@
    "claims": [
     "le_rank_map_of_isUnit_gcd_minor",
     "rank_lt_of_gcd_pos",
-    "specialized_common_factor"
+    "specialized_common_factor",
+    "reachableFibre",
+    "admissibleFibre",
+    "fibreParam",
+    "admissibleFibre_independent_of_preimage",
+    "intrinsic_criterion",
+    "fibre_criterion_independent_of_preimage"
    ],
    "missing": [
     "结论 45 的纤维实例化（∃ G'∈F_U）未迁",
-    "结论 47（内蕴形式）未形式化",
     "结论 48（有理见证）未形式化"
    ]
   },
