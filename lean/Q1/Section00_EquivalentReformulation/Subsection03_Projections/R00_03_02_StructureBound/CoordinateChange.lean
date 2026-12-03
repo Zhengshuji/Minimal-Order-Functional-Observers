@@ -82,4 +82,42 @@ theorem rowMulEquiv_matrixOfLinearEquiv (e : (k → K) ≃ₗ[K] (k → K)) :
   ext x
   simp [rowMulEquiv, rowMul_matrixOfLinearEquiv]
 
+
+section ExistsEquiv
+
+variable {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
+
+/-- 两个等维子空间之间存在环境空间的线性等价，把一个送到另一个。 -/
+theorem exists_linearEquiv_map_le_of_finrank_eq (S T : Submodule K V)
+    (h : finrank K S = finrank K T) :
+    ∃ e : V ≃ₗ[K] V, S.map e.toLinearMap ≤ T := by
+  classical
+  obtain ⟨Q, hQ⟩ := Submodule.exists_isCompl S
+  obtain ⟨R, hR⟩ := Submodule.exists_isCompl T
+  have hQdim : finrank K Q = finrank K R := by
+    have h1 := Submodule.finrank_add_eq_of_isCompl hQ
+    have h2 := Submodule.finrank_add_eq_of_isCompl hR
+    omega
+  let eS : S ≃ₗ[K] T := LinearEquiv.ofFinrankEq S T h
+  let eQ : Q ≃ₗ[K] R := LinearEquiv.ofFinrankEq Q R hQdim
+  let eProd := eS.prodCongr eQ
+  let e : V ≃ₗ[K] V :=
+    (Submodule.prodEquivOfIsCompl S Q hQ).symm.trans
+      (eProd.trans (Submodule.prodEquivOfIsCompl T R hR))
+  refine ⟨e, ?_⟩
+  rintro v ⟨s, hs, rfl⟩
+  have hsymm : (Submodule.prodEquivOfIsCompl S Q hQ).symm (⟨s, hs⟩ : S) =
+      ((⟨s, hs⟩ : S), (0 : Q)) := by
+    apply (Submodule.prodEquivOfIsCompl S Q hQ).injective
+    rw [LinearEquiv.apply_symm_apply]
+    simp
+  change e (s : V) ∈ T
+  simp only [e, LinearEquiv.trans_apply, hsymm, map_zero]
+  simp only [eProd, LinearEquiv.prodCongr_apply, map_zero]
+  change ((T.subtype.coprod R.subtype) (eS ⟨s, hs⟩, (0 : R))) ∈ T
+  simp only [LinearMap.coprod_apply]
+  simpa using Submodule.add_mem T (eS ⟨s, hs⟩).2 (Submodule.zero_mem R)
+
+end ExistsEquiv
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
