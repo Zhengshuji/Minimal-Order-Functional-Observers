@@ -9,7 +9,7 @@
 
 - 图卡个数上界 ｜ `Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.ChartCount` ｜ 完整
 - 指数复合 ｜ `同上` ｜ 完整
-- `β ≤ 240 q n^5 L` 的多项式上界 ｜ `同上` ｜ 完整
+- β ≤ 240 q n^5 L 的多项式上界 ｜ `同上` ｜ 完整
 
 ## 待补的 Lean 内容
 

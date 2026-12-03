@@ -13,7 +13,7 @@
 
 ## 待补的 Lean 内容
 
-- 结论 68 的计数形式（`c(e_j)≥j` 与 `g(e_j)=j ⇒ Σ=D_det`） ｜ — ｜ 未迁
+- 结论 68 的计数形式（c(e_j)≥j 与 g(e_j)=j ⇒ Σ=D_det） ｜ — ｜ 未迁
 - 结论 68 的 c(e_j)/g(e_j)/D_det 计数形式 ｜ — ｜ 未形式化（registry 登记）
 - PinnedDP / PinnedMaxLast（DP 与最大末项压缩）未迁 ｜ — ｜ 未形式化（registry 登记）
 

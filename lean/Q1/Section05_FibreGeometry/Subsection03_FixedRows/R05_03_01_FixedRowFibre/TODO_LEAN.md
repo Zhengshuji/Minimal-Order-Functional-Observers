@@ -8,13 +8,13 @@
 ## 已形式化
 
 - 固定行纤维 ｜ `Q1.Section05_FibreGeometry.Subsection03_FixedRows.R05_03_01_FixedRowFibre.FixedRowFibre` ｜ 完整
-- 非空判据（含 `⊔` 形式） ｜ `同上` ｜ 完整
+- 非空判据（含 ⊔ 形式） ｜ `同上` ｜ 完整
 - 陪集结构 ｜ `同上` ｜ 完整
 - 纤维方向与维数 ｜ `...FixedRowFibreDim` ｜ 完整
 
 ## 待补的 Lean 内容
 
-- 固定行模型（`H_0`、`G_0`、`W_0`）的实例化 ｜ — ｜ 未迁
+- 固定行模型（H_0、G_0、W_0）的实例化 ｜ — ｜ 未迁
 - 固定行模型（H_0/G_0/W_0）的实例化 ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口
