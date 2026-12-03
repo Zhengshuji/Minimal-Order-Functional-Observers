@@ -69,4 +69,25 @@ theorem complexifySubmodule_inf (W V : Submodule ℝ E) :
   · rintro ⟨⟨hp1, hp2⟩, ⟨hq1, hq2⟩⟩
     exact ⟨⟨hp1, hq1⟩, ⟨hp2, hq2⟩⟩
 
+
+/-- 复化子空间为零当且仅当原实子空间为零。 -/
+theorem complexifySubmodule_eq_bot_iff {W : Submodule ℝ E} :
+    Complexification.complexifySubmodule W = ⊥ ↔ W = ⊥ := by
+  constructor
+  · intro hbot
+    ext x
+    constructor
+    · intro hx
+      have hmem : (x, 0) ∈ Complexification.complexifySubmodule W := ⟨hx, W.zero_mem⟩
+      rw [hbot] at hmem
+      have hx0 : x = 0 := by
+        simpa using congrArg Prod.fst hmem
+      simpa [hx0]
+    · intro hx
+      rw [Submodule.mem_bot] at hx
+      simpa [hx]
+  · intro hW
+    rw [hW]
+    exact complexifySubmodule_bot
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
