@@ -13,11 +13,11 @@
 - 判据必要方向 ｜ `...CriterionNecessity` / `Gauss` ｜ 已形式化
 - 结论 46（特化引理） ｜ `...Specialize` ｜ 已形式化
 - 结论 45 的纤维参数化 ｜ `...FibreInstance` / `rowFibreDirection`、`matrix_rowFibre_eq_fibre_prod`、`exists_fibre_iff_exists_param` ｜ 部分（$\exists G'\in\mathcal F_U$、铅笔形式；$F=\mathbb C(y)$ 未接）
+- 结论 47（内蕴形式） ｜ `...Intrinsic` / `admissibleFibre_independent_of_preimage`、`intrinsic_criterion`、`fibre_criterion_independent_of_preimage` ｜ 完整（矩阵形式）
 
 ## 待补的 Lean 内容
 
 - 结论 45 的纤维实例化（$\exists G'\in\mathcal F_U$、$F=\mathbb C(y)$ 与纤维参数化对接） ｜ — ｜ 本条缺口，见 4.2
-- 结论 47（内蕴形式） ｜ — ｜ 本条缺口，见 4.2
 - 结论 48（有理见证） ｜ — ｜ 本条缺口，见 4.2
 
 ## registry 登记的缺口
@@ -43,3 +43,21 @@
 ## 从已有声明接续
 
 先用仿射参数化把最大子式写成参数多项式，再核对 specialized_common_factor 对特化的假设。对可行参数构造非零开条件；在有理数据情形使用无限域上非零多项式不能处处为零，取有理见证。
+
+## 分步实现与验证
+
+1. **先拆出可独立验证的引理**
+
+   打开 `FibreInstance.lean` 确认当前 45 覆盖到哪一侧。对未闭合的一侧，在参数环 R 和 `FractionRing R` 之间先证明评价可交换，尤其是矩阵行列式的 `map` 与频率评价；运算项逐个用环同态改写。
+
+2. **衔接到本成果的核心证明**
+
+   从 gcd 单位得到 Bézout 组合，取所有系数的有限分母乘积 D。先在多项式环证明清分母后的等式 `∑ aᵢ fᵢ = C D`（可先在分式域验证再用注入性拉回），在 `D(y)≠0` 的点特化推出无公共根。反向选不会消失的首项并用 `specialized_common_factor`。
+
+3. **收束到可验收的声明**
+
+   坐标无关性以可行点的满秩刻画作中介，分别对两种参数化证明同一个命题。取有理见证时明确 D 的系数在 ℚ；若当前证书只得到复系数 D，可用有理点在仿射空间的 Zariski 稠密性证明存在非消失点。
+
+4. **逐层检查**
+
+   在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
