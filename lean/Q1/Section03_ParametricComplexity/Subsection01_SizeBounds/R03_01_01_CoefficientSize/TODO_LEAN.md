@@ -11,6 +11,7 @@
 - Bareiss 基础 ｜ `...BareissBase` ｜ 已形式化
 - Gram 矩阵元素的位长 ｜ `...GramBitLength` ｜ 已形式化
 - 结论 20(1) 的核基/行基/零化子位长 ｜ `...InputDerivedBitLength` / `tauM_le_sixteen`、`exists_rational_bases_bitLen_le_sixteen` ｜ 部分
+- 结论 20(2) 的极大子式次数/support ｜ `...MinorShape` / `varPencil_minor_totalDegree_le`、`varPencil_minor_support_card_le` ｜ 部分（变量铅笔）
 
 ## 待补的 Lean 内容
 
@@ -43,3 +44,21 @@
 ## 从已有声明接续
 
 沿输入有理基、图卡仿射条目、窗口系数、Gram 条目的顺序传递次数和位长。先对有限和建立项数导致的对数增长，再实例化 gramEntry_bitLen_le_of_rows_log；最终常数须使用同一个输入长度定义。
+
+## 分步实现与验证
+
+1. **先拆出可独立验证的引理**
+
+   先将 `InputDerivedBitLength.lean` 中的实际声明列入中间链，使用已有输入高度引理逐个计算 `[C;CA]`、N、AN、`[N AN]`、D。乘法成本拆成有限和和逐项分子/分母；统一使用共分母时额外证明全体分母整除它。
+
+2. **衔接到本成果的核心证明**
+
+   用 `Matrix.det_apply` 对排列求和。每项表示成 `MvPolynomial.C c * ∏ ...`，对次数用 `totalDegree_mul` 型不等式，对支持用乘积的指数集合包含证明。提取频率次数前先把 λ 与 X、G 的索引分开，否则二者的次数混算。
+
+3. **收束到可验收的声明**
+
+   先给每个 Gram 系数的实际求和项数，再用 `gramEntry_bitLen_le_of_rows_log`。写出 `β` 是清分母后全部系数高度的最大值，对每种方程逐个证明界后取共同上界；最终常数用 `omega`/`nlinarith` 消去小规模项并保留分支假设。
+
+4. **逐层检查**
+
+   在 `lean/` 下先运行 `lake env lean <新增证明文件的相对路径>`，确认当前子引理单独通过；把新增模块导入成果入口后运行 `lake build Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.Main`。 对最终声明用 `#check @声明名` 检查所有假设和量词，用 `#print axioms 声明名` 检查证明依赖。
