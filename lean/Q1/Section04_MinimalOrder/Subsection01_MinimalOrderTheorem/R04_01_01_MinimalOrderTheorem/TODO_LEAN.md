@@ -13,15 +13,14 @@
 - Claim 2（秩不变式） ｜ `Auxiliary.lean` / `rowSpace_fromRows_zero`、`rank_fromRows_zero`、`rowSpace_mul_congr`、`rowSpace_pencil_congr` ｜ 已形式化
 - $(5a)(5b)$ 的行空间形式 ｜ `Auxiliary.lean` / `rawAlgebraic_iff_rowSpace`、`rawSpectral_iff_finrank`、`rawConditions_congr` ｜ 已形式化
 - Claim 3（单调性） ｜ `Main.lean` / `DEC_succ` ｜ 已形式化（无界行槽版，强于原始范围）
+- Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff` ｜ 已形式化
 - 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
 
 ## 待补的 Lean 内容
 
 - Claim 4（饱和性） ｜ — ｜ 未形式化
-- Claim 5（MINDEC） ｜ — ｜ 未形式化
 - Claim 6（最小阶公式与上界） ｜ — ｜ 未形式化
 - 饱和性（Claim 4） ｜ — ｜ 未形式化（registry 登记）
-- MINDEC 退化（Claim 5） ｜ — ｜ 未形式化（registry 登记）
 - 最小阶公式与上界（Claim 6） ｜ — ｜ 未形式化（registry 登记）
 
 ## registry 登记的缺口

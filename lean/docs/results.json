@@ -353,11 +353,12 @@
     "rowSpace_fromRows_zero",
     "rowSpace_mul_congr",
     "rowSpace_pencil_congr",
-    "exists_minimal_DEC"
+    "exists_minimal_DEC",
+    "MINDEC",
+    "MINDEC_iff"
    ],
    "missing": [
     "饱和性（Claim 4）",
-    "MINDEC 退化（Claim 5）",
     "最小阶公式与上界（Claim 6）"
    ],
    "audit": "pass"

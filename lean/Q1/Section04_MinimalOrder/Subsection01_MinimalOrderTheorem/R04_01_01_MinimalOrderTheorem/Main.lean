@@ -91,4 +91,17 @@ theorem exists_minimal_DEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   intro s hs
   exact Nat.find_min ⟨r, hr⟩ hs
 
+
+/-- `MINDEC(Q)`：在总行数 `q ≤ min Q n` 内存在可行解（自由行数 `q - r₀`）。 -/
+def MINDEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (Q : ℕ) : Prop :=
+  ∃ r, r ≤ min Q n - r0 ∧ DEC C A L0 r
+
+/-- **Claim 5（MINDEC 的退化）**：有限析取等于最大项。 -/
+theorem MINDEC_iff {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K) (Q : ℕ) :
+    MINDEC C A L0 Q ↔ DEC C A L0 (min Q n - r0) :=
+  exists_DEC_le_iff C A L0 _
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
