@@ -136,6 +136,11 @@ def complexifyPairSubmodule (W : Submodule ℝ (E × F)) :
   (Complexification.complexifySubmodule W).map
     (complexifyProdLinear (E := E) (F := F))
 
+
+@[simp] theorem complexifyProdLinear_apply (p : Complexification (E × F)) :
+    complexifyProdLinear (E := E) (F := F) p
+      = ((p.1.1, p.2.1), (p.1.2, p.2.2)) := rfl
+
 end ComplexPair
 
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
