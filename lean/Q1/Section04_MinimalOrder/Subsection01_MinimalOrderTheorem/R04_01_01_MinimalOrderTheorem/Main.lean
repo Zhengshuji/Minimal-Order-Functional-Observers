@@ -291,4 +291,19 @@ theorem DEC_exists_sandwich_W_relativeDim_le {p r0 n m : ℕ}
   obtain ⟨W, h0, hT, _⟩ := DEC_exists_sandwich_W_finrank_le_T C A L0 M r h
   exact ⟨W, h0, hT, relativeDim_le_of_le h0 hT⟩
 
+
+/-- `W₀ ≤ W` 时，相对维数为零当且仅当 `W = W₀`。 -/
+theorem relativeDim_eq_zero_iff {V : Type*} [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] {W W0 : Submodule K V} (h0 : W0 ≤ W) :
+    relativeDim (K := K) W W0 = 0 ↔ W = W0 := by
+  constructor
+  · intro hz
+    have hdim : finrank K W0 ≤ finrank K W := Submodule.finrank_mono h0
+    have heq : finrank K W0 = finrank K W := by
+      simp only [relativeDim] at hz
+      omega
+    exact (Submodule.eq_of_le_of_finrank_eq h0 heq).symm
+  · rintro rfl
+    simp [relativeDim]
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
