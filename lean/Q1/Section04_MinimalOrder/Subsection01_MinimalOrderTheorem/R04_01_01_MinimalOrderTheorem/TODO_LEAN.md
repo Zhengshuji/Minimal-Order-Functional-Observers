@@ -13,7 +13,7 @@
 - Claim 2（秩不变式） ｜ `Auxiliary.lean` / `rowSpace_fromRows_zero`、`rank_fromRows_zero`、`rowSpace_mul_congr`、`rowSpace_pencil_congr` ｜ 已形式化
 - $(5a)(5b)$ 的行空间形式 ｜ `Auxiliary.lean` / `rawAlgebraic_iff_rowSpace`、`rawSpectral_iff_finrank`、`rawConditions_congr` ｜ 已形式化
 - Claim 3（单调性） ｜ `Main.lean` / `DEC_succ` ｜ 已形式化（无界行槽版，强于原始范围）
-- Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff` ｜ 已形式化
+- Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff`、`MINDEC_mono` ｜ 已形式化
 - 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
 - 最小自由行数 `minFreeRows` ｜ `Main.lean` / `minFreeRows`、`DEC_minFreeRows`、`minFreeRows_le` ｜ 已形式化（定义与基本性质）
 - 最小总行数 `qMin` ｜ `Main.lean` / `qMin`、`DEC_qMin`、`qMin_le` ｜ 部分（定义、可行性与最小性；上界未接）

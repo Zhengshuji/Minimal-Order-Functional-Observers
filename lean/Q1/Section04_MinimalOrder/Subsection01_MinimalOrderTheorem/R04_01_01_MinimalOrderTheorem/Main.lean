@@ -151,4 +151,16 @@ theorem qMin_le {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   simp only [qMin]
   omega
 
+
+/-- `MINDEC` 对 `Q` 单调。 -/
+theorem MINDEC_mono {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    {Q Q' : ℕ} (hQQ' : Q ≤ Q') :
+    MINDEC C A L0 Q → MINDEC C A L0 Q' := by
+  rintro ⟨r, hr, hDEC⟩
+  refine ⟨r, ?_, hDEC⟩
+  have hmin : min Q n ≤ min Q' n :=
+    le_min (le_trans (min_le_left _ _) hQQ') (min_le_right _ _)
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -361,7 +361,8 @@
     "minFreeRows_le",
     "qMin",
     "DEC_qMin",
-    "qMin_le"
+    "qMin_le",
+    "MINDEC_mono"
    ],
    "missing": [
     "饱和性（Claim 4）",
