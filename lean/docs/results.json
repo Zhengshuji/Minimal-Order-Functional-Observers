@@ -427,6 +427,28 @@
     "03.02.03 动态规划（未迁）",
     "行槽模型最小阶公式"
    ]
+  },
+  {
+   "id": "06.02.03",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_03_Combinatorics",
+   "status": "partial",
+   "requires": [
+    "06.02.02",
+    "06.02.01"
+   ],
+   "claims": [
+    "PrefixState",
+    "LegalSuffix",
+    "legalSuffix_of_le_last",
+    "Allowed",
+    "Reachable",
+    "reachable_of_le_last",
+    "reachable_congr"
+   ],
+   "missing": [
+    "实际前缀判据的实例化、有限 DP 表与回溯、D_det 的商环公式"
+   ]
   }
  ]
 }
