@@ -171,7 +171,7 @@
    "id": "02.02.03",
    "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
    "folder": "R02_02_03_GramKernel",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "02.02.02"
    ],
@@ -184,11 +184,12 @@
     "gramKernelEval_self",
     "selectedCols_mul_map_C",
     "det_gram_factor",
-    "gramKernel_factor"
+    "gramKernel_factor",
+    "eval_map_conj",
+    "maximalMinor_map",
+    "gramKernelEval_complex"
    ],
-   "missing": [
-    "推论 16(3) 复参数形式"
-   ]
+   "missing": []
   },
   {
    "id": "02.03.01",
