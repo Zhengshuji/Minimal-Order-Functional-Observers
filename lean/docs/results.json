@@ -364,7 +364,8 @@
     "qMin_le",
     "MINDEC_mono",
     "MINDEC_iff_qMin_le",
-    "MINDEC_qMin"
+    "MINDEC_qMin",
+    "DEC_exists_sandwich_W"
    ],
    "missing": [
     "饱和性（Claim 4）",

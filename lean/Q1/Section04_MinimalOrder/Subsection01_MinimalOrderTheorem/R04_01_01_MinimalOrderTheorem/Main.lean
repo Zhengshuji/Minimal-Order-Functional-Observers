@@ -1,3 +1,4 @@
+import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Definitions
 
@@ -8,6 +9,8 @@ Formalization of the Main Theorem of 04.01.01: `DEC(r) → DEC(r+1)` by adding a
 namespace Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
 
 open Matrix
+open Module
+open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
@@ -193,5 +196,19 @@ theorem MINDEC_qMin {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     (h : ∃ r, DEC C A L0 r) (hq : qMin C A L0 h ≤ n) :
     MINDEC C A L0 (qMin C A L0 h) := by
   rw [MINDEC_iff_qMin_le C A L0 h (by simp only [qMin]; omega) hq]
+
+
+/-- 由 `DEC` 见证得到一个落在夹逼区间内、维数不超过 `dim W₀ + r` 的压缩行空间。 -/
+theorem DEC_exists_sandwich_W {p r0 n m : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) (Fin m) K)
+    (r : ℕ) (h : DEC C A L0 r) :
+    ∃ W : Submodule K (Fin m → K),
+      rowSpace (L0 * M) ≤ W ∧ W ≤ rowSpace M ∧
+        finrank K W ≤ finrank K (rowSpace (L0 * M)) + r := by
+  obtain ⟨R, _⟩ := h
+  have hs := sandwich L0 R M
+  refine ⟨rowSpace (Matrix.fromRows L0 R * M), hs.1, hs.2.1, ?_⟩
+  simpa using hs.2.2.1
 
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
