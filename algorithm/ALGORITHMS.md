@@ -31,6 +31,16 @@
 | 03.01.01 系数规模界 | — | 纯理论 |
 | 03.03.02 ∃ℝ 归属 | — | 纯理论 |
 
+## 04 最小阶与构造
+
+| 结果 | 函数 / 模块 | 说明 |
+|---|---|---|
+| 04.01.01 最小阶定理 | —（由 06 的 DP 承担） | 可执行部分在 06.02/06.03 |
+| 04.02.01 谱下界 | `Section04_MinimalOrder/Subsection02_SpectralBounds/r04_02_01_spectral_bound.py`：`spectral_lower_bound` | 两次秩；`W0=0` 时 `valid=False` |
+| 04.02.02 紧性判据 | — | 无独立算法 |
+| 04.03.01 判定接口 | `Section06_Kronecker/main.py`：`solve_instance` | DEC→OPT 接口 |
+| 04.03.02 观测器构造 | — | 未实现 |
+
 ## 06 Kronecker 结构约化
 
 | 结果 | 函数 / 模块 | 说明 |

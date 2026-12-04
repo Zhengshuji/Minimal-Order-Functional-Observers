@@ -14,12 +14,12 @@
 
 ## 从成果到算法
 
-04 是理论目标，不是独立算法：最小阶与阶谱由 06 的 DP 给出，DEC→OPT 接口由 06 的 `main` 提供；04.03.02 的观测器矩阵构造尚未实现。
+04 的谱下界已落成独立模块：由 $N,H,H_A$ 的两次秩计算给出下界；最小阶与阶谱仍由 06 的 DP 给出，DEC→OPT 接口由 06 的 `main` 提供；04.03.02 的观测器矩阵构造尚未实现。
 
 ## Subsection
 
 | Subsection | 主题 | 算法状态 |
 |---|---|---|
 | [Subsection01_MinimalOrderTheorem](Subsection01_MinimalOrderTheorem/README.md) | 最小阶定理 | 无独立算法 |
-| [Subsection02_SpectralBounds](Subsection02_SpectralBounds/README.md) | 谱下界与紧性 | 无独立算法 |
+| [Subsection02_SpectralBounds](Subsection02_SpectralBounds/README.md) | 谱下界与紧性 | 已实现（谱下界） |
 | [Subsection03_Construction](Subsection03_Construction/README.md) | 判定接口与构造 | 无独立算法 |

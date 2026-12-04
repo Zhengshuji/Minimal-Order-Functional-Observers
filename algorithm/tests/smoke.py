@@ -22,6 +22,7 @@ MODULES = [
     "algorithm.Section02_FeasibilityCertificates.Subsection03_Certificates.r02_03_03_zero_free_rows",
     "algorithm.Section03_ParametricComplexity.Subsection02_FixedOrder.r03_02_01_fixed_order",
     "algorithm.Section03_ParametricComplexity.Subsection03_Parametric.r03_03_01_fpt",
+    "algorithm.Section04_MinimalOrder.Subsection02_SpectralBounds.r04_02_01_spectral_bound",
     "algorithm.Section06_Kronecker.Subsection01_GeometricReduction.r06_01_01_reduction",
     "algorithm.Section06_Kronecker.Subsection02_Combinatorics.r06_02_01_fixed_type",
     "algorithm.Section06_Kronecker.Subsection02_Combinatorics.r06_02_03_dp",
@@ -47,6 +48,13 @@ def main() -> int:
     data = compress(A, C, L0)
     assert data["N"].shape == (2, 1), data["N"].shape
     assert data["H"].shape == (1, 1) and data["HA"].shape == (1, 1)
+
+    from algorithm.Section04_MinimalOrder.Subsection02_SpectralBounds.r04_02_01_spectral_bound import (
+        spectral_lower_bound,
+    )
+
+    assert spectral_lower_bound([[0, 1, 0], [0, 0, 1], [0, 0, -1]], [[1, 0, 0]], [[0, 0, 1]]).value == 2
+    assert spectral_lower_bound([[0, 0], [0, 0]], [[1, 0]], []).valid is False
 
     from algorithm.Section06_Kronecker import main as kronecker
 

@@ -40,7 +40,7 @@ python -m algorithm.Section06_Kronecker.main examples/systems/fernando_2026b.jso
 | 03.02 FixedOrder | 03.02.01 固定阶判定 | `Subsection02_FixedOrder/r03_02_01_fixed_order.py` | 部分实现（`UNKNOWN` 语义） |
 | 03.03 Parametric | 03.03.01 FPT 判定 | `Subsection03_Parametric/r03_03_01_fpt.py` | 部分实现 |
 | 03.01 / 03.03.02 | 规模界、∃ℝ 归属 | — | 无独立算法 |
-| 04 MinimalOrder | 04.01–04.03 | — | 暂无实现（理论成果见 docs） |
+| 04 MinimalOrder | 04.02.01 谱下界 | `Subsection02_SpectralBounds/r04_02_01_spectral_bound.py` | 已实现（其余见 docs） |
 | 05 FibreGeometry | 05.01–05.03 | — | 暂无实现（理论成果见 docs） |
 | 06.01 GeometricReduction | 06.01.01 右块提取 | `Subsection01_GeometricReduction/r06_01_01_reduction.py` | 已实现 |
 | 06.02 Combinatorics | 06.02.01 固定型选列 | `Subsection02_Combinatorics/r06_02_01_fixed_type.py` | 已实现 |
