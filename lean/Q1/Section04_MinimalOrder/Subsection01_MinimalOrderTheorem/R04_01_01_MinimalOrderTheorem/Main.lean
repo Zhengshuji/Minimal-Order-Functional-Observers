@@ -404,4 +404,17 @@ theorem DEC_saturation_slot {p r0 n k : ℕ}
     rw [hRm']
     exact hpairW.2
 
+
+/-- 饱和性的向上形式：任意 `t ≥ m` 都可行。 -/
+theorem DEC_saturation_slot_of_le {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (h : DEC C A L0 r) {t : ℕ}
+    (ht : relativeDim (K := K) (rowSpace (rowPairMatrix N A))
+      (rowSpace (L0 * rowPairMatrix N A)) ≤ t) :
+    DEC C A L0 t :=
+  DEC_of_le C A L0 ht (DEC_saturation_slot C A L0 N hN r h)
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -381,7 +381,8 @@
     "DEC_rowSpace_conditions",
     "exists_rows_realizing_W",
     "rowSpace_mul_rowPairMatrix_map'",
-    "DEC_saturation_slot"
+    "DEC_saturation_slot",
+    "DEC_saturation_slot_of_le"
    ],
    "missing": [
     "最小阶公式与上界（Claim 6）"
