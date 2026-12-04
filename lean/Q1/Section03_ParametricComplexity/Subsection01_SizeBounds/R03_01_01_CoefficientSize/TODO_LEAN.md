@@ -4,6 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
+- 进展：`InputProducts.lean` 已给出 `bitLenRat_apply_le_bitLenMat`（矩阵元素位长 ≤ 矩阵位长）、`rat_sum_den_dvd`（公共分母的求和封闭）与 `mat_mul_den_dvd`（乘积矩阵公共分母整除因子分母之积）；`h(CA)≤3L` 的分子求和界待补
 
 
 ## 待补的 Lean 内容
