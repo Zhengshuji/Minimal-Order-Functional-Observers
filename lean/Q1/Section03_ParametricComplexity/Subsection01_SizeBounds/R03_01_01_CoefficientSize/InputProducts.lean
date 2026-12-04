@@ -63,28 +63,51 @@ theorem mat_mul_den_dvd {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
   exact (Rat.mul_den_dvd (A i l) (B l j)).trans
     (Nat.mul_dvd_mul (mat_den_dvd A i l) (mat_den_dvd B l j))
 
-/-- 整数有限和的位长：每项 `≤ B` 时，和多出至多 `log(card)` 位（这里用较松的 `card`）。 -/
+/-- 整数有限和的位长：每项 `≤ B` 时，和多出至多 `log(card)` 位。 -/
 theorem bitLenInt_sum_uniform_le {ι : Type*} (s : Finset ι) (f : ι → ℤ) {B : ℕ}
     (h : ∀ i ∈ s, bitLenInt (f i) ≤ B) :
-    bitLenInt (∑ i ∈ s, f i) ≤ B + s.card + 1 := by
+    bitLenInt (∑ i ∈ s, f i) ≤ B + s.card.size := by
   classical
-  induction s using Finset.induction with
-  | empty => simp [bitLenInt]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.card_insert_of_notMem ha]
-    have h1 : bitLenInt (f a) ≤ B := h a (Finset.mem_insert_self a s)
-    have h2 : bitLenInt (∑ i ∈ s, f i) ≤ B + s.card + 1 :=
-      ih fun i hi => h i (Finset.mem_insert_of_mem hi)
-    have h3 := bitLenInt_add_le h1 h2
-    have hle : max B (B + s.card + 1) ≤ B + s.card + 1 :=
-      max_le (by omega) le_rfl
+  by_cases hs : s.Nonempty
+  · have h_abs : ∀ i ∈ s, |f i| < (2 : ℤ) ^ B := by
+      intro i hi
+      have hle : (2 : ℤ) ^ bitLenInt (f i) ≤ (2 : ℤ) ^ B := by
+        exact_mod_cast Nat.pow_le_pow_right (by norm_num : (0:ℕ) < 2) (h i hi)
+      exact lt_of_lt_of_le (bitLenInt_abs_lt (f i)) hle
+    have hsum_abs : |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i| :=
+      Finset.abs_sum_le_sum_abs f s
+    have hlt : (∑ i ∈ s, |f i|) < (s.card : ℤ) * (2 : ℤ) ^ B := by
+      calc (∑ i ∈ s, |f i|) < ∑ _i ∈ s, (2 : ℤ) ^ B :=
+            Finset.sum_lt_sum (fun i hi => le_of_lt (h_abs i hi))
+              (by obtain ⟨i, hi⟩ := hs; exact ⟨i, hi, h_abs i hi⟩)
+        _ = (s.card : ℤ) * (2 : ℤ) ^ B := by simp [Finset.sum_const]
+    have hcard_lt : (s.card : ℤ) < (2 : ℤ) ^ s.card.size := by
+      exact_mod_cast Nat.lt_size_self s.card
+    have hprod : (s.card : ℤ) * (2 : ℤ) ^ B ≤
+        (2 : ℤ) ^ s.card.size * (2 : ℤ) ^ B :=
+      mul_le_mul_of_nonneg_right (le_of_lt hcard_lt) (by positivity)
+    have hpow : (2 : ℤ) ^ s.card.size * (2 : ℤ) ^ B = (2 : ℤ) ^ (s.card.size + B) := by
+      rw [← pow_add]
+    have hlt' : |∑ i ∈ s, f i| < (2 : ℤ) ^ (s.card.size + B) := by
+      calc |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i| := hsum_abs
+        _ < (s.card : ℤ) * (2 : ℤ) ^ B := hlt
+        _ ≤ (2 : ℤ) ^ s.card.size * (2 : ℤ) ^ B := hprod
+        _ = (2 : ℤ) ^ (s.card.size + B) := hpow
+    have hnat : (∑ i ∈ s, f i).natAbs < 2 ^ (s.card.size + B) := by
+      have h := Int.natAbs_lt_natAbs_of_nonneg_of_lt
+        (show (0 : ℤ) ≤ |∑ i ∈ s, f i| by positivity) hlt'
+      simpa [Int.natAbs_abs, Int.natAbs_pow] using h
+    have hsize := Nat.size_le.mpr hnat
+    show (∑ i ∈ s, f i).natAbs.size ≤ B + s.card.size
     omega
+  · rw [Finset.not_nonempty_iff_eq_empty.mp hs]
+    simp [bitLenInt]
 
 /-- **带公分母的求和位长.** 若 `q_i = p_i / N`、每 `p_i` 位长 `≤ B`，则
-`∑ q_i` 的位长 `≤ max (B + card + 1) N.size`。 -/
+`∑ q_i` 的位长 `≤ max (B + card.size) N.size`。 -/
 theorem bitLenRat_sum_div_natCast_le {ι : Type*} (s : Finset ι) (p : ι → ℤ)
     {N B : ℕ} (hN : 0 < N) (hp : ∀ i ∈ s, bitLenInt (p i) ≤ B) :
-    bitLenRat (∑ i ∈ s, ((p i : ℚ) / (N : ℚ))) ≤ max (B + s.card + 1) N.size := by
+    bitLenRat (∑ i ∈ s, ((p i : ℚ) / (N : ℚ))) ≤ max (B + s.card.size) N.size := by
   classical
   have hsum : (∑ i ∈ s, ((p i : ℚ) / (N : ℚ))) =
       ((∑ i ∈ s, p i : ℤ) : ℚ) / (N : ℚ) := by
@@ -94,6 +117,12 @@ theorem bitLenRat_sum_div_natCast_le {ι : Type*} (s : Finset ι) (p : ι → �
   refine le_trans (bitLenRat_div_natCast_le (∑ i ∈ s, p i) hN) (max_le ?_ (le_max_right _ _))
   exact le_trans (bitLenInt_sum_uniform_le s p hp) (le_max_left _ _)
 
+/-- 纯算术：`n.size ≤ L`、`N ≤ 2L` 时，`max (2L+n.size) N ≤ 3L`。 -/
+theorem max_two_mul_add_le {L n N : ℕ} (hn : n.size ≤ L) (hN : N ≤ 2 * L) :
+    max (2 * L + n.size) N ≤ 3 * L := by
+  apply max_le
+  · omega
+  · omega
 
 /-- **乘积矩阵元素的公分母表示.** `(A*B) i j` 等于
 `(∑_l A.num i l * B.num l j) / (A.den * B.den)`。 -/
@@ -106,5 +135,41 @@ theorem mat_mul_entry_eq_sum_div {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [← Matrix.num_div_den A i l, ← Matrix.num_div_den B l j]
   field_simp
+
+/-- **矩阵乘积单元素的位长（结论 28 的入口）.** 若 `A`、`B` 的元素位长 `≤ L`，
+内维 `n ≤ L` 且 `1 ≤ L`，则 `(A*B) i j` 的位长 `≤ 3L`。 -/
+theorem bitLenRat_mul_entry_le {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) (i : Fin m) (j : Fin k) {L : ℕ}
+    (hA : bitLenMat A ≤ L) (hB : bitLenMat B ≤ L) (hn : n ≤ L) (hL : 1 ≤ L) :
+    bitLenRat ((A * B) i j) ≤ 3 * L := by
+  classical
+  have hN : 0 < A.den * B.den := Nat.mul_pos (mat_den_pos A) (mat_den_pos B)
+  have hterm : ∀ l ∈ (Finset.univ : Finset (Fin n)),
+      bitLenInt (A.num i l * B.num l j) ≤ 2 * L := by
+    intro l _
+    have h1 : bitLenInt (A.num i l) ≤ L :=
+      le_trans (mat_bitLenInt_num_le_bitLenMat A i l) hA
+    have h2 : bitLenInt (B.num l j) ≤ L :=
+      le_trans (mat_bitLenInt_num_le_bitLenMat B l j) hB
+    exact le_trans (bitLenInt_mul_le h1 h2) (by omega)
+  have hsum := bitLenRat_sum_div_natCast_le (Finset.univ : Finset (Fin n))
+    (fun l => A.num i l * B.num l j) hN hterm
+  have hcard : (Finset.univ : Finset (Fin n)).card = n := by simp
+  rw [hcard] at hsum
+  have hEq : (∑ l, ((A.num i l : ℚ) * (B.num l j : ℚ)) /
+        ((A.den : ℚ) * (B.den : ℚ))) =
+      ∑ l, ((A.num i l * B.num l j : ℤ) : ℚ) / ((A.den * B.den : ℕ) : ℚ) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    push_cast
+    ring
+  rw [mat_mul_entry_eq_sum_div A B i j, Finset.sum_div, hEq]
+  have hdenle : (A.den * B.den).size ≤ 2 * L := by
+    have h1 : A.den.size ≤ L := le_trans (mat_den_size_le_bitLenMat A) hA
+    have h2 : B.den.size ≤ L := le_trans (mat_den_size_le_bitLenMat B) hB
+    exact le_trans (nat_size_mul_le A.den B.den) (by omega)
+  have hnsize : n.size ≤ L := by
+    rw [Nat.size_le]
+    exact lt_of_le_of_lt hn L.lt_two_pow_self
+  exact le_trans hsum (max_two_mul_add_le hnsize hdenle)
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
