@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis` 新增 `div_neg_eq_div_abs`（把 `-z/d` 统一为以 `|d|` 为分母），配合 `bitLenInt_num_le_of_div` 可处理枢轴元素的符号。**下一步**：构造 `Z`（枢轴 `±detC`、单位块 `|detB_int|`/0），证 `N i j = Z i j / |detB_int|`，套 `bitLenInt_num_le_of_div` 得 `bitLenInt (N.num) ≤ tauM`，并入核基引理。
+- 进展：`RationalBasis` 已有 `div_neg_eq_div_abs`、`bitLenInt_num_le_of_div`、`bitLenInt_num_le_of_mul_eq`、`bitLenInt_num_div_natCast_le`，`exists_kernel_basis_bounded` 已有 `N.den ∣ det(枢轴子式)`。**装配 `bitLenMat N ≤ tauM` 的卡点**（本轮尝试未通过，已恢复文件）：①`Z` 的分支 `i = (ee.symm t : Fin n)` 中 `ee.symm t : Jt` 的子类型强制转换；②`dsimp [Z]` 后 `dif_pos`/`ite` 的重写与 `D = det.natAbs` 的 let 展开；③`div_neg_eq_div_abs` 两侧的 `Int.cast_neg`/`Nat.cast` 归一化。下轮把这些拆成独立的 `have`（先证 `Z` 的逐分支等式与界），再合入。
 
 
 ## 待补的 Lean 内容
