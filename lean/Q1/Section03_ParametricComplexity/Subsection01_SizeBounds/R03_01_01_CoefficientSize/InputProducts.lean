@@ -672,4 +672,43 @@ theorem tau1_le {n L : ℕ} (hn : 1 ≤ n) (hL4 : 4 ≤ L) :
       ≤ 60 * n ^ 3 * L + n ^ 3 * L := Nat.add_le_add hmain hsize
     _ = 61 * n ^ 3 * L := by ring
 
+
+/-- **结论 32 的中间整数位长（较松常数）**：`M = 2n³`、`τ₁ = 61n³L` 时
+`M·τ₁ + log M! + 1 ≤ 126n⁶L`（`1≤n`、`4≤L`）。
+论文的 `123n⁶L` 需要更细的 `M.size < M` 估计。 -/
+theorem Mtau1_le {n L : ℕ} (hn : 1 ≤ n) (hL4 : 4 ≤ L) :
+    (2 * n ^ 3) * (61 * n ^ 3 * L) + bitLenInt ((2 * n ^ 3).factorial) + 1
+      ≤ 126 * n ^ 6 * L := by
+  have hM1 : 1 ≤ 2 * n ^ 3 := by
+    have hpos : 0 < n := lt_of_lt_of_le (by decide : 0 < 1) hn
+    have h : 0 < n ^ 3 := pow_pos hpos 3
+    omega
+  have hfac : bitLenInt ((2 * n ^ 3).factorial) ≤ (2 * n ^ 3) * (2 * n ^ 3).size :=
+    bitLenInt_factorial_le_rat hM1
+  have hsize : (2 * n ^ 3).size ≤ 2 * n ^ 3 :=
+    Nat.size_le.mpr (2 * n ^ 3).lt_two_pow_self
+  have hfac4 : bitLenInt ((2 * n ^ 3).factorial) ≤ 4 * n ^ 6 := by
+    calc bitLenInt ((2 * n ^ 3).factorial) ≤ (2 * n ^ 3) * (2 * n ^ 3).size := hfac
+      _ ≤ (2 * n ^ 3) * (2 * n ^ 3) := Nat.mul_le_mul_left _ hsize
+      _ = 4 * n ^ 6 := by ring
+  have hprod : (2 * n ^ 3) * (61 * n ^ 3 * L) = 122 * n ^ 6 * L := by ring
+  have hrest : 4 * n ^ 6 + 1 ≤ 4 * n ^ 6 * L := by
+    have hn6 : 1 ≤ n ^ 6 := by
+      have hpos : 0 < n := lt_of_lt_of_le (by decide : 0 < 1) hn
+      exact Nat.succ_le_of_lt (pow_pos hpos 6)
+    have h1 : 4 * n ^ 6 + 1 ≤ 5 * n ^ 6 := by omega
+    have h2 : 5 * n ^ 6 ≤ 4 * n ^ 6 * 4 := by
+      have h16 : 5 * n ^ 6 ≤ 16 * n ^ 6 := Nat.mul_le_mul_right _ (by decide : 5 ≤ 16)
+      calc 5 * n ^ 6 ≤ 16 * n ^ 6 := h16
+        _ = 4 * n ^ 6 * 4 := by ring
+    have h3 : 4 * n ^ 6 * 4 ≤ 4 * n ^ 6 * L := Nat.mul_le_mul_left _ hL4
+    exact le_trans h1 (le_trans h2 h3)
+  calc (2 * n ^ 3) * (61 * n ^ 3 * L) + bitLenInt ((2 * n ^ 3).factorial) + 1
+      = 122 * n ^ 6 * L + bitLenInt ((2 * n ^ 3).factorial) + 1 := by rw [hprod]
+    _ ≤ 122 * n ^ 6 * L + 4 * n ^ 6 + 1 := by
+        exact Nat.add_le_add (Nat.add_le_add (le_refl _) hfac4) (le_refl _)
+    _ = 122 * n ^ 6 * L + (4 * n ^ 6 + 1) := by ring
+    _ ≤ 122 * n ^ 6 * L + 4 * n ^ 6 * L := Nat.add_le_add_left hrest _
+    _ = 126 * n ^ 6 * L := by ring
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
