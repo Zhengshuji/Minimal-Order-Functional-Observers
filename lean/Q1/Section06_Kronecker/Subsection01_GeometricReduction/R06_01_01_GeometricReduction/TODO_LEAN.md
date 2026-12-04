@@ -1,10 +1,14 @@
 # TODO_LEAN：06.01.01 Kronecker 右块定位
 
-**当前状态**：已验证输出注入在压缩核上的不变性，以及已知原像等式时的核包含。优先接共享行对映射和原像、维数账本。右块定位最终仍依赖纸面 §3.1 的 KCF 和可观测链证明。
+**当前状态**：有限观测滤过、公共核的行空间零化子、可观测压缩像的可行性与最大性、原像与维数公式以及固定行必要筛选已验证。
+
+**待接**：从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。
+
+本轮声明为 `observable_shift_sup`、`observablePair_feasible`、`ker_rowCompression_eq_rowSpace`、`eq_bot_of_all_shift_images`、`le_of_all_compressed_shift_images`、`observablePair_maximal`、`matrixObservable_contains_compression_kernel`、`matrixObservablePairs_feasible`、`le_matrixObservablePairs_of_spectral`、`observableStage_finrank_eq`、`matrixObservablePairs_preimage`、`matrixObservable_eq_finite_rowSpan`、`matrixObservablePairs_finrank_add_ker`、`prescribedPair_le_matrixObservablePairs`。
 
 ## 可检查的中间目标
 
-每条 `#check` 末尾为待证命题。第 4 条单独检查可观测链计数，链分解及其与右指标的对应仍需来源证明。
+目标 1–4 已实现并验证；`chainIncrement_eq_count` 在 `i=0` 处不成立，正索引假设 `1 ≤ i` 是必要的。链分解与右指标、KCF 的对应仍未完成。
 
 ~~~lean
 import Q1.All
