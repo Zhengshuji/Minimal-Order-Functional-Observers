@@ -5,6 +5,7 @@ import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_S
 
 namespace Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
 open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
 theorem extension_lower_bound {a s t ω : ℕ} (h₁ : a ≤ ω) (h₂ : ω < s + t) :
     a + 1 - s ≤ t := by omega
@@ -82,5 +83,35 @@ theorem spectral_lower_bound_pairRowSpace {r0 r n k : ℕ}
   have hsub := pairRowSpace_fromRows_left_le L0 R N A
   have h := spectral_extension_lower_bound (F := Fin k → ℝ) hne hsub hle hspec
   simpa [relativeDim] using h
+
+
+/-- 给定实 `DEC` 见证，矩阵形式下界只需再假设 `W₀≠⊥` 与复谱条件。 -/
+theorem spectral_lower_bound_of_DEC_witness {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (R : Matrix (Fin r) (Fin n) ℝ)
+    (hcond : let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A))
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥)
+    (hspec : ∀ z : ℂ,
+      finrank ℂ ↥(piLam (K := ℂ) z
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+          (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N))))
+        = finrank ℂ ↥(pi1 (K := ℂ)
+          (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+            (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N))))) :
+    finrank ℝ ↥(pi1 (K := ℝ) (pairRowSpace (L0 * N) (L0 * A * N)) ⊔
+        pi2 (K := ℝ) (pairRowSpace (L0 * N) (L0 * A * N))) + 1 -
+        finrank ℝ ↥(pairRowSpace (L0 * N) (L0 * A * N)) ≤
+      relativeDim (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N))
+        (pairRowSpace (L0 * N) (L0 * A * N)) := by
+  let L := Matrix.fromRows L0 R
+  have hle : pi2 (K := ℝ) (pairRowSpace (L * N) (L * A * N)) ≤
+      pi1 (K := ℝ) (pairRowSpace (L * N) (L * A * N)) := by
+    have h := (raw_conditions_via_W C (C * A) L (L * A) N hN).1.mp hcond.1
+    simpa [L, Matrix.mul_assoc] using h
+  exact spectral_lower_bound_pairRowSpace L0 R N A hne hle hspec
 
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
