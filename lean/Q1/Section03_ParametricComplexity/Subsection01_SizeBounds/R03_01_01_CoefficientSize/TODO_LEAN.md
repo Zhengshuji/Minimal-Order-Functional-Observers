@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`h(D)` 的算术全部完成：`tauM_poly`、`tauM_eighteen_le`（列数 `2n`、秩 `≤n`、`n≤L`、`L≥4` ⇒ `tauM M (18n²L) ≤ 112n⁴L`）。**下一步**：证 `bitLenMat (Aᵀ) = bitLenMat A`，由 `exists_annihilator_bounded` 的 `bitLenMat N ≤ tauM` 得 `h(D) ≤ 112n⁴L`；随后 `h(h⁰)`、`h(g⁰)`。
+- 进展：**`h(AN) ≤ 18n²L` 与 `h(D) ≤ 112n⁴L` 均已完成**。`h(D)` 用 `bitLenMat_transpose`、`exists_annihilator_bounded` 的新增 `bitLenMat D ≤ tauM`、`tauM_eighteen_le`（`tauM M (18n²L) ≤ 112n⁴L`）合成。剩余：`h(M) ≤ 18n²L`、`h(h⁰) ≤ 18n²L`、`h(g⁰) ≤ 20n²L`，以及结论 30–34。
 
 
 ## 待补的 Lean 内容

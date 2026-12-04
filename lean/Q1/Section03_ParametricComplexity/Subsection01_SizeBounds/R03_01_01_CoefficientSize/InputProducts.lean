@@ -557,4 +557,15 @@ theorem tauM_eighteen_le {m n L : ℕ} (M : Matrix (Fin m) (Fin (2 * n)) ℚ)
   have hmain := tauM_poly hn hL4
   omega
 
+
+/-- **结论 29 的 `h(D) ≤ 112n⁴L`.** 设输入矩阵 `M`（列数 `2n`、秩 `≤ n`、位长 `≤ 18n²L`），
+则零化子 `D`（`ker D = row M`）的矩阵位长 `≤ 112n⁴L`。 -/
+theorem hD_le_eighteen {m n L : ℕ} (M : Matrix (Fin m) (Fin (2 * n)) ℚ)
+    (hM : bitLenMat M ≤ 18 * n ^ 2 * L) (hrank : M.rank ≤ n)
+    (hn : 1 ≤ n) (hnL : n ≤ L) (hL4 : 4 ≤ L) :
+    ∃ D : Matrix (Fin (2 * n - M.rank)) (Fin (2 * n)) ℚ,
+      LinearMap.ker D.mulVecLin = rowSpace M ∧ bitLenMat D ≤ 112 * n ^ 4 * L := by
+  obtain ⟨D, hker, _hentry, hbm⟩ := exists_annihilator_bounded M hM
+  exact ⟨D, hker, le_trans hbm (tauM_eighteen_le M hrank hn hnL hL4)⟩
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

@@ -308,6 +308,30 @@ theorem one_le_tauM {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) (tau : ℕ) : 
   unfold tauM
   omega
 
+/-- 转置不改变矩阵位长。 -/
+theorem bitLenMat_transpose {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
+    bitLenMat Aᵀ = bitLenMat A := by
+  unfold bitLenMat
+  rw [Matrix.den_transpose]
+  congr 1
+  apply le_antisymm
+  · refine Finset.sup_le ?_
+    rintro ⟨i, j⟩ _
+    have h : (Aᵀ).num i j = A.num j i := by
+      simp [Matrix.num_transpose]
+    rw [h]
+    exact Finset.le_sup (s := Finset.univ)
+      (f := fun p : Fin m × Fin n => bitLenInt (A.num p.1 p.2))
+      (Finset.mem_univ (j, i))
+  · refine Finset.sup_le ?_
+    rintro ⟨i, j⟩ _
+    have h : (Aᵀ).num j i = A.num i j := by
+      simp [Matrix.num_transpose]
+    rw [← h]
+    exact Finset.le_sup (s := Finset.univ)
+      (f := fun p : Fin n × Fin m => bitLenInt ((Aᵀ).num p.1 p.2))
+      (Finset.mem_univ (j, i))
+
 /-- The constant is large enough for the Cramer entries, whose bit length is at
 most `r * tau + bitLenInt r!`. -/
 theorem rank_mul_tau_add_factorial_le_tauM {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) (tau : ℕ) :
@@ -834,10 +858,11 @@ theorem exists_annihilator_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
     (hM : bitLenMat MM ≤ tau) :
     ∃ D : Matrix (Fin (n - MM.rank)) (Fin n) ℚ,
       LinearMap.ker D.mulVecLin = rowSpace MM ∧
-        ∀ i j, bitLenRat (D i j) ≤ tauM MM tau := by
+        (∀ i j, bitLenRat (D i j) ≤ tauM MM tau) ∧
+        bitLenMat D ≤ tauM MM tau := by
   classical
-  obtain ⟨N, hMN, hrank, hbound, _hden⟩ := exists_kernel_basis_bounded MM hM
-  refine ⟨Nᵀ, ?_, ?_⟩
+  obtain ⟨N, hMN, hrank, hbound, hbm⟩ := exists_kernel_basis_bounded MM hM
+  refine ⟨Nᵀ, ?_, ?_, ?_⟩
   · -- `row M ≤ ker Nᵀ`
     have hrow : rowSpace MM ≤ LinearMap.ker Nᵀ.mulVecLin := by
       unfold rowSpace
@@ -867,6 +892,8 @@ theorem exists_annihilator_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
     rw [hrowfin, hfin]
   · intro i j
     exact hbound j i
+  · rw [bitLenMat_transpose]
+    exact hbm
 
 /-- **Claim 13 (`lem:rationalbasis`), existence and bit bound.**  For a rational
 matrix `M` with `bitLenMat M ≤ tau` and `r = M.rank` there are
@@ -890,7 +917,7 @@ theorem exists_rational_bases_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) �
         (∀ i j, bitLenRat (D i j) ≤ tauM MM tau) := by
   obtain ⟨N, hN1, hN2, hN3, _hN4⟩ := exists_kernel_basis_bounded MM hM
   obtain ⟨R, hR1, hR2, hR3⟩ := exists_row_basis_bounded MM hM
-  obtain ⟨D, hD1, hD2⟩ := exists_annihilator_bounded MM hM
+  obtain ⟨D, hD1, hD2, _hD3⟩ := exists_annihilator_bounded MM hM
   exact ⟨N, R, D, hN1, ker_eq_range_of_kernel_basis MM N hN1 hN2, hN2, hR1, hR2, hD1,
     hN3, hR3, hD2⟩
 
