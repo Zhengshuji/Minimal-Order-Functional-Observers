@@ -85,6 +85,12 @@ theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
 
 
 
+
+/-- 谱下界中的数值量 `dim(π₁W₀ ⊔ π₂W₀)+1-dim W₀`。 -/
+noncomputable def lowerBound040201 (S : Submodule ℝ ((Fin k → ℝ) × (Fin k → ℝ))) : ℕ :=
+  finrank ℝ ↥(pi1 (K := ℝ) S ⊔ pi2 (K := ℝ) S) + 1 - finrank ℝ ↥S
+
+
 /-- `relativeDim` 行空间形式与行对空间形式一致。 -/
 theorem relativeDim_pair_eq_matrix {r0 r n k : ℕ}
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
@@ -102,9 +108,10 @@ theorem relativeDim_pair_eq_matrix {r0 r n k : ℕ}
   rw [Matrix.mul_assoc L0 A N, Matrix.mul_assoc (Matrix.fromRows L0 R) A N]
 
 /-- `W/W₀` 的维数不超过新增自由行数：`relativeDim (row([L₀;R]M)) (row(L₀M)) ≤ r`。 -/
-theorem relativeDim_rowSpace_fromRows_le {K : Type*} [Field K] {r0 r n k : ℕ}
+theorem relativeDim_rowSpace_fromRows_le {K : Type*} [Field K] {r0 r n : ℕ}
+    {m : Type*} [Fintype m]
     (L0 : Matrix (Fin r0) (Fin n) K) (R : Matrix (Fin r) (Fin n) K)
-    (M : Matrix (Fin n) (Fin k) K) :
+    (M : Matrix (Fin n) m K) :
     relativeDim (K := K) (rowSpace (Matrix.fromRows L0 R * M)) (rowSpace (L0 * M)) ≤ r := by
   have hW : rowSpace (Matrix.fromRows L0 R * M) = rowSpace (L0 * M) ⊔ rowSpace (R * M) := by
     rw [Matrix.fromRows_mul, rowSpace_fromRows]
@@ -251,5 +258,26 @@ theorem spectral_lower_bound_of_DEC_witness_complex {p r0 r n k : ℕ}
   simpa [L, relativeDim] using h
 
 end ComplexSpectral
+
+/-- 在给定 `hle`/`hspec` 时，谱下界不超过新增自由行数。 -/
+theorem spectral_lower_bound_of_witness_hspec {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
+    (N : Matrix (Fin n) (Fin k) ℝ)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥)
+    (hle : let W := pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N)
+      pi2 (K := ℝ) W ≤ pi1 (K := ℝ) W)
+    (hspec : let W := pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N)
+      ∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))
+        = finrank ℂ ↥(pi1 (K := ℂ)
+          (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))) :
+    lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ r := by
+  let W := pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N)
+  have h := spectral_lower_bound_pairRowSpace L0 R N A hne hle hspec
+  have hrel := relativeDim_rowSpace_fromRows_le L0 R (rowPairMatrix N A)
+  have hbridge := relativeDim_pair_eq_matrix L0 R N A
+  rw [hbridge] at h
+  simpa [lowerBound040201, W] using le_trans h hrel
 
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201

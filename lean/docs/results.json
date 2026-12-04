@@ -688,7 +688,9 @@
     "spectral_extension_lower_bound_complex",
     "spectral_lower_bound_of_DEC_witness_complex",
     "relativeDim_rowSpace_fromRows_le",
-    "relativeDim_pair_eq_matrix"
+    "relativeDim_pair_eq_matrix",
+    "lowerBound040201",
+    "spectral_lower_bound_of_witness_hspec"
    ],
    "missing": [
     "实数据到复频率的接口，以及把复域相对维数下界接到 qMin"
