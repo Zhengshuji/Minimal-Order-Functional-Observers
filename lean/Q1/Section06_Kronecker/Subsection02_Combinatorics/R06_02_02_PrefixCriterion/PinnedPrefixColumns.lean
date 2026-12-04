@@ -58,5 +58,40 @@ theorem hall_iff_prefix_columns {ι : Type*} [Fintype ι] (d : ι → ℕ)
     have h := hpref m
     exact le_trans hcard h
 
+/-- The minimum fibre dimension is attained even for an infinite frequency
+type, because its values are natural numbers. -/
+noncomputable def pointwiseCapacity {X : Type*} [Nonempty X]
+    (V : X → ℕ → Submodule K W) (e : ℕ) : ℕ := by
+  classical
+  exact Nat.find (show ∃ n, ∃ x, finrank K ↥(V x e) = n from
+    ⟨_, Classical.choice ‹Nonempty X›, rfl⟩)
+
+theorem pointwiseCapacity_spec {X : Type*} [Nonempty X]
+    (V : X → ℕ → Submodule K W) (e : ℕ) :
+    (∃ x, finrank K ↥(V x e) = pointwiseCapacity V e) ∧
+      ∀ x, pointwiseCapacity V e ≤ finrank K ↥(V x e) := by
+  classical
+  have hex : ∃ n, ∃ x, finrank K ↥(V x e) = n :=
+    ⟨_, Classical.choice ‹Nonempty X›, rfl⟩
+  change (∃ x, finrank K ↥(V x e) = Nat.find hex) ∧
+    ∀ x, Nat.find hex ≤ finrank K ↥(V x e)
+  exact ⟨Nat.find_spec hex, fun x => Nat.find_min' hex ⟨x, rfl⟩⟩
+
+/-- Simultaneous pointwise Hall tests reduce to one minimum capacity profile. -/
+theorem pointwise_hall_iff_capacity {X ι : Type*} [Nonempty X] [Fintype ι]
+    (d : ι → ℕ) (V : X → ℕ → Submodule K W)
+    (hmono : ∀ x a b, a ≤ b → V x b ≤ V x a) :
+    (∀ x (J : Finset ι) (hJ : J.Nonempty),
+      J.card ≤ finrank K ↥(V x ((J.image d).min' (hJ.image d)))) ↔
+      ∀ e, (Finset.univ.filter (fun i => e ≤ d i)).card ≤ pointwiseCapacity V e := by
+  constructor
+  · intro h e
+    obtain ⟨x, hx⟩ := (pointwiseCapacity_spec V e).1
+    rw [← hx]
+    exact (hall_iff_prefix_columns d (hmono x)).mp (h x) e
+  · intro h x
+    exact (hall_iff_prefix_columns d (hmono x)).mpr
+      (fun e => (h e).trans ((pointwiseCapacity_spec V e).2 x))
+
 end Q1.Section06_Kronecker.Subsection02_Combinatorics.PrefixCriterion
 

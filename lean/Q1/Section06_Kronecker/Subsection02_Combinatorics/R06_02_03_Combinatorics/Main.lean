@@ -1,3 +1,5 @@
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_03_Combinatorics.PinnedMaxLast
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_03_Combinatorics.PinnedDP
 import Mathlib
 
 /-! 前缀状态、合法后缀与最大末项压缩。 -/

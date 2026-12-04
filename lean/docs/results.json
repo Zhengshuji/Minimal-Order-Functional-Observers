@@ -652,7 +652,10 @@
    "claims": [
     "hall_iff_prefix",
     "hall_iff_prefix_columns",
-    "sup_eq_min"
+    "sup_eq_min",
+    "pointwiseCapacity",
+    "pointwiseCapacity_spec",
+    "pointwise_hall_iff_capacity"
    ],
    "missing": [
     "证明实际评价矩阵给出 c(e)、g(e) 和 D_det(e)，以及紧前缀的行列式和次数条件。"
@@ -671,7 +674,12 @@
    "claims": [
     "exists_map_eq_finrank_of_le",
     "finrank_comap_eq",
-    "union_sup"
+    "union_sup",
+    "slot_min_formula",
+    "slotMinimum",
+    "slotMinimum_spec",
+    "finiteSlotOpt",
+    "finiteSlotOpt_spec"
    ],
    "missing": [
     "以 06.01.02 和 06.02.01 的几何正确性证明数值 DP 可达维数恰为原始实例实际可达的维数。"
@@ -702,7 +710,13 @@
     "prefix_sourceDimensions",
     "reachable_congr",
     "reachable_of_le_last",
-    "traceback"
+    "traceback",
+    "table_readback_dimension_iff",
+    "splittingConfig_allowed_iff",
+    "tableMax_sound",
+    "tableMax_complete",
+    "tableMax_readback_dimension_iff",
+    "mem_allDimensions_iff"
    ],
    "missing": [
     "实例化实际几何前缀轮廓，并证明 D_det 的商环公式及其程序位成本。"
@@ -971,7 +985,26 @@
     "chainIncrement_eq_count",
     "chainIncrement",
     "chainRank",
-    "chainRank_mono"
+    "chainRank_mono",
+    "comap_map_observable",
+    "finrank_map_observable",
+    "outputRowSpace_le_ker_rowPair",
+    "quot_equiv",
+    "zero_equiv",
+    "observable_shift_sup",
+    "observablePair_feasible",
+    "ker_rowCompression_eq_rowSpace",
+    "eq_bot_of_all_shift_images",
+    "le_of_all_compressed_shift_images",
+    "observablePair_maximal",
+    "matrixObservable_contains_compression_kernel",
+    "matrixObservablePairs_feasible",
+    "le_matrixObservablePairs_of_spectral",
+    "observableStage_finrank_eq",
+    "matrixObservablePairs_preimage",
+    "matrixObservable_eq_finite_rowSpan",
+    "matrixObservablePairs_finrank_add_ker",
+    "prescribedPair_le_matrixObservablePairs"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
@@ -987,7 +1020,12 @@
     "06.01.01"
    ],
    "claims": [
-    "sectionDimension"
+    "sectionDimension",
+    "finrank_section_quotient",
+    "sections_multiplication_descends",
+    "quotient_multiplication_injective",
+    "dual_section_projection_eq",
+    "dual_section_pencil_eq"
    ],
    "missing": [
     "形式化 H1 的块态射与核丛分裂，并由 H3 的截面正合和乘法关系推出实际移位核等式。"
@@ -1008,7 +1046,13 @@
     "OrderConvention",
     "rank_fromRows_lt_of_rank_lt",
     "pinned_lift_iff",
-    "exists_independent_lift_iff"
+    "exists_independent_lift_iff",
+    "exists_fromRows_basis_of_le",
+    "output_independent_subspace_iff",
+    "rank_fromRows_eq_card_iff",
+    "matrixRankGuard",
+    "accepts_iff_has_matrix",
+    "accepts_reachable_iff_has_bounded_matrix"
    ],
    "missing": [
     "把原始实例代入有理压缩数据，并由 06.01.02、06.02.01 证明 DP 可达表的 hDims 前提。"
@@ -1026,7 +1070,10 @@
     "06.03.01"
    ],
    "claims": [
-    "bitBudget"
+    "bitBudget",
+    "sum_calls_le",
+    "bitBudget_mono_input",
+    "compose_with_output_budget"
    ],
    "missing": [
     "为实际有理编码、异常因子处理、DP、回溯及提升提供逐过程正确性和可审计的位成本，包括 FIND 输出位长。"
@@ -1045,7 +1092,10 @@
    ],
    "claims": [
     "truncateSlotMinimum",
-    "truncate_minimum_spec"
+    "truncate_minimum_spec",
+    "truncateWitness_some_iff",
+    "truncateWitness_order_commutes",
+    "truncateWitness_spec"
    ],
    "missing": [
     "把无界求解器正确性实例化为真实问题。复杂度结论依赖 06.03.03，独立变体还需实际可达维数表。"

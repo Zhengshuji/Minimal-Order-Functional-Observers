@@ -1,3 +1,4 @@
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_03_Combinatorics.PinnedMaxLast
 import Mathlib
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.PinnedOrder
 
@@ -237,5 +238,54 @@ theorem min_slotCost (s : Finset ℕ) (hne : s.Nonempty) (r₀ s₀ : ℕ) (hs :
     rw [← hwe]
     have hwge : s.min' hne ≤ w := Finset.min'_le s w hw
     omega
+
+/-- The smallest total number of slots among a finite set of reachable
+compressed dimensions, including the empty case. -/
+def slotMinimum (dimensions : Finset ℕ) (r₀ s₀ : ℕ) : Option ℕ :=
+  if h : dimensions.Nonempty then some (r₀ + (dimensions.min' h - s₀)) else none
+
+/-- Computing the least reachable dimension is enough for the slot optimum. -/
+theorem slotMinimum_spec (dimensions : Finset ℕ) (r₀ s₀ : ℕ) :
+    match slotMinimum dimensions r₀ s₀ with
+    | none => ∀ q, ¬ ∃ w ∈ dimensions, r₀ + (w - s₀) ≤ q
+    | some q =>
+      (∃ w ∈ dimensions, r₀ + (w - s₀) ≤ q) ∧
+      ∀ q', (∃ w ∈ dimensions, r₀ + (w - s₀) ≤ q') → q ≤ q' := by
+  by_cases h : dimensions.Nonempty
+  · rw [slotMinimum, dif_pos h]
+    refine ⟨⟨dimensions.min' h, Finset.min'_mem _ _, le_rfl⟩, ?_⟩
+    rintro q' ⟨w, hw, hq⟩
+    have hmin := Finset.min'_le dimensions w hw
+    omega
+  · rw [slotMinimum, dif_neg h]
+    rintro q ⟨w, hw, _⟩
+    exact h ⟨w, hw⟩
+
+open Q1.Section06_Kronecker.Subsection02_Combinatorics.PinnedDP (Config ReadbackOK)
+open Q1.Section06_Kronecker.Subsection02_Combinatorics.PinnedMaxLast (allDimensions mem_allDimensions_iff)
+
+/-- Numeric slot optimization using the compressed table at every layer. -/
+def finiteSlotOpt (cfg : Config) (sourceSize r₀ s₀ : ℕ) : Option ℕ :=
+  slotMinimum (allDimensions cfg sourceSize) r₀ s₀
+
+/-- A slot count accepts a legal degree list if the remaining dimension fits. -/
+def FitsDegreeList (cfg : Config) (sourceSize r₀ s₀ q : ℕ) : Prop :=
+  ∃ degrees : List ℕ, degrees.length ≤ cfg.maxCount ∧ ReadbackOK cfg degrees ∧
+    r₀ + (sourceSize - (degrees.sum + degrees.length) - s₀) ≤ q
+
+theorem finiteSlotOpt_spec (cfg : Config) (sourceSize r₀ s₀ : ℕ) :
+    match finiteSlotOpt cfg sourceSize r₀ s₀ with
+    | none => ∀ q, ¬ FitsDegreeList cfg sourceSize r₀ s₀ q
+    | some q => FitsDegreeList cfg sourceSize r₀ s₀ q ∧
+      ∀ q', FitsDegreeList cfg sourceSize r₀ s₀ q' → q ≤ q' := by
+  have hfit (q : ℕ) : FitsDegreeList cfg sourceSize r₀ s₀ q ↔
+      ∃ w ∈ allDimensions cfg sourceSize, r₀ + (w - s₀) ≤ q := by
+    constructor
+    · rintro ⟨degrees, hl, hv, hq⟩
+      exact ⟨_, (mem_allDimensions_iff cfg sourceSize _).mpr ⟨degrees, hl, hv, rfl⟩, hq⟩
+    · rintro ⟨w, hw, hq⟩
+      obtain ⟨degrees, hl, hv, rfl⟩ := (mem_allDimensions_iff cfg sourceSize w).mp hw
+      exact ⟨degrees, hl, hv, hq⟩
+  simpa only [finiteSlotOpt, hfit] using slotMinimum_spec (allDimensions cfg sourceSize) r₀ s₀
 
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder

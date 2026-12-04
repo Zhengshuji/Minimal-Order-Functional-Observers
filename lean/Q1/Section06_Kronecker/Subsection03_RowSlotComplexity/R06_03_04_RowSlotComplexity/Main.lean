@@ -33,4 +33,38 @@ theorem truncate_minimum_spec (P : ℕ → Prop) (n : ℕ) (slot : Option ℕ)
       exact h (le_trans (correct.2 k hk) hkn)
 
 
+/-- Restrict the returned order and its dependent witness to the input window. -/
+def truncateWitness {Witness : ℕ → Type*} (n : ℕ)
+    (result : Option (Sigma Witness)) : Option (Sigma Witness) :=
+  result.bind (fun x => if x.1 ≤ n then some x else none)
+
+theorem truncateWitness_some_iff {Witness : ℕ → Type*} (n : ℕ) (x y : Sigma Witness) :
+    truncateWitness n (some x) = some y ↔ x.1 ≤ n ∧ x = y := by
+  by_cases h : x.1 ≤ n <;> simp [truncateWitness, h]
+
+theorem truncateWitness_order_commutes {Witness : ℕ → Type*} (n : ℕ) (s : Option (Sigma Witness)) :
+    (truncateWitness n s).map Sigma.fst = truncateSlotMinimum n (s.map Sigma.fst) := by
+  cases s with
+  | none => rfl
+  | some x => by_cases h : x.1 ≤ n <;> simp [truncateWitness, truncateSlotMinimum, h]
+
+theorem truncateWitness_spec {Witness : ℕ → Type*} (P : ℕ → Prop) (good : ∀ q, Witness q → Prop)
+    (n : ℕ) (s : Option (Sigma Witness))
+    (correct : match s with
+      | none => ∀ k, ¬ P k
+      | some x => P x.1 ∧ good x.1 x.2 ∧ ∀ k, P k → x.1 ≤ k) :
+    match truncateWitness n s with
+    | none => ∀ k ≤ n, ¬ P k
+    | some x => x.1 ≤ n ∧ P x.1 ∧ good x.1 x.2 ∧ ∀ k ≤ n, P k → x.1 ≤ k := by
+  cases s with
+  | none => exact fun k _ => correct k
+  | some x =>
+    by_cases h : x.1 ≤ n
+    · simpa [truncateWitness, h] using
+        (show x.1 ≤ n ∧ P x.1 ∧ good x.1 x.2 ∧ ∀ k ≤ n, P k → x.1 ≤ k from
+          ⟨h, correct.1, correct.2.1, fun k _ => correct.2.2 k⟩)
+    · simp only [truncateWitness, Option.bind_some, if_neg h]
+      intro k hk hkP
+      exact h ((correct.2.2 k hkP).trans hk)
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
