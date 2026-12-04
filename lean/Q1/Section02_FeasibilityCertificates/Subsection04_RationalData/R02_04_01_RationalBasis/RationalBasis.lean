@@ -302,7 +302,9 @@ ratio of two `r × r` minors of the cleared integer matrix `M.num`, hence has
 theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) {tau : ℕ}
     (hM : bitLenMat MM ≤ tau) :
     ∃ N : Matrix (Fin n) (Fin (n - MM.rank)) ℚ,
-      MM * N = 0 ∧ N.rank = n - MM.rank ∧ ∀ i j, bitLenRat (N i j) ≤ tauM MM tau := by
+      MM * N = 0 ∧ N.rank = n - MM.rank ∧
+        (∀ i j, bitLenRat (N i j) ≤ tauM MM tau) ∧
+        ∃ d : ℕ, N.den ∣ d ∧ d < 2 ^ (tauM MM tau) := by
   classical
   obtain ⟨ρ, κ, hρ, hκ, hdet⟩ := exists_det_submatrix_ne_zero_of_rank MM rfl
   -- ### (0) the entry bound on the cleared integer matrix
@@ -458,6 +460,47 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     · rw [bitLenInt_neg]
       exact le_trans hD (rank_mul_tau_add_factorial_le_tauM MM tau)
     · exact le_trans hBz (rank_mul_tau_add_factorial_le_tauM MM tau)
+  have hrat : ∀ (a b : ℤ) (hb : b ≠ 0),
+      (((a : ℚ) / (b : ℚ))).den ∣ b.natAbs := by
+    intro a b hb
+    rw [Rat.intCast_div_eq_divInt a b]
+    have h := Rat.den_dvd a b
+    have h' : ((Rat.divInt a b).den : ℤ).natAbs ∣ b.natAbs :=
+      Int.natAbs_dvd_natAbs.mpr h
+    simpa using h'
+  have hCm_den : ∀ (k : Fin MM.rank) (j : Jt),
+      (Cm k j).den ∣ (MM.num.submatrix ρ κ).det.natAbs := by
+    intro k j
+    have hBz_ne : (MM.num.submatrix ρ κ).det ≠ 0 := by
+      intro h0
+      apply hdet
+      rw [hdet_formula κ, h0]
+      simp
+    have hval : Cm k j
+        = (((-(MM.num.submatrix ρ (fun b => if b = k then (j : Fin n) else κ b)).det : ℤ) : ℚ)
+            / (((MM.num.submatrix ρ κ).det : ℤ) : ℚ)) := by
+      rw [hCm]
+      simp only
+      rw [cramer_apply, hUpd k j,
+        hdet_formula (fun b => if b = k then (j : Fin n) else κ b), hdet_formula κ]
+      field_simp
+      push_cast
+      ring
+    rw [hval]
+    exact hrat _ _ hBz_ne
+  have hN0den : N0.den ∣ (MM.num.submatrix ρ κ).det.natAbs := by
+    apply Matrix.den_dvd_iff.mpr
+    intro i j
+    rw [hentry]
+    by_cases h : ∃ k, κ k = i
+    · rw [dif_pos h]
+      exact hCm_den h.choose j
+    · rw [dif_neg h]
+      by_cases hi : i = (j : Fin n)
+      · rw [if_pos hi]
+        simp
+      · rw [if_neg hi]
+        simp
   have hbound0 : ∀ (i : Fin n) (j : Jt), bitLenRat (N0 i j) ≤ tauM MM tau := by
     intro i j
     rw [hentry]
@@ -518,7 +561,7 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     omega
   -- ### (8) reindex the columns by `Fin (n - r)`
   let ee : Jt ≃ Fin (n - MM.rank) := Fintype.equivFinOfCardEq hcard
-  refine ⟨N0.submatrix id (fun t => ee.symm t), ?_, ?_, ?_⟩
+  refine ⟨N0.submatrix id (fun t => ee.symm t), ?_, ?_, ?_, ?_⟩
   · ext a t
     have h := congrFun (congrFun hMN0 a) (ee.symm t)
     simpa [Matrix.mul_apply] using h
@@ -543,6 +586,25 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
       _ = n - MM.rank := hcard
   · intro i t
     exact hbound0 i (ee.symm t)
+  · have hden_sub : (N0.submatrix id (fun t => ee.symm t)).den ∣ N0.den := by
+      apply Matrix.den_dvd_iff.mpr
+      intro i t
+      exact mat_den_dvd N0 i (ee.symm t)
+    have hdet_le : bitLenInt (MM.num.submatrix ρ κ).det ≤ tauM MM tau :=
+      le_trans (bitLenInt_det_submatrix_le MM.num hA ρ κ)
+        (rank_mul_tau_add_factorial_le_tauM MM tau)
+    have hpow : (2 : ℤ) ^ bitLenInt (MM.num.submatrix ρ κ).det ≤
+        (2 : ℤ) ^ (tauM MM tau) := by
+      have h := Nat.pow_le_pow_right (by decide : 0 < 2) hdet_le
+      exact_mod_cast h
+    have hlt : (MM.num.submatrix ρ κ).det.natAbs < 2 ^ (tauM MM tau) := by
+      have h1 : |(MM.num.submatrix ρ κ).det| <
+          (2 : ℤ) ^ bitLenInt (MM.num.submatrix ρ κ).det := bitLenInt_abs_lt _
+      have h3 : |(MM.num.submatrix ρ κ).det| < (2 : ℤ) ^ (tauM MM tau) :=
+        lt_of_lt_of_le h1 hpow
+      have h := Int.natAbs_lt_natAbs_of_nonneg_of_lt (abs_nonneg _) h3
+      simpa [Int.natAbs_abs] using h
+    exact ⟨(MM.num.submatrix ρ κ).det.natAbs, hden_sub.trans hN0den, hlt⟩
 
 /-! ## 4.  The annihilator `D = Nᵀ` and the combined claim -/
 
@@ -578,7 +640,7 @@ theorem exists_annihilator_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
       LinearMap.ker D.mulVecLin = rowSpace MM ∧
         ∀ i j, bitLenRat (D i j) ≤ tauM MM tau := by
   classical
-  obtain ⟨N, hMN, hrank, hbound⟩ := exists_kernel_basis_bounded MM hM
+  obtain ⟨N, hMN, hrank, hbound, _hden⟩ := exists_kernel_basis_bounded MM hM
   refine ⟨Nᵀ, ?_, ?_⟩
   · -- `row M ≤ ker Nᵀ`
     have hrow : rowSpace MM ≤ LinearMap.ker Nᵀ.mulVecLin := by
@@ -630,7 +692,7 @@ theorem exists_rational_bases_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) �
         (∀ i j, bitLenRat (N i j) ≤ tauM MM tau) ∧
         (∀ i j, bitLenRat (R i j) ≤ tauM MM tau) ∧
         (∀ i j, bitLenRat (D i j) ≤ tauM MM tau) := by
-  obtain ⟨N, hN1, hN2, hN3⟩ := exists_kernel_basis_bounded MM hM
+  obtain ⟨N, hN1, hN2, hN3, _hN4⟩ := exists_kernel_basis_bounded MM hM
   obtain ⟨R, hR1, hR2, hR3⟩ := exists_row_basis_bounded MM hM
   obtain ⟨D, hD1, hD2⟩ := exists_annihilator_bounded MM hM
   exact ⟨N, R, D, hN1, ker_eq_range_of_kernel_basis MM N hN1 hN2, hN2, hR1, hR2, hD1,

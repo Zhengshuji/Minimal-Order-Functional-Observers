@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已备齐公共分母工具，新增 `den_dvd_of_ratio_int`（同分母之比的分母归约到整数）与 `div_div_div_cancel`，正是 `Cm k j = -(cramer/detB)` 的分母归约所需。**下一步**：在 `RationalBasis.lean` 中用 `hdet_formula` 把 `cramer`、`detB` 写成 `整数/MM.den^r`，套 `den_dvd_of_ratio_int` 得 `N0.den ∣ detB_int`，再把该界加入 `exists_kernel_basis_bounded` 的返回。
+- 进展：`RationalBasis.exists_kernel_basis_bounded` 已加入公共分母界 `∃ d, N.den ∣ d ∧ d < 2^(tauM MM tau)`（refactor 完成，Q1.All 通过）。配套工具：`den_dvd_of_ratio_int`、`rat_div_den_dvd_int`、`mat_den_submatrix_dvd`、`mat_den_dvd_of_entry`。**下一步**：用该界与 `bitLenRat_mul_entry_le_of_den` 精确装配 `h(AN)≤18n²L`；若常数不匹配，需要按论文的整数矩阵（`C.num` 而非 `C`）重算乘积。
 
 
 ## 待补的 Lean 内容

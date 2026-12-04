@@ -165,7 +165,7 @@ theorem exists_inf_basis_bounded {N dT dU : ℕ} (AT : Matrix (Fin dT) (Fin N) �
   classical
   have hWS : bitLenMat (stackedTranspose AT AU) ≤ catBitLen τ τ :=
     bitLenMat_stackedTranspose_le AT AU hAT hAU
-  obtain ⟨K, hWK, hKrank, hKbound⟩ := exists_kernel_basis_bounded (stackedTranspose AT AU) hWS
+  obtain ⟨K, hWK, hKrank, hKbound, _hKden⟩ := exists_kernel_basis_bounded (stackedTranspose AT AU) hWS
   have hker := ker_eq_range_of_kernel_basis (stackedTranspose AT AU) K hWK hKrank
   -- ### the two inclusions `row (infGen K AT) ⊆ T` and `⊆ U`
   have hsubT : rowSpace (infGen K AT) ≤ rowSpace AT := by
