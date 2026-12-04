@@ -424,4 +424,14 @@ theorem qMin_eq {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     (h : ∃ r, DEC C A L0 r) :
     qMin C A L0 h = r0 + minFreeRows C A L0 h := rfl
 
+
+/-- Claim 6 的可达性：`qMin` 处存在具体见证 `R`。 -/
+theorem qMin_attained {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
+    (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
+    (h : ∃ r, DEC C A L0 r) :
+    ∃ R : Matrix (Fin (qMin C A L0 h - r0)) (Fin n) K,
+      let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A) :=
+  DEC_qMin C A L0 h
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

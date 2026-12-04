@@ -30,7 +30,7 @@
 
 ## 待补的 Lean 内容
 
-- Claim 6（最小阶公式与上界；仅上界与可达性） ｜ `qMin`、`qMin_eq`、`DEC_qMin`、`qMin_le` ｜ 部分（公式与最小性已形式化）
+- Claim 6（最小阶公式与上界；仅上界与可达性） ｜ `qMin`、`qMin_eq`、`DEC_qMin`、`qMin_le`、`qMin_attained` ｜ 部分（公式、最小性与可达性已形式化）
 
 ## registry 登记的缺口
 
