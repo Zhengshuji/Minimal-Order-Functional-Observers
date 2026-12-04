@@ -99,6 +99,7 @@ theorem relativeDim_pair_eq_matrix {r0 r n k : ℕ}
   simp only [relativeDim]
   rw [finrank_rowSpace_mul_rowPairMatrix L0 N A,
     finrank_rowSpace_mul_rowPairMatrix (Matrix.fromRows L0 R) N A]
+  rw [Matrix.mul_assoc L0 A N, Matrix.mul_assoc (Matrix.fromRows L0 R) A N]
 
 /-- `W/W₀` 的维数不超过新增自由行数：`relativeDim (row([L₀;R]M)) (row(L₀M)) ≤ r`。 -/
 theorem relativeDim_rowSpace_fromRows_le {K : Type*} [Field K] {r0 r n k : ℕ}
