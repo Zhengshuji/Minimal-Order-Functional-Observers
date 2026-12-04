@@ -1,4 +1,5 @@
 import Mathlib
+open scoped BigOperators
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.PinnedChains
 
@@ -84,5 +85,29 @@ theorem blockCount_eq_increment_diff (ν : List ℕ) (a : ℕ) :
   rw [hk] at hsplit
   unfold blockCount
   omega
+
+/-- **共轭分拆恒等式**：秩增量 `d` 的链长（`ν_i = #{j | i < d_j}`）满足
+`Σ_{i=0}^{K} min(K, ν_i) = Σ_{j<K} d_j`（在 `d_j ≤ K+1` 下）。 -/
+theorem sum_min_filter_card (d : ℕ → ℕ) (K : ℕ) (hd : ∀ j < K, d j ≤ K + 1) :
+    (∑ i ∈ Finset.range (K + 1),
+        min K ((Finset.range K).filter (fun j => i < d j)).card)
+      = ∑ j ∈ Finset.range K, d j := by
+  have h1 : ∀ i ∈ Finset.range (K + 1),
+      min K ((Finset.range K).filter (fun j => i < d j)).card
+        = ∑ j ∈ Finset.range K, if i < d j then 1 else 0 := by
+    intro i _
+    have hcard : ((Finset.range K).filter (fun j => i < d j)).card ≤ K := by
+      simpa using Finset.card_filter_le (Finset.range K) (fun j => i < d j)
+    rw [min_eq_right hcard, Finset.card_filter]
+  rw [Finset.sum_congr rfl h1, Finset.sum_comm]
+  refine Finset.sum_congr rfl ?_
+  intro j hj
+  have hdj : d j ≤ K + 1 := hd j (Finset.mem_range.mp hj)
+  rw [← Finset.card_filter]
+  have hfilter : (Finset.range (K + 1)).filter (fun i => i < d j) = Finset.range (d j) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_range]
+    omega
+  rw [hfilter, Finset.card_range]
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.PinnedChains

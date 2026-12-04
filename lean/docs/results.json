@@ -1080,7 +1080,8 @@
     "prescribedPair_le_matrixObservablePairs",
     "filter_length_split",
     "blockCount",
-    "blockCount_eq_increment_diff"
+    "blockCount_eq_increment_diff",
+    "sum_min_filter_card"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
