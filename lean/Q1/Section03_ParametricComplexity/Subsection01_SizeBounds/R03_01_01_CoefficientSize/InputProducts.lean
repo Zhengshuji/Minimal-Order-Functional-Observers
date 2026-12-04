@@ -94,4 +94,17 @@ theorem bitLenRat_sum_div_natCast_le {ι : Type*} (s : Finset ι) (p : ι → �
   refine le_trans (bitLenRat_div_natCast_le (∑ i ∈ s, p i) hN) (max_le ?_ (le_max_right _ _))
   exact le_trans (bitLenInt_sum_uniform_le s p hp) (le_max_left _ _)
 
+
+/-- **乘积矩阵元素的公分母表示.** `(A*B) i j` 等于
+`(∑_l A.num i l * B.num l j) / (A.den * B.den)`。 -/
+theorem mat_mul_entry_eq_sum_div {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) (i : Fin m) (j : Fin k) :
+    (A * B) i j =
+      (∑ l, ((A.num i l : ℚ) * (B.num l j : ℚ))) /
+        ((A.den : ℚ) * (B.den : ℚ)) := by
+  rw [Matrix.mul_apply, Finset.sum_div]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [← Matrix.num_div_den A i l, ← Matrix.num_div_den B l j]
+  field_simp
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
