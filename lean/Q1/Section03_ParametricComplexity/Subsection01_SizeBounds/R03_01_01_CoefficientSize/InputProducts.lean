@@ -471,4 +471,25 @@ theorem hAN_le_eighteen {n : ℕ} (A N : Matrix (Fin n) (Fin n) ℚ) {L : ℕ}
     _ = 18 * (n ^ 2 * L) := by ring
     _ = 18 * n ^ 2 * L := by ring
 
+
+/-- `L ≥ 4` 时 `L + 1 < 2^L`（用于 `(rank+1).size ≤ L`）。 -/
+theorem succ_lt_two_pow {L : ℕ} (h : 4 ≤ L) : L + 1 < 2 ^ L := by
+  induction L, h using Nat.le_induction with
+  | base => decide
+  | succ k hk ih =>
+      have h1 : k + 2 < 2 * (k + 2) := by omega
+      have h2 : 2 * (k + 2) ≤ 2 * 2 ^ k :=
+        Nat.mul_le_mul_left 2 (Nat.succ_le_of_lt ih)
+      have h3 : k + 2 < 2 * 2 ^ k := lt_of_lt_of_le h1 h2
+      simpa [pow_succ, Nat.succ_eq_add_one, mul_comm] using h3
+
+
+/-- `r ≤ n ≤ L`、`L ≥ 4` 时 `(r+1).size ≤ L`。 -/
+theorem size_succ_le_of_le {r n L : ℕ} (hrank : r ≤ n) (hnL : n ≤ L) (hL4 : 4 ≤ L) :
+    (r + 1).size ≤ L := by
+  rw [Nat.size_le]
+  calc r + 1 ≤ n + 1 := Nat.succ_le_succ hrank
+    _ ≤ L + 1 := Nat.succ_le_succ hnL
+    _ < 2 ^ L := succ_lt_two_pow hL4
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
