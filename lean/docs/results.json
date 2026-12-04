@@ -1084,7 +1084,8 @@
     "sum_min_filter_card",
     "rightKernelChain",
     "rightKernelChain_succ_props",
-    "rightKernelChain_mono"
+    "rightKernelChain_mono",
+    "rightKernelChain_eq_of_stable"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"

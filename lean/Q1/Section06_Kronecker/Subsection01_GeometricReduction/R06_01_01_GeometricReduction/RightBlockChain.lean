@@ -42,4 +42,17 @@ theorem rightKernelChain_mono (A B : W →ₗ[K] U) : Monotone (rightKernelChain
   | refl => exact le_rfl
   | step h ih => exact le_trans ih (rightKernelChain_succ_props A B _).1
 
+
+/-- 一旦某一步稳定（K_N = K_{N+1}），链从 N 起恒定。 -/
+theorem rightKernelChain_eq_of_stable (A B : W →ₗ[K] U) {N : ℕ}
+    (h : rightKernelChain A B N = rightKernelChain A B (N + 1)) :
+    ∀ n, N ≤ n → rightKernelChain A B n = rightKernelChain A B N := by
+  intro n hn
+  induction n, hn using Nat.le_induction with
+  | base => rfl
+  | succ k hk ih =>
+      have hstep : rightKernelChain A B (k + 1) = rightKernelChain A B (N + 1) := by
+        rw [rightKernelChain, rightKernelChain, ih, h]
+      rw [hstep, ← h]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
