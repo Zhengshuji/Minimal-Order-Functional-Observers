@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis.exists_kernel_basis_bounded` 已加入公共分母界 `∃ d, N.den ∣ d ∧ d < 2^(tauM MM tau)`（refactor 完成，Q1.All 通过）。配套工具：`den_dvd_of_ratio_int`、`rat_div_den_dvd_int`、`mat_den_submatrix_dvd`、`mat_den_dvd_of_entry`。**下一步**：用该界与 `bitLenRat_mul_entry_le_of_den` 精确装配 `h(AN)≤18n²L`；若常数不匹配，需要按论文的整数矩阵（`C.num` 而非 `C`）重算乘积。
+- 进展：`exists_kernel_basis_bounded` 的公共分母界（`N.den ∣ 极大子式`）已完成。**结论 29 的常数问题**：论文 `h(AN)≤τ+h(N)+log n` 依赖更细的「整数 × 有理」记账；Lean 现有 `bitLenRat_mul_entry_le_of_den` 给出 `DA+DB+LA+LB+n.size`（约 `34n²L`）。两条路：①把 `A` 换成整数矩阵 `C.num`、补约化分子界以匹配 `18n²L`；②保留 Lean 的界并统一改写结论 29–34 的常数。下轮二选一。
 
 
 ## 待补的 Lean 内容
