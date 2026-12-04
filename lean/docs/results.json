@@ -605,10 +605,12 @@
     "ratSize_natCast_mul_le",
     "ratSize_sum_natCast_mul_le",
     "ratSize_affine_le",
-    "witness_entry_ratSize_le"
+    "witness_entry_ratSize_le",
+    "exists_bounded_point_of_clear_identity",
+    "exists_witness_bitlength_of_clear_identity"
    ],
    "missing": [
-    "结论 48 见证位长的无条件版：ℚ 实例化触发 whnf 超时（条件版 witness_entry_ratSize_le 已形式化）"
+    "结论 48 见证位长的无条件版：仅剩 gcd 为单位 ⇒ 清分母恒等式的 ℚ 实例化（whnf 超时，Lean 性能阻塞）"
    ],
    "audit": "pass"
   },

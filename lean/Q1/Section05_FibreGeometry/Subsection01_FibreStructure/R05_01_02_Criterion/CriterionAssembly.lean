@@ -541,4 +541,23 @@ theorem exists_good_point_iff_gcd_isUnit {σ : Type*} [Fintype σ] {q k d : ℕ}
       (Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))) hgcd
 
 
+
+/-- **有界有理点（给定清分母恒等式）.** 若 `C D = ∑ 子式 * c'` 且 `D ≠ 0`，
+则存在坐标 `≤ deg D` 的参数点，使特化铅笔每点秩至少 `d`。
+本定理的假设不含 `FractionRing`，便于在具体域（如 `ℚ`）上实例化。 -/
+theorem exists_bounded_point_of_clear_identity {σ : Type*} [Fintype σ] [CharZero K]
+    {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
+    (D : MvPolynomial σ K)
+    (c' : (Fin d → Fin q) × (Fin d → Fin k) → Polynomial (MvPolynomial σ K))
+    (hD0 : D ≠ 0)
+    (hclear : Polynomial.C D =
+      ∑ p ∈ s, ((genericPencil (K := K) H b c).submatrix p.1 p.2).det * c' p) :
+    ∃ m : σ → ℕ, (∀ i, m i ≤ D.totalDegree) ∧ ∀ lam : K,
+      d ≤ (pencil H (fun i j => b i j + ∑ r, (m r : K) * c r i j) lam).rank := by
+  classical
+  obtain ⟨m, hm, hm0⟩ := exists_eval_ne_zero_on_grid D hD0 (le_refl D.totalDegree)
+  exact ⟨m, hm, rank_of_clear_identity H b c s D c' hclear (fun i => (m i : K)) hm0⟩
+
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion

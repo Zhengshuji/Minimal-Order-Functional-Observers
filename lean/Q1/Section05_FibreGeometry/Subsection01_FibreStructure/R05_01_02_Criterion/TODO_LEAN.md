@@ -3,7 +3,7 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
 
 - 当前状态：**partial**
-- 待补：结论 48 的见证位长（无条件版）。`RatSize.lean` 已给出 `ratSize` 的加法/乘法/求和/仿射组合界，`WitnessBitLength.lean` 已给出条件版 `witness_entry_ratSize_le`；无条件版需要把 `exists_bounded_point_of_gcd_unit` 实例化到 ℚ，目前该实例化在 `FractionRing (MvPolynomial σ ℚ)` 上触发 whnf 超时（技术阻塞，不是数学缺口）。
+- 待补：结论 48 的见证位长（无条件版）。已有：`RatSize` 的全部位长工具；`exists_bounded_point_of_clear_identity`（给定清分母恒等式的有界点，任意特征零域）；`exists_witness_bitlength_of_clear_identity`（ℚ 上由清分母恒等式直接得到有界见证与逐元素位长界）。剩余唯一缺口：把 `gcd 为单位 ⇒ 存在清分母恒等式`（`exists_clear_identity`）实例化到 ℚ；该实例化在 `FractionRing (MvPolynomial σ ℚ)` 上触发 whnf 超时（Lean 性能问题，不是数学缺口）。
 
 
 ## 待补的 Lean 内容
