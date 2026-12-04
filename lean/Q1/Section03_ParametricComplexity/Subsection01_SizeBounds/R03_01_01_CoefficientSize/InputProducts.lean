@@ -1,6 +1,7 @@
 import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.Claim15Arithmetic
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
 import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.RatPencilRational
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
 
 /-!
 `Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/InputProducts.lean`
@@ -719,5 +720,16 @@ theorem ops_cube {n : ℕ} : (2 * n ^ 3) ^ 3 = 8 * n ^ 9 := by ring
 `127008 n²¹ L² = O(n²¹L²)`。 -/
 theorem bit_ops_le {n L : ℕ} :
     (2 * n ^ 3) ^ 3 * (126 * n ^ 6 * L) ^ 2 = 127008 * n ^ 21 * L ^ 2 := by ring
+
+
+/-- **结论 29 的 `h(M)`（矩阵级）**：`M = [N; AN]`，`h(N)≤16n²L`、`h(AN)≤18n²L` 时
+`h(M) ≤ 68n²L`。注意论文写 `h(M)≤18n²L` 是按逐元素位长理解；矩阵级（公共分母）需要
+`2(16+18)n²L`。 -/
+theorem hM_le {n L : ℕ} (N AN : Matrix (Fin n) (Fin n) ℚ)
+    (hN : bitLenMat N ≤ 16 * n ^ 2 * L) (hAN : bitLenMat AN ≤ 18 * n ^ 2 * L) :
+    bitLenMat (vcat N AN) ≤ 68 * n ^ 2 * L := by
+  have h := bitLenMat_vcat_le N AN hN hAN
+  calc bitLenMat (vcat N AN) ≤ 2 * (16 * n ^ 2 * L + 18 * n ^ 2 * L) := h
+    _ = 68 * n ^ 2 * L := by ring
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

@@ -467,7 +467,8 @@
     "tau1_le",
     "Mtau1_le",
     "ops_cube",
-    "bit_ops_le"
+    "bit_ops_le",
+    "hM_le"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
