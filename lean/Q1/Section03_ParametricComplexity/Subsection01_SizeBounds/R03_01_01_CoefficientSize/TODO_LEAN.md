@@ -8,13 +8,13 @@
 
 ## 待补的 Lean 内容
 
-- 结论 20(3)：$Z^{\mathsf T}Z$ 的元素 ｜ `ratPencil_minor_coeff_den_dvd`、`ratPencil_minor_coeff_bitLenRat_le_of_entry`（`RatPencilRational.lean`） ｜ 部分（任意有理输入的分母因子与位长界已形式化；极大子式枚举、输入建模未接）
+- 结论 20(3)：$Z^{\mathsf T}Z$ 的元素 ｜ `ratPencil_minor_coeff_den_dvd`、`ratPencil_minor_coeff_bitLenRat_le_of_entry`（`RatPencilRational.lean`） ｜ 部分（任意有理输入的分母因子与位长界已形式化；输入建模（H=L₀N 等）未接）
 - 结论 20(4)：$\beta\le240q\,n^5\mathcal L$ ｜ `03.02.01` / `beta_le_L_pow` ｜ 部分（L^7 推论；输入→β 未接）
 - 附录 A（结论 28–34） ｜ — ｜ 本条缺口，见 4.2
 
 ## registry 登记的缺口
 
-- 20(3) 的极大子式枚举（`C(q,ω)·C(k,ω)` 个极大子式的遍历）与输入建模未形式化
+- 20(3) 的输入建模（H=L₀N、H_A=L₀AN）未形式化
 - 20(4) 的输入数据构造 β 未形式化
 - 附录 A（结论 28–34）未形式化
 
