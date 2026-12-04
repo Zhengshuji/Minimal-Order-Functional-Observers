@@ -151,4 +151,69 @@ theorem spectral_lower_bound_of_DEC_witness {p r0 r n k : ℕ}
   exact spectral_lower_bound_pairRowSpace L0 R N A hne hle hspec
 
 
+
+
+
+section ComplexSpectral
+
+variable {F : Type*} [AddCommGroup F] [Module ℂ F] [FiniteDimensional ℂ F]
+
+/-- 在复谱界中统一使用普通乘积模结构。 -/
+local instance (priority := 10000) instProdModule : Module ℂ (F × F) :=
+  Prod.instModule
+
+/-- 复域上的空间谱下界。 -/
+theorem spectral_extension_lower_bound_complex
+    {W₀ W : Submodule ℂ (F × F)}
+    (hne : W₀ ≠ ⊥) (hsub : W₀ ≤ W)
+    (hle : pi2 (K := ℂ) W ≤ pi1 (K := ℂ) W)
+    (hspec : ∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z W) =
+      finrank ℂ ↥(pi1 (K := ℂ) W)) :
+    finrank ℂ ↥(pi1 (K := ℂ) W₀ ⊔ pi2 (K := ℂ) W₀) + 1 -
+        finrank ℂ ↥W₀ ≤
+      finrank ℂ ↥W - finrank ℂ ↥W₀ := by
+  have hdim0 : finrank ℂ ↥W₀ ≠ 0 := fun h => hne (Submodule.finrank_eq_zero.mp h)
+  have hdimW0 : finrank ℂ ↥W₀ ≤ finrank ℂ ↥W := Submodule.finrank_mono hsub
+  have hWpos : 0 < finrank ℂ ↥W :=
+    lt_of_lt_of_le (Nat.pos_of_ne_zero hdim0) hdimW0
+  have hdim2 : finrank ℂ ↥(pi2 (K := ℂ) W) ≤ finrank ℂ ↥(pi1 (K := ℂ) W) :=
+    Submodule.finrank_mono hle
+  have hsum := Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.finrank_le_pi1_add_pi2 W
+  have hpos : 0 < finrank ℂ ↥(pi1 (K := ℂ) W) := by omega
+  have hfst : pi1 (K := ℂ) W₀ ≤ pi1 (K := ℂ) W := Submodule.map_mono hsub
+  have hsnd : pi2 (K := ℂ) W₀ ≤ pi1 (K := ℂ) W := (Submodule.map_mono hsub).trans hle
+  have hlower := (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.structure_bound
+    (K := ℂ) (F := F) hle hpos hspec).1
+  have hsup : finrank ℂ ↥(pi1 (K := ℂ) W₀ ⊔ pi2 (K := ℂ) W₀) ≤
+      finrank ℂ ↥(pi1 (K := ℂ) W) := Submodule.finrank_mono (sup_le hfst hsnd)
+  omega
+
+
+/-- 复域 `DEC` 见证的矩阵形式谱下界。 -/
+theorem spectral_lower_bound_of_DEC_witness_complex {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℂ) (A : Matrix (Fin n) (Fin n) ℂ)
+    (L0 : Matrix (Fin r0) (Fin n) ℂ) (N : Matrix (Fin n) (Fin k) ℂ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (R : Matrix (Fin r) (Fin n) ℂ)
+    (hcond : let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A))
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥) :
+    finrank ℂ ↥(pi1 (K := ℂ) (pairRowSpace (L0 * N) (L0 * A * N)) ⊔
+        pi2 (K := ℂ) (pairRowSpace (L0 * N) (L0 * A * N))) + 1 -
+        finrank ℂ ↥(pairRowSpace (L0 * N) (L0 * A * N)) ≤
+      relativeDim (K := ℂ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N))
+        (pairRowSpace (L0 * N) (L0 * A * N)) := by
+  let L := Matrix.fromRows L0 R
+  have hW := raw_conditions_via_W C (C * A) L (L * A) N hN
+  have hle : pi2 (K := ℂ) (pairRowSpace (L * N) (L * A * N)) ≤
+      pi1 (K := ℂ) (pairRowSpace (L * N) (L * A * N)) := hW.1.mp hcond.1
+  have hspec : ∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z (pairRowSpace (L * N) (L * A * N)))
+      = finrank ℂ ↥(pi1 (K := ℂ) (pairRowSpace (L * N) (L * A * N))) := hW.2.mp hcond.2
+  have h := spectral_extension_lower_bound_complex (F := Fin k → ℂ)
+    hne (pairRowSpace_fromRows_left_le L0 R N A) hle hspec
+  simpa [L, relativeDim] using h
+
+end ComplexSpectral
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201

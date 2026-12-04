@@ -6,9 +6,9 @@
 
 ## 待补
 
-已把空间下界搬到矩阵形式，并由 `spectral_lower_bound_of_DEC_witness` 从 `DEC` 见证推出 `hle`；`W₀≠⊥` 由 `fixedRows_pairRowSpace_ne_bot` 在 `L₀N≠0` 时给出。剩余：`pairComplex` 的复谱 `hspec`，再把相对维数下界接到 `qMin`。
+复域版本已闭合：`spectral_extension_lower_bound_complex` 与 `spectral_lower_bound_of_DEC_witness_complex`，用 `local instance` 固定 `F × F` 的乘积模结构，`hle`/`hspec` 由 `DEC` 见证推出；`W₀≠⊥` 由 `fixedRows_pairRowSpace_ne_bot` 给出。剩余：实数据 → 复频率接口（或直接用复域 `DEC`），以及把相对维数下界接到 `qMin`。
 
 ## 验收
 
 运行本成果的 `lake build`，对最终声明运行 `#check` 和 `#print axioms`。核对原始输入和证明中的每项假设，更新正文 §3.2、`lean/docs/results.json` 和依赖登记。
-- **复域接口的实例钻石**：直接对 `Submodule ℂ (F × F)` 陈述复谱界会撞上 `Prod.instModule` 与 `Complexification.instModuleComplexProd`；需用 `ComplexRowPair` 的高优先级实例，或仅在 `F = Fin k → ℂ` 上陈述。
+- **实例钻石（已解决）**：在泛型复谱界的 `section` 内用 `local instance (priority := 10000) : Module ℂ (F × F) := Prod.instModule`，不要用 abbrev；`letI` 放在证明体内无效。
