@@ -23,7 +23,7 @@
 - 矩阵行空间与行对空间 ｜ `MatrixPairBridge.lean` / `splitEquiv`、`rowSpace_rowPairMatrix_map`、`rowSpace_mul_rowPairMatrix_map` ｜ 已形式化
 - `DEC` 的矩阵行空间可行性 ｜ `Main.lean` / `DEC_rowSpace_conditions` ｜ 部分（矩阵 `W` 的投影条件；结构界未接）
 - 夹逼 `W` 的 `m` 行实现 ｜ `Main.lean` / `exists_rows_realizing_W` ｜ 部分（Claim 4 的实现步骤）
-- 相对维数 `t(W)` ｜ `Main.lean` / `relativeDim`、`relativeDim_le_of_le`、`relativeDim_eq_zero_iff` ｜ 部分（定义、单调性与零判定）
+- 相对维数 `t(W)` ｜ `Main.lean` / `relativeDim`、`relativeDim_le_of_le`、`relativeDim_eq_zero_iff`、`relativeDim_le_finrank` ｜ 部分（定义、单调性、零判定与上界）
 - `DEC` 见证的 `t(W) ≤ t(T)` ｜ `Main.lean` / `DEC_exists_sandwich_W_relativeDim_le` ｜ 部分（Claim 4 维数比较）
 - 可行 `W` 的维数上界 ｜ `Main.lean` / `feasible_dimW_le_two` ｜ 部分（调用 00.03.02 的 `real_structure_bound`）
 - `MINDEC` 在 `qMin` 处成立 ｜ `Main.lean` / `MINDEC_qMin` ｜ 部分（需 `qMin ≤ n`）

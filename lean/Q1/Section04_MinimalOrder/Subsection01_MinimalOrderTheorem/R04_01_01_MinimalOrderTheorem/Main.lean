@@ -434,4 +434,12 @@ theorem qMin_attained {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
       rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A) :=
   DEC_qMin C A L0 h
 
+
+/-- 相对维数不超过 `W` 的维数：`t(W) ≤ dim W`。 -/
+theorem relativeDim_le_finrank {V : Type*} [AddCommGroup V] [Module K V]
+    (W W0 : Submodule K V) :
+    relativeDim (K := K) W W0 ≤ finrank K W := by
+  simp only [relativeDim]
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -384,7 +384,8 @@
     "DEC_saturation_slot",
     "DEC_saturation_slot_of_le",
     "qMin_eq",
-    "qMin_attained"
+    "qMin_attained",
+    "relativeDim_le_finrank"
    ],
    "missing": [
     "Claim 6 的上界 t_min ≤ 2ℓ"
