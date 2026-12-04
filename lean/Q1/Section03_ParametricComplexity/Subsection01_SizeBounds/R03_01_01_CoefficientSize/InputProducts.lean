@@ -1,10 +1,11 @@
 import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.Claim15Arithmetic
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.RatPencilRational
 
 /-!
 `Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/InputProducts.lean`
 
-附录 A 结论 28 的准备工作：矩阵元素的位长界与乘积矩阵的公共分母。
+附录 A 结论 28：矩阵元素的位长、乘积矩阵的公共分母与 `h(CA) ≤ 3L`。
 -/
 
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
@@ -61,5 +62,36 @@ theorem mat_mul_den_dvd {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
   intro l _
   exact (Rat.mul_den_dvd (A i l) (B l j)).trans
     (Nat.mul_dvd_mul (mat_den_dvd A i l) (mat_den_dvd B l j))
+
+/-- 整数有限和的位长：每项 `≤ B` 时，和多出至多 `log(card)` 位（这里用较松的 `card`）。 -/
+theorem bitLenInt_sum_uniform_le {ι : Type*} (s : Finset ι) (f : ι → ℤ) {B : ℕ}
+    (h : ∀ i ∈ s, bitLenInt (f i) ≤ B) :
+    bitLenInt (∑ i ∈ s, f i) ≤ B + s.card + 1 := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp [bitLenInt]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.card_insert_of_notMem ha]
+    have h1 : bitLenInt (f a) ≤ B := h a (Finset.mem_insert_self a s)
+    have h2 : bitLenInt (∑ i ∈ s, f i) ≤ B + s.card + 1 :=
+      ih fun i hi => h i (Finset.mem_insert_of_mem hi)
+    have h3 := bitLenInt_add_le h1 h2
+    have hle : max B (B + s.card + 1) ≤ B + s.card + 1 :=
+      max_le (by omega) le_rfl
+    omega
+
+/-- **带公分母的求和位长.** 若 `q_i = p_i / N`、每 `p_i` 位长 `≤ B`，则
+`∑ q_i` 的位长 `≤ max (B + card + 1) N.size`。 -/
+theorem bitLenRat_sum_div_natCast_le {ι : Type*} (s : Finset ι) (p : ι → ℤ)
+    {N B : ℕ} (hN : 0 < N) (hp : ∀ i ∈ s, bitLenInt (p i) ≤ B) :
+    bitLenRat (∑ i ∈ s, ((p i : ℚ) / (N : ℚ))) ≤ max (B + s.card + 1) N.size := by
+  classical
+  have hsum : (∑ i ∈ s, ((p i : ℚ) / (N : ℚ))) =
+      ((∑ i ∈ s, p i : ℤ) : ℚ) / (N : ℚ) := by
+    push_cast
+    rw [Finset.sum_div]
+  rw [hsum]
+  refine le_trans (bitLenRat_div_natCast_le (∑ i ∈ s, p i) hN) (max_le ?_ (le_max_right _ _))
+  exact le_trans (bitLenInt_sum_uniform_le s p hp) (le_max_left _ _)
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

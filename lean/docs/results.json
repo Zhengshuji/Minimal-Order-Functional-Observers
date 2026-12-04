@@ -427,7 +427,9 @@
     "ratPencil_minor_coeff_bitLenRat_le_of_leftFactor",
     "bitLenRat_apply_le_bitLenMat",
     "rat_sum_den_dvd",
-    "mat_mul_den_dvd"
+    "mat_mul_den_dvd",
+    "bitLenInt_sum_uniform_le",
+    "bitLenRat_sum_div_natCast_le"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
