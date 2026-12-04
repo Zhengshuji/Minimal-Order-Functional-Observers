@@ -14,20 +14,22 @@
 - 文献位置：[docs/文献综述.md](docs/文献综述.md)
 - Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
 
-## Python 算法
+## 算法实现
 
-- 总览：[python/README.md](python/README.md)
-- 算法与成果对应：[python/ALGORITHMS.md](python/ALGORITHMS.md)
-- 统一算例：[python/examples/systems/](python/examples/systems/)
+- 总览：[algorithm/README.md](algorithm/README.md)
+- 算法与成果对照：[algorithm/ALGORITHMS.md](algorithm/ALGORITHMS.md)
+- 统一算例：[algorithm/examples/systems/](algorithm/examples/systems/)
+
+目录与 `docs/成果` 的 Section / Subsection 一一对应；在仓库根目录运行：
 
 ```bash
-export PYTHONPATH=python
-python -m paper_i.zero_free_rows.solver --demo
-python -m paper_i.fixed_order.solver --demo
-python -m paper_i.parameterized.solver
-python python/kronecker/solver.py --self-test
-python python/kronecker/solver.py --example
+python -m algorithm.Section06_Kronecker.main --self-test
+python -m algorithm.Section06_Kronecker.main --example
+python -m algorithm.Section06_Kronecker.main algorithm/examples/systems/fernando_2026b.json --mode row-slots
 ```
+
+Paper I 的固定阶、FPT、零自由行模块分别位于
+`algorithm/Section02_...` 与 `algorithm/Section03_...`，可直接按模块运行。
 
 ## 构建
 
