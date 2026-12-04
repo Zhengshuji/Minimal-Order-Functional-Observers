@@ -1,6 +1,6 @@
 # Minimal-Order Functional Observers
 
-本仓库整理「最小阶功能观测器 / q1」的数学成果：40 篇 Result 按 **Section / Subsection / Result** 树组织，
+本仓库整理「最小阶功能观测器 / q1」的数学成果：41 篇 Result 按 **Section / Subsection / Result** 树组织，
 编号 `XX.YY.ZZ` = Section / Subsection / Result。
 
 ## 入口

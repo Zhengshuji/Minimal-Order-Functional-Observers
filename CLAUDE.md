@@ -133,7 +133,7 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 
 ## 8. 当前结构（2026-12-03）
 
-- 40 篇成果位于 `docs/成果/Section00/`、`Section02–06/`，统一五节结构；
+- 41 篇成果位于 `docs/成果/Section00/`、`Section02–06/`，统一五节结构；
 - Section01（阶数单调性）已并入 04.01.01，编号保留缺号；
 - Lean 位于 `lean/Q1/Section00/`、`Section02–06/` 与 `lean/Q1/Tools/`，入口 `Q1.All`；
 - 旧分支（Foundations/DEC/MinOrder/FibreGeometry/Kronecker）已删除；
