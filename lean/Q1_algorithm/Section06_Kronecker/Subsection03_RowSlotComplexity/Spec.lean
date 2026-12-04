@@ -1,3 +1,4 @@
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_03_Combinatorics.PinnedDP
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.SlotMinimum
 
 /-!
