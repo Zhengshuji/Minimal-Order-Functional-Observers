@@ -2,10 +2,7 @@ import Mathlib
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.PinnedChains
 
-/-- 链秩：`ν` 的前 `i` 层截断长度之和。 -/
 def chainRank (ν : List ℕ) (i : ℕ) : ℕ := (ν.map (fun l => min i l)).sum
-
-/-- 链增量：第 `i` 层比第 `i-1` 层多出的秩。 -/
 def chainIncrement (ν : List ℕ) (i : ℕ) : ℕ := chainRank ν i - chainRank ν (i - 1)
 
 lemma chainRank_cons (a : ℕ) (t : List ℕ) (i : ℕ) :
@@ -33,7 +30,6 @@ lemma min_sub_pred (a i : ℕ) (hi : 1 ≤ i) :
     have h2 : min (i - 1) a = a := Nat.min_eq_right (Nat.le_sub_one_of_lt hai)
     omega
 
-/-- **正指标处的链增量等于过滤计数**：`chainIncrement ν i = #{l ∈ ν | i ≤ l}`（`1 ≤ i`）。 -/
 theorem chainIncrement_eq_count (ν : List ℕ) {i : ℕ} (hi : 1 ≤ i) :
     chainIncrement ν i = (ν.filter (fun l => i ≤ l)).length := by
   induction ν with
@@ -54,5 +50,39 @@ theorem chainIncrement_eq_count (ν : List ℕ) {i : ℕ} (hi : 1 ≤ i) :
         omega
       · rw [if_neg hia]
         simp [hia]
+
+/-- 过滤按「等于 k」与「至少 k+1」拆分后的长度加法。 -/
+lemma filter_length_split (ν : List ℕ) (k : ℕ) :
+    (ν.filter (fun l => k ≤ l)).length =
+      (ν.filter (fun l => l = k)).length + (ν.filter (fun l => k + 1 ≤ l)).length := by
+  induction ν with
+  | nil => simp
+  | cons a t ih =>
+      have key : (if k ≤ a then 1 else 0) =
+          (if a = k then 1 else 0) + (if k + 1 ≤ a then 1 else 0) := by
+        by_cases h : k ≤ a
+        · by_cases hk : a = k
+          · subst hk; simp
+          · have h2 : k + 1 ≤ a := by omega
+            simp [h, hk, h2]
+        · have h1 : a ≠ k := by omega
+          have h2 : ¬ k + 1 ≤ a := by omega
+          simp [h, h1, h2]
+      simp only [List.filter_cons]
+      split <;> split <;> split <;> simp_all <;> omega
+
+/-- 块计数：链长恰为 `a+2` 的条数。 -/
+def blockCount (ν : List ℕ) (a : ℕ) : ℕ := (ν.filter (fun l => l = a + 2)).length
+
+/-- **块重数公式**：`m_a = d_{a+2} - d_{a+3}`。 -/
+theorem blockCount_eq_increment_diff (ν : List ℕ) (a : ℕ) :
+    blockCount ν a = chainIncrement ν (a + 2) - chainIncrement ν (a + 3) := by
+  rw [chainIncrement_eq_count ν (by omega : 1 ≤ a + 2),
+    chainIncrement_eq_count ν (by omega : 1 ≤ a + 3)]
+  have hsplit := filter_length_split ν (a + 2)
+  have hk : a + 2 + 1 = a + 3 := by omega
+  rw [hk] at hsplit
+  unfold blockCount
+  omega
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.PinnedChains

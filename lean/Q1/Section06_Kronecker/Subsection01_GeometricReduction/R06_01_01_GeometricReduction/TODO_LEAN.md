@@ -8,7 +8,7 @@
 
 ## 可检查的中间目标
 
-目标 1–4 已实现并验证；`chainIncrement_eq_count`（`1 ≤ i`）已在 `ChainIncrement.lean` 中形式化，`i=0` 处不成立。链分解与右指标、KCF 的对应仍未完成。
+目标 1–4 已实现并验证；`chainIncrement_eq_count`（`1 ≤ i`）与块重数公式 `blockCount_eq_increment_diff`（`m_a = d_{a+2}-d_{a+3}`）已在 `ChainIncrement.lean` 中形式化。链分解与右指标、KCF 的对应仍未完成。
 
 ~~~lean
 import Q1.All
