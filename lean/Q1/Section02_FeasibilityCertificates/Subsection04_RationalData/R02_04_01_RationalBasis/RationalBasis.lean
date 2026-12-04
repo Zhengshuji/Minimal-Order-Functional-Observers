@@ -103,6 +103,53 @@ theorem bitLenRat_div_int_le (a b : ℤ) (hb : b ≠ 0) :
   · exact le_trans hnum_le (le_max_left _ _)
   · exact le_trans hden_le (le_max_right _ _)
 
+/-- **约化分子的位长.** `Z / D`（`Z : ℤ`、`D : ℕ`、`D > 0`）的约化分子
+整除 `Z`，故位长不超过 `Z` 的位长。 -/
+theorem bitLenInt_num_div_natCast_le (Z : ℤ) {D : ℕ} (hD : 0 < D) :
+    bitLenInt (((Z : ℚ) / (D : ℚ))).num ≤ bitLenInt Z := by
+  set q : ℚ := (Z : ℚ) / (D : ℚ) with hq
+  have hqZ : q * (D : ℚ) = (Z : ℚ) := by
+    rw [hq]
+    field_simp
+  have hkey : q.num * (D : ℤ) = Z * (q.den : ℤ) := by
+    have h1 : ((q.num : ℚ) * (D : ℚ)) = ((Z : ℚ) * (q.den : ℚ)) := by
+      have h2 : (q.num : ℚ) = q * (q.den : ℚ) := (Rat.mul_den_eq_num q).symm
+      calc (q.num : ℚ) * (D : ℚ) = (q * (q.den : ℚ)) * (D : ℚ) := by rw [h2]
+        _ = (q * (D : ℚ)) * (q.den : ℚ) := by ring
+        _ = (Z : ℚ) * (q.den : ℚ) := by rw [hqZ]
+    exact_mod_cast h1
+  have hdvd : q.den ∣ D := by
+    have hqint : q = Rat.divInt Z (D : ℤ) := by
+      rw [hq]
+      simpa using Rat.intCast_div_eq_divInt Z (D : ℤ)
+    have h := Rat.den_dvd Z (D : ℤ)
+    have h' : ((Rat.divInt Z (D : ℤ)).den : ℤ).natAbs ∣ (D : ℤ).natAbs :=
+      Int.natAbs_dvd_natAbs.mpr h
+    rw [hqint]
+    simpa using h' 
+  obtain ⟨c, hc⟩ := hdvd
+  have hcpos : 0 < c := by
+    rcases Nat.eq_zero_or_pos c with h0 | hpos
+    · rw [h0, Nat.mul_zero] at hc
+      omega
+    · exact hpos
+  have hZq : (q.num : ℚ) * (c : ℚ) = (Z : ℚ) := by
+    have h1 : (q.num : ℚ) = q * (q.den : ℚ) := (Rat.mul_den_eq_num q).symm
+    calc (q.num : ℚ) * (c : ℚ) = (q * (q.den : ℚ)) * (c : ℚ) := by rw [h1]
+      _ = q * ((q.den : ℚ) * (c : ℚ)) := by ring
+      _ = q * (D : ℚ) := by rw [hc]; push_cast; ring
+      _ = Z := hqZ
+  have hZ : q.num * (c : ℤ) = Z := by exact_mod_cast hZq
+  have hnat : q.num.natAbs * c = Z.natAbs := by
+    have := congr_arg Int.natAbs hZ
+    simpa [Int.natAbs_mul] using this
+  have hle : q.num.natAbs ≤ Z.natAbs := by
+    calc q.num.natAbs ≤ q.num.natAbs * c := by
+          calc q.num.natAbs = q.num.natAbs * 1 := (Nat.mul_one _).symm
+            _ ≤ q.num.natAbs * c := Nat.mul_le_mul_left _ hcpos
+      _ = Z.natAbs := hnat
+  exact Nat.size_le_size hle
+
 /-- **Factorial bound.**  For `k ≥ 1`, `k!` has at most `k * (number of bits of k)`
 bits.  Proof by induction: `(k+1)! = k! * (k+1)`, and `k.size ≤ (k+1).size`. -/
 theorem bitLenInt_factorial_le_rat {k : ℕ} (hk : 1 ≤ k) :

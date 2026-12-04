@@ -365,7 +365,8 @@
     "exists_chart_data_bounded",
     "exists_completion_bounded",
     "rowSpace_ssMat",
-    "bitLenMat_ssMat_le"
+    "bitLenMat_ssMat_le",
+    "bitLenInt_num_div_natCast_le"
    ],
    "missing": []
   },

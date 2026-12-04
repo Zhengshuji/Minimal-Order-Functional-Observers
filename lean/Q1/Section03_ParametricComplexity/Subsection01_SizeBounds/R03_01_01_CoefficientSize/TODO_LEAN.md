@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`exists_kernel_basis_bounded` 的公共分母界已完成。**结论 29 的关键一步**：`h = bitLenMat` 时 `h(AN) ≤ h(A)+h(N)+log n` 严格；需补 `bitLenMat N ≤ tauM`——用 Cramer 的结构证明 `N` 的放大分子就是整数子式（`N.num = ±det(update)` 或其因子），位长 `≤ tauM`，而不是「分母 + 约化元素」给出的 `2·tauM`。
+- 进展：`RationalBasis` 新增 `bitLenInt_num_div_natCast_le`（`Z/D` 的约化分子整除 `Z`），这是 `bitLenMat N ≤ tauM` 所需的分子界。**下一步**：用 `N0` 的整数子式表示（`Cm = -detC/detB_int`，`N.den ∣ detB_int`）把 `N.num` 写成 `±detC / q`，套该引理得 `bitLenInt (N.num) ≤ tauM`，再并入 `exists_kernel_basis_bounded` 的结论。
 
 
 ## 待补的 Lean 内容
