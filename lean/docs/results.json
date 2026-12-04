@@ -846,10 +846,12 @@
     "pi2_graphMap_range_le_pi1",
     "piLam_graphMap_range",
     "mem_pairComplex_graph",
-    "piLam_pairComplex_graph"
+    "piLam_pairComplex_graph",
+    "feasible",
+    "tight_graph_iff"
    ],
    "missing": [
-    "紧性等价的最小阶 IsLeast 收束（图扩张与实/复频率投影像已形式化）"
+    "一般 U 下把 W 限制到 U × U 的等价搬运（U = ⊤ 的 IsLeast 收束已形式化）"
    ]
   },
   {

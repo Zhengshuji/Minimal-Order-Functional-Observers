@@ -1,6 +1,6 @@
 # TODO_LEAN：04.02.02 紧性判据
 
-**当前状态**：图扩张的构造/抽取、实频率与复频率投影像均已形式化（`ComplexGraph` 的 `piLam_pairComplex_graph`）。剩余：把复谱维数条件与最小阶 `IsLeast` 收束（步骤 5）。
+**当前状态**：图扩张的构造/抽取、实/复频率投影像、以及 `U = ⊤` 时的 `IsLeast` 收束（`tight_graph_iff`）均已形式化。剩余：一般 `U` 下把 `W` 经 `U.subtype.prodMap U.subtype` 限制到 `U × U` 的等价搬运。
 
 ## 可检查的 Lean 草图
 
