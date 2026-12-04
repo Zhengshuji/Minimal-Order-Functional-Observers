@@ -8,7 +8,7 @@
 
 ## 可检查的中间目标
 
-目标 1–4 已实现并验证；`chainIncrement_eq_count` 在 `i=0` 处不成立，正索引假设 `1 ≤ i` 是必要的。链分解与右指标、KCF 的对应仍未完成。
+目标 1–4 已实现并验证；`chainIncrement_eq_count`（`1 ≤ i`）已在 `ChainIncrement.lean` 中形式化，`i=0` 处不成立。链分解与右指标、KCF 的对应仍未完成。
 
 ~~~lean
 import Q1.All
