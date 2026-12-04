@@ -584,10 +584,12 @@
     "leadingCoeff_det_genericPencil_submatrix",
     "forall_exists_rank_lt_of_gcd_not_isUnit",
     "isUnit_gcd_of_exists_good_point",
-    "exists_good_point_iff_gcd_isUnit"
+    "exists_good_point_iff_gcd_isUnit",
+    "exists_eval_ne_zero",
+    "exists_rational_eval_ne_zero"
    ],
    "missing": [
-    "结论 48 的有理见证及位长"
+    "结论 48 的有理见证位长（有理见证存在性已由 RationalWitness 形式化）"
    ],
    "audit": "pass"
   },
