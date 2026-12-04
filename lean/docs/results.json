@@ -104,7 +104,8 @@
     "rowPairLinear",
     "rowPairLinear_apply",
     "map_complexifySubmodule_pairRowSpace'",
-    "conditions_via_W_complex_of_real"
+    "conditions_via_W_complex_of_real",
+    "piLam_zero"
    ],
    "missing": [],
    "notes": [
@@ -385,7 +386,10 @@
     "DEC_saturation_slot_of_le",
     "qMin_eq",
     "qMin_attained",
-    "relativeDim_le_finrank"
+    "relativeDim_le_finrank",
+    "pi1_eq_pi2_of_feasible",
+    "pi2_pairRowSpace_le_rowSpace_mul",
+    "finrank_pi1_le_rowSpace_mul"
    ],
    "missing": [
     "Claim 6 的上界 t_min ≤ 2ℓ"

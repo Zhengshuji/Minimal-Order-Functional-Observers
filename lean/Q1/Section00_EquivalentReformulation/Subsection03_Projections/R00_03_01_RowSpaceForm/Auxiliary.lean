@@ -78,4 +78,10 @@ theorem piLam_pairRowSpace {q k : Type*} [Fintype q] [Fintype k]
       exact ⟨(H i, HA i), ⟨i, rfl⟩, by ext j; simp [Matrix.sub_apply, Matrix.smul_apply]⟩
   rw [pairRowSpace, piLam, Submodule.map_span, hset, rowSpace]
 
+
+/-- `λ=0` 的投影就是第二投影。 -/
+theorem piLam_zero {F : Type*} [AddCommGroup F] [Module K F]
+    (W : Submodule K (F × F)) : piLam (0 : K) W = pi2 W := by
+  simp [piLam, pi2]
+
 end Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm

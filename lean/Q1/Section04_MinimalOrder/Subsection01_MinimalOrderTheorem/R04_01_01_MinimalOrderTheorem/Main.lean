@@ -442,4 +442,41 @@ theorem relativeDim_le_finrank {V : Type*} [AddCommGroup V] [Module K V]
   simp only [relativeDim]
   omega
 
+
+/-- 可行性 + `λ=0` 的维数条件给出 `π₁(W)=π₂(W)`。 -/
+theorem pi1_eq_pi2_of_feasible {F : Type*} [AddCommGroup F] [Module K F]
+    [FiniteDimensional K F] {W : Submodule K (F × F)}
+    (hle : pi2 W ≤ pi1 W)
+    (h0 : finrank K ↥(piLam (0 : K) W) = finrank K ↥(pi1 W)) :
+    pi1 W = pi2 W := by
+  have hdim : finrank K ↥(pi2 W) = finrank K ↥(pi1 W) := by
+    rw [← piLam_zero W]
+    exact h0
+  exact (Submodule.eq_of_le_of_finrank_eq hle hdim).symm
+
+
+/-- 行对空间的第二投影落在 `row(A*N)` 中。 -/
+theorem pi2_pairRowSpace_le_rowSpace_mul {r : Type*} [Fintype r]
+    (L : Matrix r (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (A : Matrix (Fin n) (Fin n) K) :
+    pi2 (pairRowSpace (L * N) (L * (A * N))) ≤ rowSpace (A * N) := by
+  rw [pi2_pairRowSpace]
+  exact rowSpace_mul_le L (A * N)
+
+
+/-- 可行时 `dim π₁(W) ≤ dim row(A*N)`（即 `≤ ℓ`）。 -/
+theorem finrank_pi1_le_rowSpace_mul {F : Type*} [AddCommGroup F] [Module K F]
+    [FiniteDimensional K F] {r : Type*} [Fintype r]
+    (L : Matrix r (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (A : Matrix (Fin n) (Fin n) K)
+    (hle : pi2 (pairRowSpace (L * N) (L * (A * N))) ≤
+      pi1 (pairRowSpace (L * N) (L * (A * N))))
+    (h0 : finrank K ↥(piLam (0 : K) (pairRowSpace (L * N) (L * (A * N))))
+      = finrank K ↥(pi1 (pairRowSpace (L * N) (L * (A * N))))) :
+    finrank K ↥(pi1 (pairRowSpace (L * N) (L * (A * N))))
+      ≤ finrank K ↥(rowSpace (A * N)) := by
+  have heq := pi1_eq_pi2_of_feasible hle h0
+  rw [heq]
+  exact Submodule.finrank_mono (pi2_pairRowSpace_le_rowSpace_mul L N A)
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
