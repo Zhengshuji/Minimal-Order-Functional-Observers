@@ -362,10 +362,17 @@
     "clearedPencil",
     "intPencil_minor_coeff_bitLen_le",
     "ratPencil_minor_coeff_eq_cleared",
-    "intPencil_window_gramEntry_bitLen_le_47"
+    "intPencil_window_gramEntry_bitLen_le_47",
+    "intPencil_minor_coeff_bitLen_le_of_bounds",
+    "bitLenRat_div_natCast_le",
+    "nat_size_pow_le",
+    "ratPencil_minor_coeff_eq_div",
+    "ratPencil_minor_coeff_den_dvd",
+    "ratPencil_minor_coeff_bitLenRat_le",
+    "ratPencil_minor_coeff_bitLenRat_le_of_entry"
    ],
    "missing": [
-    "20(3) 任意有理输入的分母因子与极大子式枚举；20(4) 的 Φ/β 定义；附录 A 29–34"
+    "20(3) 的极大子式枚举与输入建模；20(4) 的 Φ/β 定义；附录 A 29–34"
    ]
   },
   {
