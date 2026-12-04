@@ -68,3 +68,13 @@ python -m algorithm.Section06_Kronecker.main examples/systems/fernando_2026b.jso
 - 本目录按 **Section/Subsection/Result** 组织，便于对照理论；
 - `DP-min-functional-observer` 按 **API/维护** 组织，便于发布与测试；
 - 共同算例放在 `examples/systems/`，用同一 8 维实例做差分对照。
+
+## 检查
+
+```bash
+python algorithm/tests/smoke.py          # 导入 + 压缩 + Kronecker 自检
+python -m compileall -q algorithm
+```
+
+CI 见 `.github/workflows/python.yml`：在 Python 3.10/3.11/3.12 上编译、冒烟、跑
+Kronecker 自检/算例与 Paper I 的三个演示入口。

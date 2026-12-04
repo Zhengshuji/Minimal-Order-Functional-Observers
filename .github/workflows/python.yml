@@ -1,0 +1,43 @@
+name: python
+
+on:
+  push:
+    paths:
+      - "algorithm/**"
+      - ".github/workflows/python.yml"
+  pull_request:
+    paths:
+      - "algorithm/**"
+      - ".github/workflows/python.yml"
+  workflow_dispatch:
+
+jobs:
+  algorithm:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "sympy>=1.12"
+      - name: Compile
+        run: python -m compileall -q algorithm
+      - name: Smoke
+        run: python algorithm/tests/smoke.py
+      - name: Kronecker self-test
+        run: python -m algorithm.Section06_Kronecker.main --self-test
+      - name: Kronecker example
+        run: python -m algorithm.Section06_Kronecker.main --example
+      - name: Paper I demos
+        run: |
+          python -m algorithm.Section02_FeasibilityCertificates.Subsection03_Certificates.r02_03_02_gram_certificate
+          python -m algorithm.Section02_FeasibilityCertificates.Subsection03_Certificates.r02_03_03_zero_free_rows --demo
+          python -m algorithm.Section03_ParametricComplexity.Subsection02_FixedOrder.r03_02_01_fixed_order --demo
+          python -m algorithm.Section03_ParametricComplexity.Subsection03_Parametric.r03_03_01_fpt
