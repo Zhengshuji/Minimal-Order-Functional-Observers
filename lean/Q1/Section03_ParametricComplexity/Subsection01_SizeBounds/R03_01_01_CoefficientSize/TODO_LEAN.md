@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis` 新增 `bitLenInt_num_le_of_div`：若 `A.den ∣ D` 且 `A i j = Z i j / D`，则 `bitLenInt (A.num i j) ≤ bitLenInt (Z i j)`。**下一步**：对 `N = N0.submatrix` 取 `D = detB_int.natAbs`、`Z` 为整数子式（枢轴 `±detC`，单位块 `D`/0），用该引理得 `bitLenInt (N.num) ≤ tauM`，并入 `exists_kernel_basis_bounded` 得 `bitLenMat N ≤ tauM`。
+- 进展：`RationalBasis` 新增 `div_neg_eq_div_abs`（把 `-z/d` 统一为以 `|d|` 为分母），配合 `bitLenInt_num_le_of_div` 可处理枢轴元素的符号。**下一步**：构造 `Z`（枢轴 `±detC`、单位块 `|detB_int|`/0），证 `N i j = Z i j / |detB_int|`，套 `bitLenInt_num_le_of_div` 得 `bitLenInt (N.num) ≤ tauM`，并入核基引理。
 
 
 ## 待补的 Lean 内容

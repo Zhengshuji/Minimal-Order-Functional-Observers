@@ -194,6 +194,22 @@ theorem bitLenInt_num_le_of_div {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
     simpa [sq_abs] using h1
   exact Nat.size_le_size hnat
 
+/-- 把 `-z / d` 统一写成以 `|d|` 为分母的形式：`(-z)/d = (if 0≤d then -z else z)/|d|`。 -/
+theorem div_neg_eq_div_abs {z d : ℤ} (hd : d ≠ 0) :
+    (-(z : ℚ)) / (d : ℚ) =
+      (if 0 ≤ d then (-(z : ℚ)) else (z : ℚ)) / ((d.natAbs : ℕ) : ℚ) := by
+  by_cases h : 0 ≤ d
+  · have hcast : ((d.natAbs : ℕ) : ℚ) = (d : ℚ) := by
+      rw [← Int.cast_natCast, Int.natCast_natAbs, abs_of_nonneg h]
+    rw [if_pos h, hcast]
+  · have hneg : d < 0 := lt_of_not_ge h
+    have hcast : ((d.natAbs : ℕ) : ℚ) = -(d : ℚ) := by
+      rw [← Int.cast_natCast, Int.natCast_natAbs, abs_of_neg hneg]
+      push_cast
+      ring
+    rw [if_neg h, hcast]
+    field_simp
+
 /-- **Factorial bound.**  For `k ≥ 1`, `k!` has at most `k * (number of bits of k)`
 bits.  Proof by induction: `(k+1)! = k! * (k+1)`, and `k.size ≤ (k+1).size`. -/
 theorem bitLenInt_factorial_le_rat {k : ℕ} (hk : 1 ≤ k) :
