@@ -583,7 +583,6 @@
     "exists_good_point_iff_gcd_isUnit"
    ],
    "missing": [
-    "结论 45 在 T⊓U 基坐标下的具体提升（非退化子式假设下已证等价）",
     "结论 48 的有理见证及位长"
    ],
    "audit": "pass"
