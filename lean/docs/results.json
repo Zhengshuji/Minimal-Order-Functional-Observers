@@ -679,10 +679,12 @@
    "claims": [
     "extension_lower_bound",
     "spectral_extension_bounds",
-    "spectral_extension_lower_bound"
+    "spectral_extension_lower_bound",
+    "pairRowSpace_fromRows_left_le",
+    "spectral_lower_bound_pairRowSpace"
    ],
    "missing": [
-    "把空间谱下界实例化为实矩阵、复频率的 qMin 下界。"
+    "从 DEC 见证给出 W₀≠⊥、hle 与 pairComplex 的 hspec，并把相对维数下界接到 qMin"
    ],
    "audit": "pass"
   },

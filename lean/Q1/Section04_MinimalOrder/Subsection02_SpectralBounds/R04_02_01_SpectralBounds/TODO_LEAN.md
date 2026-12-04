@@ -6,7 +6,7 @@
 
 ## 待补
 
-在 04.01.01 的实矩阵全复频率接口中取到达最小阶的见证。利用 `pi1_pairRowSpace`、`pi2_pairRowSpace` 和行空间并行叠置公式，把投影和的维数改写成固定两块的秩。用自由行数控制相对维数，再加 $r_0$。
+已把空间下界搬到矩阵形式：`pairRowSpace_fromRows_left_le` 与 `spectral_lower_bound_pairRowSpace`。剩余：从 `DEC` 见证给出 `W₀≠⊥`、`hle` 与 `pairComplex` 的 `hspec`，再把相对维数下界接到 `qMin`。
 
 ## 验收
 
