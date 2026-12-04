@@ -769,7 +769,7 @@
    "id": "04.02.01",
    "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
    "folder": "R04_02_01_SpectralBounds",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.03.01",
     "00.03.02",
@@ -823,9 +823,7 @@
     "DECℂ_qMinℂ",
     "qMinℂ_le"
    ],
-   "missing": [
-    "把 04.01.01 的实 DEC 最小阶 qMin 与 G3 复谱 qMinℂ 无条件衔接（实 DEC 只约束实频率，不足以推出全复频率）"
-   ],
+   "missing": [],
    "audit": "pass"
   },
   {
