@@ -613,4 +613,12 @@ theorem bitLenMat_submatrix_le_of_le {m n m' n' : ℕ} (H : Matrix (Fin m) (Fin 
     bitLenMat (H.submatrix f g) ≤ L :=
   le_trans (bitLenMat_submatrix_le H f g) hH
 
+
+/-- **结论 30 的 `h(G) ≤ 20n²L`**：`G` 是 `H_A = L₀AN` 的子矩阵。 -/
+theorem hG_le_twenty {m n m' n' : ℕ} (HA : Matrix (Fin m) (Fin n) ℚ)
+    (f : Fin m' → Fin m) (g : Fin n' → Fin n) {L : ℕ}
+    (hHA : bitLenMat HA ≤ 20 * n ^ 2 * L) :
+    bitLenMat (HA.submatrix f g) ≤ 20 * n ^ 2 * L :=
+  bitLenMat_submatrix_le_of_le HA f g hHA
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

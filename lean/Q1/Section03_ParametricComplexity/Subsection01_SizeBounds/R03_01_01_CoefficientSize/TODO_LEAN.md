@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：结论 29 除 `h(M)` 外全部完成；结论 30 的 `h(X)` 已由子矩阵位长单调性（`bitLenMat_submatrix_le`、`bitLenMat_submatrix_le_of_le`）得到：`h(X) ≤ h(L₀N) ≤ 18n²L`。**下一步**：结论 30 的 `h(G) ≤ 20n²L`（`G = H_A` 的子矩阵，`h(H_A)=h(L₀AN)≤20n²L`，同法），然后 `λX-G` 的极大子式、`ZᵀZ`。
+- 进展：结论 30 的数据界已完成：`h(X) ≤ 18n²L`、`h(G) ≤ 20n²L`（子矩阵单调性）；极大子式系数 `22n³L` 与 `ZᵀZ` 元素 `47n³L` 已由既有 `intPencil_minor_coeff_bitLen_le`、`intPencil_window_gramEntry_bitLen_le_47` 覆盖（对整数化后的 H、HA）。**下一步**：结论 31–34（`Φ_{ω,J}` 的 β≤240q n⁵L、`(R0)` 的规模与代价、chart 数据、汇总）。
 
 
 ## 待补的 Lean 内容
