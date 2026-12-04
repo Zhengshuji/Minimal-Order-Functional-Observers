@@ -11,3 +11,4 @@
 ## 验收
 
 运行本成果的 `lake build`，对最终声明运行 `#check` 和 `#print axioms`。核对原始输入和证明中的每项假设，更新正文 §3.2、`lean/docs/results.json` 和依赖登记。
+- **复域接口的实例钻石**：直接对 `Submodule ℂ (F × F)` 陈述复谱界会撞上 `Prod.instModule` 与 `Complexification.instModuleComplexProd`；需用 `ComplexRowPair` 的高优先级实例，或仅在 `F = Fin k → ℂ` 上陈述。

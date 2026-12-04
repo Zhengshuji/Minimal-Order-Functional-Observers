@@ -83,9 +83,9 @@ theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
     (rowSpace_ne_bot_of_ne_zero (L0 * N) h)
 
 /-- `L₀` 的行对空间包含在 `[L₀;R]` 的行对空间中。 -/
-theorem pairRowSpace_fromRows_left_le {r0 r n k : ℕ}
-    (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
-    (N : Matrix (Fin n) (Fin k) ℝ) (A : Matrix (Fin n) (Fin n) ℝ) :
+theorem pairRowSpace_fromRows_left_le {K : Type*} [Field K] {r0 r n k : ℕ}
+    (L0 : Matrix (Fin r0) (Fin n) K) (R : Matrix (Fin r) (Fin n) K)
+    (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K) :
     pairRowSpace (L0 * N) (L0 * A * N) ≤
       pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N) := by
   rw [pairRowSpace, pairRowSpace]
@@ -149,5 +149,6 @@ theorem spectral_lower_bound_of_DEC_witness {p r0 r n k : ℕ}
     have h := (raw_conditions_via_W C (C * A) L (L * A) N hN).1.mp hcond.1
     simpa [L, Matrix.mul_assoc] using h
   exact spectral_lower_bound_pairRowSpace L0 R N A hne hle hspec
+
 
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
