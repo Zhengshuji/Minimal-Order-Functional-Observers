@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：结论 32 的计数完成：`unknown_count_le`（`(2ω-1)qω ≤ 2n³`）、`equation_count_le`（`2ω³ ≤ 2n³`）；结论 31 的系数算术核心也已完成。**剩余**：结论 32 的 `τ₁ ≤ 61n³L`、`Mτ₁+log M!+1 ≤ 123n⁶L`、`O(M³)≤8n⁹` 与 `O(n²¹L²)`；结论 33 chart 数据；结论 34 汇总。
+- 进展：结论 32 的计数与 `τ₁` 已完成（`unknown_count_le`、`equation_count_le`、`tau1_le`：`τ₁ ≤ 61n³L`）。**剩余**：`Mτ₁ + log M! + 1 ≤ 123n⁶L`（`M≤2n³`）、`O(M³)≤8n⁹` 与 `O(n²¹L²)`；结论 33 chart 数据；结论 34 汇总。
 
 
 ## 待补的 Lean 内容

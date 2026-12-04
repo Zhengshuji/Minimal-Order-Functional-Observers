@@ -635,4 +635,41 @@ theorem equation_count_le {ω n : ℕ} (hω : ω ≤ n) : 2 * ω ^ 3 ≤ 2 * n ^
   have h : ω ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hω 3
   exact Nat.mul_le_mul_left 2 h
 
+
+/-- **结论 32 的 `τ₁ ≤ 61n³L`**：`(2n+1)·20n²L + log(2n+1) ≤ 61n³L`（`1≤n`、`4≤L`）。 -/
+theorem tau1_le {n L : ℕ} (hn : 1 ≤ n) (hL4 : 4 ≤ L) :
+    (2 * n + 1) * (20 * n ^ 2 * L) + (2 * n + 1).size ≤ 61 * n ^ 3 * L := by
+  have h23 : n ^ 2 ≤ n ^ 3 := by
+    calc n ^ 2 = n ^ 2 * 1 := (Nat.mul_one _).symm
+      _ ≤ n ^ 2 * n := Nat.mul_le_mul_left _ hn
+      _ = n ^ 3 := by ring
+  have hmain : (2 * n + 1) * (20 * n ^ 2 * L) ≤ 60 * n ^ 3 * L := by
+    have h1 : (2 * n + 1) * (20 * n ^ 2 * L) = 40 * n ^ 3 * L + 20 * n ^ 2 * L := by ring
+    have h2 : 20 * n ^ 2 * L ≤ 20 * n ^ 3 * L :=
+      Nat.mul_le_mul_right L (Nat.mul_le_mul_left 20 h23)
+    have h3 : 40 * n ^ 3 * L + 20 * n ^ 3 * L = 60 * n ^ 3 * L := by ring
+    calc (2 * n + 1) * (20 * n ^ 2 * L) = 40 * n ^ 3 * L + 20 * n ^ 2 * L := h1
+      _ ≤ 40 * n ^ 3 * L + 20 * n ^ 3 * L := Nat.add_le_add (le_refl _) h2
+      _ = 60 * n ^ 3 * L := h3
+  have hL1 : 1 ≤ L := by omega
+  have hsize : (2 * n + 1).size ≤ n ^ 3 * L := by
+    have hs : (2 * n + 1).size ≤ 2 * n + 1 :=
+      Nat.size_le.mpr (2 * n + 1).lt_two_pow_self
+    have h2n1' : 2 * n + 1 ≤ n ^ 3 * L := by
+      rcases (by omega : n = 1 ∨ 2 ≤ n) with h1n | h2n
+      · subst h1n
+        omega
+      · have h2n1 : 2 * n + 1 ≤ n ^ 3 := by
+          have h : (2 : ℤ) ≤ (n : ℤ) := by exact_mod_cast h2n
+          have h' : 2 * (n : ℤ) + 1 ≤ (n : ℤ) ^ 3 := by nlinarith [sq_nonneg (n : ℤ)]
+          exact_mod_cast h'
+        have h3 : n ^ 3 ≤ n ^ 3 * L := by
+          calc n ^ 3 = n ^ 3 * 1 := (Nat.mul_one _).symm
+            _ ≤ n ^ 3 * L := Nat.mul_le_mul_left _ hL1
+        omega
+    omega
+  calc (2 * n + 1) * (20 * n ^ 2 * L) + (2 * n + 1).size
+      ≤ 60 * n ^ 3 * L + n ^ 3 * L := Nat.add_le_add hmain hsize
+    _ = 61 * n ^ 3 * L := by ring
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
