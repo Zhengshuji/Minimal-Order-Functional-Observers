@@ -15,7 +15,8 @@ from sympy import Matrix, Poly, QQ, eye, zeros
 
 t = sp.symbols("t")
 
-from algorithm.shared.sympy_linear_algebra import matrix_from_data, matrix_to_json, rank, validate_input
+from algorithm.shared.sympy_linear_algebra import (
+    as_rational, matrix_from_data, matrix_to_json, rank, validate_input)
 from algorithm.Section06_Kronecker.Subsection01_GeometricReduction.r06_01_01_reduction import (
     observability_staircase, right_block_lengths)
 from algorithm.Section06_Kronecker.Subsection02_Combinatorics.r06_02_01_fixed_type import rank_at_roots
