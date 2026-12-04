@@ -268,4 +268,88 @@ theorem bitLenMat_mul_le {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
       _ ≤ 2 * L + n.size := hsum
       _ ≤ 3 * L := by omega
 
+
+/-- **乘积元素位长（不同预算）.** 若 `A`、`B` 的位长分别 `≤ LA`、`≤ LB`，
+内维 `n.size ≤ LA + LB`，则 `(A*B) i j` 的位长 `≤ LA + LB + n.size`。 -/
+theorem bitLenRat_mul_entry_le_add {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) (i : Fin m) (j : Fin k) {LA LB : ℕ}
+    (hA : bitLenMat A ≤ LA) (hB : bitLenMat B ≤ LB) (hn : n.size ≤ LA + LB) :
+    bitLenRat ((A * B) i j) ≤ LA + LB + n.size := by
+  classical
+  have hN : 0 < A.den * B.den := Nat.mul_pos (mat_den_pos A) (mat_den_pos B)
+  have hterm : ∀ l ∈ (Finset.univ : Finset (Fin n)),
+      bitLenInt (A.num i l * B.num l j) ≤ LA + LB := by
+    intro l _
+    have h1 : bitLenInt (A.num i l) ≤ LA :=
+      le_trans (mat_bitLenInt_num_le_bitLenMat A i l) hA
+    have h2 : bitLenInt (B.num l j) ≤ LB :=
+      le_trans (mat_bitLenInt_num_le_bitLenMat B l j) hB
+    exact bitLenInt_mul_le h1 h2
+  have hsum := bitLenRat_sum_div_natCast_le (Finset.univ : Finset (Fin n))
+    (fun l => A.num i l * B.num l j) hN hterm
+  have hcard : (Finset.univ : Finset (Fin n)).card = n := by simp
+  rw [hcard] at hsum
+  have hEq : (∑ l, ((A.num i l : ℚ) * (B.num l j : ℚ)) /
+        ((A.den : ℚ) * (B.den : ℚ))) =
+      ∑ l, ((A.num i l * B.num l j : ℤ) : ℚ) / ((A.den * B.den : ℕ) : ℚ) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    push_cast
+    ring
+  rw [mat_mul_entry_eq_sum_div A B i j, Finset.sum_div, hEq]
+  have hdenle : (A.den * B.den).size ≤ LA + LB := by
+    have h1 : A.den.size ≤ LA := le_trans (mat_den_size_le_bitLenMat A) hA
+    have h2 : B.den.size ≤ LB := le_trans (mat_den_size_le_bitLenMat B) hB
+    exact le_trans (nat_size_mul_le A.den B.den) (by omega)
+  omega
+
+/-- **矩阵乘积位长（不同预算）.** `bitLenMat (A*B) ≤ LA + LB + n.size`。 -/
+theorem bitLenMat_mul_le_add {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) {LA LB : ℕ}
+    (hA : bitLenMat A ≤ LA) (hB : bitLenMat B ≤ LB) (hn : n.size ≤ LA + LB) :
+    bitLenMat (A * B) ≤ LA + LB + n.size := by
+  classical
+  unfold bitLenMat
+  refine max_le ?_ ?_
+  · have hden := mat_mul_den_dvd A B
+    have hle := Nat.le_of_dvd (Nat.mul_pos (mat_den_pos A) (mat_den_pos B)) hden
+    have h1 : A.den.size ≤ LA := le_trans (mat_den_size_le_bitLenMat A) hA
+    have h2 : B.den.size ≤ LB := le_trans (mat_den_size_le_bitLenMat B) hB
+    have h3 : (A * B).den.size ≤ A.den.size + B.den.size :=
+      le_trans (Nat.size_le_size hle) (nat_size_mul_le A.den B.den)
+    omega
+  · refine Finset.sup_le ?_
+    rintro ⟨i, j⟩ _
+    change bitLenInt ((A * B).num i j) ≤ LA + LB + n.size
+    set c := A.den * B.den / (A * B).den with hcdef
+    have hden_dvd : (A * B).den ∣ A.den * B.den := mat_mul_den_dvd A B
+    have hcpos : 0 < c :=
+      Nat.div_pos (Nat.le_of_dvd (Nat.mul_pos (mat_den_pos A) (mat_den_pos B)) hden_dvd)
+        (mat_den_pos (A * B))
+    have hkey := mat_mul_num_mul_div_le_sum A B i j
+    have hnat : ((A * B).num i j).natAbs ≤ (∑ l, A.num i l * B.num l j).natAbs := by
+      have := congr_arg Int.natAbs hkey
+      rw [Int.natAbs_mul] at this
+      have hEq : ((A * B).num i j).natAbs * c =
+          (∑ l, A.num i l * B.num l j).natAbs := this
+      calc ((A * B).num i j).natAbs ≤ ((A * B).num i j).natAbs * c := by
+            calc ((A * B).num i j).natAbs = ((A * B).num i j).natAbs * 1 := (Nat.mul_one _).symm
+              _ ≤ ((A * B).num i j).natAbs * c := Nat.mul_le_mul_left _ hcpos
+        _ = (∑ l, A.num i l * B.num l j).natAbs := hEq
+    have hterm : ∀ l ∈ (Finset.univ : Finset (Fin n)),
+        bitLenInt (A.num i l * B.num l j) ≤ LA + LB := by
+      intro l _
+      have h1 : bitLenInt (A.num i l) ≤ LA :=
+        le_trans (mat_bitLenInt_num_le_bitLenMat A i l) hA
+      have h2 : bitLenInt (B.num l j) ≤ LB :=
+        le_trans (mat_bitLenInt_num_le_bitLenMat B l j) hB
+      exact bitLenInt_mul_le h1 h2
+    have hsum := bitLenInt_sum_uniform_le (Finset.univ : Finset (Fin n))
+      (fun l => A.num i l * B.num l j) hterm
+    have hcard : (Finset.univ : Finset (Fin n)).card = n := by simp
+    rw [hcard] at hsum
+    calc bitLenInt ((A * B).num i j) = ((A * B).num i j).natAbs.size := rfl
+      _ ≤ (∑ l, A.num i l * B.num l j).natAbs.size := Nat.size_le_size hnat
+      _ = bitLenInt (∑ l, A.num i l * B.num l j) := rfl
+      _ ≤ LA + LB + n.size := hsum
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

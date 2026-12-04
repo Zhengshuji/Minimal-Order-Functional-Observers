@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已给出 `h(CA) ≤ 3L` 的完整矩阵级形式：`log` 版求和界、公分母表示 `mat_mul_entry_eq_sum_div`、单元素界 `bitLenRat_mul_entry_le`、放大分子恒等式 `mat_mul_num_mul_div_le_sum` 与 `bitLenMat_mul_le`。剩余：`h([C;CA])≤3L`（堆叠矩阵）与结论 29 的 `h(AN)`、`h(M)`、`h(D)`、`h(h⁰)`、`h(g⁰)`。
+- 进展：`InputProducts.lean` 已给出 `h(CA) ≤ 3L` 的矩阵级形式，并推广到不同预算：`bitLenRat_mul_entry_le_add`、`bitLenMat_mul_le_add`（`LA+LB+n.size`）。剩余：`h([C;CA])` 与结论 29 的 `h(AN)`、`h(M)`、`h(D)`、`h(h⁰)`、`h(g⁰)`；注意 `exists_rational_bases_bitLen_le_sixteen` 只给 `N`、`R`、`D` 的**逐元素**界，要套乘积界还需它们的矩阵级 `bitLenMat`（公共分母）或改用逐元素乘积装配。
 
 
 ## 待补的 Lean 内容
