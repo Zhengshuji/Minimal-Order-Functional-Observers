@@ -82,6 +82,24 @@ theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
   pairRowSpace_ne_bot_of_rowSpace_ne_bot (L0 * N) (L0 * A * N)
     (rowSpace_ne_bot_of_ne_zero (L0 * N) h)
 
+
+/-- `W/W₀` 的维数不超过新增自由行数：`relativeDim (row([L₀;R]M)) (row(L₀M)) ≤ r`。 -/
+theorem relativeDim_rowSpace_fromRows_le {K : Type*} [Field K] {r0 r n k : ℕ}
+    (L0 : Matrix (Fin r0) (Fin n) K) (R : Matrix (Fin r) (Fin n) K)
+    (M : Matrix (Fin n) (Fin k) K) :
+    relativeDim (K := K) (rowSpace (Matrix.fromRows L0 R * M)) (rowSpace (L0 * M)) ≤ r := by
+  have hW : rowSpace (Matrix.fromRows L0 R * M) = rowSpace (L0 * M) ⊔ rowSpace (R * M) := by
+    rw [Matrix.fromRows_mul, rowSpace_fromRows]
+  have hsup : finrank K ↥(rowSpace (L0 * M) ⊔ rowSpace (R * M)) ≤
+      finrank K ↥(rowSpace (L0 * M)) + finrank K ↥(rowSpace (R * M)) := by
+    have h := Submodule.finrank_sup_add_finrank_inf_eq (rowSpace (L0 * M)) (rowSpace (R * M))
+    omega
+  have hU : finrank K ↥(rowSpace (R * M)) ≤ r := by
+    rw [← rank_eq_finrank_rowSpace (R * M)]
+    simpa using Matrix.rank_le_card_height (R * M)
+  rw [relativeDim, hW]
+  omega
+
 /-- `L₀` 的行对空间包含在 `[L₀;R]` 的行对空间中。 -/
 theorem pairRowSpace_fromRows_left_le {K : Type*} [Field K] {r0 r n k : ℕ}
     (L0 : Matrix (Fin r0) (Fin n) K) (R : Matrix (Fin r) (Fin n) K)

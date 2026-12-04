@@ -6,7 +6,7 @@
 
 ## 待补
 
-复域版本已闭合：`spectral_extension_lower_bound_complex` 与 `spectral_lower_bound_of_DEC_witness_complex`，用 `local instance` 固定 `F × F` 的乘积模结构，`hle`/`hspec` 由 `DEC` 见证推出；`W₀≠⊥` 由 `fixedRows_pairRowSpace_ne_bot` 给出。剩余：实数据 → 复频率接口（或直接用复域 `DEC`），以及把相对维数下界接到 `qMin`。
+复域版本已闭合：`spectral_extension_lower_bound_complex` 与 `spectral_lower_bound_of_DEC_witness_complex`，用 `local instance` 固定 `F × F` 的乘积模结构，`hle`/`hspec` 由 `DEC` 见证推出；`W₀≠⊥` 由 `fixedRows_pairRowSpace_ne_bot` 给出。剩余：实数据 → 复频率接口（或直接用复域 `DEC`），以及把相对维数下界接到 `qMin`。`relativeDim_rowSpace_fromRows_le` 已给 `dim(W/W₀) ≤ r`，`qMin` 拼接只差行空间/行对空间维数桥。
 
 ## 验收
 

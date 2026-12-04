@@ -686,7 +686,8 @@
     "rowSpace_ne_bot_of_ne_zero",
     "fixedRows_pairRowSpace_ne_bot",
     "spectral_extension_lower_bound_complex",
-    "spectral_lower_bound_of_DEC_witness_complex"
+    "spectral_lower_bound_of_DEC_witness_complex",
+    "relativeDim_rowSpace_fromRows_le"
    ],
    "missing": [
     "实数据到复频率的接口，以及把复域相对维数下界接到 qMin"
