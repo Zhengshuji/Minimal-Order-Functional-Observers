@@ -303,4 +303,12 @@ theorem qMin_lower_bound_of_witness_hspec {p r0 n k : ℕ}
   simp only [qMin]
   omega
 
+
+/-- `pairComplex` 复化不改变第一投影的维数。 -/
+theorem finrank_pi1_pairComplex {F : Type*} [AddCommGroup F] [Module ℝ F]
+    [FiniteDimensional ℝ F] (W : Submodule ℝ (F × F)) :
+    finrank ℂ ↥(pi1 (K := ℂ) (pairComplex W)) = finrank ℝ ↥(pi1 (K := ℝ) W) := by
+  rw [pi1_pairComplex]
+  exact Q1.Tools.Complexification.finrank_complexifySubmodule _
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
