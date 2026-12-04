@@ -1,3 +1,4 @@
+import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
 import Mathlib
 
 /-! 04.03.01 的二分搜索及查询账本。 -/
@@ -138,5 +139,48 @@ theorem boundedBinarySearch_calls_le_of_cap (accept : ℕ → Bool) {lo hi ℓ :
       · exact Nat.succ_le_succ (bisect_calls_le accept _ lo hi)
       · omega
   exact h₁.trans (Nat.succ_le_succ (Nat.clog_mono_right 2 (by omega)))
+
+
+open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
+
+/-- 把 `DEC` 窗口接入二分搜索：在 `qMin ≤ n` 时返回 `qMin`。 -/
+theorem boundedBinarySearch_qMin {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DEC C A L0 r)
+    [DecidablePred (fun q : ℕ => DEC C A L0 (q - r0))]
+    (hq : qMin C A L0 h ≤ n) :
+    (boundedBinarySearch (fun q => decide (DEC C A L0 (q - r0))) r0 n).1
+      = some (qMin C A L0 h) := by
+  classical
+  let accept : ℕ → Bool := fun q => decide (DEC C A L0 (q - r0))
+  have haccept : ∀ q, accept q = true ↔ DEC C A L0 (q - r0) := by
+    intro q
+    dsimp [accept]
+    exact decide_eq_true_iff
+  have hmono : ∀ {x y}, x ≤ y → accept x = true → accept y = true := by
+    intro x y hxy hx
+    have hx' : DEC C A L0 (x - r0) := (haccept x).mp hx
+    exact (haccept y).mpr (DEC_of_le C A L0 (Nat.sub_le_sub_right hxy r0) hx')
+  have htrue : accept (qMin C A L0 h) = true := by
+    exact (haccept _).mpr (by simpa [qMin] using DEC_minFreeRows C A L0 h)
+  have hr0 : r0 ≤ qMin C A L0 h := by simp [qMin]
+  have hex : ∃ x, r0 ≤ x ∧ x ≤ n ∧ accept x = true :=
+    ⟨qMin C A L0 h, hr0, hq, htrue⟩
+  have hspec := boundedBinarySearch_spec accept r0 n hmono
+  cases hres : (boundedBinarySearch accept r0 n).1 with
+  | none =>
+      exact False.elim ((hspec.1.mp hres) hex)
+  | some m =>
+      have hm := hspec.2.1 m hres
+      have hmge : qMin C A L0 h ≤ m :=
+        qMin_le C A L0 h hm.1 ((haccept m).mp hm.2.2.1)
+      have hmle : m ≤ qMin C A L0 h := by
+        by_contra hlt
+        have hlt' : qMin C A L0 h < m := by omega
+        have hfalse := hm.2.2.2 (qMin C A L0 h) hr0 hlt'
+        rw [htrue] at hfalse
+        exact Bool.noConfusion hfalse
+      have hmq : m = qMin C A L0 h := le_antisymm hmle hmge
+      simpa [hmq] using hres
 
 end Q1.Section04_MinimalOrder.Subsection03_Construction.Construction040301

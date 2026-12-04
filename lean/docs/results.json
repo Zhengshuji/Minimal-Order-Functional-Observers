@@ -719,10 +719,11 @@
     "bisect_eq_threshold",
     "boundedSearch_spec",
     "boundedBinarySearch_spec",
-    "boundedBinarySearch_calls_le_of_cap"
+    "boundedBinarySearch_calls_le_of_cap",
+    "boundedBinarySearch_qMin"
    ],
    "missing": [
-    "将抽象 oracle 接到原始 DEC 窗口，证明窗口覆盖首个可行阶，并接入结论 39(2) 的行提升。"
+    "把 04.03.02 的行提升实例化为结论 39(2)"
    ],
    "audit": "pass"
   },
