@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`、不同预算乘积界、以及接口 `bitLenInt_num_le_den_add`、`bitLenRat_mul_entry_le_of_den`（逐元素位长 + 公共分母位长 ⇒ 乘积元素位长）。**下一步**：为 `exists_rational_bases_bounded` 的 `N` 补公共分母界（`N.den` 整除某个极大子式），再套 `bitLenRat_mul_entry_le_of_den` 得 `h(AN)≤18n²L`。
+- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`、不同预算乘积界、「逐元素 + 公共分母 ⇒ 乘积元素」接口，以及公共分母工具 `rat_div_den_dvd_int`、`mat_den_submatrix_dvd`、`mat_den_dvd_of_entry`。**下一步**：在 `RationalBasis.lean` 的核基构造中把 `N.den ∣ det(MM.num 的枢轴子式)` 一并返回（`N0 = E*Cm + Pm`，`Cm` 元素为 `-(整数/detB_int)`），再用 `bitLenRat_mul_entry_le_of_den` 得 `h(AN)≤18n²L`。
 
 
 ## 待补的 Lean 内容

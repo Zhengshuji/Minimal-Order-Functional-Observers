@@ -438,7 +438,10 @@
     "bitLenRat_mul_entry_le_add",
     "bitLenMat_mul_le_add",
     "bitLenInt_num_le_den_add",
-    "bitLenRat_mul_entry_le_of_den"
+    "bitLenRat_mul_entry_le_of_den",
+    "rat_div_den_dvd_int",
+    "mat_den_submatrix_dvd",
+    "mat_den_dvd_of_entry"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"

@@ -406,4 +406,25 @@ theorem bitLenRat_mul_entry_le_of_den {m n k : ℕ} (A : Matrix (Fin m) (Fin n) 
     exact le_trans (nat_size_mul_le A.den B.den) (by omega)
   omega
 
+
+/-- 有理数 `a/b`（`a,b : ℤ`）的分母整除 `|b|`。 -/
+theorem rat_div_den_dvd_int (a : ℤ) (b : ℤ) (hb : b ≠ 0) :
+    (((a : ℚ) / (b : ℚ))).den ∣ b.natAbs := by
+  rw [Rat.intCast_div_eq_divInt a b]
+  have h := Rat.den_dvd a b
+  have h' : ((Rat.divInt a b).den : ℤ).natAbs ∣ b.natAbs := Int.natAbs_dvd_natAbs.mpr h
+  simpa using h' 
+
+/-- 子矩阵的公共分母整除原矩阵的公共分母。 -/
+theorem mat_den_submatrix_dvd {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (f : Fin k → Fin m) : (A.submatrix f id).den ∣ A.den := by
+  apply Matrix.den_dvd_iff.mpr
+  intro i j
+  exact mat_den_dvd A (f i) j
+
+/-- 若每个元素的分母都整除 `N`，则矩阵的公共分母整除 `N`。 -/
+theorem mat_den_dvd_of_entry {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) {N : ℕ}
+    (h : ∀ i j, (A i j).den ∣ N) : A.den ∣ N :=
+  Matrix.den_dvd_iff.mpr h
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
