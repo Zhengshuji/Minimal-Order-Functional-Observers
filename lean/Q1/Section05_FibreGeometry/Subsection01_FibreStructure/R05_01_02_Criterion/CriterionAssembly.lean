@@ -256,22 +256,22 @@ theorem rank_of_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
 
 
 
-/-- **有界有理点（条件版）.** 给定清分母恒等式与非零 `D`，存在坐标
-`≤ D.totalDegree` 的自然数参数点，使特化铅笔在每个 `λ` 处秩至少 `d`。
-这是结论 48 的取点部分；无条件版本需把 `exists_clear_identity` 实例化到有理数据。 -/
-theorem exists_bounded_point_of_clear_identity {N q k d : ℕ}
-    (H b : Fin q → Fin k → ℚ) (c : Fin N → Fin q → Fin k → ℚ)
+/-- **有界有理点（结论 45 的有理版本）.** 设数据在特征零域上，且一般点铅笔
+的全部 `d × d` 子式 gcd 为单位。则存在非零清分母 `D` 与**坐标有界**的参数点
+`m : σ → ℕ`（每个坐标不超过 `D` 的总次数），使特化铅笔在每个 `λ` 处秩至少 `d`。
+坐标界只依赖 `D` 的次数，不依赖系数高度。 -/
+theorem exists_bounded_point_of_gcd_unit {σ : Type*} [Fintype σ] [CharZero K] [Infinite K]
+    {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
     (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
-    (D : MvPolynomial (Fin N) ℚ)
-    (c' : (Fin d → Fin q) × (Fin d → Fin k) → Polynomial (MvPolynomial (Fin N) ℚ))
-    (hD0 : D ≠ 0)
-    (hclear : Polynomial.C D =
-      ∑ p ∈ s, ((genericPencil (K := ℚ) H b c).submatrix p.1 p.2).det * c' p) :
-    ∃ m : Fin N → ℕ, (∀ i, m i ≤ D.totalDegree) ∧ ∀ lam : ℚ,
-      d ≤ (pencil H (fun i j => b i j + ∑ r, (m r : ℚ) * c r i j) lam).rank := by
+    (hgcd : IsUnit (s.gcd (genericMinorFamily (K := K) H b c))) :
+    ∃ (D : MvPolynomial σ K) (m : σ → ℕ), D ≠ 0 ∧
+      (∀ i, m i ≤ D.totalDegree) ∧ ∀ lam : K,
+        d ≤ (pencil H (fun i j => b i j + ∑ r, (m r : K) * c r i j) lam).rank := by
   classical
+  obtain ⟨D, c', hD0, hclear⟩ := exists_clear_identity H b c s hgcd
   obtain ⟨m, hm, hm0⟩ := exists_eval_ne_zero_on_grid D hD0 (le_refl D.totalDegree)
-  exact ⟨m, hm, rank_of_clear_identity H b c s D c' hclear (fun i => (m i : ℚ)) hm0⟩
+  exact ⟨D, m, hD0, hm, rank_of_clear_identity H b c s D c' hclear (fun i => (m i : K)) hm0⟩
 
 
 /-- **结论 45 的充分方向（函数域 gcd ⇒ 存在满足谱条件的纤维参数）.**

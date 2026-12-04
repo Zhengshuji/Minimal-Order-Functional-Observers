@@ -31,13 +31,8 @@ theorem exists_coeff_totalDegree {σ R : Type*} [CommRing R]
   funext m
   simp [Finsupp.degree_apply, Finsupp.card_toMultiset, Finsupp.sum]
 
-/-- **网格取点引理.** 设 `p : K[X_1,…,X_N]` 非零、总次数 `≤ δ`，`K` 特征零。
-则存在自然数坐标 `m : Fin N → ℕ`，每个 `m i ≤ δ`，使 `p(m) ≠ 0`。
-
-这是 Alon 组合零点定理的直接推论：取支撑中总次数最大的单项式，
-在网格 `{0,…,δ}^N` 上用组合零点定理即可。坐标是 `≤ δ` 的自然数，
-所以位长只依赖 `δ`，与系数高度无关。 -/
-theorem exists_eval_ne_zero_on_grid {K : Type*} [Field K] [CharZero K] {N : ℕ}
+/-- 网格取点引理，变量下标为 `Fin N`。 -/
+theorem exists_eval_ne_zero_on_grid_fin {K : Type*} [Field K] [CharZero K] {N : ℕ}
     (p : MvPolynomial (Fin N) K) (hp : p ≠ 0)
     {δ : ℕ} (hdeg : p.totalDegree ≤ δ) :
     ∃ m : Fin N → ℕ, (∀ i, m i ≤ δ) ∧
@@ -67,5 +62,27 @@ theorem exists_eval_ne_zero_on_grid {K : Type*} [Field K] [CharZero K] {N : ℕ}
   · have hxm : x = fun i => (m i : K) := funext fun i => ((hm i).2).symm
     rw [← hxm]
     exact hx0
+
+/-- **网格取点引理.** 设 `p : K[X_s : s ∈ σ]` 非零、总次数 `≤ δ`，`K` 特征零，
+`σ` 有限。则存在自然数坐标 `m : σ → ℕ`，每个 `m s ≤ δ`，使 `p(m) ≠ 0`。 -/
+theorem exists_eval_ne_zero_on_grid {K : Type*} [Field K] [CharZero K]
+    {σ : Type*} [Fintype σ] (p : MvPolynomial σ K) (hp : p ≠ 0)
+    {δ : ℕ} (hdeg : p.totalDegree ≤ δ) :
+    ∃ m : σ → ℕ, (∀ i, m i ≤ δ) ∧
+      MvPolynomial.eval (fun i => (m i : K)) p ≠ 0 := by
+  classical
+  let e : σ ≃ Fin (Fintype.card σ) := Fintype.equivFin σ
+  let p' : MvPolynomial (Fin (Fintype.card σ)) K := renameEquiv K e p
+  have hp' : p' ≠ 0 := by simpa [p'] using (renameEquiv K e).injective.ne hp
+  have hdeg' : p'.totalDegree ≤ δ := by
+    change (renameEquiv K e p).totalDegree ≤ δ
+    rw [totalDegree_renameEquiv]
+    exact hdeg
+  obtain ⟨m', hm', hm0'⟩ := exists_eval_ne_zero_on_grid_fin p' hp' hdeg'
+  refine ⟨fun i => m' (e i), fun i => hm' (e i), ?_⟩
+  change MvPolynomial.eval (fun i => (m' (e i) : K)) p ≠ 0
+  have hcomp : (fun i => (m' (e i) : K)) = (fun j => (m' j : K)) ∘ e := rfl
+  rw [hcomp, ← eval_rename]
+  exact hm0'
 
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
