@@ -148,7 +148,11 @@
     "exists_matrix_rowSpace_eq_firstCoord",
     "mem_firstCoordSubmodule_iff",
     "exists_matrix_rows_tail_zero",
-    "finrank_rowSpace_mul_matrixOfLinearEquiv"
+    "finrank_rowSpace_mul_matrixOfLinearEquiv",
+    "natAbs_det_le",
+    "adjugate_entry_natAbs_le",
+    "inv_entry_eq_divInt",
+    "inv_entry_num_den_le"
    ],
    "missing": [
     "坐标变换到 S 的 Y_S 的位长估计（算法层）"
@@ -307,12 +311,14 @@
     "varPencil_minor_mul_support_card_le",
     "varPencil_minor_mul_totalDegree_le",
     "BetaWitness",
-    "BetaWitness.le_L_pow"
+    "BetaWitness.le_L_pow",
+    "lamCoeff",
+    "windowZ",
+    "windowZ_gramEntry_bitLen_le_47",
+    "varPencil_minor_lamCoeff_mul_totalDegree_le"
    ],
    "missing": [
-    "结论 20(3) 的输入建模",
-    "结论 20(4) 的显式 β 界",
-    "附录 A（结论 28–34）"
+    "20(3) 的 r=0 清分母与子式枚举；20(4) 的 Φ/β 定义；附录 A 29–34"
    ]
   },
   {
