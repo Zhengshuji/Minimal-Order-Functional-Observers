@@ -621,4 +621,18 @@ theorem hG_le_twenty {m n m' n' : ℕ} (HA : Matrix (Fin m) (Fin n) ℚ)
     bitLenMat (HA.submatrix f g) ≤ 20 * n ^ 2 * L :=
   bitLenMat_submatrix_le_of_le HA f g hHA
 
+
+/-- **结论 32 的未知量计数**：`(2ω-1)qω ≤ 2n³`（`ω,q ≤ n`）。 -/
+theorem unknown_count_le {ω q n : ℕ} (hω : ω ≤ n) (hq : q ≤ n) (hn : 1 ≤ n) :
+    (2 * ω - 1) * q * ω ≤ 2 * n ^ 3 := by
+  have h1 : 2 * ω - 1 ≤ 2 * n := by omega
+  calc (2 * ω - 1) * q * ω ≤ (2 * n) * n * n :=
+        Nat.mul_le_mul (Nat.mul_le_mul h1 hq) hω
+    _ = 2 * n ^ 3 := by ring
+
+/-- **结论 32 的方程计数**：`2ω³ ≤ 2n³`（`ω ≤ n`）。 -/
+theorem equation_count_le {ω n : ℕ} (hω : ω ≤ n) : 2 * ω ^ 3 ≤ 2 * n ^ 3 := by
+  have h : ω ^ 3 ≤ n ^ 3 := Nat.pow_le_pow_left hω 3
+  exact Nat.mul_le_mul_left 2 h
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

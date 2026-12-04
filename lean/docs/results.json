@@ -461,7 +461,9 @@
     "hg0_le_twenty",
     "bitLenMat_submatrix_le_of_le",
     "hG_le_twenty",
-    "bitLenInt_sum_products_240"
+    "bitLenInt_sum_products_240",
+    "unknown_count_le",
+    "equation_count_le"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
