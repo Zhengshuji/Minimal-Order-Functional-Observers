@@ -289,10 +289,14 @@
    "claims": [
     "bitLenMat_le_inputLen",
     "claim12_iff_gram",
-    "exists_rational_bases_bounded"
+    "exists_rational_bases_bounded",
+    "exists_chart_NTS_bounded",
+    "exists_inf_basis_bounded",
+    "bitLenMat_mul_le",
+    "bitLenMat_vcat_le"
    ],
    "missing": [
-    "结论 19（chart 数据）的位长界未形式化"
+    "结论 19 的 S×S 基矩阵与 E_Q 补全"
    ]
   },
   {
