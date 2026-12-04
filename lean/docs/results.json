@@ -794,7 +794,8 @@
     "qMinℂ",
     "qMinℂ_lower_bound",
     "qMin_lower_bound_of_DECℂ",
-    "qMin_le_qMinℂ"
+    "qMin_le_qMinℂ",
+    "qMin_eq_qMinℂ_of_DECℂ_at_qMin"
    ],
    "missing": [
     "把 04.01.01 的实 DEC 最小阶 qMin 与 G3 复谱 qMinℂ 无条件衔接（实 DEC 只约束实频率，不足以推出全复频率）"

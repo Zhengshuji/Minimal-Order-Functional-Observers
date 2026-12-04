@@ -788,4 +788,25 @@ theorem qMin_le_qMinℂ {p r0 n : ℕ}
   simp only [qMin, qMinℂ]
   omega
 
+
+/-- 若实 `qMin` 的自由行数恰好满足复谱 `DECℂ`，则实、复两个最小阶相等。 -/
+theorem qMin_eq_qMinℂ_of_DECℂ_at_qMin {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ)
+    (h : ∃ r, DEC C A L0 r)
+    (hℂ : DECℂ C A L0 (qMin C A L0 h - r0)) :
+    qMin C A L0 h = qMinℂ C A L0 ⟨qMin C A L0 h - r0, hℂ⟩ := by
+  classical
+  let hℂex : ∃ r, DECℂ C A L0 r := ⟨qMin C A L0 h - r0, hℂ⟩
+  have hle1 : minFreeRows C A L0 h ≤ minFreeRowsℂ C A L0 hℂex :=
+    minFreeRows_le C A L0 h
+      (DEC_of_DECℂ C A L0 (minFreeRowsℂ C A L0 hℂex)
+        (DECℂ_minFreeRows C A L0 hℂex))
+  have hle2 : minFreeRowsℂ C A L0 hℂex ≤ minFreeRows C A L0 h := by
+    have hq : qMin C A L0 h - r0 = minFreeRows C A L0 h := by simp [qMin]
+    exact Nat.find_min' hℂex (hq ▸ hℂ)
+  change qMin C A L0 h = r0 + minFreeRowsℂ C A L0 hℂex
+  simp only [qMin]
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
