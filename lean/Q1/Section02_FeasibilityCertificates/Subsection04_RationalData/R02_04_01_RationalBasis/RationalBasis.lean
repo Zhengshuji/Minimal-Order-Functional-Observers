@@ -150,6 +150,16 @@ theorem bitLenInt_num_div_natCast_le (Z : ℤ) {D : ℕ} (hD : 0 < D) :
       _ = Z.natAbs := hnat
   exact Nat.size_le_size hle
 
+/-- **乘因子后的位长.** 若 `a * b = z` 且 `|b| ≥ 1`，则 `a` 的位长不超过 `z` 的位长。 -/
+theorem bitLenInt_le_of_mul_eq {a b z : ℤ} (hb : 1 ≤ b.natAbs) (h : a * b = z) :
+    bitLenInt a ≤ bitLenInt z := by
+  have h1 : a.natAbs ≤ (a * b).natAbs := by
+    rw [Int.natAbs_mul]
+    calc a.natAbs = a.natAbs * 1 := (Nat.mul_one _).symm
+      _ ≤ a.natAbs * b.natAbs := Nat.mul_le_mul_left _ hb
+  rw [h] at h1
+  exact Nat.size_le_size h1
+
 /-- **Factorial bound.**  For `k ≥ 1`, `k!` has at most `k * (number of bits of k)`
 bits.  Proof by induction: `(k+1)! = k! * (k+1)`, and `k.size ≤ (k+1).size`. -/
 theorem bitLenInt_factorial_le_rat {k : ℕ} (hk : 1 ≤ k) :

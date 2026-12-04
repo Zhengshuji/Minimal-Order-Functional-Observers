@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis` 新增 `bitLenInt_num_div_natCast_le`（`Z/D` 的约化分子整除 `Z`），这是 `bitLenMat N ≤ tauM` 所需的分子界。**下一步**：用 `N0` 的整数子式表示（`Cm = -detC/detB_int`，`N.den ∣ detB_int`）把 `N.num` 写成 `±detC / q`，套该引理得 `bitLenInt (N.num) ≤ tauM`，再并入 `exists_kernel_basis_bounded` 的结论。
+- 进展：`RationalBasis` 新增 `bitLenInt_le_of_mul_eq`（`a·b=z`、`|b|≥1` ⇒ 位长 `a` ≤ 位长 `z`），配合 `bitLenInt_num_div_natCast_le` 可把 `N.num = ±detC / q`（`q = detB_int/N.den ≥ 1`）的位长界到 `bitLenInt detC ≤ tauM`。**下一步**：在 `RationalBasis` 中完成该符号/整除的装配，把 `bitLenMat N ≤ tauM` 并入 `exists_kernel_basis_bounded` 的结论。
 
 
 ## 待补的 Lean 内容
