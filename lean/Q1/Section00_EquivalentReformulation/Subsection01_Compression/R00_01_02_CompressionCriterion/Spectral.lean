@@ -53,6 +53,16 @@ theorem rank_eq_of_compressedSpectral {q k : Type*} [Fintype q] [Fintype k]
   rw [← rank_neg_eq HA]
   exact h0
 
+/-- With zero first coefficient, the spectral condition reduces to one rank test. -/
+theorem compressedSpectral_zero_left {q k : Type*} [Fintype q] [Fintype k]
+    (HA : Matrix q k K) :
+    compressedSpectral (0 : Matrix q k K) HA ↔ HA.rank = 0 := by
+  constructor
+  · intro h
+    simpa only [Matrix.rank_zero] using rank_eq_of_compressedSpectral 0 HA h
+  · intro h lam
+    simpa only [smul_zero, zero_sub, rank_neg_eq, Matrix.rank_zero] using h
+
 /-- **Claim 2(iv)**：`rawSpectral` 给出 `rank H_A = rank H`。 -/
 theorem rank_HA_eq_rank_H_of_rawSpectral {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k]

@@ -153,10 +153,28 @@
     "adjugate_entry_natAbs_le",
     "inv_entry_eq_divInt",
     "inv_entry_num_den_le",
-    "integer_completion_coordinate_change"
+    "integer_completion_coordinate_change",
+    "clear_completion_denominators",
+    "rational_completion_coordinate_change",
+    "extend_rows_with_coordinate_vectors",
+    "rowSpace_prefix_eq_map_firstCoord",
+    "bounded_change_from_ordered_completion",
+    "exists_ordered_completion",
+    "exists_bounded_coordinate_change",
+    "scanCoordinateRows",
+    "scanCoordinateRows_queries",
+    "scanCoordinateRows_two_batches_queries",
+    "scanCoordinateRows_span",
+    "coordinateRowsIndependent",
+    "coordinateRowsIndependent_spec",
+    "coordinateRowsIndependent_append_spec",
+    "scanRationalCoordinateRows",
+    "scanRationalCoordinateRows_spec",
+    "scanCoordinateRows_extends",
+    "scanRationalCoordinateRows_two_batches"
    ],
    "missing": [
-    "原始有理输入到整数补基的构造、高度和位成本"
+    "把精确 Gram 行列式测试细化为具有多项式位界的消元程序，并合成求逆和输出成本"
    ],
    "audit": "conditional",
    "notes": [
@@ -341,18 +359,38 @@
    "requires": [
     "02.04.01",
     "02.03.02",
-    "03.01.01"
+    "03.01.01",
+    "02.03.01",
+    "00.02.01",
+    "02.01.01",
+    "02.03.03"
    ],
    "claims": [
     "beta_le_L_pow",
     "chart_count_le",
-    "chart_count_le_pow"
+    "chart_count_le_pow",
+    "exists_pivot_factorization",
+    "rank_mul_of_identity_pivot",
+    "rank_pencil_of_identity_pivot",
+    "chartRows_iff_exists_rows",
+    "exists_chart_annihilator",
+    "chart_annihilator_rat_real",
+    "exists_rat_rowPair_annihilator",
+    "fullSpectrum_pivot_iff",
+    "reducedGram_iff_fullSpectrum",
+    "exists_zero_compressed_pair_iff",
+    "exists_pivot_chart_iff",
+    "chartLhs_eq_iff",
+    "exists_chartMatrix_solution_iff",
+    "chartRankTest_iff_exists_coordinates",
+    "exists_rank_test_chart_iff",
+    "fixed_order_charts_iff"
    ],
    "missing": [
-    "02.04.01 的有理 chart 数据实例化",
-    "定理 1 的整体复杂度界（依赖 03.01.01 的 β 与 02.04.01 的 chart 数据）",
-    "pivot chart 数据（PivotChartData）"
-   ]
+    "02.04.01 高度账本与图卡实际系数、湮灭矩阵构造代价的接合",
+    "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
+   ],
+   "audit": "pass"
   },
   {
    "id": "04.01.01",
@@ -413,10 +451,11 @@
     "DEC_at_relativeDim",
     "minFreeRows_le_relativeDim",
     "finrank_rowSpace_mul_rowPairMatrix",
-    "minFreeRows_le_two_ell_of_structure"
+    "minFreeRows_le_two_ell_of_structure",
+    "minFreeRows_le_two_ell"
    ],
    "missing": [
-    "Claim 6 的复谱前提接入（无条件 t_min ≤ 2ℓ）"
+    "定义实矩阵、复频率的 DEC 接口，并证明逐阶夹逼等价与最小阶上界均保持该接口。"
    ],
    "audit": "pass"
   },
@@ -454,29 +493,37 @@
     "le_rank_map_of_isUnit_gcd_minor",
     "rank_lt_of_gcd_pos",
     "reachableFibre",
-    "specialized_common_factor"
+    "specialized_common_factor",
+    "matrix_rowFibre_eq_fibre_prod",
+    "exists_fibre_iff_exists_param"
    ],
    "missing": [
-    "结论 45 的纤维实例化（∃ G'∈F_U）未迁",
-    "结论 48（有理见证）未形式化"
-   ]
+    "结论 45 的具体纤维坐标与函数域 gcd 的装配",
+    "结论 48 的有理见证及位长"
+   ],
+   "audit": "pass"
   },
   {
    "id": "05.03.01",
    "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_01_FixedRowFibre",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "05.01.01"
    ],
    "claims": [
     "finrank_fixedRowDir",
     "fixedRowFibre_eq_coset",
-    "fixedRowFibre_nonempty_iff"
+    "fixedRowFibre_nonempty_iff",
+    "pairColumns_mul",
+    "fixedRowFibre_iff_realizable",
+    "matrix_fixedRowFibre_iff_realizable",
+    "fixedRowFibre_nonempty_iff_compatible",
+    "sectionOffset_mem_direction",
+    "fixedRowFibre_section_nonempty_iff"
    ],
-   "missing": [
-    "固定行模型（H_0/G_0/W_0）的实例化"
-   ]
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "06.02.01",
@@ -489,12 +536,15 @@
    "claims": [
     "hall_sup_of_tight",
     "tight_inter",
-    "tight_union"
+    "tight_union",
+    "rado",
+    "rado_iff"
    ],
    "missing": [
-    "03.01.02 子丛表示与维数公式（未迁）",
-    "Rado 型完整选列判据（PinnedRado 未迁）"
-   ]
+    "06.01.02 的子丛表示与维数公式",
+    "把逐点 Rado、最大紧集及全局闭包论证接成结论 66"
+   ],
+   "audit": "pass"
   },
   {
    "id": "06.02.02",
@@ -612,11 +662,14 @@
     "04.01.01"
    ],
    "claims": [
-    "extension_lower_bound"
+    "extension_lower_bound",
+    "spectral_extension_bounds",
+    "spectral_extension_lower_bound"
    ],
    "missing": [
-    "从 W 的两投影包含 U₀、V₀ 推出第一条秩界；用非零 W₀ 和复谱条件排除投影与 W 等维，得到严格上界。代入本引理，再通过最小阶定理把 t 换为自由行数。"
-   ]
+    "把空间谱下界实例化为实矩阵、复频率的 qMin 下界。"
+   ],
+   "audit": "pass"
   },
   {
    "id": "04.02.02",
@@ -644,11 +697,17 @@
     "04.01.01"
    ],
    "claims": [
-    "bisectStep"
+    "bisectStep",
+    "bisect_calls_le",
+    "bisect_eq_threshold",
+    "boundedSearch_spec",
+    "boundedBinarySearch_spec",
+    "boundedBinarySearch_calls_le_of_cap"
    ],
    "missing": [
-    "先判空区间与最大允许阶是否可行。在含首个可行值的闭区间上使用 bisectStep；用 DEC 单调性证明首个可行值仍在新区间，再由 midpoint_bounds 建立区间长度递减。调用计数要证明每次长度至少减半。"
-   ]
+    "将抽象 oracle 接到原始 DEC 窗口，证明窗口覆盖首个可行阶，并接入结论 39(2) 的行提升。"
+   ],
+   "audit": "pass"
   },
   {
    "id": "04.03.02",
@@ -656,16 +715,21 @@
    "folder": "R04_03_02_Construction",
    "status": "partial",
    "requires": [
+    "00.02.01",
     "00.02.02",
     "03.03.01",
     "04.03.01"
    ],
    "claims": [
-    "liftRows"
+    "liftRows",
+    "exists_matrix_lift",
+    "matrix_lift_with_generalized_inverse",
+    "exists_matrix_generalized_inverse"
    ],
    "missing": [
-    "令 I=Fin t、ρ 为乘 [N AN] 的行映射，用图卡行属于行空间构造 hz。此处给出存在性提升；精确算法需选定有理枢轴并解 t 个系统，追踪共享实代数参数的分母、次数与输出位长。"
-   ]
+    "有理广义逆的计算与高度界、共享实代数数表示，以及采样和整体 FIND 位复杂度。"
+   ],
+   "audit": "pass"
   },
   {
    "id": "05.01.03",
@@ -789,11 +853,15 @@
     "06.03.01"
    ],
    "claims": [
-    "OrderConvention"
+    "OrderConvention",
+    "rank_fromRows_lt_of_rank_lt",
+    "pinned_lift_iff",
+    "exists_independent_lift_iff"
    ],
    "missing": [
-    "对所有可达维数 w 取存在量词。固定行独立性分别实例化为 rank L₀=r₀ 与 rank [C;L₀]=p+r₀；提升商基给下端，核内补独立行给上端。另行与原始 q≤n 范围相交。"
-   ]
+    "独立行空间提升实例化为固定 L₀ 的矩阵行扩充；输出独立的商空间接口；与 DP 可达维数及原始 q≤n 的接合"
+   ],
+   "audit": "pass"
   },
   {
    "id": "06.03.03",

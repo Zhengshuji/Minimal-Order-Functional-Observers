@@ -633,4 +633,46 @@ theorem minFreeRows_le_two_ell_of_structure {p r0 n k r : ℕ}
     _ = finrank ℝ ↥Wp := hdim
     _ ≤ 2 * finrank ℝ ↥(rowSpace (A * N)) := h2
 
+
+
+/-- The upper bound uses the algebraic condition and evaluation at zero.
+It includes the zero-dimensional compressed row space. -/
+theorem minFreeRows_le_two_ell {p r₀ n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L₀ : Matrix (Fin r₀) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ r, DEC C A L₀ r) :
+    minFreeRows C A L₀ h ≤ 2 * finrank K ↥(rowSpace (A * N)) := by
+  classical
+  have hex := h
+  obtain ⟨r, R, hcond⟩ := hex
+  let L := Matrix.fromRows L₀ R
+  let W := pairRowSpace (L * N) (L * (A * N))
+  have hproj := raw_conditions_via_W C (C * A) L (L * A) N hN
+  have hle : pi2 W ≤ pi1 W := by
+    simpa only [W, Matrix.mul_assoc] using (hproj.1.mp hcond.1)
+  have h0 : finrank K ↥(piLam (0 : K) W) = finrank K ↥(pi1 W) := by
+    let atZero := fun B : Matrix (Fin r₀ ⊕ Fin r) (Fin k) K =>
+      finrank K ↥(piLam (0 : K) (pairRowSpace (L * N) B)) =
+        finrank K ↥(pi1 (pairRowSpace (L * N) B))
+    exact (congrArg atZero (Matrix.mul_assoc L A N)).mp ((hproj.2.mp hcond.2) 0)
+  have heq := pi1_eq_pi2_of_feasible hle h0
+  have hsum :=
+    Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.finrank_le_pi1_add_pi2 W
+  rw [← heq] at hsum
+  have hpi : finrank K ↥(pi1 W) ≤ finrank K ↥(rowSpace (A * N)) := by
+    rw [heq]
+    apply Submodule.finrank_mono
+    dsimp only [W]
+    rw [pi2_pairRowSpace]
+    exact rowSpace_mul_le L (A * N)
+  have hmin := minFreeRows_le_relativeDim C A L₀ N hN r h R hcond
+  have ht := relativeDim_le_finrank (K := K)
+    (rowSpace (L * rowPairMatrix N A)) (rowSpace (L₀ * rowPairMatrix N A))
+  calc minFreeRows C A L₀ h
+      ≤ relativeDim (rowSpace (L * rowPairMatrix N A)) (rowSpace (L₀ * rowPairMatrix N A)) := hmin
+    _ ≤ finrank K ↥(rowSpace (L * rowPairMatrix N A)) := ht
+    _ = finrank K ↥W := finrank_rowSpace_mul_rowPairMatrix L N A
+    _ ≤ 2 * finrank K ↥(rowSpace (A * N)) := by omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

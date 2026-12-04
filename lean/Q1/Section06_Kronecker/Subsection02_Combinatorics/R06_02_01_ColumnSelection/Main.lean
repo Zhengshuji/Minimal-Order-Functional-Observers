@@ -1,3 +1,4 @@
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_01_ColumnSelection.PinnedRado
 import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_01_ColumnSelection.PinnedTightSets
 
 /-!
