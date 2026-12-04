@@ -210,6 +210,37 @@ theorem div_neg_eq_div_abs {z d : ℤ} (hd : d ≠ 0) :
     rw [if_neg h, hcast]
     field_simp
 
+/-- 逐元素版：`A.den ∣ D`、`A i j = Z/D` ⇒ 放大分子位长 ≤ `Z` 的位长。 -/
+theorem bitLenInt_num_le_of_entry_div {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (i : Fin m) (j : Fin n) {D : ℕ} (hD : 0 < D) (hAD : A.den ∣ D)
+    {Z : ℤ} (h : A i j = (Z : ℚ) / (D : ℚ)) :
+    bitLenInt (A.num i j) ≤ bitLenInt Z := by
+  have hnum : (A.num i j : ℚ) = (A.den : ℚ) * ((Z : ℚ) / (D : ℚ)) := by
+    have h1 : (A.num i j : ℚ) / (A.den : ℚ) = (A i j : ℚ) := by
+      exact_mod_cast Matrix.num_div_den A i j
+    rw [div_eq_iff] at h1
+    · rw [h1, h]
+      ring
+    · exact_mod_cast (Matrix.den_ne_zero A)
+  have hdenpos : (0 : ℚ) < (A.den : ℚ) := by exact_mod_cast mat_den_pos A
+  have hDpos : (0 : ℚ) < (D : ℚ) := by exact_mod_cast hD
+  have hdenD : (A.den : ℚ) ≤ (D : ℚ) := by
+    exact_mod_cast Nat.le_of_dvd hD hAD
+  have hQ : |(A.num i j : ℚ)| ≤ |(Z : ℚ)| := by
+    rw [hnum, abs_mul, abs_div, abs_of_pos hdenpos, abs_of_pos hDpos]
+    calc (A.den : ℚ) * (|(Z : ℚ)| / (D : ℚ))
+        = ((A.den : ℚ) / (D : ℚ)) * |(Z : ℚ)| := by ring
+      _ ≤ 1 * |(Z : ℚ)| :=
+          mul_le_mul_of_nonneg_right ((div_le_one hDpos).mpr hdenD) (abs_nonneg _)
+      _ = |(Z : ℚ)| := one_mul _
+  have hZ : |(A.num i j : ℤ)| ≤ |Z| := by exact_mod_cast hQ
+  have hnat : (A.num i j).natAbs ≤ Z.natAbs := by
+    rw [Int.natAbs_le_iff_sq_le]
+    have h1 : (|(A.num i j : ℤ)|)^2 ≤ (|Z|)^2 := by
+      nlinarith [hZ, abs_nonneg (A.num i j : ℤ), abs_nonneg Z]
+    simpa [sq_abs] using h1
+  exact Nat.size_le_size hnat
+
 /-- **Factorial bound.**  For `k ≥ 1`, `k!` has at most `k * (number of bits of k)`
 bits.  Proof by induction: `(k+1)! = k! * (k+1)`, and `k.size ≤ (k+1).size`. -/
 theorem bitLenInt_factorial_le_rat {k : ℕ} (hk : 1 ≤ k) :

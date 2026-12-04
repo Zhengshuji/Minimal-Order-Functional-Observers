@@ -369,7 +369,8 @@
     "bitLenInt_num_div_natCast_le",
     "bitLenInt_le_of_mul_eq",
     "bitLenInt_num_le_of_div",
-    "div_neg_eq_div_abs"
+    "div_neg_eq_div_abs",
+    "bitLenInt_num_le_of_entry_div"
    ],
    "missing": []
   },

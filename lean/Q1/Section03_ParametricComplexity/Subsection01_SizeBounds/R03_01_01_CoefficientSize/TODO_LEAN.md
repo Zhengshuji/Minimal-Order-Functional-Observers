@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis` 已有 `div_neg_eq_div_abs`、`bitLenInt_num_le_of_div`、`bitLenInt_num_le_of_mul_eq`、`bitLenInt_num_div_natCast_le`，`exists_kernel_basis_bounded` 已有 `N.den ∣ det(枢轴子式)`。**装配 `bitLenMat N ≤ tauM` 的卡点**（本轮尝试未通过，已恢复文件）：①`Z` 的分支 `i = (ee.symm t : Fin n)` 中 `ee.symm t : Jt` 的子类型强制转换；②`dsimp [Z]` 后 `dif_pos`/`ite` 的重写与 `D = det.natAbs` 的 let 展开；③`div_neg_eq_div_abs` 两侧的 `Int.cast_neg`/`Nat.cast` 归一化。下轮把这些拆成独立的 `have`（先证 `Z` 的逐分支等式与界），再合入。
+- 进展：`RationalBasis` 新增逐元素版 `bitLenInt_num_le_of_entry_div`（`A.den ∣ D`、`A i j = Z/D` ⇒ `bitLenInt (A.num i j) ≤ bitLenInt Z`）。装配时不再需要全局 `Z` 函数，可对每个 `(i,t)` 直接传 `Z`（枢轴 `±detC`、单位块 `D`/0）。**下一步**：在 `Finset.sup_le` 内按 `∃ k, κ k = i` 分支应用该引理，完成 `bitLenMat N ≤ tauM`。
 
 
 ## 待补的 Lean 内容
