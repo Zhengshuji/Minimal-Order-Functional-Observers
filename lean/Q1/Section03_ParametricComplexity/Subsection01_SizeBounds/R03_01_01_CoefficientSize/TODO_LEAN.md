@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：结论 30 的数据界已完成：`h(X) ≤ 18n²L`、`h(G) ≤ 20n²L`（子矩阵单调性）；极大子式系数 `22n³L` 与 `ZᵀZ` 元素 `47n³L` 已由既有 `intPencil_minor_coeff_bitLen_le`、`intPencil_window_gramEntry_bitLen_le_47` 覆盖（对整数化后的 H、HA）。**下一步**：结论 31–34（`Φ_{ω,J}` 的 β≤240q n⁵L、`(R0)` 的规模与代价、chart 数据、汇总）。
+- 进展：结论 31 的**系数界算术核心**已完成：`bitLenInt_sum_products_240`（`q` 个双因子乘积之和、因子 `≤47n³L` ⇒ `≤240q n⁵L`），基于既有 `const_240_scaled`。**剩余**：`Φ_{ω,J}` 的结构定义（秩一致多项式 `e_t` 的系数展开）与结论 32–34。
 
 
 ## 待补的 Lean 内容

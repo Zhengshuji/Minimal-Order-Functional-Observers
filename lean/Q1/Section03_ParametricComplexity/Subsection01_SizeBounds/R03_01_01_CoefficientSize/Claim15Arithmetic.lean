@@ -388,4 +388,33 @@ theorem blockProduct_bitLen_le_38 {n L : ℕ} {x y : ℤ}
   have heq : 18 * n ^ 2 * L + 20 * n ^ 2 * L = 38 * n ^ 2 * L := by ring
   omega
 
+
+/-- **结论 31 的系数界（`q` 个双因子乘积之和）.** 若 `f i`、`g i` 的位长都 `≤ 47n³L`，
+且项数 `≤ q`，则 `∑ f i * g i` 的位长 `≤ 240 q n⁵L`。 -/
+theorem bitLenInt_sum_products_240 {ι : Type*} (s : Finset ι) (f g : ι → ℤ)
+    {n L q : ℕ} (hq : 1 ≤ q) (hn : 1 ≤ n) (hL : n ≤ L) (hcard : s.card ≤ q)
+    (hf : ∀ i ∈ s, bitLenInt (f i) ≤ 47 * n ^ 3 * L)
+    (hg : ∀ i ∈ s, bitLenInt (g i) ≤ 47 * n ^ 3 * L) :
+    bitLenInt (∑ i ∈ s, f i * g i) ≤ 240 * q * n ^ 5 * L := by
+  have hterm : ∀ i ∈ s, bitLenInt (f i * g i) ≤ 47 * n ^ 3 * L + 47 * n ^ 3 * L :=
+    fun i hi => bitLenInt_mul_le (hf i hi) (hg i hi)
+  have hsum := bitLenInt_sum_le s (fun i => f i * g i)
+    (fun _ => 47 * n ^ 3 * L + 47 * n ^ 3 * L) hterm
+  have hB : 47 * n ^ 3 * L + 47 * n ^ 3 * L = 94 * n ^ 3 * L := by ring
+  have hle : bitLenInt (∑ i ∈ s, f i * g i) ≤ s.card + s.card * (94 * n ^ 3 * L) := by
+    calc bitLenInt (∑ i ∈ s, f i * g i)
+        ≤ s.card + s.sum (fun _ => 47 * n ^ 3 * L + 47 * n ^ 3 * L) := hsum
+      _ = s.card + s.card * (94 * n ^ 3 * L) := by
+          simp [Finset.sum_const, nsmul_eq_mul, hB]
+  have hcardq : s.card + s.card * (94 * n ^ 3 * L) ≤ q * (94 * n ^ 3 * L + 1) := by
+    have h1 : s.card + s.card * (94 * n ^ 3 * L) = s.card * (94 * n ^ 3 * L + 1) := by ring
+    rw [h1]
+    exact Nat.mul_le_mul_right _ hcard
+  have h240 : q * (94 * n ^ 3 * L + 1) ≤ q * (240 * n ^ 5 * L) :=
+    Nat.mul_le_mul_left q (const_240_scaled hn hL)
+  calc bitLenInt (∑ i ∈ s, f i * g i) ≤ s.card + s.card * (94 * n ^ 3 * L) := hle
+    _ ≤ q * (94 * n ^ 3 * L + 1) := hcardq
+    _ ≤ q * (240 * n ^ 5 * L) := h240
+    _ = 240 * q * n ^ 5 * L := by ring
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
