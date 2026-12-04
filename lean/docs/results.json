@@ -413,7 +413,7 @@
    "id": "04.01.01",
    "branch": "Section04_MinimalOrder/Subsection01_MinimalOrderTheorem",
    "folder": "R04_01_01_MinimalOrderTheorem",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.01.02"
    ],
@@ -471,9 +471,7 @@
     "minFreeRows_le_two_ell_of_structure",
     "minFreeRows_le_two_ell"
    ],
-   "missing": [
-    "定义实矩阵、复频率的 DEC 接口，并证明逐阶夹逼等价与最小阶上界均保持该接口。"
-   ],
+   "missing": [],
    "audit": "pass"
   },
   {
