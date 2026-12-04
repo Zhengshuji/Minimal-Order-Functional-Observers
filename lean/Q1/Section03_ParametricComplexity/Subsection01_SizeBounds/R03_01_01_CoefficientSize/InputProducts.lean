@@ -711,4 +711,13 @@ theorem Mtau1_le {n L : ℕ} (hn : 1 ≤ n) (hL4 : 4 ≤ L) :
     _ ≤ 122 * n ^ 6 * L + 4 * n ^ 6 * L := Nat.add_le_add_left hrest _
     _ = 126 * n ^ 6 * L := by ring
 
+
+/-- **结论 32 的运算计数**：`M = 2n³` 次消元的立方计数 `(2n³)³ = 8n⁹`。 -/
+theorem ops_cube {n : ℕ} : (2 * n ^ 3) ^ 3 = 8 * n ^ 9 := by ring
+
+/-- **结论 32 的位操作计数**：每次 `O(B²)`（`B = 126n⁶L`）乘 `8n⁹` 次，得
+`127008 n²¹ L² = O(n²¹L²)`。 -/
+theorem bit_ops_le {n L : ℕ} :
+    (2 * n ^ 3) ^ 3 * (126 * n ^ 6 * L) ^ 2 = 127008 * n ^ 21 * L ^ 2 := by ring
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
