@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`exists_kernel_basis_bounded` 的公共分母界（`N.den ∣ 极大子式`）已完成。**结论 29 的常数问题**：论文 `h(AN)≤τ+h(N)+log n` 依赖更细的「整数 × 有理」记账；Lean 现有 `bitLenRat_mul_entry_le_of_den` 给出 `DA+DB+LA+LB+n.size`（约 `34n²L`）。两条路：①把 `A` 换成整数矩阵 `C.num`、补约化分子界以匹配 `18n²L`；②保留 Lean 的界并统一改写结论 29–34 的常数。下轮二选一。
+- 进展：`exists_kernel_basis_bounded` 的公共分母界已完成。**结论 29 的关键一步**：`h = bitLenMat` 时 `h(AN) ≤ h(A)+h(N)+log n` 严格；需补 `bitLenMat N ≤ tauM`——用 Cramer 的结构证明 `N` 的放大分子就是整数子式（`N.num = ±det(update)` 或其因子），位长 `≤ tauM`，而不是「分母 + 约化元素」给出的 `2·tauM`。
 
 
 ## 待补的 Lean 内容
