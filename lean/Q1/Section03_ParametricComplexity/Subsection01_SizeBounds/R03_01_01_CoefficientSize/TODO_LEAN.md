@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`h(AN) ≤ 18n²L` 已完成；`h(D)` 的对数界已落地：`succ_lt_two_pow`（`L≥4` ⇒ `L+1<2^L`）与 `size_succ_le_of_le`（`r≤n≤L` ⇒ `(r+1).size ≤ L`）。**剩余**：多项式不等式 `2n(36n³L+18n²L+L+1)+1 ≤ 112n⁴L`；`nlinarith` 在 Nat/ℤ 上均未自动通过，下轮按 `72n⁴L + 36n³L + (2nL+2n+1) ≤ 72+36+4 = 112` 分解证明。
+- 进展：`h(D)` 的算术全部完成：`tauM_poly`、`tauM_eighteen_le`（列数 `2n`、秩 `≤n`、`n≤L`、`L≥4` ⇒ `tauM M (18n²L) ≤ 112n⁴L`）。**下一步**：证 `bitLenMat (Aᵀ) = bitLenMat A`，由 `exists_annihilator_bounded` 的 `bitLenMat N ≤ tauM` 得 `h(D) ≤ 112n⁴L`；随后 `h(h⁰)`、`h(g⁰)`。
 
 
 ## 待补的 Lean 内容

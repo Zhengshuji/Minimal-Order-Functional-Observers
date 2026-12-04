@@ -492,4 +492,69 @@ theorem size_succ_le_of_le {r n L : ℕ} (hrank : r ≤ n) (hnL : n ≤ L) (hL4 
     _ ≤ L + 1 := Nat.succ_le_succ hnL
     _ < 2 ^ L := succ_lt_two_pow hL4
 
+
+/-- 结论 29 的多项式不等式：`2n(36n³L+18n²L+L+1)+1 ≤ 112n⁴L`（`n≥1`、`L≥4`）。 -/
+theorem tauM_poly {n L : ℕ} (hn : 1 ≤ n) (hL4 : 4 ≤ L) :
+    2 * n * (36 * n ^ 3 * L + 18 * n ^ 2 * L + L + 1) + 1 ≤ 112 * n ^ 4 * L := by
+  have h36 : 36 * n ^ 3 * L ≤ 36 * n ^ 4 * L := by
+    have h1 : n ^ 3 ≤ n ^ 4 := by
+      calc n ^ 3 = n ^ 3 * 1 := (Nat.mul_one _).symm
+        _ ≤ n ^ 3 * n := Nat.mul_le_mul_left _ hn
+        _ = n ^ 4 := by ring
+    calc 36 * n ^ 3 * L = 36 * (n ^ 3 * L) := by ring
+      _ ≤ 36 * (n ^ 4 * L) := Nat.mul_le_mul_left 36 (Nat.mul_le_mul_right L h1)
+      _ = 36 * n ^ 4 * L := by ring
+  have hrest : 2 * n * L + 2 * n + 1 ≤ 4 * n ^ 4 * L := by
+    rcases (by omega : n = 1 ∨ 2 ≤ n) with h1n | h2n
+    · subst h1n
+      omega
+    · have hnp : n ≤ n ^ 4 := by
+        have h : (n : ℤ) ≤ (n : ℤ) ^ 4 := by
+          have hn1 : (1 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn
+          nlinarith [sq_nonneg (n : ℤ), sq_nonneg ((n : ℤ) ^ 2 - 1)]
+        exact_mod_cast h
+      have h2n4 : 2 * n ≤ n ^ 4 := by
+        have h : (2 : ℤ) * (n : ℤ) ≤ (n : ℤ) ^ 4 := by
+          have hn2 : (2 : ℤ) ≤ (n : ℤ) := by exact_mod_cast h2n
+          nlinarith [sq_nonneg (n : ℤ), sq_nonneg ((n : ℤ) ^ 2 - 1)]
+        exact_mod_cast h
+      have hL1 : 1 ≤ L := by omega
+      have h1 : 2 * n * L ≤ 2 * n ^ 4 * L :=
+        Nat.mul_le_mul_right L (Nat.mul_le_mul_left 2 hnp)
+      have h2 : 2 * n ≤ n ^ 4 * L := by
+        calc 2 * n ≤ n ^ 4 := h2n4
+          _ = n ^ 4 * 1 := (Nat.mul_one _).symm
+          _ ≤ n ^ 4 * L := Nat.mul_le_mul_left _ hL1
+      have h3 : 1 ≤ n ^ 4 * L := by
+        have h1n4 : 1 ≤ n ^ 4 := by
+          have h : (1 : ℤ) ≤ (n : ℤ) ^ 4 := by
+            have hn1 : (1 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hn
+            nlinarith [sq_nonneg (n : ℤ)]
+          exact_mod_cast h
+        calc 1 ≤ n ^ 4 := h1n4
+          _ = n ^ 4 * 1 := (Nat.mul_one _).symm
+          _ ≤ n ^ 4 * L := Nat.mul_le_mul_left _ hL1
+      calc 2 * n * L + 2 * n + 1 ≤ 2 * n ^ 4 * L + n ^ 4 * L + n ^ 4 * L :=
+            Nat.add_le_add (Nat.add_le_add h1 h2) h3
+        _ = 4 * n ^ 4 * L := by ring
+  calc 2 * n * (36 * n ^ 3 * L + 18 * n ^ 2 * L + L + 1) + 1
+      = 72 * n ^ 4 * L + 36 * n ^ 3 * L + (2 * n * L + 2 * n + 1) := by ring
+    _ ≤ 72 * n ^ 4 * L + 36 * n ^ 4 * L + 4 * n ^ 4 * L :=
+        Nat.add_le_add (Nat.add_le_add (le_refl _) h36) hrest
+    _ = 112 * n ^ 4 * L := by ring
+
+/-- **结论 29 的算术：`tauM M (18n²L) ≤ 112n⁴L`**（列数 `2n`、秩 `≤ n`、`n ≤ L`、`L ≥ 4`）。 -/
+theorem tauM_eighteen_le {m n L : ℕ} (M : Matrix (Fin m) (Fin (2 * n)) ℚ)
+    (hrank : M.rank ≤ n) (hn : 1 ≤ n) (hnL : n ≤ L) (hL4 : 4 ≤ L) :
+    tauM M (18 * n ^ 2 * L) ≤ 112 * n ^ 4 * L := by
+  unfold tauM
+  have hsize : (M.rank + 1).size ≤ L := size_succ_le_of_le hrank hnL hL4
+  have hbracket : (2 * n + 1) * (18 * n ^ 2 * L) + (M.rank + 1).size + 1
+      ≤ 36 * n ^ 3 * L + 18 * n ^ 2 * L + L + 1 := by
+    nlinarith
+  have h1 : 2 * M.rank ≤ 2 * n := by omega
+  have hprod := Nat.mul_le_mul h1 hbracket
+  have hmain := tauM_poly hn hL4
+  omega
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
