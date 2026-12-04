@@ -351,4 +351,57 @@ theorem exists_rows_realizing_W {r0 n : ℕ} {m : Type*} [Fintype m]
 
 
 
+
+
+
+
+
+/-- Claim 4 的饱和性（无界行槽）：`DEC` 在 `m = t(T)` 行处成立。 -/
+theorem DEC_saturation_slot {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (h : DEC C A L0 r) :
+    DEC C A L0 (relativeDim (K := K)
+      (rowSpace (rowPairMatrix N A))
+      (rowSpace (L0 * rowPairMatrix N A))) := by
+  classical
+  obtain ⟨R, hcond⟩ := h
+  let L := Matrix.fromRows L0 R
+  let M := rowPairMatrix N A
+  let Wm := rowSpace (L * M)
+  have hs := sandwich L0 R M
+  obtain ⟨Rm, hRm⟩ := exists_rows_realizing_W (M := M) (W := Wm) L0 hs.1 hs.2.1
+  have hRm' : rowSpace (Matrix.fromRows L0 Rm * rowPairMatrix N A) = Wm := by
+    simpa [M] using hRm
+  have hpair : pi2 (pairRowSpace (L * N) (L * A * N)) ≤
+        pi1 (pairRowSpace (L * N) (L * A * N)) ∧
+      (∀ lam : K, finrank K ↥(piLam lam (pairRowSpace (L * N) (L * A * N)))
+        = finrank K ↥(pi1 (pairRowSpace (L * N) (L * A * N)))) :=
+    ⟨(raw_conditions_via_W C (C * A) L (L * A) N hN).1.mp hcond.1,
+     (raw_conditions_via_W C (C * A) L (L * A) N hN).2.mp hcond.2⟩
+  have hpairW : pi2 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap) ≤
+        pi1 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap) ∧
+      (∀ lam : K, finrank K ↥(piLam lam (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap))
+        = finrank K ↥(pi1 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap))) := by
+    dsimp only [Wm, M]
+    constructor
+    · rw [rowSpace_mul_rowPairMatrix_map']
+      exact hpair.1
+    · intro lam
+      rw [rowSpace_mul_rowPairMatrix_map']
+      exact hpair.2 lam
+  refine ⟨Rm, ?_⟩
+  refine ⟨(raw_conditions_via_W C (C * A) (Matrix.fromRows L0 Rm)
+    ((Matrix.fromRows L0 Rm) * A) N hN).1.mpr ?_,
+    (raw_conditions_via_W C (C * A) (Matrix.fromRows L0 Rm)
+      ((Matrix.fromRows L0 Rm) * A) N hN).2.mpr ?_⟩
+  · rw [← rowSpace_mul_rowPairMatrix_map' (L := Matrix.fromRows L0 Rm) N A]
+    rw [hRm']
+    exact hpairW.1
+  · rw [← rowSpace_mul_rowPairMatrix_map' (L := Matrix.fromRows L0 Rm) N A]
+    rw [hRm']
+    exact hpairW.2
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
