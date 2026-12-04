@@ -280,4 +280,27 @@ theorem spectral_lower_bound_of_witness_hspec {p r0 r n k : ℕ}
   rw [hbridge] at h
   simpa [lowerBound040201, W] using le_trans h hrel
 
+
+/-- 用最小自由行见证的 `hle`/`hspec` 得到 `qMin` 下界。 -/
+theorem qMin_lower_bound_of_witness_hspec {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (h : ∃ r, DEC C A L0 r)
+    (Rmin : Matrix (Fin (minFreeRows C A L0 h)) (Fin n) ℝ)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥)
+    (hle : pi2 (K := ℝ)
+      (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N)) ≤
+      pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N)))
+    (hspec : ∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+          (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N))))
+        = finrank ℂ ↥(pi1 (K := ℂ)
+          (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+            (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N))))) :
+    r0 + lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ qMin C A L0 h := by
+  have hB := spectral_lower_bound_of_witness_hspec C A L0 Rmin N hne hle hspec
+  simp only [qMin]
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201

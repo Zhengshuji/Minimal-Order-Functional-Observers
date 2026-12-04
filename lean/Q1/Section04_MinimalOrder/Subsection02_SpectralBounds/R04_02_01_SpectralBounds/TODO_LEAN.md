@@ -63,7 +63,7 @@ end
 1. **相对维数桥（已完成）**。`relativeDim_pair_eq_matrix` 已用 `finrank_rowSpace_mul_rowPairMatrix` 与 `Matrix.mul_assoc` 证明。
 2. **矩阵复谱桥**。在 `R00_03_01_RowSpaceForm.ProjectionComplex` 用 `rowPairComplexEquiv` 和 `map_complexifySubmodule_pairRowSpace` 把复化与逐项 cast 的行对空间接起来。在 `R00_03_02_StructureBound.RealComplex` 用 `pairComplex` 的定义把前者通过乘积重排。先证两个线性映射与 `π₁`、`πλ` 交换，再用 `LinearEquiv.finrank_map_eq`。矩阵端用 `R00_03_01_RowSpaceForm.Auxiliary` 的 `pi1_pairRowSpace`、`piLam_pairRowSpace`，再用 `Q1.Tools.RowSpace` 的 `rank_eq_finrank_rowSpace`。现有 `fullSpectrum` 的行索引固定为 `Fin q`。本草图先保留 `Sum` 行索引，接它时先重排两块矩阵。若只需最小阶实例，可先把桥的结论保留为具名 `hspec`。
 3. **固定阶下界（已完成）**。`spectral_lower_bound_of_witness_hspec` 已把 `lowerBound040201 W₀` 收到 `r`：用 `spectral_lower_bound_pairRowSpace`、`relativeDim_pair_eq_matrix` 与泛化后的 `relativeDim_rowSpace_fromRows_le`。
-4. **最小阶**。在第 4 个目标里拆 `Rmin`，代入第 3 步，最后用 `qMin_eq` 与 `Nat.add_le_add_left`。现有 `DEC_qMin` 和 `qMin_attained` 在实数据上只给同域频率见证。要去掉目标里的额外最小阶见证假设，先定义实见证、全复频率的 DEC，再用该谓词的 `Nat.find_spec` 取最小见证。也可独立封装已有复数据版本，但复矩阵见证的最小阶是另一个接口。
+4. **最小阶（条件式已完成）**。`qMin_lower_bound_of_witness_hspec` 已从最小自由行见证的 `hle`/`hspec` 推出 `r₀ + lowerBound W₀ ≤ qMin`。剩余：用 `DEC_qMin` 取该见证并给出它的全复频率 `hspec`（与目标 2 同源）。
 
 ## 类型和边界
 

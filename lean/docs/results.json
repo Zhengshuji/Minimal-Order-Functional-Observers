@@ -690,7 +690,8 @@
     "relativeDim_rowSpace_fromRows_le",
     "relativeDim_pair_eq_matrix",
     "lowerBound040201",
-    "spectral_lower_bound_of_witness_hspec"
+    "spectral_lower_bound_of_witness_hspec",
+    "qMin_lower_bound_of_witness_hspec"
    ],
    "missing": [
     "实数据到复频率的接口，以及把复域相对维数下界接到 qMin"
