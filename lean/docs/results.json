@@ -597,10 +597,18 @@
     "nat_size_mul_le",
     "ratSize_le_of_divInt_nat",
     "ratSize_natCast_le",
-    "ratSize_intCast_le"
+    "ratSize_intCast_le",
+    "ratSize_add_le",
+    "ratSize_mul_le",
+    "ratSize_sum_le",
+    "ratSize_natCast_le_of_le",
+    "ratSize_natCast_mul_le",
+    "ratSize_sum_natCast_mul_le",
+    "ratSize_affine_le",
+    "witness_entry_ratSize_le"
    ],
    "missing": [
-    "结论 48 的见证位长：ratSize 的加法/乘法/求和界与见证矩阵位长（有界有理点已形式化）"
+    "结论 48 见证位长的无条件版：ℚ 实例化触发 whnf 超时（条件版 witness_entry_ratSize_le 已形式化）"
    ],
    "audit": "pass"
   },
