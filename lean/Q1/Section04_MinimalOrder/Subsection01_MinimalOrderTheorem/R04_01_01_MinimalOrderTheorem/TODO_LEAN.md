@@ -3,38 +3,16 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/04_最小阶与构造/04.01_最小阶定理/04.01.01_最小阶定理与饱和.md`。
 
 - 当前状态：**partial**
-- 已形式化：19 行；待补：2 行
+- 待补：1 行
 
-## 已形式化
-
-- 同域 DEC 的向上封闭性与自由行数阈值等价 ｜ `DEC_of_le`、`exists_DEC_le_iff` ｜ 已形式化
-- $\mathrm{DEC}$ 的定义（$q=r_0+r$） ｜ `Definitions.lean` / `DEC` ｜ 已形式化
-- Claim 1（补零构造） ｜ `Auxiliary.lean` / `fromRows_zero_mul`、`fromRows_zero_pencil` ｜ 已形式化
-- Claim 2（秩不变式） ｜ `Auxiliary.lean` / `rowSpace_fromRows_zero`、`rank_fromRows_zero`、`rowSpace_mul_congr`、`rowSpace_pencil_congr` ｜ 已形式化
-- $(5a)(5b)$ 的行空间形式 ｜ `Auxiliary.lean` / `rawAlgebraic_iff_rowSpace`、`rawSpectral_iff_finrank`、`rawConditions_congr` ｜ 已形式化
-- Claim 3（单调性） ｜ `Main.lean` / `DEC_succ` ｜ 已形式化（无界行槽版，强于原始范围）
-- Claim 4（饱和性） ｜ `Main.lean` / `DEC_saturation_slot`、`DEC_saturation_slot_of_le` ｜ 已形式化（无界行槽）
-- Claim 5（MINDEC 退化） ｜ `Main.lean` / `MINDEC`、`MINDEC_iff`、`MINDEC_mono`、`MINDEC_iff_qMin_le` ｜ 已形式化
-- 最小可行自由行数的存在性 ｜ `Main.lean` / `exists_minimal_DEC` ｜ 已形式化（支撑 Claim 6）
-- 最小自由行数 `minFreeRows` ｜ `Main.lean` / `minFreeRows`、`DEC_minFreeRows`、`minFreeRows_le` ｜ 已形式化（定义与基本性质）
-- 最小总行数 `qMin` ｜ `Main.lean` / `qMin`、`DEC_qMin`、`qMin_le` ｜ 部分（定义、可行性与最小性；上界未接）
-- `DEC` 见证的夹逼 `W` ｜ `Main.lean` / `DEC_exists_sandwich_W`、`DEC_exists_sandwich_W_finrank_le_T` ｜ 部分（夹逼与维数界；可行性未接）
-- `DEC` 见证的投影可行性 ｜ `Main.lean` / `DEC_pairRowSpace_conditions` ｜ 部分（同域投影条件；结构界未接）
-- 矩阵行空间与行对空间 ｜ `MatrixPairBridge.lean` / `splitEquiv`、`rowSpace_rowPairMatrix_map`、`rowSpace_mul_rowPairMatrix_map` ｜ 已形式化
-- `DEC` 的矩阵行空间可行性 ｜ `Main.lean` / `DEC_rowSpace_conditions` ｜ 部分（矩阵 `W` 的投影条件；结构界未接）
-- 夹逼 `W` 的 `m` 行实现 ｜ `Main.lean` / `exists_rows_realizing_W` ｜ 部分（Claim 4 的实现步骤）
-- 相对维数 `t(W)` ｜ `Main.lean` / `relativeDim`、`relativeDim_le_of_le`、`relativeDim_eq_zero_iff`、`relativeDim_le_finrank` ｜ 部分（定义、单调性、零判定与上界）
-- `DEC` 见证的 `t(W) ≤ t(T)` ｜ `Main.lean` / `DEC_exists_sandwich_W_relativeDim_le` ｜ 部分（Claim 4 维数比较）
-- 可行 `W` 的维数上界 ｜ `Main.lean` / `feasible_dimW_le_two` ｜ 部分（调用 00.03.02 的 `real_structure_bound`）
-- `MINDEC` 在 `qMin` 处成立 ｜ `Main.lean` / `MINDEC_qMin` ｜ 部分（需 `qMin ≤ n`）
 
 ## 待补的 Lean 内容
 
-- Claim 6（最小阶公式与上界；仅上界与可达性） ｜ `qMin`、`qMin_eq`、`DEC_qMin`、`qMin_le`、`qMin_attained` ｜ 部分（公式、最小性与可达性已形式化）
+- Claim 6 的上界 `t_min ≤ 2ℓ` ｜ `DEC` 见证的 `W` 与 00.03.02 的 `real_structure_bound` ｜ 未完成
 
 ## registry 登记的缺口
 
-- 最小阶公式与上界（Claim 6）
+- Claim 6 的上界 `t_min ≤ 2ℓ`
 
 ## 已知困难与边界（摘自 §4.1/§4.2）
 

@@ -3,17 +3,8 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
 
 - 当前状态：**partial**
-- 已形式化：5 行；待补：3 行
+- 待补：3 行
 
-## 已形式化
-
-- 子式求值与秩–子式判据 ｜ `...R05_01_02_Criterion.MinorEval` / `RankMinor` ｜ 已形式化
-- 族 gcd 与公共根 ｜ `...FamilyGcd` / `GcdRoot` / `Necessity` ｜ 已形式化
-- 判据充分方向 ｜ `...Criterion` ｜ 已形式化
-- 判据必要方向 ｜ `...CriterionNecessity` / `Gauss` ｜ 已形式化
-- 结论 46（特化引理） ｜ `...Specialize` ｜ 已形式化
-- 结论 45 的纤维参数化 ｜ `...FibreInstance` / `rowFibreDirection`、`matrix_rowFibre_eq_fibre_prod`、`exists_fibre_iff_exists_param` ｜ 部分（$\exists G'\in\mathcal F_U$、铅笔形式；$F=\mathbb C(y)$ 未接）
-- 结论 47（内蕴形式） ｜ `...Intrinsic` / `admissibleFibre_independent_of_preimage`、`intrinsic_criterion`、`fibre_criterion_independent_of_preimage` ｜ 完整（矩阵形式）
 
 ## 待补的 Lean 内容
 

@@ -3,21 +3,8 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/00_原始问题的等价变形/00.03_投影与结构界/00.03.02_结构界与投影落在 S.md`。
 
 - 当前状态：**partial**
-- 已形式化：4 行；待补：2 行
+- 待补：2 行
 
-## 已形式化
-
-- Claim 1（上界：$\pi_1=\pi_2$、$\dim W\le2\omega$） ｜ `Auxiliary.lean` / `pi1_eq_pi2_of_spectral`；`Bound.lean` / `finrank_le_two_mul_of_pi1_eq_pi2` ｜ 已形式化
-- Claim 2（下界：$\omega+1\le\dim W$） ｜ `Bound.lean` / `finrank_add_one_le_of_spectral` ｜ 已形式化
-- Claim 3（投影落在 $S$） ｜ `Projection.lean` / `projections_eq_and_contained_S` ｜ 已形式化
-- Main Theorem（结构界） ｜ `Main.lean` / `structure_bound` ｜ 已形式化
-- 复化重排子空间 ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1/pi2_pairComplex`、`pairComplexEquiv`、`finrank_pairComplex` ｜ 完整
-- 实数据/复谱结构界 ｜ `...RealComplex` / `real_structure_bound` ｜ 完整
-- 坐标变换到 `S`（代数核心） ｜ `...CoordinateChange` / `rowSpace_mul_eq_map`、`finrank_rowSpace_mul_isUnit` ｜ 部分（换基协变；`Y_S` 构造/位长未接）
-- `Y_S` 的矩阵接口 ｜ `...CoordinateChange` / `matrixOfLinearEquiv`、`rowSpace_mul_matrixOfLinearEquiv`、`isUnit_det_matrixOfLinearEquiv`、`isUnit_matrixOfLinearEquiv`、`rowMulEquiv_matrixOfLinearEquiv` ｜ 部分（换基等价→可逆矩阵及其 rowMulEquiv 已完成）
-- `Y_S` 的存在性 ｜ `...CoordinateChange` / `exists_linearEquiv_map_le_of_finrank_eq`、`exists_linearEquiv_map_eq_of_finrank_eq`、`firstCoordSubmodule`、`exists_matrix_rowSpace_eq_firstCoord` ｜ 完整（行空间版本）
-- 复化重排子空间（成员层） ｜ `...RealComplex` / `pairComplex`、`mem_pairComplex`、`pi1_pairComplex`、`pi2_pairComplex` ｜ 部分（投影相容；维数未接）
-- 复化维数（工具层） ｜ `Q1.Tools.Complexification` / `finrank_complexification`、`finrank_complexifySubmodule` ｜ 完整（工具）
 
 ## 待补的 Lean 内容
 
