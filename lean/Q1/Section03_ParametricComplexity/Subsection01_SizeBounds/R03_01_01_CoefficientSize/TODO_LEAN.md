@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`（矩阵级）与不同预算乘积界。**结论 29 的关键前提**：`h` 是逐元素位长，`h(AN)≤18n²L` 的推导 `τ+h(N)+log n` 需要 `N` 的**公共分母**（Cramer 构造中 `N.den` 整除某个极大子式）；现有 `exists_rational_bases_bounded` 只给逐元素界，下一步需补 `N.den`/`bitLenMat N` 的界。
+- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`、不同预算乘积界、以及接口 `bitLenInt_num_le_den_add`、`bitLenRat_mul_entry_le_of_den`（逐元素位长 + 公共分母位长 ⇒ 乘积元素位长）。**下一步**：为 `exists_rational_bases_bounded` 的 `N` 补公共分母界（`N.den` 整除某个极大子式），再套 `bitLenRat_mul_entry_le_of_den` 得 `h(AN)≤18n²L`。
 
 
 ## 待补的 Lean 内容

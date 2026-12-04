@@ -352,4 +352,58 @@ theorem bitLenMat_mul_le_add {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
       _ = bitLenInt (∑ l, A.num i l * B.num l j) := rfl
       _ ≤ LA + LB + n.size := hsum
 
+
+/-- **矩阵放大分子的位长.** `bitLenInt (A.num i j) ≤ A.den.size + bitLenRat (A i j)`。 -/
+theorem bitLenInt_num_le_den_add {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (i : Fin m) (j : Fin n) :
+    bitLenInt (A.num i j) ≤ A.den.size + bitLenRat (A i j) := by
+  unfold bitLenInt
+  rw [mat_num_eq_div_den_mul_num A i j, Int.natAbs_mul]
+  simp only [Int.natAbs_natCast]
+  have h1 : ((A.den / (A i j).den) * ((A i j).num).natAbs).size ≤
+      (A.den / (A i j).den).size + (((A i j).num).natAbs).size :=
+    nat_size_mul_le _ _
+  have h2 : (A.den / (A i j).den).size ≤ A.den.size :=
+    Nat.size_le_size (Nat.div_le_self _ _)
+  have h3 : (((A i j).num).natAbs).size ≤ bitLenRat (A i j) :=
+    bitLenInt_num_le_bitLenRat (A i j)
+  omega
+
+/-- **乘积元素位长（元素界 + 公共分母界）.** 若 `A`、`B` 的逐元素位长分别 `≤ LA`、`≤ LB`，
+公共分母位长分别 `≤ DA`、`≤ DB`，且 `n.size ≤ DA + DB`，则
+`(A*B) i j` 的位长 `≤ DA + DB + LA + LB + n.size`。 -/
+theorem bitLenRat_mul_entry_le_of_den {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) (i : Fin m) (j : Fin k) {LA LB DA DB : ℕ}
+    (hA : ∀ i l, bitLenRat (A i l) ≤ LA) (hB : ∀ l j, bitLenRat (B l j) ≤ LB)
+    (hAd : A.den.size ≤ DA) (hBd : B.den.size ≤ DB) (hn : n.size ≤ DA + DB) :
+    bitLenRat ((A * B) i j) ≤ DA + DB + LA + LB + n.size := by
+  classical
+  have hN : 0 < A.den * B.den := Nat.mul_pos (mat_den_pos A) (mat_den_pos B)
+  have hterm : ∀ l ∈ (Finset.univ : Finset (Fin n)),
+      bitLenInt (A.num i l * B.num l j) ≤ DA + LA + (DB + LB) := by
+    intro l _
+    have h1 : bitLenInt (A.num i l) ≤ DA + LA := by
+      have := bitLenInt_num_le_den_add A i l
+      have := hA i l
+      omega
+    have h2 : bitLenInt (B.num l j) ≤ DB + LB := by
+      have := bitLenInt_num_le_den_add B l j
+      have := hB l j
+      omega
+    exact bitLenInt_mul_le h1 h2
+  have hsum := bitLenRat_sum_div_natCast_le (Finset.univ : Finset (Fin n))
+    (fun l => A.num i l * B.num l j) hN hterm
+  have hcard : (Finset.univ : Finset (Fin n)).card = n := by simp
+  rw [hcard] at hsum
+  have hEq : (∑ l, ((A.num i l : ℚ) * (B.num l j : ℚ)) /
+        ((A.den : ℚ) * (B.den : ℚ))) =
+      ∑ l, ((A.num i l * B.num l j : ℤ) : ℚ) / ((A.den * B.den : ℕ) : ℚ) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    push_cast
+    ring
+  rw [mat_mul_entry_eq_sum_div A B i j, Finset.sum_div, hEq]
+  have hdenle : (A.den * B.den).size ≤ DA + DB := by
+    exact le_trans (nat_size_mul_le A.den B.den) (by omega)
+  omega
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

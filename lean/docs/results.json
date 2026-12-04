@@ -436,7 +436,9 @@
     "mat_mul_num_mul_div_le_sum",
     "bitLenMat_mul_le",
     "bitLenRat_mul_entry_le_add",
-    "bitLenMat_mul_le_add"
+    "bitLenMat_mul_le_add",
+    "bitLenInt_num_le_den_add",
+    "bitLenRat_mul_entry_le_of_den"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
