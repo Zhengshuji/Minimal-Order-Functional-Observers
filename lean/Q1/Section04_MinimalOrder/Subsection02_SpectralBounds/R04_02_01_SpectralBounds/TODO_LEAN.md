@@ -1,6 +1,6 @@
 # TODO_LEAN：04.02.01 谱下界
 
-**当前状态**：实空间全复频率的谱界、复数据见证版及自由行数上界已证明。复数据可直接复用 `spectral_extension_lower_bound_complex` 与 `spectral_lower_bound_of_DEC_witness_complex`。待完成的是矩阵复谱桥、相对维数桥和最小阶实例化。
+**当前状态**：实空间/复空间谱界、矩阵复谱桥、相对维数桥、实数据全复频率桥，以及复域 `DECℂ` 接口与复谱最小阶下界均已证明。剩余接口缺口：把 04.01.01 的实 `DEC` 最小阶 `qMin` 无条件接到 G3 复谱（实 `DEC` 只约束实频率，见下文反例）。
 
 ## 接口与精确目标
 
@@ -63,7 +63,23 @@ end
 1. **相对维数桥（已完成）**。`relativeDim_pair_eq_matrix` 已用 `finrank_rowSpace_mul_rowPairMatrix` 与 `Matrix.mul_assoc` 证明。
 2. **矩阵复谱桥（已完成）**。`fullSpectrum_pairBridge` / `_fromRows` 已用 `complexPairPi`、`map_pairComplex_eq_pairRowSpace`、`pi1/piLam_pairComplex_bridge` 与 `rank_map_ofReal_general` 完成。原描述保留如下供追溯：在 `R00_03_01_RowSpaceForm.ProjectionComplex` 用 `rowPairComplexEquiv` 和 `map_complexifySubmodule_pairRowSpace` 把复化与逐项 cast 的行对空间接起来。在 `R00_03_02_StructureBound.RealComplex` 用 `pairComplex` 的定义把前者通过乘积重排。先证两个线性映射与 `π₁`、`πλ` 交换，再用 `LinearEquiv.finrank_map_eq`。矩阵端用 `R00_03_01_RowSpaceForm.Auxiliary` 的 `pi1_pairRowSpace`、`piLam_pairRowSpace`，再用 `Q1.Tools.RowSpace` 的 `rank_eq_finrank_rowSpace`。现有 `fullSpectrum` 的行索引固定为 `Fin q`。本草图先保留 `Sum` 行索引，接它时先重排两块矩阵。若只需最小阶实例，可先把桥的结论保留为具名 `hspec`。
 3. **固定阶下界（已完成）**。`spectral_lower_bound_of_witness_hspec` 与无假设版 `spectral_lower_bound_of_real_witness` 已把 `lowerBound040201 W₀` 收到 `r`。
-4. **最小阶（实见证版已完成）**。`qMin_lower_bound_of_real_witness` 已从最小自由行见证的 `hle` 与 `realSpectral040201` 推出 `r₀ + lowerBound W₀ ≤ qMin`。剩余：从实 `DEC` 的 `DEC_qMin` 见证得到全复频率 `realSpectral040201`（实 `DEC` 只给实频率，需要复域 `DEC` 接口）。
+4. **最小阶（复谱版已完成）**。`qMinℂ_lower_bound` 已在 G3 复谱 `DECℂ` 下无条件给出 `r₀ + lowerBound W₀ ≤ qMinℂ`；`qMin_lower_bound_of_DECℂ` 给出实 `qMin` 在额外假设 `DECℂ` 于 `qMin` 处成立时的同一下界。`qMin_le_qMinℂ` 说明复谱最小阶不小于实最小阶。
+
+## 复域 DEC 接口（已完成）
+
+- `DECℂ`：复用 02.03.03 的权威定义（设计 `R` 实，秩与谱按 `ℂ` 计），在本成果命名空间内作缩写。
+- `DEC_of_DECℂ`：`DECℂ → DEC`（复谱条件限制到实频率）。
+- `DECℂ_witness_realConditions`：同一见证 `R` 同时给出实 `rawAlgebraic`、实 `rawSpectral`、`π₂ ≤ π₁` 与 `realSpectral040201`。
+- `spectral_lower_bound_of_DECℂ`：`lowerBound W₀ ≤ r`。
+- `minFreeRowsℂ`、`DECℂ_minFreeRows`、`qMinℂ`、`qMinℂ_lower_bound`：复谱最小阶及下界。
+- `qMin_lower_bound_of_DECℂ`、`qMin_le_qMinℂ`：与 04.01.01 实 `qMin` 的衔接。
+
+关键桥：`range_map_mulVecLin_eq_ker_map`（实核条件复化后仍成立）与 `fullSpectrum_pairBridge`（矩阵秩 ↔ `pairComplex` 投影维数）。
+
+## 反例：实 DEC 不足以推出全复频率
+
+取 `n = 2`、`A = [[0,-1],[1,0]]`、`C = 0`、`L₀ = (1,0)`、`N = I`，自由行 `R = (0,1)` 使 `L = I`。
+实 `DEC(1)` 成立（`rank [A; I] = 2 = rank I`，且 `det(λI−A) = λ²+1 > 0` 对所有实 `λ`），`r=0` 不成立，故 `qMin = 2`；但 `iI−A` 奇异，`realSpectral040201` 在 `z = i` 失败。因此实 `qMin` 版本不能由实 `DEC` 的 `DEC_qMin` 见证无条件推出，必须显式假设 G3 的 `DECℂ`。
 
 ## 类型和边界
 

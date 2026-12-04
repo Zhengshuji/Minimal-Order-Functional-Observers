@@ -1,3 +1,4 @@
+import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.Definitions
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.RealComplex
 
@@ -537,5 +538,254 @@ theorem qMin_lower_bound_of_real_witness {p r0 n k : ℕ}
     r0 + lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ qMin C A L0 h :=
   qMin_lower_bound_of_witness_hspec C A L0 N h Rmin hne hle
     (fullSpectrum_pairBridge_fromRows L0 Rmin N A hreal)
+
+
+
+
+open Matrix
+
+/-- 04.02.01 的实数据复域 `DEC` 接口（G3：设计 `R` 实、秩与谱按 `ℂ` 计）。
+复用 02.03.03 的权威定义，此处只做本成果命名空间内的缩写。 -/
+abbrev DECℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (r : ℕ) : Prop :=
+  Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ExactDecision.DECℂ C A L0 r
+
+/-- 实矩阵复化不改变秩。 -/
+private theorem rank_map_real {a b : Type*} [Fintype a] [Fintype b]
+    (M : Matrix a b ℝ) :
+    (M.map (algebraMap ℝ ℂ)).rank = M.rank :=
+  rank_map_ofReal_general M 0
+
+/-- 复化不改变 (5a)：若复化数据的 `rawAlgebraic` 成立，则实数据也成立。 -/
+private theorem rawAlgebraic_of_map {a b c : Type*} [Fintype a] [Fintype b] [Fintype c]
+    {C CA : Matrix a c ℝ} {L LA : Matrix b c ℝ}
+    (h : rawAlgebraic (C.map (algebraMap ℝ ℂ)) (CA.map (algebraMap ℝ ℂ))
+      (L.map (algebraMap ℝ ℂ)) (LA.map (algebraMap ℝ ℂ))) :
+    rawAlgebraic C CA L LA := by
+  unfold rawAlgebraic at h ⊢
+  have e1 : Matrix.fromRows (LA.map (algebraMap ℝ ℂ))
+      (Matrix.fromRows (L.map (algebraMap ℝ ℂ))
+        (Matrix.fromRows (CA.map (algebraMap ℝ ℂ)) (C.map (algebraMap ℝ ℂ))))
+      = (Matrix.fromRows LA (Matrix.fromRows L (Matrix.fromRows CA C))).map (algebraMap ℝ ℂ) := by
+    simp only [← Matrix.fromRows_map]
+  have e2 : Matrix.fromRows (L.map (algebraMap ℝ ℂ))
+      (Matrix.fromRows (CA.map (algebraMap ℝ ℂ)) (C.map (algebraMap ℝ ℂ)))
+      = (Matrix.fromRows L (Matrix.fromRows CA C)).map (algebraMap ℝ ℂ) := by
+    simp only [← Matrix.fromRows_map]
+  rw [e1, e2] at h
+  simpa only [rank_map_real] using h
+
+/-- 实矩阵的 `(λ • M - N).map` 等于 `λ` 复化后的复矩阵铅笔。 -/
+private theorem map_smul_sub_real {a b : Type*} [Fintype a] [Fintype b]
+    (M N : Matrix a b ℝ) (lam : ℝ) :
+    ((lam • M - N).map (algebraMap ℝ ℂ))
+      = (algebraMap ℝ ℂ lam) • M.map (algebraMap ℝ ℂ) - N.map (algebraMap ℝ ℂ) := by
+  ext i j
+  simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
+    map_sub, map_mul]
+
+/-- 复化不改变 (5b)：若复化数据对所有复频率的 `rawSpectral` 成立，则实数据对所有实频率成立。 -/
+private theorem rawSpectral_of_map {a b c : Type*} [Fintype a] [Fintype b] [Fintype c]
+    {C CA : Matrix a c ℝ} {L LA : Matrix b c ℝ}
+    (h : rawSpectral (C.map (algebraMap ℝ ℂ)) (CA.map (algebraMap ℝ ℂ))
+      (L.map (algebraMap ℝ ℂ)) (LA.map (algebraMap ℝ ℂ))) :
+    rawSpectral C CA L LA := by
+  intro lam
+  have hlam := h (algebraMap ℝ ℂ lam)
+  have hL : Matrix.fromRows ((lam • L - LA).map (algebraMap ℝ ℂ))
+      (Matrix.fromRows (CA.map (algebraMap ℝ ℂ)) (C.map (algebraMap ℝ ℂ)))
+      = (Matrix.fromRows (lam • L - LA) (Matrix.fromRows CA C)).map (algebraMap ℝ ℂ) := by
+    simp only [← Matrix.fromRows_map]
+  have hR : Matrix.fromRows (L.map (algebraMap ℝ ℂ))
+      (Matrix.fromRows (CA.map (algebraMap ℝ ℂ)) (C.map (algebraMap ℝ ℂ)))
+      = (Matrix.fromRows L (Matrix.fromRows CA C)).map (algebraMap ℝ ℂ) := by
+    simp only [← Matrix.fromRows_map]
+  rw [← map_smul_sub_real L LA lam] at hlam
+  rw [hL, hR] at hlam
+  simpa only [rank_map_real] using hlam
+
+/-- `(5b)` 复化后仍成立：实数据的复谱 `DECℂ` 见证给出实 `DEC` 见证。 -/
+theorem DEC_of_DECℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (r : ℕ) (h : DECℂ C A L0 r) :
+    DEC C A L0 r := by
+  obtain ⟨R, h1, h2⟩ := h
+  refine ⟨R, ?_, ?_⟩
+  · apply rawAlgebraic_of_map
+    simpa only [Matrix.map_mul] using h1
+  · apply rawSpectral_of_map
+    simpa only [Matrix.map_mul] using h2
+
+/-- **核的复化桥**：若实矩阵 `P, N` 满足 `range N = ker P`，则复化后仍满足。 -/
+private theorem range_map_mulVecLin_eq_ker_map {p n k : ℕ}
+    (N : Matrix (Fin n) (Fin k) ℝ) (P : Matrix (Fin p ⊕ Fin p) (Fin n) ℝ)
+    (hN : N.mulVecLin.range = P.mulVecLin.ker) :
+    (N.map (algebraMap ℝ ℂ)).mulVecLin.range
+      = (P.map (algebraMap ℝ ℂ)).mulVecLin.ker := by
+  have hsub : (N.map (algebraMap ℝ ℂ)).mulVecLin.range
+      ≤ (P.map (algebraMap ℝ ℂ)).mulVecLin.ker := by
+    rw [Matrix.range_mulVecLin, Submodule.span_le]
+    rintro _ ⟨j, rfl⟩
+    show (P.map (algebraMap ℝ ℂ)) *ᵥ (N.map (algebraMap ℝ ℂ)).col j = 0
+    rw [Matrix.col_map]
+    have hcol : N.col j ∈ N.mulVecLin.range := by
+      rw [Matrix.range_mulVecLin]
+      exact Submodule.subset_span ⟨j, rfl⟩
+    have hker : N.col j ∈ P.mulVecLin.ker := by
+      rw [← hN]
+      exact hcol
+    have hzero : P *ᵥ N.col j = 0 := hker
+    funext i
+    have hmap : ((P.map (algebraMap ℝ ℂ)) *ᵥ ((algebraMap ℝ ℂ) ∘ N.col j)) i = 0 := by
+      rw [← RingHom.map_mulVec (algebraMap ℝ ℂ) P (N.col j), hzero]
+      simp
+    exact hmap
+  have hdim_range : finrank ℂ ↥((N.map (algebraMap ℝ ℂ)).mulVecLin.range) = N.rank := by
+    rw [Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols (N.map (algebraMap ℝ ℂ)),
+      rank_map_real]
+  have hdim_ker : finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.ker) = N.rank := by
+    have hrn := LinearMap.finrank_range_add_finrank_ker (P.map (algebraMap ℝ ℂ)).mulVecLin
+    have hrange : finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.range)
+        = (P.map (algebraMap ℝ ℂ)).rank := by
+      rw [Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols (P.map (algebraMap ℝ ℂ))]
+    have hfn : finrank ℂ (Fin n → ℂ) = n := by simp
+    have hrank : (P.map (algebraMap ℝ ℂ)).rank = P.rank := rank_map_real P
+    rw [hrange, hfn] at hrn
+    have hkerC : finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.ker) = n - P.rank := by
+      omega
+    have hrnR := LinearMap.finrank_range_add_finrank_ker P.mulVecLin
+    have hrangeR : finrank ℝ ↥(P.mulVecLin.range) = P.rank := by
+      rw [Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols P]
+    have hfnR : finrank ℝ (Fin n → ℝ) = n := by simp
+    rw [hrangeR, hfnR] at hrnR
+    have hkerR : finrank ℝ ↥(P.mulVecLin.ker) = n - P.rank := by
+      omega
+    have hNrank : N.rank = finrank ℝ ↥(P.mulVecLin.ker) := by
+      rw [← hN, Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols N]
+    calc finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.ker) = n - P.rank := hkerC
+      _ = finrank ℝ ↥(P.mulVecLin.ker) := hkerR.symm
+      _ = N.rank := hNrank.symm
+  exact Submodule.eq_of_le_of_finrank_eq hsub (by rw [hdim_range, hdim_ker])
+
+/-- **`DECℂ` 见证的全部实条件**：同一见证 `R` 同时给出实 `DEC` 条件、
+`π₂ ≤ π₁` 与全复频率的谱条件。 -/
+theorem DECℂ_witness_realConditions {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : DECℂ C A L0 r) :
+    ∃ R : Matrix (Fin r) (Fin n) ℝ,
+      let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A) ∧
+        pi2 (K := ℝ) (pairRowSpace (L * N) (L * A * N)) ≤
+          pi1 (K := ℝ) (pairRowSpace (L * N) (L * A * N)) ∧
+        realSpectral040201 (L * N) (L * A * N) := by
+  obtain ⟨R, hcond⟩ := h
+  refine ⟨R, ?_⟩
+  dsimp only
+  have hA : rawAlgebraic C (C * A) (Matrix.fromRows L0 R) (Matrix.fromRows L0 R * A) := by
+    apply rawAlgebraic_of_map
+    simpa only [Matrix.map_mul] using hcond.1
+  have hS : rawSpectral C (C * A) (Matrix.fromRows L0 R) (Matrix.fromRows L0 R * A) := by
+    apply rawSpectral_of_map
+    simpa only [Matrix.map_mul] using hcond.2
+  refine ⟨hA, hS, ?_, ?_⟩
+  · exact (raw_conditions_via_W C (C * A) (Matrix.fromRows L0 R)
+      (Matrix.fromRows L0 R * A) N hN).1.mp hA
+  · have hNc : (N.map (algebraMap ℝ ℂ)).mulVecLin.range
+        = (Matrix.fromRows ((C.map (algebraMap ℝ ℂ)) * (A.map (algebraMap ℝ ℂ)))
+            (C.map (algebraMap ℝ ℂ))).mulVecLin.ker := by
+      have hP : Matrix.fromRows ((C.map (algebraMap ℝ ℂ)) * (A.map (algebraMap ℝ ℂ)))
+          (C.map (algebraMap ℝ ℂ)) = (Matrix.fromRows (C * A) C).map (algebraMap ℝ ℂ) := by
+        rw [Matrix.fromRows_map, Matrix.map_mul]
+      rw [hP]
+      exact range_map_mulVecLin_eq_ker_map N (Matrix.fromRows (C * A) C) hN
+    have hcomp : compressedSpectral
+        ((Matrix.fromRows L0 R).map (algebraMap ℝ ℂ) * N.map (algebraMap ℝ ℂ))
+        (((Matrix.fromRows L0 R).map (algebraMap ℝ ℂ) * A.map (algebraMap ℝ ℂ))
+          * N.map (algebraMap ℝ ℂ)) := by
+      exact (rawSpectral_iff_compressed (C.map (algebraMap ℝ ℂ))
+        ((C.map (algebraMap ℝ ℂ)) * (A.map (algebraMap ℝ ℂ)))
+        ((Matrix.fromRows L0 R).map (algebraMap ℝ ℂ))
+        ((Matrix.fromRows L0 R).map (algebraMap ℝ ℂ) * A.map (algebraMap ℝ ℂ))
+        (N.map (algebraMap ℝ ℂ)) hNc).mp (by
+          simpa only [Matrix.map_mul] using hcond.2)
+    intro z
+    have hz := hcomp z
+    have hz' : (z • ((Matrix.fromRows L0 R * N).map (algebraMap ℝ ℂ))
+        - ((Matrix.fromRows L0 R * A * N).map (algebraMap ℝ ℂ))).rank
+        = ((Matrix.fromRows L0 R * N).map (algebraMap ℝ ℂ)).rank := by
+      simpa only [Matrix.map_mul, Matrix.mul_assoc] using hz
+    simpa only [rank_map_real] using hz'
+
+/-- 固定阶谱下界：只假设实数据复域 `DECℂ` 见证。 -/
+theorem spectral_lower_bound_of_DECℂ {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : DECℂ C A L0 r)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥) :
+    lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ r := by
+  obtain ⟨R, _, _, hle, hreal⟩ := DECℂ_witness_realConditions C A L0 N hN h
+  exact spectral_lower_bound_of_real_witness C A L0 R N hne hle hreal
+
+/-- `DECℂ` 下的最小自由行数。 -/
+noncomputable def minFreeRowsℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DECℂ C A L0 r) : ℕ := by
+  classical
+  exact Nat.find h
+
+/-- `minFreeRowsℂ` 确实可达。 -/
+theorem DECℂ_minFreeRows {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DECℂ C A L0 r) :
+    DECℂ C A L0 (minFreeRowsℂ C A L0 h) := by
+  classical
+  exact Nat.find_spec h
+
+/-- 复谱意义下的最小总行数。 -/
+noncomputable def qMinℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DECℂ C A L0 r) : ℕ :=
+  r0 + minFreeRowsℂ C A L0 h
+
+/-- **最小阶谱下界（复谱 / G3）**：`DECℂ` 的最小总行数满足谱下界。 -/
+theorem qMinℂ_lower_bound {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ r, DECℂ C A L0 r)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥) :
+    r0 + lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ qMinℂ C A L0 h := by
+  have hb := spectral_lower_bound_of_DECℂ C A L0 N hN (DECℂ_minFreeRows C A L0 h) hne
+  simp only [qMinℂ]
+  omega
+
+/-- 在实 `DEC` 的 `qMin` 见证上额外假设复谱条件时的最小阶下界。 -/
+theorem qMin_lower_bound_of_DECℂ {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ r, DEC C A L0 r)
+    (hℂ : DECℂ C A L0 (qMin C A L0 h - r0))
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥) :
+    r0 + lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ qMin C A L0 h := by
+  have hb := spectral_lower_bound_of_DECℂ C A L0 N hN hℂ hne
+  simp only [qMin] at hb ⊢
+  omega
+
+/-- 复谱最小阶不小于实最小阶：`qMin ≤ qMinℂ`。 -/
+theorem qMin_le_qMinℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ)
+    (h : ∃ r, DEC C A L0 r) (hℂ : ∃ r, DECℂ C A L0 r) :
+    qMin C A L0 h ≤ qMinℂ C A L0 hℂ := by
+  have hdec : DEC C A L0 (minFreeRowsℂ C A L0 hℂ) :=
+    DEC_of_DECℂ C A L0 (minFreeRowsℂ C A L0 hℂ) (DECℂ_minFreeRows C A L0 hℂ)
+  have hle := minFreeRows_le C A L0 h hdec
+  simp only [qMin, qMinℂ]
+  omega
 
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201

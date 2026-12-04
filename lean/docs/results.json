@@ -680,7 +680,8 @@
    "requires": [
     "00.03.01",
     "00.03.02",
-    "04.01.01"
+    "04.01.01",
+    "02.03.03"
    ],
    "claims": [
     "extension_lower_bound",
@@ -714,10 +715,20 @@
     "fullSpectrum_pairBridge",
     "fullSpectrum_pairBridge_fromRows",
     "spectral_lower_bound_of_real_witness",
-    "qMin_lower_bound_of_real_witness"
+    "qMin_lower_bound_of_real_witness",
+    "DECℂ",
+    "DEC_of_DECℂ",
+    "DECℂ_witness_realConditions",
+    "spectral_lower_bound_of_DECℂ",
+    "minFreeRowsℂ",
+    "DECℂ_minFreeRows",
+    "qMinℂ",
+    "qMinℂ_lower_bound",
+    "qMin_lower_bound_of_DECℂ",
+    "qMin_le_qMinℂ"
    ],
    "missing": [
-    "从实 DEC 的 DEC_qMin 见证得到全复频率 realSpectral040201（需复域 DEC 接口）"
+    "把 04.01.01 的实 DEC 最小阶 qMin 与 G3 复谱 qMinℂ 无条件衔接（实 DEC 只约束实频率，不足以推出全复频率）"
    ],
    "audit": "pass"
   },
