@@ -444,4 +444,31 @@ theorem div_div_div_cancel {a b c : ℚ} (hb : b ≠ 0) (hc : c ≠ 0) :
     (a / c) / (b / c) = a / b := by
   field_simp
 
+
+/-- **结论 29 的第一项：`h(AN) ≤ 18n²L`.** 设 `A` 的矩阵位长 `≤ L`、
+`N` 的矩阵位长 `≤ 16n²L`，且 `1 ≤ n ≤ L`。则 `bitLenMat (A*N) ≤ 18n²L`。 -/
+theorem hAN_le_eighteen {n : ℕ} (A N : Matrix (Fin n) (Fin n) ℚ) {L : ℕ}
+    (hA : bitLenMat A ≤ L) (hN : bitLenMat N ≤ 16 * n ^ 2 * L)
+    (hn : n ≤ L) (hnpos : 1 ≤ n) (hL : 1 ≤ L) :
+    bitLenMat (A * N) ≤ 18 * n ^ 2 * L := by
+  have hnsize : n.size ≤ L := by
+    rw [Nat.size_le]
+    exact lt_of_le_of_lt hn (L.lt_two_pow_self)
+  have hsq : 1 ≤ n ^ 2 := by
+    have hpos : 0 < n := lt_of_lt_of_le (by decide : 0 < 1) hnpos
+    exact Nat.succ_le_of_lt (pow_pos hpos 2)
+  have hLle : L ≤ n ^ 2 * L := by
+    calc L = 1 * L := (one_mul L).symm
+      _ ≤ n ^ 2 * L := Nat.mul_le_mul_right L hsq
+  have hbound : bitLenMat (A * N) ≤ L + 16 * n ^ 2 * L + n.size :=
+    bitLenMat_mul_le_add A N hA hN (by omega)
+  have hmid : 16 * n ^ 2 * L = 16 * (n ^ 2 * L) := by ring
+  calc bitLenMat (A * N) ≤ L + 16 * n ^ 2 * L + n.size := hbound
+    _ = L + 16 * (n ^ 2 * L) + n.size := by rw [hmid]
+    _ ≤ (n ^ 2 * L) + 16 * (n ^ 2 * L) + (n ^ 2 * L) := by
+        refine Nat.add_le_add (Nat.add_le_add hLle (le_refl _)) ?_
+        exact le_trans hnsize hLle
+    _ = 18 * (n ^ 2 * L) := by ring
+    _ = 18 * n ^ 2 * L := by ring
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

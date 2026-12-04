@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：**`bitLenMat N ≤ tauM` 已完成**（`exists_kernel_basis_bounded` 的结论直接给出矩阵级位长；Cramer 放大分子为整数子式，`N.den ∣ det(枢轴子式)`）。**下一步**：用 `bitLenMat_mul_le_add` 取 `LA = bitLenMat A ≤ L`、`LB = tauM ≤ 16n²L`，得 `bitLenMat (A*N) ≤ L+16n²L+n.size ≤ 18n²L`，即结论 29 的第一项；随后处理 `h(M)`、`h(D)`、`h(h⁰)`、`h(g⁰)`。
+- 进展：**`h(AN) ≤ 18n²L` 已完成**（`hAN_le_eighteen`：`bitLenMat A ≤ L`、`bitLenMat N ≤ 16n²L`、`1 ≤ n ≤ L` ⇒ `bitLenMat (A*N) ≤ 18n²L`）。核基的 `bitLenMat N ≤ tauM` 与 `tauM ≤ 16n²L` 由 `RationalBasis`/`InputDerivedBitLength` 提供。**下一步**：`h(M)`（含 N、D，同界）、`h(D) ≤ 112n⁴L`（结论 18，τ=18n²L）、`h(h⁰)`/`h(g⁰)`（各多一个输入因子与 log n）。
 
 
 ## 待补的 Lean 内容
