@@ -432,7 +432,9 @@
     "bitLenRat_sum_div_natCast_le",
     "mat_mul_entry_eq_sum_div",
     "max_two_mul_add_le",
-    "bitLenRat_mul_entry_le"
+    "bitLenRat_mul_entry_le",
+    "mat_mul_num_mul_div_le_sum",
+    "bitLenMat_mul_le"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"

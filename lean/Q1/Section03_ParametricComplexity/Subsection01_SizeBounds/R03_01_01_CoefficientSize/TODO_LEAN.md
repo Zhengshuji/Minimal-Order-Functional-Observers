@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已给出 `bitLenInt_sum_uniform_le` 的 **`log` 版**（`bitLenInt(Σ) ≤ B+card.size`，用 `|Σ p_i| < card·2^B ≤ 2^(B+card.size)`）、`bitLenRat_sum_div_natCast_le`、`max_two_mul_add_le`、`mat_mul_entry_eq_sum_div` 与 `bitLenRat_mul_entry_le`（`(A*B) i j` 的位长 `≤ 3L`）。矩阵级 `bitLenMat (A*B) ≤ 3L` 的分子部分待装配（`(A*B).num` 是放大分子，需 `natAbs` 比较）。
+- 进展：`InputProducts.lean` 已给出 `h(CA) ≤ 3L` 的完整矩阵级形式：`log` 版求和界、公分母表示 `mat_mul_entry_eq_sum_div`、单元素界 `bitLenRat_mul_entry_le`、放大分子恒等式 `mat_mul_num_mul_div_le_sum` 与 `bitLenMat_mul_le`。剩余：`h([C;CA])≤3L`（堆叠矩阵）与结论 29 的 `h(AN)`、`h(M)`、`h(D)`、`h(h⁰)`、`h(g⁰)`。
 
 
 ## 待补的 Lean 内容

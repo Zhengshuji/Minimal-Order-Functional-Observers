@@ -172,4 +172,100 @@ theorem bitLenRat_mul_entry_le {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
     exact lt_of_le_of_lt hn L.lt_two_pow_self
   exact le_trans hsum (max_two_mul_add_le hnsize hdenle)
 
+
+/-- **放大分子的关键恒等式.** 设 `c = (A.den*B.den)/(A*B).den`，则
+`(A*B).num i j * c = ∑_l A.num i l * B.num l j`。 -/
+theorem mat_mul_num_mul_div_le_sum {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) (i : Fin m) (j : Fin k) :
+    let c := A.den * B.den / (A * B).den
+    ((A * B).num i j : ℤ) * c = ∑ l, A.num i l * B.num l j := by
+  intro c
+  have hden_dvd : (A * B).den ∣ A.den * B.den := mat_mul_den_dvd A B
+  have hc : (A * B).den * c = A.den * B.den := Nat.mul_div_cancel' hden_dvd
+  have hq : ((A * B).num i j : ℚ) * (c : ℚ) =
+      ((∑ l, A.num i l * B.num l j : ℤ) : ℚ) := by
+    have hnum : ((A * B).num i j : ℚ) = ((A * B).den : ℚ) * (A * B) i j := by
+      have h := Matrix.num_div_den (A * B) i j
+      rw [div_eq_iff] at h
+      · linear_combination h
+      · exact_mod_cast (Matrix.den_ne_zero (A * B))
+    have hcQ : ((A * B).den : ℚ) * (c : ℚ) = ((A.den : ℚ) * (B.den : ℚ)) := by
+      have hcast : ((A.den * B.den : ℕ) : ℚ) = (A.den : ℚ) * (B.den : ℚ) := by
+        push_cast
+        ring
+      rw [← hcast]
+      exact_mod_cast hc
+    rw [hnum, mat_mul_entry_eq_sum_div A B i j]
+    calc ((A * B).den : ℚ) * ((∑ l, (A.num i l : ℚ) * (B.num l j : ℚ)) /
+          ((A.den : ℚ) * (B.den : ℚ))) * (c : ℚ)
+        = (((A * B).den : ℚ) * (c : ℚ)) *
+            ((∑ l, (A.num i l : ℚ) * (B.num l j : ℚ)) / ((A.den : ℚ) * (B.den : ℚ))) := by ring
+      _ = ((A.den : ℚ) * (B.den : ℚ)) *
+            ((∑ l, (A.num i l : ℚ) * (B.num l j : ℚ)) / ((A.den : ℚ) * (B.den : ℚ))) := by rw [hcQ]
+      _ = ∑ l, (A.num i l : ℚ) * (B.num l j : ℚ) := by
+            have hAden : (A.den : ℚ) ≠ 0 := by exact_mod_cast (mat_den_pos A).ne'
+            have hBden : (B.den : ℚ) ≠ 0 := by exact_mod_cast (mat_den_pos B).ne'
+            field_simp [hAden, hBden] <;> ring
+      _ = ((∑ l, A.num i l * B.num l j : ℤ) : ℚ) := by
+            push_cast
+            ring
+  apply Int.cast_injective (α := ℚ)
+  push_cast
+  push_cast at hq
+  exact hq
+
+/-- **矩阵乘积的位长（结论 28：`h(CA) ≤ 3L`）.** -/
+theorem bitLenMat_mul_le {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (B : Matrix (Fin n) (Fin k) ℚ) {L : ℕ}
+    (hA : bitLenMat A ≤ L) (hB : bitLenMat B ≤ L) (hn : n ≤ L) (hL : 1 ≤ L) :
+    bitLenMat (A * B) ≤ 3 * L := by
+  classical
+  unfold bitLenMat
+  refine max_le ?_ ?_
+  · have hden := mat_mul_den_dvd A B
+    have hle := Nat.le_of_dvd (Nat.mul_pos (mat_den_pos A) (mat_den_pos B)) hden
+    have h1 : A.den.size ≤ L := le_trans (mat_den_size_le_bitLenMat A) hA
+    have h2 : B.den.size ≤ L := le_trans (mat_den_size_le_bitLenMat B) hB
+    have h3 : (A * B).den.size ≤ A.den.size + B.den.size :=
+      le_trans (Nat.size_le_size hle) (nat_size_mul_le A.den B.den)
+    omega
+  · refine Finset.sup_le ?_
+    rintro ⟨i, j⟩ _
+    change bitLenInt ((A * B).num i j) ≤ 3 * L
+    set c := A.den * B.den / (A * B).den with hcdef
+    have hden_dvd : (A * B).den ∣ A.den * B.den := mat_mul_den_dvd A B
+    have hcpos : 0 < c :=
+      Nat.div_pos (Nat.le_of_dvd (Nat.mul_pos (mat_den_pos A) (mat_den_pos B)) hden_dvd)
+        (mat_den_pos (A * B))
+    have hkey := mat_mul_num_mul_div_le_sum A B i j
+    have hnat : ((A * B).num i j).natAbs ≤ (∑ l, A.num i l * B.num l j).natAbs := by
+      have := congr_arg Int.natAbs hkey
+      rw [Int.natAbs_mul] at this
+      have hEq : ((A * B).num i j).natAbs * c =
+          (∑ l, A.num i l * B.num l j).natAbs := this
+      calc ((A * B).num i j).natAbs ≤ ((A * B).num i j).natAbs * c := by
+            calc ((A * B).num i j).natAbs = ((A * B).num i j).natAbs * 1 := (Nat.mul_one _).symm
+              _ ≤ ((A * B).num i j).natAbs * c := Nat.mul_le_mul_left _ hcpos
+        _ = (∑ l, A.num i l * B.num l j).natAbs := hEq
+    have hterm : ∀ l ∈ (Finset.univ : Finset (Fin n)),
+        bitLenInt (A.num i l * B.num l j) ≤ 2 * L := by
+      intro l _
+      have h1 : bitLenInt (A.num i l) ≤ L :=
+        le_trans (mat_bitLenInt_num_le_bitLenMat A i l) hA
+      have h2 : bitLenInt (B.num l j) ≤ L :=
+        le_trans (mat_bitLenInt_num_le_bitLenMat B l j) hB
+      exact le_trans (bitLenInt_mul_le h1 h2) (by omega)
+    have hsum := bitLenInt_sum_uniform_le (Finset.univ : Finset (Fin n))
+      (fun l => A.num i l * B.num l j) hterm
+    have hcard : (Finset.univ : Finset (Fin n)).card = n := by simp
+    rw [hcard] at hsum
+    have hnsize : n.size ≤ L := by
+      rw [Nat.size_le]
+      exact lt_of_le_of_lt hn L.lt_two_pow_self
+    calc bitLenInt ((A * B).num i j) = ((A * B).num i j).natAbs.size := rfl
+      _ ≤ (∑ l, A.num i l * B.num l j).natAbs.size := Nat.size_le_size hnat
+      _ = bitLenInt (∑ l, A.num i l * B.num l j) := rfl
+      _ ≤ 2 * L + n.size := hsum
+      _ ≤ 3 * L := by omega
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
