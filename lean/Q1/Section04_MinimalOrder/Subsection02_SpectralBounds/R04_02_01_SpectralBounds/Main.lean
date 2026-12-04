@@ -311,4 +311,231 @@ theorem finrank_pi1_pairComplex {F : Type*} [AddCommGroup F] [Module ℝ F]
   rw [pi1_pairComplex]
   exact Q1.Tools.Complexification.finrank_complexifySubmodule _
 
+section RealComplexBridge
+
+open Q1.Tools
+
+/-- 实矩阵对的全复频率谱条件：每个复频率处铅笔的秩等于 `H` 的秩。 -/
+def realSpectral040201 {ι : Type*} [Fintype ι] {k : ℕ}
+    (H HA : Matrix ι (Fin k) ℝ) : Prop :=
+  ∀ z : ℂ, (z • H.map (algebraMap ℝ ℂ) - HA.map (algebraMap ℝ ℂ)).rank = H.rank
+
+variable {ι : Type*}
+
+/-- `Complexification (ι → ℝ) × Complexification (ι → ℝ)` 上的标准直积模结构；
+固定它以便 `π₁`、`π_λ` 与 `pairComplex` 使用同一条实例路径。 -/
+abbrev pairProdModule :
+    Module ℂ (Complexification (ι → ℝ) × Complexification (ι → ℝ)) := Prod.instModule
+
+attribute [local instance 10000] pairProdModule
+
+/-- 把复化行对空间的四个实坐标重排到复行对空间：
+`((a,b),(c,d)) ↦ (a + ib, c + id)`。 -/
+noncomputable def complexPairPi :
+    (Complexification (ι → ℝ) × Complexification (ι → ℝ)) ≃ₗ[ℂ] ((ι → ℂ) × (ι → ℂ)) where
+  toFun p := (complexifyPi p.1, complexifyPi p.2)
+  invFun z := ((complexifyPi (ι := ι)).symm z.1, (complexifyPi (ι := ι)).symm z.2)
+  left_inv p := by
+    apply Prod.ext
+    · exact (complexifyPi (ι := ι)).left_inv p.1
+    · exact (complexifyPi (ι := ι)).left_inv p.2
+  right_inv z := by
+    apply Prod.ext
+    · exact (complexifyPi (ι := ι)).right_inv z.1
+    · exact (complexifyPi (ι := ι)).right_inv z.2
+  map_add' p q := by
+    apply Prod.ext
+    · exact map_add (complexifyPi (ι := ι)) p.1 q.1
+    · exact map_add (complexifyPi (ι := ι)) p.2 q.2
+  map_smul' c p := by
+    apply Prod.ext
+    · exact map_smul (complexifyPi (ι := ι)) c p.1
+    · exact map_smul (complexifyPi (ι := ι)) c p.2
+
+@[simp] theorem complexPairPi_apply
+    (p : Complexification (ι → ℝ) × Complexification (ι → ℝ)) :
+    complexPairPi (ι := ι) p = (complexifyPi p.1, complexifyPi p.2) := rfl
+
+/-- 点式交换：`complexPairPi ∘ complexifyProdLinear = rowPairComplexEquiv`。 -/
+theorem complexPairPi_complexifyProdLinear
+    (s : Complexification ((ι → ℝ) × (ι → ℝ))) :
+    complexPairPi (ι := ι) (complexifyProdLinear (E := ι → ℝ) (F := ι → ℝ) s)
+      = rowPairComplexEquiv (ι := ι) s := rfl
+
+/-- 点式交换：第一投影在重排下与 `complexifyPi` 相容。 -/
+theorem pi1_complexPairPi (u : Complexification (ι → ℝ) × Complexification (ι → ℝ)) :
+    LinearMap.fst ℂ (ι → ℂ) (ι → ℂ) (complexPairPi (ι := ι) u)
+      = complexifyPi (ι := ι)
+          (LinearMap.fst ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ)) u) := rfl
+
+/-- 点式交换：方向投影 `π_λ` 在重排下与 `complexifyPi` 相容。 -/
+theorem piLam_complexPairPi (z : ℂ)
+    (u : Complexification (ι → ℝ) × Complexification (ι → ℝ)) :
+    (z • LinearMap.fst ℂ (ι → ℂ) (ι → ℂ) - LinearMap.snd ℂ (ι → ℂ) (ι → ℂ))
+        (complexPairPi (ι := ι) u)
+      = complexifyPi (ι := ι)
+          ((z • LinearMap.fst ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ))
+            - LinearMap.snd ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ))) u) := by
+  simp [complexPairPi_apply]
+
+variable {q : Type*} [Fintype q] [Fintype ι]
+
+/-- `pairComplex W` 在坐标重排 `complexPairPi` 下的像恰是复矩阵的行对空间。 -/
+theorem map_pairComplex_eq_pairRowSpace (H HA : Matrix q ι ℝ) :
+    (pairComplex (pairRowSpace H HA)).map
+        (complexPairPi (ι := ι)).toLinearMap =
+      pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) := by
+  rw [← map_complexifySubmodule_pairRowSpace H HA]
+  unfold pairComplex
+  apply Submodule.ext
+  intro p
+  simp only [Submodule.mem_map]
+  constructor
+  · rintro ⟨u, ⟨s, hs, hsu⟩, hup⟩
+    subst hsu
+    exact ⟨s, hs, by rw [← hup]; rfl⟩
+  · rintro ⟨s, hs, hsp⟩
+    exact ⟨complexifyProdLinear s, ⟨s, hs, rfl⟩, by rw [← hsp]; rfl⟩
+
+/-- 第一投影在坐标重排下不变（相差 `complexifyPi`）。 -/
+theorem pi1_pairComplex_bridge (H HA : Matrix q ι ℝ) :
+    pi1 (K := ℂ) (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))) =
+      (pi1 (K := ℂ) (pairComplex (pairRowSpace H HA))).map
+        (complexifyPi (ι := ι)).toLinearMap := by
+  rw [← map_pairComplex_eq_pairRowSpace H HA]
+  apply Submodule.ext
+  intro x
+  simp only [pi1, Submodule.mem_map]
+  constructor
+  · rintro ⟨u, ⟨s, hs, hsu⟩, hxu⟩
+    refine ⟨LinearMap.fst ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ)) s,
+      ⟨s, hs, rfl⟩, ?_⟩
+    rw [← hxu, ← hsu]
+    exact (pi1_complexPairPi (ι := ι) s).symm
+  · rintro ⟨u, ⟨s, hs, hsu⟩, hxu⟩
+    subst hsu
+    exact ⟨complexPairPi (ι := ι) s, ⟨s, hs, rfl⟩, by
+      rw [← hxu]
+      exact pi1_complexPairPi (ι := ι) s⟩
+
+/-- 方向投影 `π_λ` 在坐标重排下不变（相差 `complexifyPi`）。 -/
+theorem piLam_pairComplex_bridge (H HA : Matrix q ι ℝ) (z : ℂ) :
+    piLam (K := ℂ) z (pairRowSpace (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ))) =
+      (piLam (K := ℂ) z (pairComplex (pairRowSpace H HA))).map
+        (complexifyPi (ι := ι)).toLinearMap := by
+  rw [← map_pairComplex_eq_pairRowSpace H HA]
+  apply Submodule.ext
+  intro x
+  simp only [piLam, Submodule.mem_map]
+  constructor
+  · rintro ⟨u, ⟨s, hs, hsu⟩, hxu⟩
+    refine ⟨(z • LinearMap.fst ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ))
+        - LinearMap.snd ℂ (Complexification (ι → ℝ)) (Complexification (ι → ℝ))) s,
+      ⟨s, hs, rfl⟩, ?_⟩
+    rw [← hxu, ← hsu]
+    exact (piLam_complexPairPi (ι := ι) z s).symm
+  · rintro ⟨u, ⟨s, hs, hsu⟩, hxu⟩
+    subst hsu
+    exact ⟨complexPairPi (ι := ι) s, ⟨s, hs, rfl⟩, by
+      rw [← hxu]
+      exact piLam_complexPairPi (ι := ι) z s⟩
+
+/-- 复化不改变矩阵的秩（任意有限行/列索引）。 -/
+theorem rank_map_ofReal_general (H HA : Matrix q ι ℝ) :
+    (H.map (algebraMap ℝ ℂ)).rank = H.rank := by
+  have h2 := congrArg (fun S : Submodule ℂ (ι → ℂ) => finrank ℂ ↥S)
+    (pi1_pairComplex_bridge H HA)
+  simp only [LinearEquiv.finrank_map_eq] at h2
+  rw [pi1_pairRowSpace] at h2
+  rw [pi1_pairComplex, Q1.Tools.Complexification.finrank_complexifySubmodule,
+    pi1_pairRowSpace, ← rank_eq_finrank_rowSpace (H.map (algebraMap ℝ ℂ)),
+    ← rank_eq_finrank_rowSpace H] at h2
+  exact h2
+
+/-- **矩阵复谱桥**：实数据在全复频率下的谱条件推出 `pairComplex` 上的投影维数条件；
+对任意有限列索引成立。 -/
+theorem fullSpectrum_pairBridge_of_forall_rank (H HA : Matrix q ι ℝ)
+    (h : ∀ z : ℂ,
+      (z • H.map (algebraMap ℝ ℂ) - HA.map (algebraMap ℝ ℂ)).rank = H.rank) :
+    ∀ z : ℂ,
+      finrank ℂ ↥(piLam (K := ℂ) z (pairComplex (pairRowSpace H HA))) =
+        finrank ℂ ↥(pi1 (K := ℂ) (pairComplex (pairRowSpace H HA))) := by
+  have hrank := rank_map_ofReal_general H HA
+  have hcomp : compressedSpectral (H.map (algebraMap ℝ ℂ)) (HA.map (algebraMap ℝ ℂ)) := by
+    intro z
+    rw [h z, hrank]
+  have hspec := (conditions_via_W_complex H HA).2.mp hcomp
+  intro z
+  have h1 : finrank ℂ ↥(piLam (K := ℂ) z (pairRowSpace (H.map (algebraMap ℝ ℂ))
+        (HA.map (algebraMap ℝ ℂ)))) =
+      finrank ℂ ↥(piLam (K := ℂ) z (pairComplex (pairRowSpace H HA))) := by
+    rw [piLam_pairComplex_bridge H HA z]
+    exact LinearEquiv.finrank_map_eq (complexifyPi (ι := ι)) _
+  have h2 : finrank ℂ ↥(pi1 (K := ℂ) (pairRowSpace (H.map (algebraMap ℝ ℂ))
+        (HA.map (algebraMap ℝ ℂ)))) =
+      finrank ℂ ↥(pi1 (K := ℂ) (pairComplex (pairRowSpace H HA))) := by
+    rw [pi1_pairComplex_bridge H HA]
+    exact LinearEquiv.finrank_map_eq (complexifyPi (ι := ι)) _
+  rw [← h1, ← h2]
+  exact hspec z
+
+/-- **目标 2（`fullSpectrum_pairBridge`）**：由 `realSpectral040201 H HA` 推出
+`pairComplex (pairRowSpace H HA)` 上 `π_λ` 与 `π₁` 的复维数相等。 -/
+theorem fullSpectrum_pairBridge {k : ℕ} (H HA : Matrix q (Fin k) ℝ)
+    (h : realSpectral040201 H HA) :
+    ∀ z : ℂ,
+      finrank ℂ ↥(piLam (K := ℂ) z (pairComplex (pairRowSpace H HA))) =
+        finrank ℂ ↥(pi1 (K := ℂ) (pairComplex (pairRowSpace H HA))) :=
+  fullSpectrum_pairBridge_of_forall_rank H HA h
+
+/-- `fullSpectrum_pairBridge` 的 `fromRows` 形式（TODO 中的精确签名）。 -/
+theorem fullSpectrum_pairBridge_fromRows {r₀ r n k : ℕ}
+    (L₀ : Matrix (Fin r₀) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
+    (N : Matrix (Fin n) (Fin k) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (h : realSpectral040201 (Matrix.fromRows L₀ R * N) (Matrix.fromRows L₀ R * A * N)) :
+    ∀ z : ℂ,
+      finrank ℂ ↥(piLam (K := ℂ) z
+        (pairComplex (pairRowSpace (Matrix.fromRows L₀ R * N)
+          (Matrix.fromRows L₀ R * A * N)))) =
+      finrank ℂ ↥(pi1 (K := ℂ)
+        (pairComplex (pairRowSpace (Matrix.fromRows L₀ R * N)
+          (Matrix.fromRows L₀ R * A * N)))) :=
+  fullSpectrum_pairBridge (Matrix.fromRows L₀ R * N) (Matrix.fromRows L₀ R * A * N) h
+
+end RealComplexBridge
+
+
+/-- 实数据谱条件直接给固定阶下界 `≤ r`（目标 3 的无假设版）。 -/
+theorem spectral_lower_bound_of_real_witness {p r0 r n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
+    (N : Matrix (Fin n) (Fin k) ℝ)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥)
+    (hle : pi2 (K := ℝ)
+      (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N)) ≤
+      pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N)))
+    (hreal : realSpectral040201 (Matrix.fromRows L0 R * N)
+      (Matrix.fromRows L0 R * A * N)) :
+    lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ r :=
+  spectral_lower_bound_of_witness_hspec C A L0 R N hne hle
+    (fullSpectrum_pairBridge_fromRows L0 R N A hreal)
+
+/-- 实数据最小自由行见证给 `qMin` 下界（目标 4 的无假设版）。 -/
+theorem qMin_lower_bound_of_real_witness {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (h : ∃ r, DEC C A L0 r)
+    (Rmin : Matrix (Fin (minFreeRows C A L0 h)) (Fin n) ℝ)
+    (hne : pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥)
+    (hle : pi2 (K := ℝ)
+      (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N)) ≤
+      pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 Rmin * N) (Matrix.fromRows L0 Rmin * A * N)))
+    (hreal : realSpectral040201 (Matrix.fromRows L0 Rmin * N)
+      (Matrix.fromRows L0 Rmin * A * N)) :
+    r0 + lowerBound040201 (pairRowSpace (L0 * N) (L0 * A * N)) ≤ qMin C A L0 h :=
+  qMin_lower_bound_of_witness_hspec C A L0 N h Rmin hne hle
+    (fullSpectrum_pairBridge_fromRows L0 Rmin N A hreal)
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201

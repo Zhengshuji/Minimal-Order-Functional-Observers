@@ -61,9 +61,9 @@ end
 ## 证明顺序与可复用声明
 
 1. **相对维数桥（已完成）**。`relativeDim_pair_eq_matrix` 已用 `finrank_rowSpace_mul_rowPairMatrix` 与 `Matrix.mul_assoc` 证明。
-2. **矩阵复谱桥**。在 `R00_03_01_RowSpaceForm.ProjectionComplex` 用 `rowPairComplexEquiv` 和 `map_complexifySubmodule_pairRowSpace` 把复化与逐项 cast 的行对空间接起来。在 `R00_03_02_StructureBound.RealComplex` 用 `pairComplex` 的定义把前者通过乘积重排。先证两个线性映射与 `π₁`、`πλ` 交换，再用 `LinearEquiv.finrank_map_eq`。矩阵端用 `R00_03_01_RowSpaceForm.Auxiliary` 的 `pi1_pairRowSpace`、`piLam_pairRowSpace`，再用 `Q1.Tools.RowSpace` 的 `rank_eq_finrank_rowSpace`。现有 `fullSpectrum` 的行索引固定为 `Fin q`。本草图先保留 `Sum` 行索引，接它时先重排两块矩阵。若只需最小阶实例，可先把桥的结论保留为具名 `hspec`。
-3. **固定阶下界（已完成）**。`spectral_lower_bound_of_witness_hspec` 已把 `lowerBound040201 W₀` 收到 `r`：用 `spectral_lower_bound_pairRowSpace`、`relativeDim_pair_eq_matrix` 与泛化后的 `relativeDim_rowSpace_fromRows_le`。
-4. **最小阶（条件式已完成）**。`qMin_lower_bound_of_witness_hspec` 已从最小自由行见证的 `hle`/`hspec` 推出 `r₀ + lowerBound W₀ ≤ qMin`。剩余：用 `DEC_qMin` 取该见证并给出它的全复频率 `hspec`（与目标 2 同源）。
+2. **矩阵复谱桥（已完成）**。`fullSpectrum_pairBridge` / `_fromRows` 已用 `complexPairPi`、`map_pairComplex_eq_pairRowSpace`、`pi1/piLam_pairComplex_bridge` 与 `rank_map_ofReal_general` 完成。原描述保留如下供追溯：在 `R00_03_01_RowSpaceForm.ProjectionComplex` 用 `rowPairComplexEquiv` 和 `map_complexifySubmodule_pairRowSpace` 把复化与逐项 cast 的行对空间接起来。在 `R00_03_02_StructureBound.RealComplex` 用 `pairComplex` 的定义把前者通过乘积重排。先证两个线性映射与 `π₁`、`πλ` 交换，再用 `LinearEquiv.finrank_map_eq`。矩阵端用 `R00_03_01_RowSpaceForm.Auxiliary` 的 `pi1_pairRowSpace`、`piLam_pairRowSpace`，再用 `Q1.Tools.RowSpace` 的 `rank_eq_finrank_rowSpace`。现有 `fullSpectrum` 的行索引固定为 `Fin q`。本草图先保留 `Sum` 行索引，接它时先重排两块矩阵。若只需最小阶实例，可先把桥的结论保留为具名 `hspec`。
+3. **固定阶下界（已完成）**。`spectral_lower_bound_of_witness_hspec` 与无假设版 `spectral_lower_bound_of_real_witness` 已把 `lowerBound040201 W₀` 收到 `r`。
+4. **最小阶（实见证版已完成）**。`qMin_lower_bound_of_real_witness` 已从最小自由行见证的 `hle` 与 `realSpectral040201` 推出 `r₀ + lowerBound W₀ ≤ qMin`。剩余：从实 `DEC` 的 `DEC_qMin` 见证得到全复频率 `realSpectral040201`（实 `DEC` 只给实频率，需要复域 `DEC` 接口）。
 
 ## 类型和边界
 

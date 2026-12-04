@@ -556,7 +556,7 @@
     "rado_iff"
    ],
    "missing": [
-    "将实际子丛的评价映射实例化，并证明全局坏集闭包为真闭集，得到同一组列在全部复频率有效。"
+    "接入 06.01.02 的实际评价映射，按支撑和异常频率构造非零坏集多项式覆盖。"
    ],
    "audit": "pass"
   },
@@ -691,10 +691,26 @@
     "lowerBound040201",
     "spectral_lower_bound_of_witness_hspec",
     "qMin_lower_bound_of_witness_hspec",
-    "finrank_pi1_pairComplex"
+    "finrank_pi1_pairComplex",
+    "realSpectral040201",
+    "pairProdModule",
+    "complexPairPi",
+    "complexPairPi_apply",
+    "complexPairPi_complexifyProdLinear",
+    "pi1_complexPairPi",
+    "piLam_complexPairPi",
+    "map_pairComplex_eq_pairRowSpace",
+    "pi1_pairComplex_bridge",
+    "piLam_pairComplex_bridge",
+    "rank_map_ofReal_general",
+    "fullSpectrum_pairBridge_of_forall_rank",
+    "fullSpectrum_pairBridge",
+    "fullSpectrum_pairBridge_fromRows",
+    "spectral_lower_bound_of_real_witness",
+    "qMin_lower_bound_of_real_witness"
    ],
    "missing": [
-    "实数据到复频率的接口，以及把复域相对维数下界接到 qMin"
+    "从实 DEC 的 DEC_qMin 见证得到全复频率 realSpectral040201（需复域 DEC 接口）"
    ],
    "audit": "pass"
   },
@@ -847,7 +863,9 @@
    "requires": [
     "00.01.02",
     "00.03.01",
-    "00.02.01"
+    "00.02.01",
+    "00.03.02",
+    "04.01.01"
    ],
    "claims": [
     "kernel_le_of_preimage",
@@ -855,7 +873,7 @@
     "outputInjection_annihilator_iff"
    ],
    "missing": [
-    "实例化可观测滤过的核包含与可行性，再接全复频率的右块定位、KCF 及标准块坐标恢复。链长度计数本身不建立与右最小指标的对应。"
+    "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
    ],
    "audit": "pass"
   },
@@ -871,7 +889,7 @@
     "sectionDimension"
    ],
    "missing": [
-    "将这些有限维声明接到 P¹ 上的分裂、两次截面正合与对偶零化子，从而闭合结论 65 的 H1/H3。"
+    "形式化 H1 的块态射与核丛分裂，并由 H3 的截面正合和乘法关系推出实际移位核等式。"
    ],
    "audit": "pass"
   },
