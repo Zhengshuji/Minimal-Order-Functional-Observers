@@ -1,4 +1,5 @@
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
+import Q1.Tools.RowSpace
 import Mathlib
 
 /-! 04.03.01 的二分搜索及查询账本。 -/
@@ -182,5 +183,30 @@ theorem boundedBinarySearch_qMin {p r0 n : ℕ}
         exact Bool.noConfusion hfalse
       have hmq : m = qMin C A L0 h := le_antisymm hmle hmge
       simpa [hmq] using hres
+
+
+open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+
+/-- **结论 39(2) 的行提升.** 给定目标行 `Z`（每行落在 `W` 中，且与 `W₀` 一起张成 `W`），
+存在恰有 `t` 行的 `R`，使 `R * M = Z` 且 `[L₀;R] * M` 的行空间恰为 `W`。
+这就是"解 `t` 个相容线性系统"的矩阵形式：每个 `Z i ∈ rowSpace M` 给出一行 `u i`。 -/
+theorem exists_lift_rows_of_basis {K : Type*} [Field K] {r0 n t : ℕ} {k : Type*}
+    [Fintype k]
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) k K)
+    (W : Submodule K (k → K)) (Z : Matrix (Fin t) k K)
+    (hZ : ∀ i, Z i ∈ W) (hWT : W ≤ rowSpace M)
+    (hspan : W = rowSpace (L0 * M) ⊔ Submodule.span K (Set.range Z)) :
+    ∃ R : Matrix (Fin t) (Fin n) K, R * M = Z ∧
+      rowSpace (Matrix.fromRows L0 R * M) = W := by
+  classical
+  have hZr : ∀ i, Z i ∈ rowSpace M := fun i => hWT (hZ i)
+  choose u hu using fun i => (mem_rowSpace_iff_exists_vecMul M (Z i)).mp (hZr i)
+  have hRM : Matrix.of u * M = Z := by
+    ext i j
+    have h := congrFun (hu i) j
+    simpa [Matrix.of_apply, Matrix.mul_apply, Matrix.vecMul, dotProduct] using h
+  refine ⟨Matrix.of u, hRM, ?_⟩
+  rw [Matrix.fromRows_mul, rowSpace_fromRows, hRM, hspan]
+  rfl
 
 end Q1.Section04_MinimalOrder.Subsection03_Construction.Construction040301

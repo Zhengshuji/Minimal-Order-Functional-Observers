@@ -846,7 +846,7 @@
    "id": "04.03.01",
    "branch": "Section04_MinimalOrder/Subsection03_Construction",
    "folder": "R04_03_01_Construction",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.02.02",
     "04.01.01"
@@ -858,11 +858,10 @@
     "boundedSearch_spec",
     "boundedBinarySearch_spec",
     "boundedBinarySearch_calls_le_of_cap",
-    "boundedBinarySearch_qMin"
+    "boundedBinarySearch_qMin",
+    "exists_lift_rows_of_basis"
    ],
-   "missing": [
-    "把 04.03.02 的行提升实例化为结论 39(2)"
-   ],
+   "missing": [],
    "audit": "pass"
   },
   {
