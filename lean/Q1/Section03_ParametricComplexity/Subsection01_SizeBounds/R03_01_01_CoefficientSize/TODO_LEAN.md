@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已给出 `h(CA) ≤ 3L` 的矩阵级形式，并推广到不同预算：`bitLenRat_mul_entry_le_add`、`bitLenMat_mul_le_add`（`LA+LB+n.size`）。剩余：`h([C;CA])` 与结论 29 的 `h(AN)`、`h(M)`、`h(D)`、`h(h⁰)`、`h(g⁰)`；注意 `exists_rational_bases_bitLen_le_sixteen` 只给 `N`、`R`、`D` 的**逐元素**界，要套乘积界还需它们的矩阵级 `bitLenMat`（公共分母）或改用逐元素乘积装配。
+- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`（矩阵级）与不同预算乘积界。**结论 29 的关键前提**：`h` 是逐元素位长，`h(AN)≤18n²L` 的推导 `τ+h(N)+log n` 需要 `N` 的**公共分母**（Cramer 构造中 `N.den` 整除某个极大子式）；现有 `exists_rational_bases_bounded` 只给逐元素界，下一步需补 `N.den`/`bitLenMat N` 的界。
 
 
 ## 待补的 Lean 内容
