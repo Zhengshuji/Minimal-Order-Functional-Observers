@@ -442,7 +442,7 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     ∃ N : Matrix (Fin n) (Fin (n - MM.rank)) ℚ,
       MM * N = 0 ∧ N.rank = n - MM.rank ∧
         (∀ i j, bitLenRat (N i j) ≤ tauM MM tau) ∧
-        ∃ d : ℕ, N.den ∣ d ∧ d < 2 ^ (tauM MM tau) := by
+        bitLenMat N ≤ tauM MM tau := by
   classical
   obtain ⟨ρ, κ, hρ, hκ, hdet⟩ := exists_det_submatrix_ne_zero_of_rank MM rfl
   -- ### (0) the entry bound on the cleared integer matrix
@@ -606,6 +606,17 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     have h' : ((Rat.divInt a b).den : ℤ).natAbs ∣ b.natAbs :=
       Int.natAbs_dvd_natAbs.mpr h
     simpa using h'
+  have hCm_val : ∀ (k : Fin MM.rank) (j : Jt), Cm k j
+      = (((-(MM.num.submatrix ρ (fun b => if b = k then (j : Fin n) else κ b)).det : ℤ) : ℚ)
+          / (((MM.num.submatrix ρ κ).det : ℤ) : ℚ)) := by
+    intro k j
+    rw [hCm]
+    simp only
+    rw [cramer_apply, hUpd k j,
+      hdet_formula (fun b => if b = k then (j : Fin n) else κ b), hdet_formula κ]
+    field_simp
+    push_cast
+    ring
   have hCm_den : ∀ (k : Fin MM.rank) (j : Jt),
       (Cm k j).den ∣ (MM.num.submatrix ρ κ).det.natAbs := by
     intro k j
@@ -724,25 +735,72 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
       _ = n - MM.rank := hcard
   · intro i t
     exact hbound0 i (ee.symm t)
-  · have hden_sub : (N0.submatrix id (fun t => ee.symm t)).den ∣ N0.den := by
-      apply Matrix.den_dvd_iff.mpr
-      intro i t
-      exact mat_den_dvd N0 i (ee.symm t)
+  · -- bitLenMat N ≤ tauM
+    let D : ℕ := (MM.num.submatrix ρ κ).det.natAbs
+    have hBz_ne : (MM.num.submatrix ρ κ).det ≠ 0 := by
+      intro h0
+      apply hdet
+      rw [hdet_formula κ, h0]
+      simp
+    have hDpos : 0 < D := Int.natAbs_pos.mpr hBz_ne
     have hdet_le : bitLenInt (MM.num.submatrix ρ κ).det ≤ tauM MM tau :=
       le_trans (bitLenInt_det_submatrix_le MM.num hA ρ κ)
         (rank_mul_tau_add_factorial_le_tauM MM tau)
-    have hpow : (2 : ℤ) ^ bitLenInt (MM.num.submatrix ρ κ).det ≤
-        (2 : ℤ) ^ (tauM MM tau) := by
-      have h := Nat.pow_le_pow_right (by decide : 0 < 2) hdet_le
-      exact_mod_cast h
-    have hlt : (MM.num.submatrix ρ κ).det.natAbs < 2 ^ (tauM MM tau) := by
-      have h1 : |(MM.num.submatrix ρ κ).det| <
-          (2 : ℤ) ^ bitLenInt (MM.num.submatrix ρ κ).det := bitLenInt_abs_lt _
-      have h3 : |(MM.num.submatrix ρ κ).det| < (2 : ℤ) ^ (tauM MM tau) :=
-        lt_of_lt_of_le h1 hpow
-      have h := Int.natAbs_lt_natAbs_of_nonneg_of_lt (abs_nonneg _) h3
-      simpa [Int.natAbs_abs] using h
-    exact ⟨(MM.num.submatrix ρ κ).det.natAbs, hden_sub.trans hN0den, hlt⟩
+    have hDsize : D.size ≤ tauM MM tau := hdet_le
+    have hNden : (N0.submatrix id (fun t => ee.symm t)).den ∣ D := by
+      have h1 : (N0.submatrix id (fun t => ee.symm t)).den ∣ N0.den := by
+        apply Matrix.den_dvd_iff.mpr
+        intro i t
+        exact mat_den_dvd N0 i (ee.symm t)
+      exact h1.trans hN0den
+    have hden_le : (N0.submatrix id (fun t => ee.symm t)).den.size ≤ tauM MM tau := by
+      have hDlt : D < 2 ^ (tauM MM tau) :=
+        lt_of_lt_of_le (Nat.lt_size_self D) (Nat.pow_le_pow_right (by decide) hDsize)
+      exact Nat.size_le.mpr (lt_of_le_of_lt (Nat.le_of_dvd hDpos hNden) hDlt)
+    have hnum : ∀ (i : Fin n) (t : Fin (n - MM.rank)),
+        bitLenInt ((N0.submatrix id (fun t => ee.symm t)).num i t) ≤ tauM MM tau := by
+      intro i t
+      by_cases hk : ∃ k, κ k = i
+      · let Z : ℤ := if 0 ≤ (MM.num.submatrix ρ κ).det then
+            -((MM.num.submatrix ρ (fun b => if b = hk.choose then (ee.symm t : Fin n) else κ b)).det)
+          else
+            ((MM.num.submatrix ρ (fun b => if b = hk.choose then (ee.symm t : Fin n) else κ b)).det)
+        have hZle : bitLenInt Z ≤ tauM MM tau := by
+          dsimp only [Z]
+          by_cases hs : 0 ≤ (MM.num.submatrix ρ κ).det
+          · rw [if_pos hs, bitLenInt_neg]
+            exact le_trans (bitLenInt_det_submatrix_le MM.num hA ρ _)
+              (rank_mul_tau_add_factorial_le_tauM MM tau)
+          · rw [if_neg hs]
+            exact le_trans (bitLenInt_det_submatrix_le MM.num hA ρ _)
+              (rank_mul_tau_add_factorial_le_tauM MM tau)
+        have hentryZ : (N0.submatrix id (fun t => ee.symm t)) i t = (Z : ℚ) / (D : ℚ) := by
+          rw [Matrix.submatrix_apply, id_eq, hentry, dif_pos hk]
+          rw [hCm_val hk.choose (ee.symm t)]
+          dsimp only [Z]
+          simpa [D, Int.cast_neg] using
+            (div_neg_eq_div_abs
+              (z := ((MM.num.submatrix ρ (fun b => if b = hk.choose then (ee.symm t : Fin n) else κ b)).det)) hBz_ne)
+        exact le_trans (bitLenInt_num_le_of_entry_div _ i t hDpos hNden hentryZ) hZle
+      · by_cases hi : i = (ee.symm t : Fin n)
+        · have hentryZ : (N0.submatrix id (fun t => ee.symm t)) i t = ((D : ℤ) : ℚ) / (D : ℚ) := by
+            rw [Matrix.submatrix_apply, id_eq, hentry, dif_neg hk, if_pos hi]
+            push_cast
+            field_simp
+          have hZle : bitLenInt (D : ℤ) ≤ tauM MM tau := by
+            simpa [bitLenInt] using hDsize
+          exact le_trans (bitLenInt_num_le_of_entry_div _ i t hDpos hNden hentryZ) hZle
+        · have hentryZ : (N0.submatrix id (fun t => ee.symm t)) i t = ((0 : ℤ) : ℚ) / (D : ℚ) := by
+            rw [Matrix.submatrix_apply, id_eq, hentry, dif_neg hk, if_neg hi]
+            simp
+          have hZle : bitLenInt (0 : ℤ) ≤ tauM MM tau := by
+            rw [bitLenInt_zero]
+            exact Nat.zero_le _
+          exact le_trans (bitLenInt_num_le_of_entry_div _ i t hDpos hNden hentryZ) hZle
+    unfold bitLenMat
+    exact max_le hden_le (Finset.sup_le (fun p _ => by
+      obtain ⟨i, t⟩ := p
+      exact hnum i t))
 
 /-! ## 4.  The annihilator `D = Nᵀ` and the combined claim -/
 
