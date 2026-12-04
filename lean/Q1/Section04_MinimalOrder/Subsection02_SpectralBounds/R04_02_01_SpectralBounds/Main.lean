@@ -809,4 +809,23 @@ theorem qMin_eq_qMinℂ_of_DECℂ_at_qMin {p r0 n : ℕ}
   simp only [qMin]
   omega
 
+
+/-- `qMinℂ` 对应的自由行数满足 `DECℂ`。 -/
+theorem DECℂ_qMinℂ {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DECℂ C A L0 r) :
+    DECℂ C A L0 (qMinℂ C A L0 h - r0) := by
+  simpa [qMinℂ] using DECℂ_minFreeRows C A L0 h
+
+/-- `qMinℂ` 不超过任何可行总行数。 -/
+theorem qMinℂ_le {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (h : ∃ r, DECℂ C A L0 r)
+    {q : ℕ} (hr0 : r0 ≤ q) (hq : DECℂ C A L0 (q - r0)) :
+    qMinℂ C A L0 h ≤ q := by
+  classical
+  have hle : minFreeRowsℂ C A L0 h ≤ q - r0 := Nat.find_min' h hq
+  change r0 + minFreeRowsℂ C A L0 h ≤ q
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
