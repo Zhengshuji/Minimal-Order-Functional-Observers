@@ -427,4 +427,21 @@ theorem mat_den_dvd_of_entry {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) {N : �
     (h : ∀ i j, (A i j).den ∣ N) : A.den ∣ N :=
   Matrix.den_dvd_iff.mpr h
 
+
+/-- 若 `a = z/c`、`b = w/c`（`c ≠ 0`、`w ≠ 0`，`z,w : ℤ`），则 `(a/b).den ∣ |w|`。
+这把「两个同分母有理数之比」的分母归约到整数的分母。 -/
+theorem den_dvd_of_ratio_int {a b c : ℚ} {z w : ℤ}
+    (ha : a = (z : ℚ) / c) (hb : b = (w : ℚ) / c) (hc : c ≠ 0) (hw : w ≠ 0) :
+    (a / b).den ∣ w.natAbs := by
+  have h : a / b = (z : ℚ) / (w : ℚ) := by
+    rw [ha, hb]
+    field_simp
+  rw [h]
+  exact rat_div_den_dvd_int z w hw
+
+/-- 同分母相除的化简：`(a/c)/(b/c) = a/b`。 -/
+theorem div_div_div_cancel {a b c : ℚ} (hb : b ≠ 0) (hc : c ≠ 0) :
+    (a / c) / (b / c) = a / b := by
+  field_simp
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已完成 `h(CA)≤3L`、不同预算乘积界、「逐元素 + 公共分母 ⇒ 乘积元素」接口，以及公共分母工具 `rat_div_den_dvd_int`、`mat_den_submatrix_dvd`、`mat_den_dvd_of_entry`。**下一步**：在 `RationalBasis.lean` 的核基构造中把 `N.den ∣ det(MM.num 的枢轴子式)` 一并返回（`N0 = E*Cm + Pm`，`Cm` 元素为 `-(整数/detB_int)`），再用 `bitLenRat_mul_entry_le_of_den` 得 `h(AN)≤18n²L`。
+- 进展：`InputProducts.lean` 已备齐公共分母工具，新增 `den_dvd_of_ratio_int`（同分母之比的分母归约到整数）与 `div_div_div_cancel`，正是 `Cm k j = -(cramer/detB)` 的分母归约所需。**下一步**：在 `RationalBasis.lean` 中用 `hdet_formula` 把 `cramer`、`detB` 写成 `整数/MM.den^r`，套 `den_dvd_of_ratio_int` 得 `N0.den ∣ detB_int`，再把该界加入 `exists_kernel_basis_bounded` 的返回。
 
 
 ## 待补的 Lean 内容
