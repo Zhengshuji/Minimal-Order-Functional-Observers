@@ -514,4 +514,80 @@ theorem exists_rows_realizing_W_self {r0 n : ℕ} {m : Type*} [Fintype m]
     omega
   exact sandwich_converse L0 M W h0 hT hdim
 
+
+
+/-- 给定 `DEC` 见证 `R`，`DEC` 在 `t(W)=dim W-dim W₀` 行处成立。 -/
+theorem DEC_at_relativeDim {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (R : Matrix (Fin r) (Fin n) K)
+    (hcond : let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A)) :
+    DEC C A L0 (relativeDim (K := K)
+      (rowSpace (Matrix.fromRows L0 R * rowPairMatrix N A))
+      (rowSpace (L0 * rowPairMatrix N A))) := by
+  classical
+  let L := Matrix.fromRows L0 R
+  let M := rowPairMatrix N A
+  let Wm := rowSpace (L * M)
+  have hs := sandwich L0 R M
+  obtain ⟨Rm, hRm⟩ := exists_rows_realizing_W_self (M := M) (W := Wm) L0 hs.1 hs.2.1
+  have hRm' : rowSpace (Matrix.fromRows L0 Rm * rowPairMatrix N A) = Wm := by
+    simpa [M] using hRm
+  have hpair : pi2 (pairRowSpace (L * N) (L * A * N)) ≤
+        pi1 (pairRowSpace (L * N) (L * A * N)) ∧
+      (∀ lam : K, finrank K ↥(piLam lam (pairRowSpace (L * N) (L * A * N)))
+        = finrank K ↥(pi1 (pairRowSpace (L * N) (L * A * N)))) :=
+    ⟨(raw_conditions_via_W C (C * A) L (L * A) N hN).1.mp hcond.1,
+     (raw_conditions_via_W C (C * A) L (L * A) N hN).2.mp hcond.2⟩
+  have hpairW : pi2 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap) ≤
+        pi1 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap) ∧
+      (∀ lam : K, finrank K ↥(piLam lam (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap))
+        = finrank K ↥(pi1 (Wm.map (splitEquiv (K := K) (k := k)).toLinearMap))) := by
+    dsimp only [Wm, M]
+    constructor
+    · rw [rowSpace_mul_rowPairMatrix_map']
+      exact hpair.1
+    · intro lam
+      rw [rowSpace_mul_rowPairMatrix_map']
+      exact hpair.2 lam
+  refine ⟨Rm, ?_⟩
+  refine ⟨(raw_conditions_via_W C (C * A) (Matrix.fromRows L0 Rm)
+    ((Matrix.fromRows L0 Rm) * A) N hN).1.mpr ?_,
+    (raw_conditions_via_W C (C * A) (Matrix.fromRows L0 Rm)
+      ((Matrix.fromRows L0 Rm) * A) N hN).2.mpr ?_⟩
+  · rw [← rowSpace_mul_rowPairMatrix_map' (L := Matrix.fromRows L0 Rm) N A]
+    rw [hRm']
+    exact hpairW.1
+  · rw [← rowSpace_mul_rowPairMatrix_map' (L := Matrix.fromRows L0 Rm) N A]
+    rw [hRm']
+    exact hpairW.2
+
+
+/-- 若 `R` 是 `DEC` 见证，则 `t_min ≤ t(W_R)`。 -/
+theorem minFreeRows_le_relativeDim {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker) (r : ℕ)
+    (h : ∃ t, DEC C A L0 t) (R : Matrix (Fin r) (Fin n) K)
+    (hcond : let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A)) :
+    minFreeRows C A L0 h ≤ relativeDim (K := K)
+      (rowSpace (Matrix.fromRows L0 R * rowPairMatrix N A))
+      (rowSpace (L0 * rowPairMatrix N A)) :=
+  minFreeRows_le C A L0 h (DEC_at_relativeDim C A L0 N hN r R hcond)
+
+
+/-- `rowSpace (L*rowPairMatrix N A)` 与对应 `pairRowSpace` 维数相同。 -/
+theorem finrank_rowSpace_mul_rowPairMatrix {ι : Type*} [Fintype ι]
+    (L : Matrix ι (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (A : Matrix (Fin n) (Fin n) K) :
+    finrank K ↥(rowSpace (L * rowPairMatrix N A))
+      = finrank K ↥(pairRowSpace (L * N) (L * (A * N))) := by
+  rw [← rowSpace_mul_rowPairMatrix_map (L := L) N A]
+  exact (LinearEquiv.finrank_map_eq (splitEquiv (K := K) (k := k)) _).symm
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -391,7 +391,10 @@
     "pi2_pairRowSpace_le_rowSpace_mul",
     "finrank_pi1_le_rowSpace_mul",
     "pairRowSpace_finrank_le_two_ell",
-    "exists_rows_realizing_W_self"
+    "exists_rows_realizing_W_self",
+    "DEC_at_relativeDim",
+    "minFreeRows_le_relativeDim",
+    "finrank_rowSpace_mul_rowPairMatrix"
    ],
    "missing": [
     "Claim 6 的上界 t_min ≤ 2ℓ"
