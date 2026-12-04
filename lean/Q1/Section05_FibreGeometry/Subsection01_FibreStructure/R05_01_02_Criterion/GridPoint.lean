@@ -7,7 +7,7 @@ import Mathlib.Algebra.MvPolynomial.Degrees
 结论 48 的**取点**部分：非零多元多项式在网格 `{0,…,δ}^N` 上有非零点，
 其中 `δ` 是它的总次数。网格坐标是有界自然数，因此位长只依赖 `δ`。
 
-剩余（位长与提升）见同目录 `TODO_LEAN.md`。
+对特征零的域成立（`ℚ` 是特例）；正特征的 `ℕ → K` 不是单射，网格会退化。
 -/
 
 namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
@@ -31,20 +31,21 @@ theorem exists_coeff_totalDegree {σ R : Type*} [CommRing R]
   funext m
   simp [Finsupp.degree_apply, Finsupp.card_toMultiset, Finsupp.sum]
 
-/-- **网格取点引理（有理系数）.** 设 `p : ℚ[X_1,…,X_N]` 非零、总次数 `≤ δ`。
+/-- **网格取点引理.** 设 `p : K[X_1,…,X_N]` 非零、总次数 `≤ δ`，`K` 特征零。
 则存在自然数坐标 `m : Fin N → ℕ`，每个 `m i ≤ δ`，使 `p(m) ≠ 0`。
 
 这是 Alon 组合零点定理的直接推论：取支撑中总次数最大的单项式，
 在网格 `{0,…,δ}^N` 上用组合零点定理即可。坐标是 `≤ δ` 的自然数，
 所以位长只依赖 `δ`，与系数高度无关。 -/
-theorem exists_eval_ne_zero_on_grid {N : ℕ} (p : MvPolynomial (Fin N) ℚ) (hp : p ≠ 0)
+theorem exists_eval_ne_zero_on_grid {K : Type*} [Field K] [CharZero K] {N : ℕ}
+    (p : MvPolynomial (Fin N) K) (hp : p ≠ 0)
     {δ : ℕ} (hdeg : p.totalDegree ≤ δ) :
     ∃ m : Fin N → ℕ, (∀ i, m i ≤ δ) ∧
-      MvPolynomial.eval (fun i => (m i : ℚ)) p ≠ 0 := by
+      MvPolynomial.eval (fun i => (m i : K)) p ≠ 0 := by
   classical
   obtain ⟨t, ht, htd⟩ := exists_coeff_totalDegree hp
-  set S : Fin N → Finset ℚ :=
-    fun _ => (Finset.range (δ + 1)).image (fun n : ℕ => (n : ℚ)) with hS
+  set S : Fin N → Finset K :=
+    fun _ => (Finset.range (δ + 1)).image (fun n : ℕ => (n : K)) with hS
   have hcard : ∀ i, (S i).card = δ + 1 := by
     intro i
     rw [hS]
@@ -63,7 +64,7 @@ theorem exists_eval_ne_zero_on_grid {N : ℕ} (p : MvPolynomial (Fin N) ℚ) (hp
   · intro i
     have hlt : m i < δ + 1 := Finset.mem_range.mp (hm i).1
     omega
-  · have hxm : x = fun i => (m i : ℚ) := funext fun i => ((hm i).2).symm
+  · have hxm : x = fun i => (m i : K) := funext fun i => ((hm i).2).symm
     rw [← hxm]
     exact hx0
 

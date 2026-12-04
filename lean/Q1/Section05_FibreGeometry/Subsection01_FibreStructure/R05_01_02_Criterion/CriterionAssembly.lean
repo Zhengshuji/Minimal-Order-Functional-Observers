@@ -1,4 +1,5 @@
 import Mathlib
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.GridPoint
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Criterion
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.CriterionNecessity
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.FibreInstance
@@ -148,20 +149,18 @@ theorem genericPencil_spec {σ : Type*} [Fintype σ] {q k : ℕ}
 
 /-! ### 4. 结论 45 的 (ii) ⇒ (i) -/
 
-/-- **结论 45 的充分方向（函数域 gcd ⇒ 存在满足谱条件的纤维参数）.**
-
-设 `H` 是固定的行组，纤维的第二坐标取仿射形式 `A(t) = b + ∑ r, t r • c r`。
-若一般点铅笔 `λH - A(t)` 的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd 是单位
-（即 `deg_λ g = 0`），则存在参数点 `t₀ : σ → K`，使特化后的铅笔在**每个** `λ` 处秩至少 `d`。
-这就是结论 45 中"函数域里算一次 gcd"到"纤维中存在好点"的装配。 -/
-theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d : ℕ}
+/-- **清分母恒等式.** 由 gcd 为单位的 Bézout 组合，一次清掉有限族的分母：
+存在非零 `D` 与多项式 `c'`，使 `C D = ∑_p (子式_p) * c'_p`。 -/
+theorem exists_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
     (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
     (hgcd : IsUnit (s.gcd (genericMinorFamily (K := K) H b c))) :
-    ∃ t0 : σ → K, ∀ lam : K,
-      d ≤ (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank := by
+    ∃ (D : MvPolynomial σ K)
+      (c' : (Fin d → Fin q) × (Fin d → Fin k) → Polynomial (MvPolynomial σ K)),
+      D ≠ 0 ∧ Polynomial.C D =
+        ∑ p ∈ s, ((genericPencil (K := K) H b c).submatrix p.1 p.2).det * c' p := by
   classical
-  set M := genericPencil (K := K) H b c
+  set M := genericPencil (K := K) H b c with hM
   set f := genericMinorFamily (K := K) H b c
   -- 1. Bézout：gcd 是子式的组合
   obtain ⟨g, hg⟩ := Finset.gcd_eq_sum_mul s f
@@ -211,12 +210,25 @@ theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d :
         _ = Polynomial.C (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K)) D) :=
             one_mul _
     exact hstep.symm
-  -- 3. 取一个使 `D` 不消失的参数点
-  obtain ⟨t0, ht0⟩ : ∃ t0 : σ → K, MvPolynomial.eval t0 D ≠ 0 := by
-    by_contra h
-    simp only [not_exists, ne_eq, not_not] at h
-    exact hD0 (MvPolynomial.funext fun x => by rw [h x, map_zero])
-  refine ⟨t0, fun lam => ?_⟩
+  refine ⟨D, c', hD0, ?_⟩
+  simpa [hM] using hclear
+
+
+/-- **由清分母恒等式得到秩条件.** 若 `C D = ∑ (子式) * c'` 且 `D(t₀) ≠ 0`，
+则特化铅笔在每个 `λ` 处秩至少 `d`。 -/
+theorem rank_of_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
+    (D : MvPolynomial σ K)
+    (c' : (Fin d → Fin q) × (Fin d → Fin k) → Polynomial (MvPolynomial σ K))
+    (hclear : Polynomial.C D =
+      ∑ p ∈ s, ((genericPencil (K := K) H b c).submatrix p.1 p.2).det * c' p)
+    (t0 : σ → K) (ht0 : MvPolynomial.eval t0 D ≠ 0) :
+    ∀ lam : K, d ≤ (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank := by
+  intro lam
+  set M := genericPencil (K := K) H b c with hM
+  have hclearM : Polynomial.C D = ∑ p ∈ s, (M.submatrix p.1 p.2).det * c' p := by
+    simpa [hM] using hclear
   -- 4. 在该点特化：若秩掉到 `d` 以下，则所有 `d`-子式为零，与 `C D` 的组合矛盾
   set ψ : Polynomial (MvPolynomial σ K) →+* K :=
     Polynomial.eval₂RingHom (MvPolynomial.eval t0) lam
@@ -235,12 +247,51 @@ theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d :
       exact absurd (le_rank_of_det_submatrix_ne_zero _ p.1 p.2 hne) (not_le.mpr hlt)
     rw [hz]
   have heval : ψ (Polynomial.C D) = ∑ p ∈ s, ψ ((M.submatrix p.1 p.2).det) * ψ (c' p) := by
-    rw [hclear, map_sum]
+    rw [hclearM, map_sum]
     exact Finset.sum_congr rfl fun p _ => map_mul ψ _ _
   have hDzero : MvPolynomial.eval t0 D = 0 := by
     rw [← hψC, heval]
     exact Finset.sum_eq_zero fun p hp => by rw [hzero p hp, zero_mul]
   exact ht0 hDzero
+
+
+
+/-- **有界有理点（条件版）.** 给定清分母恒等式与非零 `D`，存在坐标
+`≤ D.totalDegree` 的自然数参数点，使特化铅笔在每个 `λ` 处秩至少 `d`。
+这是结论 48 的取点部分；无条件版本需把 `exists_clear_identity` 实例化到有理数据。 -/
+theorem exists_bounded_point_of_clear_identity {N q k d : ℕ}
+    (H b : Fin q → Fin k → ℚ) (c : Fin N → Fin q → Fin k → ℚ)
+    (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
+    (D : MvPolynomial (Fin N) ℚ)
+    (c' : (Fin d → Fin q) × (Fin d → Fin k) → Polynomial (MvPolynomial (Fin N) ℚ))
+    (hD0 : D ≠ 0)
+    (hclear : Polynomial.C D =
+      ∑ p ∈ s, ((genericPencil (K := ℚ) H b c).submatrix p.1 p.2).det * c' p) :
+    ∃ m : Fin N → ℕ, (∀ i, m i ≤ D.totalDegree) ∧ ∀ lam : ℚ,
+      d ≤ (pencil H (fun i j => b i j + ∑ r, (m r : ℚ) * c r i j) lam).rank := by
+  classical
+  obtain ⟨m, hm, hm0⟩ := exists_eval_ne_zero_on_grid D hD0 (le_refl D.totalDegree)
+  exact ⟨m, hm, rank_of_clear_identity H b c s D c' hclear (fun i => (m i : ℚ)) hm0⟩
+
+
+/-- **结论 45 的充分方向（函数域 gcd ⇒ 存在满足谱条件的纤维参数）.**
+
+设 `H` 是固定的行组，纤维的第二坐标取仿射形式 `A(t) = b + ∑ r, t r • c r`。
+若一般点铅笔 `λH - A(t)` 的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd 是单位
+（即 `deg_λ g = 0`），则存在参数点 `t₀ : σ → K`，使特化后的铅笔在**每个** `λ` 处秩至少 `d`。
+这就是结论 45 中"函数域里算一次 gcd"到"纤维中存在好点"的装配。 -/
+theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
+    (hgcd : IsUnit (s.gcd (genericMinorFamily (K := K) H b c))) :
+    ∃ t0 : σ → K, ∀ lam : K,
+      d ≤ (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank := by
+  obtain ⟨D, c', hD0, hclear⟩ := exists_clear_identity H b c s hgcd
+  obtain ⟨t0, ht0⟩ : ∃ t0 : σ → K, MvPolynomial.eval t0 D ≠ 0 := by
+    by_contra h
+    simp only [not_exists, ne_eq, not_not] at h
+    exact hD0 (MvPolynomial.funext fun x => by rw [h x, map_zero])
+  exact ⟨t0, rank_of_clear_identity H b c s D c' hclear t0 ht0⟩
 
 
 
