@@ -17,7 +17,7 @@ jobs:
           build: true
       - name: Build every formal target
         working-directory: lean
-        run: lake build Q1.Section00_EquivalentReformulation.Main Q1.Section04_MinimalOrder.Main Q1.Section02_FeasibilityCertificates.Main Q1.Section03_ParametricComplexity.Main Q1.Section05_FibreGeometry.Main Q1.Section06_Kronecker.Main Q1.All
+        run: lake build Q1.Section00_EquivalentReformulation.Main Q1.Section04_MinimalOrder.Main Q1.Section02_FeasibilityCertificates.Main Q1.Section03_ParametricComplexity.Main Q1.Section05_FibreGeometry.Main Q1.Section06_Kronecker.Main Q1.All Q1_algorithm.All
       - name: Dependency closure
         run: |
           python scripts/lean/check_dependency_closure.py

@@ -11,3 +11,7 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "Q1"
 globs = ["Q1.+"]
+
+[[lean_lib]]
+name = "Q1_algorithm"
+globs = ["Q1_algorithm.+"]
