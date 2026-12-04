@@ -1,3 +1,4 @@
+import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_03_IntegerCompletion.Main
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Main
 

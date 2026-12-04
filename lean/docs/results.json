@@ -116,7 +116,7 @@
    "id": "00.03.02",
    "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_02_StructureBound",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.03.01"
    ],
@@ -148,37 +148,54 @@
     "exists_matrix_rowSpace_eq_firstCoord",
     "mem_firstCoordSubmodule_iff",
     "exists_matrix_rows_tail_zero",
-    "finrank_rowSpace_mul_matrixOfLinearEquiv",
-    "natAbs_det_le",
-    "adjugate_entry_natAbs_le",
-    "inv_entry_eq_divInt",
-    "inv_entry_num_den_le",
-    "integer_completion_coordinate_change",
-    "clear_completion_denominators",
-    "rational_completion_coordinate_change",
-    "extend_rows_with_coordinate_vectors",
-    "rowSpace_prefix_eq_map_firstCoord",
-    "bounded_change_from_ordered_completion",
-    "exists_ordered_completion",
-    "exists_bounded_coordinate_change",
-    "scanCoordinateRows",
-    "scanCoordinateRows_queries",
-    "scanCoordinateRows_two_batches_queries",
-    "scanCoordinateRows_span",
-    "coordinateRowsIndependent",
-    "coordinateRowsIndependent_spec",
-    "coordinateRowsIndependent_append_spec",
-    "scanRationalCoordinateRows",
-    "scanRationalCoordinateRows_spec",
-    "scanCoordinateRows_extends",
-    "scanRationalCoordinateRows_two_batches"
+    "finrank_rowSpace_mul_matrixOfLinearEquiv"
    ],
-   "missing": [
-    "把精确 Gram 行列式测试细化为具有多项式位界的消元程序，并合成求逆和输出成本"
-   ],
+   "missing": [],
    "audit": "conditional",
    "notes": [
     "抽象结构界与实数据全复频率结构界已形式化，给定整数补基的换基及 Cramer 界已装配"
+   ]
+  },
+  {
+   "id": "00.03.03",
+   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
+   "folder": "R00_03_03_IntegerCompletion",
+   "status": "partial",
+   "requires": [
+    "00.03.02",
+    "02.04.01"
+   ],
+   "claims": [
+    "adjugate_entry_natAbs_le",
+    "bounded_change_from_ordered_completion",
+    "clear_completion_denominators",
+    "coordinateRowsIndependent",
+    "coordinateRowsIndependent_append_spec",
+    "coordinateRowsIndependent_spec",
+    "exists_bounded_coordinate_change",
+    "exists_ordered_completion",
+    "extend_rows_with_coordinate_vectors",
+    "integer_completion_coordinate_change",
+    "inv_entry_eq_divInt",
+    "inv_entry_num_den_le",
+    "natAbs_det_le",
+    "rational_completion_coordinate_change",
+    "rowSpace_prefix_eq_map_firstCoord",
+    "scanCoordinateRows",
+    "scanCoordinateRows_extends",
+    "scanCoordinateRows_queries",
+    "scanCoordinateRows_span",
+    "scanCoordinateRows_two_batches_queries",
+    "scanRationalCoordinateRows",
+    "scanRationalCoordinateRows_spec",
+    "scanRationalCoordinateRows_two_batches"
+   ],
+   "missing": [
+    "精确 Gram 行列式测试细化为多项式位界的消元程序，并合成求逆与输出成本"
+   ],
+   "audit": "pass",
+   "notes": [
+    "整数补基、清分母与坐标变换位长；算法成本与 Gram 测试细化未接"
    ]
   },
   {
