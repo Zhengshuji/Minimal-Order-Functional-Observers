@@ -8,7 +8,7 @@
 
 ## 可检查的中间目标
 
-目标 1–4 已实现并验证；`chainIncrement_eq_count`、块重数公式 `blockCount_eq_increment_diff` 与共轭分拆恒等式 `sum_min_filter_card`（`r_K = Σ_i min(K, ν_i)`）已在 `ChainIncrement.lean` 中形式化。链分解与右指标、KCF 的对应仍未完成。
+目标 1–4 已实现并验证；`chainIncrement_eq_count`、块重数公式 `blockCount_eq_increment_diff` 与共轭分拆恒等式 `sum_min_filter_card`（`r_K = Σ_i min(K, ν_i)`）已在 `ChainIncrement.lean` 中形式化。链分解与右指标、KCF 的对应仍未完成；右块候选链 `rightKernelChain`（`K_0=0`、`K_{n+1}=A^{-1}(B K_n)`）及其单调性已在 `RightBlockChain.lean` 中形式化，待与右块之和相等这一事实接合。
 
 ~~~lean
 import Q1.All

@@ -2,6 +2,7 @@ import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_Att
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.PinnedChains
 import Mathlib
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.ChainIncrement
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockChain
 
 /-! 06.01.01 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
 

@@ -1,0 +1,45 @@
+import Mathlib
+
+namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
+
+variable {K : Type*} [Field K]
+variable {W U : Type*} [AddCommGroup W] [Module K W] [AddCommGroup U] [Module K U]
+
+/-- 右块候选链：`K_0 = 0`，`K_{n+1} = A^{-1}(B K_n)`。 -/
+def rightKernelChain (A B : W →ₗ[K] U) : ℕ → Submodule K W
+  | 0 => ⊥
+  | n + 1 => Submodule.comap A (Submodule.map B (rightKernelChain A B n))
+
+/-- 链单调递增，且 `A K_n ⊆ B K_n`。 -/
+theorem rightKernelChain_succ_props (A B : W →ₗ[K] U) :
+    ∀ n, rightKernelChain A B n ≤ rightKernelChain A B (n + 1) ∧
+      Submodule.map A (rightKernelChain A B n) ≤ Submodule.map B (rightKernelChain A B n) := by
+  intro n
+  induction n with
+  | zero =>
+      constructor
+      · exact bot_le
+      · simp [rightKernelChain]
+  | succ n ih =>
+      obtain ⟨hmono, _hmap⟩ := ih
+      have hmap' : Submodule.map A (rightKernelChain A B (n + 1))
+          ≤ Submodule.map B (rightKernelChain A B (n + 1)) := by
+        rw [rightKernelChain]
+        calc Submodule.map A (Submodule.comap A (Submodule.map B (rightKernelChain A B n)))
+            ≤ Submodule.map B (rightKernelChain A B n) :=
+              Submodule.map_comap_le A (Submodule.map B (rightKernelChain A B n))
+          _ ≤ Submodule.map B (rightKernelChain A B (n + 1)) := Submodule.map_mono hmono
+      have hmono' : rightKernelChain A B (n + 1) ≤ rightKernelChain A B (n + 2) := by
+        intro x hx
+        change A x ∈ Submodule.map B (rightKernelChain A B (n + 1))
+        exact hmap' ⟨x, hx, rfl⟩
+      exact ⟨hmono', hmap'⟩
+
+/-- 链单调（对任意指标）。 -/
+theorem rightKernelChain_mono (A B : W →ₗ[K] U) : Monotone (rightKernelChain A B) := by
+  intro m n hmn
+  induction hmn with
+  | refl => exact le_rfl
+  | step h ih => exact le_trans ih (rightKernelChain_succ_props A B _).1
+
+end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
