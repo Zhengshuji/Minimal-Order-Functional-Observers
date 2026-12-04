@@ -836,10 +836,15 @@
     "04.02.01"
    ],
    "claims": [
-    "graphWithInput"
+    "graphWithInput",
+    "graphMap",
+    "graphMap_range_coe",
+    "graphMap_injective",
+    "graphMap_finrank",
+    "exists_graphMap_of_shape"
    ],
    "missing": [
-    "取 E 为 U₀+V₀ 的子类型。先证明此集合对加法及标量乘法封闭，并在 b≠0 时计算维数。正向从紧的 W 的一维垂直核选 b 和线性截面；反向用复化后的 PBH 满秩条件验证每个频率，再应用夹逼判据。"
+    "紧性等价的复谱条件与最小阶收束（图扩张的构造与抽取已形式化）"
    ]
   },
   {

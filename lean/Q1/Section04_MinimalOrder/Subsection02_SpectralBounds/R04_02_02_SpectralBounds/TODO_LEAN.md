@@ -1,6 +1,6 @@
 # TODO_LEAN：04.02.02 紧性判据
 
-**当前状态**：`Main.lean` 已定义集合 `graphWithInput`。先完成图扩展与投影桥，再接最小阶。纸面依据为结论 38。
+**当前状态**：图扩张的构造与抽取已形式化（graphMap、graphMap_range_coe、graphMap_injective、graphMap_finrank、exists_graphMap_of_shape）。剩余：步骤 4 的复谱条件（piLam 像的维数）与步骤 5 的最小阶 IsLeast 收束。
 
 ## 可检查的 Lean 草图
 
