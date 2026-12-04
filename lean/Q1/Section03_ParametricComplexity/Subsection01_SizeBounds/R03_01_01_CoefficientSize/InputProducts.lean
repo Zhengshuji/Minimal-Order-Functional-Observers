@@ -605,4 +605,12 @@ theorem hg0_le_twenty {n : ℕ} (L0 A N : Matrix (Fin n) (Fin n) ℚ) {L : ℕ}
     _ = 20 * (n ^ 2 * L) := by ring
     _ = 20 * n ^ 2 * L := by rw [hgoal]
 
+
+/-- **结论 30 的 `h(X)`.** `X` 是 `H` 的子矩阵，故 `bitLenMat X ≤ bitLenMat H`；
+若 `bitLenMat H ≤ L`，则 `bitLenMat X ≤ L`。 -/
+theorem bitLenMat_submatrix_le_of_le {m n m' n' : ℕ} (H : Matrix (Fin m) (Fin n) ℚ)
+    (f : Fin m' → Fin m) (g : Fin n' → Fin n) {L : ℕ} (hH : bitLenMat H ≤ L) :
+    bitLenMat (H.submatrix f g) ≤ L :=
+  le_trans (bitLenMat_submatrix_le H f g) hH
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

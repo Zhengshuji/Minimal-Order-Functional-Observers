@@ -332,6 +332,42 @@ theorem bitLenMat_transpose {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) :
       (f := fun p : Fin n × Fin m => bitLenInt ((Aᵀ).num p.1 p.2))
       (Finset.mem_univ (j, i))
 
+/-- 子矩阵的位长不超过原矩阵的位长。 -/
+theorem bitLenMat_submatrix_le {m n m' n' : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (f : Fin m' → Fin m) (g : Fin n' → Fin n) :
+    bitLenMat (A.submatrix f g) ≤ bitLenMat A := by
+  unfold bitLenMat
+  have hden : (A.submatrix f g).den ∣ A.den := by
+    apply Matrix.den_dvd_iff.mpr
+    intro i j
+    exact mat_den_dvd A (f i) (g j)
+  apply max_le
+  · exact le_trans (Nat.size_le_size (Nat.le_of_dvd (mat_den_pos A) hden))
+      (le_max_left _ _)
+  · refine Finset.sup_le ?_
+    rintro ⟨i, j⟩ _
+    have hdenle : (A.submatrix f g).den ≤ A.den := Nat.le_of_dvd (mat_den_pos A) hden
+    have hsub := mat_num_eq_div_den_mul_num (A.submatrix f g) i j
+    have hAa := mat_num_eq_div_den_mul_num A (f i) (g j)
+    have hentry : (A.submatrix f g) i j = A (f i) (g j) := rfl
+    have hfac : ((A.submatrix f g).den / ((A.submatrix f g) i j).den) ≤
+        (A.den / (A (f i) (g j)).den) := by
+      rw [hentry]
+      exact Nat.div_le_div_right hdenle
+    have hnat : ((A.submatrix f g).num i j).natAbs ≤ (A.num (f i) (g j)).natAbs := by
+      rw [hsub, hAa, Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast, Int.natAbs_natCast]
+      exact Nat.mul_le_mul_right _ hfac
+    calc bitLenInt ((A.submatrix f g).num i j)
+        = (((A.submatrix f g).num i j).natAbs).size := rfl
+      _ ≤ ((A.num (f i) (g j)).natAbs).size := Nat.size_le_size hnat
+      _ = bitLenInt (A.num (f i) (g j)) := rfl
+      _ ≤ Finset.univ.sup (fun p : Fin m × Fin n => bitLenInt (A.num p.1 p.2)) :=
+          Finset.le_sup (s := Finset.univ)
+            (f := fun p : Fin m × Fin n => bitLenInt (A.num p.1 p.2))
+            (Finset.mem_univ (f i, g j))
+      _ ≤ max (A.den.size) (Finset.univ.sup fun p : Fin m × Fin n => bitLenInt (A.num p.1 p.2)) :=
+          le_max_right _ _
+
 /-- The constant is large enough for the Cramer entries, whose bit length is at
 most `r * tau + bitLenInt r!`. -/
 theorem rank_mul_tau_add_factorial_le_tauM {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) (tau : ℕ) :

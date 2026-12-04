@@ -371,7 +371,8 @@
     "bitLenInt_num_le_of_div",
     "div_neg_eq_div_abs",
     "bitLenInt_num_le_of_entry_div",
-    "bitLenMat_transpose"
+    "bitLenMat_transpose",
+    "bitLenMat_submatrix_le"
    ],
    "missing": []
   },
@@ -457,7 +458,8 @@
     "tauM_eighteen_le",
     "hD_le_eighteen",
     "hh0_le_eighteen",
-    "hg0_le_twenty"
+    "hg0_le_twenty",
+    "bitLenMat_submatrix_le_of_le"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
