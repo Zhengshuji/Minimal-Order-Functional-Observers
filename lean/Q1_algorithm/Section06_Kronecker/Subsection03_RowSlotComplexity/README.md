@@ -13,8 +13,8 @@
 
 ## 状态
 
-已建立 Spec 与 `finiteSlotOpt_spec` 的桥接
+待接入：`PinnedDP` / `SlotMinimum` 的 DP 形式化尚未入库，暂不建立 Spec
 
 ## 文件
 
-`Spec.lean`（`specOpt` 与 `finiteSlotOpt_spec` 的桥）
+—
