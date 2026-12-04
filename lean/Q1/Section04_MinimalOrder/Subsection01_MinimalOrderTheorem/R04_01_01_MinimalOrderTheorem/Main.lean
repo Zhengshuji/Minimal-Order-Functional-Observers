@@ -500,4 +500,18 @@ theorem pairRowSpace_finrank_le_two_ell {r : Type*} [Fintype r]
     finrank_pi1_le_rowSpace_mul (K := ℝ) (F := Fin k → ℝ) L N A hle h0
   omega
 
+
+/-- `W` 可用恰好 `t(W)=dim W-dim W₀` 行实现。 -/
+theorem exists_rows_realizing_W_self {r0 n : ℕ} {m : Type*} [Fintype m]
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) m K)
+    (W : Submodule K (m → K))
+    (h0 : rowSpace (L0 * M) ≤ W) (hT : W ≤ rowSpace M) :
+    ∃ R : Matrix (Fin (relativeDim (K := K) W (rowSpace (L0 * M)))) (Fin n) K,
+      rowSpace (Matrix.fromRows L0 R * M) = W := by
+  have hdim : finrank K W ≤ finrank K (rowSpace (L0 * M)) +
+      relativeDim (K := K) W (rowSpace (L0 * M)) := by
+    simp only [relativeDim]
+    omega
+  exact sandwich_converse L0 M W h0 hT hdim
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -390,7 +390,8 @@
     "pi1_eq_pi2_of_feasible",
     "pi2_pairRowSpace_le_rowSpace_mul",
     "finrank_pi1_le_rowSpace_mul",
-    "pairRowSpace_finrank_le_two_ell"
+    "pairRowSpace_finrank_le_two_ell",
+    "exists_rows_realizing_W_self"
    ],
    "missing": [
     "Claim 6 的上界 t_min ≤ 2ℓ"
