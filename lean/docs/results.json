@@ -830,7 +830,7 @@
    "id": "04.02.02",
    "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
    "folder": "R04_02_02_SpectralBounds",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.03.02",
     "04.02.01"
@@ -850,9 +850,8 @@
     "feasible",
     "tight_graph_iff"
    ],
-   "missing": [
-    "一般 U 下把 W 限制到 U × U 的等价搬运（U = ⊤ 的 IsLeast 收束已形式化）"
-   ]
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "04.03.01",
