@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`InputProducts.lean` 已给出 `bitLenRat_apply_le_bitLenMat`、`rat_sum_den_dvd`、`mat_mul_den_dvd`、`bitLenInt_sum_uniform_le`、`bitLenRat_sum_div_natCast_le` 与 `mat_mul_entry_eq_sum_div`（乘积元素的公分母表示 `(A*B) i j = (∑ A.num·B.num)/(A.den·B.den)`）；`h(CA)≤3L` 的最终数值装配（套用 `max(2L+n+1, N.size) ≤ 3L`）待补
+- 进展：`InputProducts.lean` 已给出 `bitLenRat_apply_le_bitLenMat`、`rat_sum_den_dvd`、`mat_mul_den_dvd`、`bitLenInt_sum_uniform_le`、`bitLenRat_sum_div_natCast_le` 与 `mat_mul_entry_eq_sum_div`。**修正**：`h(CA)≤3L` 不能用当前 `B+card+1` 版求和界（`n=L` 时得 `3L+1`）；需要 `log` 版 `bitLenInt(Σ) ≤ B+card.size`（用 `|Σ p_i| < card·2^B ≤ 2^(B+card.size)`），待补。
 
 
 ## 待补的 Lean 内容
