@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：**`h(AN) ≤ 18n²L` 已完成**（`hAN_le_eighteen`：`bitLenMat A ≤ L`、`bitLenMat N ≤ 16n²L`、`1 ≤ n ≤ L` ⇒ `bitLenMat (A*N) ≤ 18n²L`）。核基的 `bitLenMat N ≤ tauM` 与 `tauM ≤ 16n²L` 由 `RationalBasis`/`InputDerivedBitLength` 提供。**下一步**：`h(M)`（含 N、D，同界）、`h(D) ≤ 112n⁴L`（结论 18，τ=18n²L）、`h(h⁰)`/`h(g⁰)`（各多一个输入因子与 log n）。
+- 进展：`h(AN) ≤ 18n²L` 已完成。`h(D) ≤ 112n⁴L` 的算术拆成两步：①`(M.rank+1).size ≤ L`（由 `rank ≤ n ≤ L` 与 `L ≥ 4` 得 `rank+1 < 2^L`）；②`2n(36n³L+18n²L+L+1)+1 ≤ 112n⁴L`。**卡点**：`nlinarith` 在 Nat 上未能自动证②（n=1/L=4 等边界需分支或转 ℤ/ℚ）。下一步：先证 `L+1 < 2^L`（L≥4 的归纳），再把②转 `ℤ` 用 `nlinarith` 收尾。
 
 
 ## 待补的 Lean 内容
