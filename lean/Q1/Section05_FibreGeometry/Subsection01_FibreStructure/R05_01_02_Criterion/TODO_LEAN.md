@@ -3,16 +3,17 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
 
 - 当前状态：**partial**
-- 待补：1 项（结论 48）
+- 待补：结论 48 的位长与提升（网格取点已完成）
 
 
 ## 待补的 Lean 内容
 
-- 结论 48 的有理见证位长（存在性已由 `RationalWitness` 完成） ｜ — ｜ 本条缺口，见 4.2
+- 已形式化：结论 48 的网格取点（`GridPoint` / `exists_eval_ne_zero_on_grid`）：非零有理多项式在 `{0,…,δ}^N` 上有坐标 `≤ δ` 的非零点。
+- 待补：结论 48 的位长与提升 ｜ — ｜ 本条缺口，见 4.2
 
 ## registry 登记的缺口
 
-- 结论 48 的有理见证位长（存在性已由 `RationalWitness` 完成）未形式化
+- 结论 48 的位长与提升（网格取点已由 `GridPoint` 完成）未形式化
 
 ## 已知困难与边界（摘自 §4.1/§4.2）
 
@@ -23,7 +24,7 @@
   存在参数点使特化后的铅笔在每个 `\lambda` 处秩 $\ge d$。证明链为
   Bézout（`Finset.gcd_eq_sum_mul`）→ 清分母（`exists_clear_denominators`，基于
   `Polynomial.isLocalization`）→ 取非消失点（`MvPolynomial.funext`）→ 特化。
-- 结论 47 的矩阵内蕴形式已由 `intrinsic_criterion` 验证；结论 48 待补。
+- 结论 47 的矩阵内蕴形式已由 `intrinsic_criterion` 验证；结论 48 的网格取点已补，位长与提升待补。
 - 结论 48 的位长陈述必须带 $H_D$，不能省略为"多项式位长"。
 - 本条的 Lean 模块现已 import 05.01.01 的纤维结构；`exists_fibre_iff_exists_param` 已把 `fibre T U` 的 `T ⊓ U` 参数化与谱条件对接，剩余仅结论 48 的有理见证与位长。
 

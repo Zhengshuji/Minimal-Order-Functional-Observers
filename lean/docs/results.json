@@ -586,10 +586,12 @@
     "isUnit_gcd_of_exists_good_point",
     "exists_good_point_iff_gcd_isUnit",
     "exists_eval_ne_zero",
-    "exists_rational_eval_ne_zero"
+    "exists_rational_eval_ne_zero",
+    "exists_coeff_totalDegree",
+    "exists_eval_ne_zero_on_grid"
    ],
    "missing": [
-    "结论 48 的有理见证位长（有理见证存在性已由 RationalWitness 形式化）"
+    "结论 48 的位长与提升（网格取点已由 GridPoint 形式化）"
    ],
    "audit": "pass"
   },
