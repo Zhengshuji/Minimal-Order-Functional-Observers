@@ -574,10 +574,16 @@
     "genericMinorFamily",
     "genericPencil",
     "genericPencil_spec",
-    "map_det_submatrix"
+    "map_det_submatrix",
+    "coeff_det_genericPencil_submatrix",
+    "natDegree_det_genericPencil_submatrix_le",
+    "leadingCoeff_det_genericPencil_submatrix",
+    "forall_exists_rank_lt_of_gcd_not_isUnit",
+    "isUnit_gcd_of_exists_good_point",
+    "exists_good_point_iff_gcd_isUnit"
    ],
    "missing": [
-    "结论 45 的 (i)⇒(ii) 方向（子式 λ-首项系数引理）与 T⊓U 基坐标下的具体提升",
+    "结论 45 在 T⊓U 基坐标下的具体提升（非退化子式假设下已证等价）",
     "结论 48 的有理见证及位长"
    ],
    "audit": "pass"

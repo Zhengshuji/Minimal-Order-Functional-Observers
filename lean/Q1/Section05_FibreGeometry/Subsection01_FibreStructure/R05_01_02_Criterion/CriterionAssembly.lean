@@ -1,5 +1,6 @@
 import Mathlib
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Criterion
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.CriterionNecessity
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.FibreInstance
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowFibre.Fibre
 
@@ -19,9 +20,17 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowF
 * `exists_point_of_gcd_unit`：**结论 45 的 (ii) ⇒ (i)**：若一般点铅笔的全部 `d × d`
   子式在函数域 `F[λ]` 中的 gcd 是单位，则存在参数点 `t₀`，使特化后的铅笔在所有 `λ`
   处秩至少 `d`。
+* `coeff_det_genericPencil_submatrix`：一般点铅笔的 `d × d` 子式的 `λ^d` 系数等于
+  对应 `H` 子式的行列式 `det H_{IJ}`；`leadingCoeff_det_genericPencil_submatrix`
+  由此得到（当 `det H_{IJ} ≠ 0` 时）`λ`-首项系数为非零常数，这正是结论 45 的
+  (i) ⇒ (ii) 所缺的引理；
+* `forall_exists_rank_lt_of_gcd_not_isUnit`：**结论 45 的 (i) ⇒ (ii)** 的逆否形式：
+  若全部 `d × d` 子式的 gcd 不是单位，则纤维的每个参数点都是坏的；
+* `isUnit_gcd_of_exists_good_point` / `exists_good_point_iff_gcd_isUnit`：**结论 45 的
+  (i) ⇒ (ii)** 以及完整的等价形式（全子式族）。
 
-与 `CriterionNecessity.rank_lt_of_gcd_pos`（(i) ⇒ (ii) 的逆否：正次数 gcd ⇒ 每点坏）
-合起来即为结论 45 的两个方向。
+`forall_exists_rank_lt_of_gcd_not_isUnit` 以 `CriterionNecessity.rank_lt_of_gcd_pos`
+为逆否步骤，与 `exists_point_of_gcd_unit` 合起来覆盖结论 45 的两个方向。
 
 No `sorry`, no axioms beyond Lean's three standard ones.
 -/
@@ -233,6 +242,252 @@ theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d :
     exact Finset.sum_eq_zero fun p hp => by rw [hzero p hp, zero_mul]
   exact ht0 hDzero
 
+
+
+/-! ### 5. 一般点铅笔子式的 `λ`-首项系数 -/
+
+/-- **子式的 `λ^d` 系数.** 一般点铅笔 `λH - (b + ∑ r, X_r • c r)` 的 `d × d` 子式
+按 `λ` 展开时，`λ^d` 的系数是 `H` 对应子式的行列式。
+
+这是"`λ`-首项系数是非零常数"的来源：当 `det H_{IJ} ≠ 0` 时，该子式的 `λ` 次数
+恰为 `d` 且首项系数为 `det H_{IJ}`（见 `leadingCoeff_det_genericPencil_submatrix`）。 -/
+theorem coeff_det_genericPencil_submatrix {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (p : (Fin d → Fin q) × (Fin d → Fin k)) :
+    Polynomial.coeff (((genericPencil H b c).submatrix p.1 p.2).det) d
+      = MvPolynomial.C (Matrix.det (fun i j => H (p.1 i) (p.2 j))) := by
+  classical
+  set M : Matrix (Fin d) (Fin d) (Polynomial (MvPolynomial σ K)) :=
+    (genericPencil H b c).submatrix p.1 p.2 with hM
+  -- 每项的 `λ` 一次系数是 `C (H i j)`
+  have hcoeff1 : ∀ i j, Polynomial.coeff (M i j) 1
+      = MvPolynomial.C (H (p.1 i) (p.2 j)) := by
+    intro i j
+    have h : M i j = Polynomial.C (MvPolynomial.C (H (p.1 i) (p.2 j))) * Polynomial.X
+        - Polynomial.C (MvPolynomial.C (b (p.1 i) (p.2 j))
+            + ∑ r : σ, MvPolynomial.C (c r (p.1 i) (p.2 j)) * MvPolynomial.X r) := rfl
+    rw [h, Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C]
+    simp
+  -- 每项的 `λ` 次数至多为一
+  have hdeg1 : ∀ i j, (M i j).natDegree ≤ 1 := by
+    intro i j
+    have h : M i j = Polynomial.C (MvPolynomial.C (H (p.1 i) (p.2 j))) * Polynomial.X
+        - Polynomial.C (MvPolynomial.C (b (p.1 i) (p.2 j))
+            + ∑ r : σ, MvPolynomial.C (c r (p.1 i) (p.2 j)) * MvPolynomial.X r) := rfl
+    rw [h]
+    refine le_trans (Polynomial.natDegree_sub_le _ _) ?_
+    rw [max_le_iff]
+    constructor
+    · simpa using Polynomial.natDegree_C_mul_X_pow_le
+        (MvPolynomial.C (H (p.1 i) (p.2 j))) 1
+    · rw [Polynomial.natDegree_C]
+      norm_num
+  -- 排列乘积的 `λ^d` 系数是各因子一次系数之积
+  have hcoeff_prod : ∀ σp : Equiv.Perm (Fin d),
+      Polynomial.coeff (∏ i, M (σp i) i) d
+        = ∏ i, MvPolynomial.C (H (p.1 (σp i)) (p.2 i)) := by
+    intro σp
+    have h := Polynomial.coeff_prod_of_natDegree_le (s := Finset.univ)
+      (f := fun i => M (σp i) i) (n := 1) (fun i _ => hdeg1 (σp i) i)
+    rw [Finset.card_univ, Fintype.card_fin, mul_one] at h
+    rw [h]
+    exact Finset.prod_congr rfl fun i _ => hcoeff1 (σp i) i
+  -- 行列式按排列展开，逐项取 `λ^d` 系数
+  calc Polynomial.coeff (M.det) d
+      = ∑ σp : Equiv.Perm (Fin d),
+          ((Equiv.Perm.sign σp : ℤ) : MvPolynomial σ K)
+            * Polynomial.coeff (∏ i, M (σp i) i) d := by
+        rw [Matrix.det_apply', Polynomial.finsetSum_coeff]
+        exact Finset.sum_congr rfl fun σp _ => by rw [Polynomial.coeff_intCast_mul]
+    _ = ∑ σp : Equiv.Perm (Fin d),
+          ((Equiv.Perm.sign σp : ℤ) : MvPolynomial σ K)
+            * ∏ i, MvPolynomial.C (H (p.1 (σp i)) (p.2 i)) := by
+        exact Finset.sum_congr rfl fun σp _ => by rw [hcoeff_prod σp]
+    _ = Matrix.det ((Matrix.of (fun i j => H (p.1 i) (p.2 j))).map MvPolynomial.C) := by
+        rw [Matrix.det_apply']
+        simp only [Matrix.map_apply, Matrix.of_apply]
+    _ = MvPolynomial.C (Matrix.det (fun i j => H (p.1 i) (p.2 j))) := by
+        exact (RingHom.map_det (MvPolynomial.C : K →+* MvPolynomial σ K)
+          (Matrix.of (fun i j => H (p.1 i) (p.2 j)))).symm
+
+/-- **子式的 `λ` 次数上界.** 一般点铅笔的每个 `d × d` 子式作为 `λ` 的多项式，
+次数至多为 `d`（与 `coeff_det_genericPencil_submatrix` 一起定出首项系数）。 -/
+theorem natDegree_det_genericPencil_submatrix_le {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (p : (Fin d → Fin q) × (Fin d → Fin k)) :
+    ((genericPencil H b c).submatrix p.1 p.2).det.natDegree ≤ d := by
+  classical
+  set M : Matrix (Fin d) (Fin d) (Polynomial (MvPolynomial σ K)) :=
+    (genericPencil H b c).submatrix p.1 p.2 with hM
+  have hdeg1 : ∀ i j, (M i j).natDegree ≤ 1 := by
+    intro i j
+    have h : M i j = Polynomial.C (MvPolynomial.C (H (p.1 i) (p.2 j))) * Polynomial.X
+        - Polynomial.C (MvPolynomial.C (b (p.1 i) (p.2 j))
+            + ∑ r : σ, MvPolynomial.C (c r (p.1 i) (p.2 j)) * MvPolynomial.X r) := rfl
+    rw [h]
+    refine le_trans (Polynomial.natDegree_sub_le _ _) ?_
+    rw [max_le_iff]
+    constructor
+    · simpa using Polynomial.natDegree_C_mul_X_pow_le
+        (MvPolynomial.C (H (p.1 i) (p.2 j))) 1
+    · rw [Polynomial.natDegree_C]
+      norm_num
+  rw [Matrix.det_apply']
+  refine Polynomial.natDegree_sum_le_of_forall_le (s := Finset.univ)
+    (f := fun σp : Equiv.Perm (Fin d) =>
+      ((Equiv.Perm.sign σp : ℤ) : Polynomial (MvPolynomial σ K)) * ∏ i, M (σp i) i)
+    (fun σp _ => ?_)
+  have h1 : Polynomial.natDegree ((Equiv.Perm.sign σp : ℤ) : Polynomial (MvPolynomial σ K)) = 0 :=
+    Polynomial.natDegree_intCast _
+  have h2 : Polynomial.natDegree (∏ i, M (σp i) i) ≤ d := by
+    calc Polynomial.natDegree (∏ i, M (σp i) i)
+        ≤ ∑ i, Polynomial.natDegree (M (σp i) i) :=
+          Polynomial.natDegree_prod_le (s := Finset.univ) (f := fun i => M (σp i) i)
+      _ ≤ ∑ _i : Fin d, 1 := Finset.sum_le_sum fun i _ => hdeg1 (σp i) i
+      _ = d := by simp
+  have hmul := Polynomial.natDegree_mul_le
+    (p := ((Equiv.Perm.sign σp : ℤ) : Polynomial (MvPolynomial σ K)))
+    (q := ∏ i, M (σp i) i)
+  omega
+
+/-- **子式的 `λ`-首项系数.** 若 `H` 的对应 `d × d` 子式非退化（`det H_{IJ} ≠ 0`），
+则一般点铅笔的该子式 `λ` 次数恰为 `d`，且首项系数是非零常数 `det H_{IJ}`。 -/
+theorem leadingCoeff_det_genericPencil_submatrix {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
+    (p : (Fin d → Fin q) × (Fin d → Fin k))
+    (hH : Matrix.det (fun i j => H (p.1 i) (p.2 j)) ≠ 0) :
+    ((genericPencil H b c).submatrix p.1 p.2).det.leadingCoeff
+      = MvPolynomial.C (Matrix.det (fun i j => H (p.1 i) (p.2 j))) := by
+  have hcoeff := coeff_det_genericPencil_submatrix H b c p
+  have hne : Polynomial.coeff (((genericPencil H b c).submatrix p.1 p.2).det) d ≠ 0 := by
+    rw [hcoeff]
+    exact MvPolynomial.C_ne_zero.mpr hH
+  have hdeg : ((genericPencil H b c).submatrix p.1 p.2).det.natDegree = d := by
+    refine le_antisymm (natDegree_det_genericPencil_submatrix_le H b c p) ?_
+    by_contra h
+    rw [not_le] at h
+    exact hne (Polynomial.coeff_eq_zero_of_natDegree_lt h)
+  rw [← Polynomial.coeff_natDegree, hdeg, hcoeff]
+
+/-! ### 6. 结论 45 的 (i) ⇒ (ii) -/
+
+/-- **结论 45 的 (i) ⇒ (ii) 的逆否形式.** 设 `H` 有一个非退化的 `d × d` 子式
+（`rank H ≥ d`；由 `leadingCoeff_det_genericPencil_submatrix` 这给出一个 `λ`-首项系数
+为非零常数的子式）。若一般点铅笔的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd
+不是单位（即 `deg_λ g > 0`），则**每个**参数点都是坏的：对每个 `t₀` 都存在 `λ`，
+使特化后的铅笔秩小于 `d`。
+
+证明：把 gcd 取成首一的正次数代表元 `g`，用
+`CriterionNecessity.rank_lt_of_gcd_pos`（正次数 gcd + 首项系数为非零常数的子式
+⇒ 每点有坏 `λ`）于一般点铅笔，再用 `genericPencil_spec` 把结果读成纤维参数上的铅笔。 -/
+theorem forall_exists_rank_lt_of_gcd_not_isUnit {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → ℂ) (c : σ → Fin q → Fin k → ℂ)
+    (p0 : (Fin d → Fin q) × (Fin d → Fin k))
+    (hH0 : Matrix.det (fun i j => H (p0.1 i) (p0.2 j)) ≠ 0)
+    (hgcd : ¬ IsUnit ((Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))).gcd
+      (genericMinorFamily (K := ℂ) H b c))) :
+    ∀ t0 : σ → ℂ, ∃ lam : ℂ,
+      (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank < d := by
+  classical
+  set g : Polynomial (FractionRing (MvPolynomial σ ℂ)) :=
+    (Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))).gcd
+      (genericMinorFamily (K := ℂ) H b c) with hgdef
+  -- `p0` 对应的子式非零
+  have hminor_ne : ((genericPencil (K := ℂ) H b c).submatrix p0.1 p0.2).det ≠ 0 := by
+    intro h
+    have hlc := leadingCoeff_det_genericPencil_submatrix (K := ℂ) H b c p0 hH0
+    rw [h, Polynomial.leadingCoeff_zero] at hlc
+    exact (MvPolynomial.C_ne_zero.mpr hH0) hlc.symm
+  -- 子式在 `R = K[X]` 上计算再映到函数域，就是 `genericMinorFamily`
+  have hmap : ∀ p : (Fin d → Fin q) × (Fin d → Fin k),
+      Polynomial.map (algebraMap (MvPolynomial σ ℂ) (FractionRing (MvPolynomial σ ℂ)))
+        (((genericPencil (K := ℂ) H b c).submatrix p.1 p.2).det)
+        = genericMinorFamily (K := ℂ) H b c p := by
+    intro p
+    rw [← Polynomial.coe_mapRingHom]
+    exact map_det_submatrix (genericPencil (K := ℂ) H b c)
+      (Polynomial.mapRingHom (algebraMap (MvPolynomial σ ℂ)
+        (FractionRing (MvPolynomial σ ℂ)))) p
+  -- gcd 非零：它整除一个非零子式
+  have hfam_ne : genericMinorFamily (K := ℂ) H b c p0 ≠ 0 := by
+    rw [← hmap p0]
+    intro h0
+    exact hminor_ne (Polynomial.map_injective
+      (f := algebraMap (MvPolynomial σ ℂ) (FractionRing (MvPolynomial σ ℂ)))
+      (IsFractionRing.injective _ _) (by rw [h0, Polynomial.map_zero]))
+  have hg0 : g ≠ 0 := by
+    rw [hgdef, Finset.gcd_ne_zero_iff]
+    exact ⟨p0, Finset.mem_univ p0, hfam_ne⟩
+  -- gcd 在域上是首一的
+  have hmonic : g.Monic := by
+    have h := Polynomial.monic_normalize (p := g) hg0
+    rw [hgdef] at h
+    rwa [Finset.normalize_gcd] at h
+  -- 非单位 ⇒ 正次数
+  have hdeg : 1 ≤ g.natDegree := by
+    have hunit : ¬ IsUnit g := by rw [hgdef]; exact hgcd
+    have h0 : g.natDegree ≠ 0 := by
+      intro hz
+      apply hunit
+      rw [Polynomial.isUnit_iff_degree_eq_zero, Polynomial.degree_eq_natDegree hg0, hz]
+      simp
+    omega
+  -- gcd 整除每个子式
+  have hdvd : ∀ p : (Fin d → Fin q) × (Fin d → Fin k),
+      g ∣ (minorR (genericPencil (K := ℂ) H b c) p).map
+        (algebraMap (MvPolynomial σ ℂ) (FractionRing (MvPolynomial σ ℂ))) := by
+    intro p
+    change g ∣ Polynomial.map (algebraMap (MvPolynomial σ ℂ)
+      (FractionRing (MvPolynomial σ ℂ)))
+      (((genericPencil (K := ℂ) H b c).submatrix p.1 p.2).det)
+    rw [hgdef, hmap p]
+    exact Finset.gcd_dvd (Finset.mem_univ p)
+  intro t0
+  obtain ⟨α, hα⟩ := rank_lt_of_gcd_pos (M := genericPencil (K := ℂ) H b c) (g := g)
+    hmonic hdeg hdvd p0 (Matrix.det (fun i j => H (p0.1 i) (p0.2 j))) hH0
+    (leadingCoeff_det_genericPencil_submatrix (K := ℂ) H b c p0 hH0) t0
+  refine ⟨α, ?_⟩
+  rw [← genericPencil_spec (K := ℂ) H b c t0 α]
+  exact hα
+
+/-- **结论 45 的 (i) ⇒ (ii).** 若纤维中存在参数点 `t₀`，使特化后的铅笔在每个 `λ`
+处秩至少 `d`，则一般点铅笔的全部 `d × d` 子式在函数域上的 gcd 是单位
+（即 `deg_λ g = 0`）。这是 `forall_exists_rank_lt_of_gcd_not_isUnit` 的直接逆否。 -/
+theorem isUnit_gcd_of_exists_good_point {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → ℂ) (c : σ → Fin q → Fin k → ℂ)
+    (p0 : (Fin d → Fin q) × (Fin d → Fin k))
+    (hH0 : Matrix.det (fun i j => H (p0.1 i) (p0.2 j)) ≠ 0)
+    (hgood : ∃ t0 : σ → ℂ, ∀ lam : ℂ,
+      d ≤ (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank) :
+    IsUnit ((Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))).gcd
+      (genericMinorFamily (K := ℂ) H b c)) := by
+  classical
+  by_contra hgcd
+  obtain ⟨t0, ht0⟩ := hgood
+  obtain ⟨lam, hlam⟩ := forall_exists_rank_lt_of_gcd_not_isUnit H b c p0 hH0 hgcd t0
+  exact absurd (ht0 lam) (not_le.mpr hlam)
+
+/-- **结论 45（仿射参数化形式）.** 固定非退化的 `d × d` 子式（`rank H ≥ d`），
+纤维参数取仿射形式 `A(t) = b + ∑ r, t r • c r`。则
+"存在参数点使铅笔在每个 `λ` 处秩至少 `d`" 与
+"一般点铅笔的全部 `d × d` 子式在函数域上的 gcd 是单位" 等价。
+
+两个方向分别由 `isUnit_gcd_of_exists_good_point` 与 `exists_point_of_gcd_unit`
+给出；这是结论 45 的完整等价形式（全子式族 `s = univ`）。 -/
+theorem exists_good_point_iff_gcd_isUnit {σ : Type*} [Fintype σ] {q k d : ℕ}
+    (H b : Fin q → Fin k → ℂ) (c : σ → Fin q → Fin k → ℂ)
+    (p0 : (Fin d → Fin q) × (Fin d → Fin k))
+    (hH0 : Matrix.det (fun i j => H (p0.1 i) (p0.2 j)) ≠ 0) :
+    (∃ t0 : σ → ℂ, ∀ lam : ℂ,
+      d ≤ (pencil H (fun i j => b i j + ∑ r, t0 r * c r i j) lam).rank)
+      ↔ IsUnit ((Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))).gcd
+        (genericMinorFamily (K := ℂ) H b c)) := by
+  classical
+  constructor
+  · exact isUnit_gcd_of_exists_good_point H b c p0 hH0
+  · intro hgcd
+    exact exists_point_of_gcd_unit (K := ℂ) H b c
+      (Finset.univ : Finset ((Fin d → Fin q) × (Fin d → Fin k))) hgcd
 
 
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
