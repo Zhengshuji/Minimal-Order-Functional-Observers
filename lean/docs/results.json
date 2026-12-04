@@ -682,10 +682,12 @@
     "spectral_extension_lower_bound",
     "pairRowSpace_fromRows_left_le",
     "spectral_lower_bound_pairRowSpace",
-    "spectral_lower_bound_of_DEC_witness"
+    "spectral_lower_bound_of_DEC_witness",
+    "rowSpace_ne_bot_of_ne_zero",
+    "fixedRows_pairRowSpace_ne_bot"
    ],
    "missing": [
-    "从 DEC 见证给出 W₀≠⊥ 与 pairComplex 的复谱 hspec，并把相对维数下界接到 qMin"
+    "pairComplex 的复谱 hspec，并把相对维数下界接到 qMin（W₀≠⊥ 已由 L₀N≠0 给出）"
    ],
    "audit": "pass"
   },

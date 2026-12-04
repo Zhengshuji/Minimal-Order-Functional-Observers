@@ -46,6 +46,42 @@ theorem spectral_extension_lower_bound {F : Type*} [AddCommGroup F] [Module ℝ 
   exact extension_lower_bound h₁ h₂
 
 
+
+/-- 第一投影非零则行对空间非零。 -/
+theorem pairRowSpace_ne_bot_of_pi1_ne_bot {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) (h : pi1 (K := ℝ) (pairRowSpace H HA) ≠ ⊥) :
+    pairRowSpace H HA ≠ ⊥ := by
+  intro hbot
+  apply h
+  rw [hbot, pi1, Submodule.map_bot]
+
+/-- 第一行空间非零则行对空间非零。 -/
+theorem pairRowSpace_ne_bot_of_rowSpace_ne_bot {q k : Type*} [Fintype q] [Fintype k]
+    (H HA : Matrix q k ℝ) (h : rowSpace H ≠ ⊥) :
+    pairRowSpace H HA ≠ ⊥ := by
+  apply pairRowSpace_ne_bot_of_pi1_ne_bot H HA
+  simpa [pi1_pairRowSpace] using h
+
+
+/-- 非零矩阵的行空间非零。 -/
+theorem rowSpace_ne_bot_of_ne_zero {q k : Type*} [Fintype q] [Fintype k]
+    (M : Matrix q k ℝ) (h : M ≠ 0) : rowSpace M ≠ ⊥ := by
+  intro hbot
+  apply h
+  ext i j
+  have hmem : M i ∈ rowSpace M := Submodule.subset_span ⟨i, rfl⟩
+  rw [hbot] at hmem
+  have hzero : M i = 0 := by simpa using hmem
+  exact congrFun hzero j
+
+/-- 固定行块 `L₀N` 非零时，`W₀` 非零。 -/
+theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (A : Matrix (Fin n) (Fin n) ℝ) (h : L0 * N ≠ 0) :
+    pairRowSpace (L0 * N) (L0 * A * N) ≠ ⊥ :=
+  pairRowSpace_ne_bot_of_rowSpace_ne_bot (L0 * N) (L0 * A * N)
+    (rowSpace_ne_bot_of_ne_zero (L0 * N) h)
+
 /-- `L₀` 的行对空间包含在 `[L₀;R]` 的行对空间中。 -/
 theorem pairRowSpace_fromRows_left_le {r0 r n k : ℕ}
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)

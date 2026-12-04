@@ -6,7 +6,7 @@
 
 ## 待补
 
-已把空间下界搬到矩阵形式，并由 `spectral_lower_bound_of_DEC_witness` 从 `DEC` 见证推出 `hle`。剩余：`W₀≠⊥`、`pairComplex` 的复谱 `hspec`，再把相对维数下界接到 `qMin`。
+已把空间下界搬到矩阵形式，并由 `spectral_lower_bound_of_DEC_witness` 从 `DEC` 见证推出 `hle`；`W₀≠⊥` 由 `fixedRows_pairRowSpace_ne_bot` 在 `L₀N≠0` 时给出。剩余：`pairComplex` 的复谱 `hspec`，再把相对维数下界接到 `qMin`。
 
 ## 验收
 
