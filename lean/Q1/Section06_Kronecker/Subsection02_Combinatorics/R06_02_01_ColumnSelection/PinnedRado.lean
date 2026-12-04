@@ -514,5 +514,43 @@ theorem rado_iff {ι : Type u} [Fintype ι] [DecidableEq ι] (E : ι → Submodu
     exact hall_of_independent E v hv hli
   · exact rado E
 
+/-- At a fixed frequency, independent columns are equivalent to Hall's
+condition on the ranges of the column evaluation maps. -/
+theorem exists_coeff_at_point_iff_hall {ι S : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup S] [Module K S] (ev : ι → S →ₗ[K] V) :
+    (∃ c : ι → S, LinearIndependent K (fun i => ev i (c i))) ↔
+      ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup (fun i => (ev i).range)) := by
+  constructor
+  · rintro ⟨c, hc⟩
+    exact (rado_iff (fun i => (ev i).range)).mp
+      ⟨fun i => ev i (c i), fun i => ⟨c i, rfl⟩, hc⟩
+  · intro h
+    obtain ⟨v, hv, hli⟩ := (rado_iff (fun i => (ev i).range)).mpr h
+    choose c hc using hv
+    have heq : (fun i => ev i (c i)) = v := funext hc
+    exact ⟨c, heq.symm ▸ hli⟩
+
+/-- Every tight label set is contained in one greatest tight set. -/
+theorem exists_greatest_tight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (E : ι → Submodule K V) (hHall : ∀ J : Finset ι, J.card ≤ finrank K ↥(J.sup E)) :
+    ∃ B : Finset ι, finrank K ↥(B.sup E) = B.card ∧
+      ∀ J : Finset ι, finrank K ↥(J.sup E) = J.card → J ⊆ B := by
+  classical
+  have union_tight (T : Finset (Finset ι))
+      (hT : ∀ J ∈ T, finrank K ↥(J.sup E) = J.card) :
+      finrank K ↥((T.sup id).sup E) = (T.sup id).card := by
+    induction T using Finset.induction_on with
+    | empty => simp
+    | insert A T hA ih =>
+      have ht := ih (fun J hJ => hT J (Finset.mem_insert_of_mem hJ))
+      have ha := hT A (Finset.mem_insert_self A T)
+      rw [Finset.sup_insert]
+      exact tight_union E hHall ha ht
+  let T := Finset.univ.filter (fun J : Finset ι => finrank K ↥(J.sup E) = J.card)
+  refine ⟨T.sup id, union_tight T (fun J hJ => (Finset.mem_filter.mp hJ).2), ?_⟩
+  intro J hJ
+  have hmem : J ∈ T := Finset.mem_filter.mpr ⟨Finset.mem_univ J, hJ⟩
+  exact Finset.le_sup (f := id) hmem
+
 end Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 

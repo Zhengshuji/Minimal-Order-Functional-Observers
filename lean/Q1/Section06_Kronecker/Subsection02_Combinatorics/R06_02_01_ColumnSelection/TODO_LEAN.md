@@ -1,10 +1,14 @@
 # TODO_LEAN：06.02.01 固定分裂型的选列判据
 
-**当前状态**：有限子空间族的 `rado_iff` 已验证。待接点是具体评价像、最大紧集抽取，以及一次选定列参数后对全频率生效的证明。
+**当前状态**：已验证异常频率处的商空间独立性，以及一旦有有限非零坏集多项式覆盖，就存在对全部频率同时有效的有理列参数。
+
+**待接**：接入 06.01.02 的实际评价映射，按支撑和异常频率构造非零坏集多项式覆盖。
+
+本轮声明为 `linearIndependent_map_mkQ`、`exists_avoiding_polynomials`、`exists_rational_avoiding_polynomials`、`global_independence_of_bad_cover`。
 
 ## 可检查的 Lean 目标
 
-`S` 表示一列允许的参数空间，`V` 表示该列在频率点的值所在空间。代码的 `#check` 末尾是待证命题。
+`S` 表示一列允许的参数空间，`V` 表示该列在频率点的值所在空间。代码的 `#check` 末尾是实施接口。
 
 ~~~lean
 import Q1.All

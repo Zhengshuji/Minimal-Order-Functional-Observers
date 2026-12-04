@@ -592,7 +592,13 @@
     "tight_inter",
     "tight_union",
     "rado",
-    "rado_iff"
+    "rado_iff",
+    "exists_coeff_at_point_iff_hall",
+    "exists_greatest_tight",
+    "linearIndependent_map_mkQ",
+    "exists_avoiding_polynomials",
+    "exists_rational_avoiding_polynomials",
+    "global_independence_of_bad_cover"
    ],
    "missing": [
     "接入 06.01.02 的实际评价映射，按支撑和异常频率构造非零坏集多项式覆盖。"
