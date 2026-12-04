@@ -420,10 +420,14 @@
     "majorMinorCoeff",
     "majorMinorCoeff_minorIndex",
     "windowZ_gramEntry_eq_sum_all_minors",
-    "intPencil_window_gramEntry_bitLen_le_47_enumerated"
+    "intPencil_window_gramEntry_bitLen_le_47_enumerated",
+    "bitLenInt_den_mul_num_le",
+    "bitLenRat_mul_apply_le_of_entry",
+    "leftFactor_entry_bitLen_le",
+    "ratPencil_minor_coeff_bitLenRat_le_of_leftFactor"
    ],
    "missing": [
-    "20(3) 的输入建模（H=L0N 等）；20(4) 的 Φ/β 定义；附录 A 29–34"
+    "20(4) 的 Φ/β 定义；附录 A 29–34"
    ]
   },
   {
