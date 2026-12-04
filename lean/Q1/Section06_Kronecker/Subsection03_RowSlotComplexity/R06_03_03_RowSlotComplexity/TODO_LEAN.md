@@ -1,41 +1,48 @@
-# TODO_LEAN：06.03.03 位复杂度账本
+# TODO_LEAN：06.03.03 行槽算法的位复杂度
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/06_Kronecker结构约化/06.03_行槽模型与复杂度/06.03.03_位复杂度账本.md`。
+**当前状态**：`bitBudget` 和 `budget_add` 只验证自然数账本的加法。实际有理算法的表示、成本与跨轮高度需要实例化。
 
-- 当前状态：**partial**
-- 待补：1 行
+## 可检查的中间目标
 
+这里先固定纯成本代数。每个成本参数须由一个具体过程的位成本证明给出。
 
-## 待补的 Lean 内容
+~~~lean
+import Q1.All
 
-- 本条 ｜ — ｜ 未形式化（见审计记录）
+set_option autoImplicit false
+open Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060303
 
-## registry 登记的缺口
+namespace BitAccountDraft
+-- 1. sum_calls_le
+#check (fun (cost : List ℕ) (B : ℕ) (_ : ∀ c ∈ cost, c ≤ B) =>
+  cost.sum ≤ cost.length * B)
 
-- registry 未单独登记可枚举缺口（或缺口已并入上节）。
+-- 2. bitBudget_mono_input
+#check (fun (c n h n' h' : ℕ) (_ : n ≤ n') (_ : h ≤ h') =>
+  bitBudget c n h ≤ bitBudget c n' h')
 
-## 已知困难与边界（摘自 §4.1/§4.2）
-
-- 实施边界及验收见下节。
-
-## 验收标准
-
-- `lake build Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_03_RowSlotComplexity.Main` 通过（或对应 Section 入口）；
-- 3.2 表的对应行改为「已形式化」并写明声明名；
-- `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
-- 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
+-- 3. compose_with_output_budget
+#check (fun (prep solve lift emit c₁ c₂ c₃ c₄ n h : ℕ)
+    (_ : prep ≤ bitBudget c₁ n h) (_ : solve ≤ bitBudget c₂ n h)
+    (_ : lift ≤ bitBudget c₃ n h) (_ : emit ≤ bitBudget c₄ n h) =>
+  prep + solve + lift + emit ≤ bitBudget (c₁ + c₂ + c₃ + c₄) n h)
+end BitAccountDraft
+~~~
 
 ## 实施顺序
 
-先以显式编码长度定义定性成本规格 ∃ c d, cost≤c*(inputSize+1)^d。bitBudget 的固定指数暂作待核算式。持久基初始清分母后证明每次更新的绝对值界至多乘 1+B，按标签累计更新次数小于初始维数，取二进位长得到可加递推，失败候选恢复父状态。异常点用加边法从原查询矩阵重算，按因子整除、根数和主元升级分别证明高度与节点界，计入矩阵尺寸、插值、gcd、拟阵交重启与有理提升。
+1. 目标 1 对 `cost` 用 `List` 归纳，拆表头和尾表的上界，以 `Nat.succ_mul` 再用 `omega`。目标 2 用 `Nat.pow_le_pow_left` 与乘法单调性。目标 3 重复 `R06_03_03_RowSlotComplexity.Main.budget_add`，逐项用 `Nat.add_le_add`。
+2. 用 Section 02 的 `R02_04_01_RationalBasis.BitLen`、`InputLen` 对齐输入和输出有理矩阵的表示。先对固定型判定（引理 73A）独立记录原矩阵、参考子式、平方自由因子与加边子式的高度。原始查询矩阵可重算时，用原始高度支配每次查询，避免逐轮把上轮输出高度重复代入。
+3. 异常频率节点的账本要区分根因子真分裂和主元升级。真分裂用各叶因子的次数和守恒；升级用每条分支的秩上界。分别给出子式、gcd、因式处理和重启的调用次数与单次成本。
+4. 接 06.02.03 的 DP 与回溯、06.03.01 的行槽公式、06.03.02 的矩阵提升。FIND 最后单独证明输出高度和编码长度，再接目标 3。若现阶段单项只得到定性多项式界，明确保留其指数和常数参数。使用固定指数 `17` 的账本需每个子程序有同一基线的数值估计。
 
-## 目标声明草图
+## 类型和验收
 
-下列签名用于确定接口。辅助谓词及实参按对应模块补齐。
+位成本用 `ℕ`，矩阵维数、每项最大系数位长、总输入长度是三个不同的量。下界或最大值的转换放在子程序组合之前。
 
-```text
-height_after_updates : coeffHeight state ≤ initHeight + labelUpdates * slopeGrowth
-find_bit_polynomial : ∃ c d : ℕ, ∀ input, bitCost (find input) ≤ c * (inputSize input + 1)^d
-```
+~~~bash
+cd lean
+lake build Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_03_RowSlotComplexity.Main
+~~~
 
-先在对应成果 Main 中验收中间声明的假设、量词和输出，再用 #print axioms 检查依赖。条件性声明保留实际未完成的几何或成本接口为显式假设，通过后同步登记正文覆盖表及 results.json。
+分别运行账本引理和最终成本定理的 `#print axioms`。验收记录各子程序的正确性、调用次数、高度和输出长度所依赖的声明。

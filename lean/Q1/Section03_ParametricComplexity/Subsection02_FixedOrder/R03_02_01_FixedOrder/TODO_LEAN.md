@@ -1,17 +1,65 @@
 # TODO_LEAN：03.02.01 固定阶判定与多项式时间上界
 
-- 当前状态：**partial**
+**当前状态**：`fixed_order_charts_iff` 已合并零秩与正秩。每个正秩图卡的单位主元、固定行和自由行须共用一个坐标矩阵，已由一个增广秩测试消去。待完成的是显式多项式编码及位账本。
 
-## 已验证
+## 可检查的 Lean 目标
 
-`exists_pivot_factorization` 给出基列、坐标矩阵唯一性和单位主元。`chartRows_iff_exists_rows` 验证固定块与自由行约束对应同一个观测器见证。`exists_rat_rowPair_annihilator` 验证有理湮灭矩阵可直接扩张到实数后使用。
+下面的临时草图先验收索引、矩阵与多项式评价接口。目标 3 的 `P` 是待构造对象。目标 4 专门规定输入变量个数。
 
-`chartRankTest_iff_exists_coordinates` 把单位主元、固定行和自由行对约束统一为一个增广秩测试。`exists_rank_test_chart_iff` 接入实矩阵、全复频率的 Gram 方程，给出正秩分支的代数充要性。`exists_zero_compressed_pair_iff` 处理两块均为零的分支。`fixed_order_charts_iff` 合并零秩与正秩，给出固定阶压缩判定的完整代数等价。
+~~~lean
+import Q1.All
 
-## 待补
+set_option autoImplicit false
 
-1. 从 02.04.01 有理基和 03.01.01 的高度界实例化实际图卡系数。给出计算有理湮灭矩阵的过程和代价。
-2. 按增广秩一致性展开联合系统，明确秩分支、变量数、次数和系数界。所有固定行与自由行等式须约束同一个坐标矩阵。
-3. 接原始合法阶数窗口及 Renegar 型后端的输入成本，证明完整位复杂度。
+open Matrix
+open Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
+open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8ElemSymm
 
-验收运行 `lake build Q1.All`、成果映射、依赖闭包和公理检查。
+namespace ChartCostDraft
+abbrev BlockVar (q ω : ℕ) := (Fin q × Fin ω) ⊕ (Fin q × Fin ω)
+abbrev ChartVar (q ω : ℕ) := BlockVar q ω ⊕ Fin (2 * ω)
+
+-- 1. card_equationIndex  (含单位主元的行数)
+#check (fun (r₀ r k ω d : ℕ) =>
+  Fintype.card (EquationIndex r₀ r k ω (Fin d)) = ω * ω + r₀ * k + r₀ * k + r * d)
+
+-- 2. rank_test_iff_finite_elemSymm
+#check (fun {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) =>
+  (augment M c).rank = M.rank ↔
+    ∃ s ≤ n, 0 < elemSymm M s ∧ elemSymmGen (augment M c) (s + 1) = 0)
+
+-- 3. chart_coeff_eval  (P 的构造与高度另证)
+#check (fun {r₀ r q k ω d : ℕ} (e : Fin r₀ ⊕ Fin r ≃ Fin q) (j : Fin ω → Fin k)
+    (D : Matrix (Fin d) (Fin k ⊕ Fin k) ℚ)
+    (P : Matrix (EquationIndex r₀ r k ω (Fin d)) (Fin ω × Fin k)
+      (MvPolynomial (BlockVar q ω) ℚ))
+    (X G : Matrix (Fin q) (Fin ω) ℝ) =>
+  ∀ a u, MvPolynomial.eval₂ (algebraMap ℚ ℝ)
+    (fun z => Sum.elim (fun v => X v.1 v.2) (fun v => G v.1 v.2) z) (P a u) =
+    chartMatrix e j X G (D.map (algebraMap ℚ ℝ)) a u)
+
+-- 4. card_chart_variables
+#check (fun (q ω : ℕ) => Fintype.card (ChartVar q ω) = 2 * q * ω + 2 * ω)
+end ChartCostDraft
+~~~
+
+## 实施顺序
+
+1. **索引与秩析取**。目标 1 与 4 用 `Fintype.card_sum`、`Fintype.card_prod`、`Fintype.card_fin`，再用 `ring` 化简。目标 2 同时用 `elemSymm_pos_iff_rank_ge` 和 `elemSymmGen_eq_zero_iff_rank_lt`。增广矩阵列为 `Fin n ⊕ Fin 1`，用 `Claim8ElemSymm` 的一般版。证明接一列只增不减的下界，取旧矩阵的列嵌入，调用 `Matrix.rank_submatrix_le`。选择 `s=M.rank` 证明正向。注意 `s=0` 也要进入析取。
+2. **显式系数**。复用 `R03_02_01_FixedOrder.ChartLinearSystem.chartLhs` 和 `chartMatrix`。先公开并证明单项公式 `chartMatrix ... a u = chartLhs ... (Pi.single u 1) a`。当前 `chartLinear` 是 private，可把公开引理放在同一文件。随后四个行索引分支分别给出常数、`X` 的变量、`G` 的变量、由 `D` 加权的线性式。用 `eval₂_add`、`eval₂_mul` 和有限求和验证目标 3。给出每个系数的总次数至多 1，再处理矩阵增广与 Gram 的次数。
+3. **有理数据与高度**。用 `R02_04_01_RationalBasis.ChartFinal.exists_chart_data_bounded` 取得输入基和高度。当前 `R03_02_01_FixedOrder.PivotChart.exists_rat_rowPair_annihilator` 的选择来自商空间，按存在性使用。改用 Section 02 的有理零空间基构造具体 `D`，证明其零空间是同一个行对空间，再用 `chart_annihilator_rat_real` 扩张到实数。维护 `D`、右端和多项式系数的位长，不沿用推导前的常数作为新系统的高度证明。
+4. **总成本**。数清联合系统列数 `ω*k`，秩析取及 Gram 方程用同一 `ChartVar`。把高度、次数、分支计数接到 `R03_01_01` 与本成果的 `ChartCount`，将后端的复杂度写成显式输入。最终规则只对原始合法阶数执行。
+
+## 类型与验收
+
+- 系数域为 `ℚ`，测试点域为 `ℝ`，铅笔频率为 `ℂ`。有理系数到实数的评价统一用 `algebraMap ℚ ℝ`。只在谱接口用 `algebraMap ℝ ℂ`。
+- `chartRankTest` 内部重编号至 `Fin (Fintype.card _)`。先在结构索引上证明项级公式，再用 `Fintype.equivFin` 转回增广秩。用两个独立的 `B` 存在量词会丢失约束的联合性。
+
+~~~bash
+cd lean
+lake build Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.Main
+~~~
+
+对新增的系数评价及秩析取声明运行 `#print axioms`。只有同时完成显式构造、位长、系统规模和后端成本接合后，才把本成果登记为完整。

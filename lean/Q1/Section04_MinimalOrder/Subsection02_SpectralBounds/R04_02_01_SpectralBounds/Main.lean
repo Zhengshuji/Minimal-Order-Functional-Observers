@@ -6,6 +6,7 @@ import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_S
 namespace Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040201
 open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 
 theorem extension_lower_bound {a s t ω : ℕ} (h₁ : a ≤ ω) (h₂ : ω < s + t) :
     a + 1 - s ≤ t := by omega
@@ -82,6 +83,22 @@ theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
   pairRowSpace_ne_bot_of_rowSpace_ne_bot (L0 * N) (L0 * A * N)
     (rowSpace_ne_bot_of_ne_zero (L0 * N) h)
 
+
+
+/-- `relativeDim` 行空间形式与行对空间形式一致。 -/
+theorem relativeDim_pair_eq_matrix {r0 r n k : ℕ}
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
+    (N : Matrix (Fin n) (Fin k) ℝ) (A : Matrix (Fin n) (Fin n) ℝ) :
+    relativeDim (K := ℝ)
+      (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * A * N))
+      (pairRowSpace (L0 * N) (L0 * A * N))
+      =
+    relativeDim (K := ℝ)
+      (rowSpace (Matrix.fromRows L0 R * rowPairMatrix N A))
+      (rowSpace (L0 * rowPairMatrix N A)) := by
+  simp only [relativeDim]
+  rw [finrank_rowSpace_mul_rowPairMatrix L0 N A,
+    finrank_rowSpace_mul_rowPairMatrix (Matrix.fromRows L0 R) N A]
 
 /-- `W/W₀` 的维数不超过新增自由行数：`relativeDim (row([L₀;R]M)) (row(L₀M)) ≤ r`。 -/
 theorem relativeDim_rowSpace_fromRows_le {K : Type*} [Field K] {r0 r n k : ℕ}

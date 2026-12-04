@@ -1,16 +1,27 @@
-# Section00 原始问题的等价变形
+# Section 00 原始问题的等价变形
 
-## 模块
+## 对应成果
 
-- `Subsection01_Compression/r00_01_02_compression.py`：`compress`，构造
-  `N`、`H = L0 N`、`H_A = L0 A N` 与行对 `M = [N | A N]`。
+理论目录：[docs/成果](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/)
 
-## 工具
+| 编号 | 成果 |
+|---|---|
+| 00.01.01 | [00.01.01_秩恒等式](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.01_%E5%8E%8B%E7%BC%A9%E7%A9%BA%E9%97%B4%E4%B8%8E%E7%A7%A9%E6%81%92%E7%AD%89%E5%BC%8F/00.01.01_%E7%A7%A9%E6%81%92%E7%AD%89%E5%BC%8F.md) |
+| 00.01.02 | [00.01.02_压缩判据（代数与谱形式）](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.01_%E5%8E%8B%E7%BC%A9%E7%A9%BA%E9%97%B4%E4%B8%8E%E7%A7%A9%E6%81%92%E7%AD%89%E5%BC%8F/00.01.02_%E5%8E%8B%E7%BC%A9%E5%88%A4%E6%8D%AE%EF%BC%88%E4%BB%A3%E6%95%B0%E4%B8%8E%E8%B0%B1%E5%BD%A2%E5%BC%8F%EF%BC%89.md) |
+| 00.02.01 | [00.02.01_可达行对与坐标计数](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.02_%E5%AD%90%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%8F%AF%E5%AE%9E%E7%8E%B0%E6%80%A7/00.02.01_%E5%8F%AF%E8%BE%BE%E8%A1%8C%E5%AF%B9%E4%B8%8E%E5%9D%90%E6%A0%87%E8%AE%A1%E6%95%B0.md) |
+| 00.02.02 | [00.02.02_子空间夹逼与可实现性](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.02_%E5%AD%90%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%8F%AF%E5%AE%9E%E7%8E%B0%E6%80%A7/00.02.02_%E5%AD%90%E7%A9%BA%E9%97%B4%E5%A4%B9%E9%80%BC%E4%B8%8E%E5%8F%AF%E5%AE%9E%E7%8E%B0%E6%80%A7.md) |
+| 00.03.01 | [00.03.01_条件的行空间形式](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.03_%E6%8A%95%E5%BD%B1%E4%B8%8E%E7%BB%93%E6%9E%84%E7%95%8C/00.03.01_%E6%9D%A1%E4%BB%B6%E7%9A%84%E8%A1%8C%E7%A9%BA%E9%97%B4%E5%BD%A2%E5%BC%8F.md) |
+| 00.03.02 | [00.03.02_结构界与投影落在 S](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.03_%E6%8A%95%E5%BD%B1%E4%B8%8E%E7%BB%93%E6%9E%84%E7%95%8C/00.03.02_%E7%BB%93%E6%9E%84%E7%95%8C%E4%B8%8E%E6%8A%95%E5%BD%B1%E8%90%BD%E5%9C%A8%20S.md) |
+| 00.03.03 | [00.03.03_整数补基与坐标变换位长](../../docs/%E6%88%90%E6%9E%9C/00_%E5%8E%9F%E5%A7%8B%E9%97%AE%E9%A2%98%E7%9A%84%E7%AD%89%E4%BB%B7%E5%8F%98%E5%BD%A2/00.03_%E6%8A%95%E5%BD%B1%E4%B8%8E%E7%BB%93%E6%9E%84%E7%95%8C/00.03.03_%E6%95%B4%E6%95%B0%E8%A1%A5%E5%9F%BA%E4%B8%8E%E5%9D%90%E6%A0%87%E5%8F%98%E6%8D%A2%E4%BD%8D%E9%95%BF.md) |
 
-以下基础工具放在 `shared/`（被多个 Section 共用，不属于单个 Result）：
+## 从成果到算法
 
-- `shared/sympy_linear_algebra.py`：`rank`、`row_basis`、`columns`、`matrix_from_data`；
-- `shared/exact_linear_algebra.py`：Fraction 版精确线性代数。
+00 只提供“把原问题压到 $N$ 上”的工具：00.01.02 的 `compress` 给出 $N,H,H_A$，00.02 的行基/秩工具被 06 复用；00.03 的结构界只参与计数，不单独成算法。
 
-00.02.02（夹逼与可实现性）与 00.03（投影与结构界）目前没有独立算法模块，由 06 的
-DP 与见证恢复直接使用。
+## Subsection
+
+| Subsection | 主题 | 算法状态 |
+|---|---|---|
+| [Subsection01_Compression](Subsection01_Compression/README.md) | 压缩空间与秩恒等式 | 已实现 |
+| [Subsection02_Subspaces](Subsection02_Subspaces/README.md) | 子空间与可实现性 | 无独立算法 |
+| [Subsection03_Projections](Subsection03_Projections/README.md) | 投影与结构界 | 无独立算法 |

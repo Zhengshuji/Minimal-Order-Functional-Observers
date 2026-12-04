@@ -1,41 +1,55 @@
-# TODO_LEAN：06.01.02 子丛表示与维数公式
+# TODO_LEAN：06.01.02 核丛、截面与可行空间
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/06_Kronecker结构约化/06.01_几何约化/06.01.02_子丛表示与维数公式.md`。
+**当前状态**：`sectionDimension` 是已定义的分裂次数账本。先形成可检查的有限维截面接口，再接纸面 H1/H3 的几何来源。
 
-- 当前状态：**partial**
-- 待补：1 行
+## 可检查的中间目标
 
+`F₀` 表示环境的全局截面空间，`Q₀` 表示商的全局截面空间。正合关系由 `ker` 和 `Surjective` 表达。以下均为拟证目标。
 
-## 待补的 Lean 内容
+~~~lean
+import Q1.All
 
-- 本条 ｜ — ｜ 未形式化（见审计记录）
+set_option autoImplicit false
+open Module
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.GeometricReduction060102
 
-## registry 登记的缺口
+namespace SectionsDraft
+variable {K F₀ F₁ Q₀ Q₁ : Type*} [Field K]
+variable [AddCommGroup F₀] [Module K F₀] [FiniteDimensional K F₀]
+variable [AddCommGroup F₁] [Module K F₁] [FiniteDimensional K F₁]
+variable [AddCommGroup Q₀] [Module K Q₀] [FiniteDimensional K Q₀]
+variable [AddCommGroup Q₁] [Module K Q₁] [FiniteDimensional K Q₁]
 
-- registry 未单独登记可枚举缺口（或缺口已并入上节）。
+-- 1. finrank_section_quotient
+#check (fun (q₀ : F₀ →ₗ[K] Q₀) (es : List ℕ) (_ : Function.Surjective q₀)
+    (_ : finrank K ↥q₀.ker = sectionDimension es) =>
+  finrank K Q₀ = finrank K F₀ - sectionDimension es)
 
-## 已知困难与边界（摘自 §4.1/§4.2）
+-- 2. sections_multiplication_descends
+#check (fun (q₁ : F₁ →ₗ[K] Q₁) (q₀ : F₀ →ₗ[K] Q₀)
+    (m : F₁ →ₗ[K] F₀) (_ : q₁.range = ⊤)
+    (_ : q₁.ker ≤ (q₀.comp m).ker) =>
+  ∃! mQ : Q₁ →ₗ[K] Q₀, mQ.comp q₁ = q₀.comp m)
 
-- 实施边界及验收见下节。
-
-## 验收标准
-
-- `lake build Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_02_GeometricReduction.Main` 通过（或对应 Section 入口）；
-- 3.2 表的对应行改为「已形式化」并写明声明名；
-- `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
-- 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
+-- 3. quotient_multiplication_injective
+#check (fun (q₁ : F₁ →ₗ[K] Q₁) (q₀ : F₀ →ₗ[K] Q₀)
+    (m : F₁ →ₗ[K] F₀) (mQ : Q₁ →ₗ[K] Q₀)
+    (_ : Function.Surjective q₁) (_ : mQ.comp q₁ = q₀.comp m)
+    (_ : (q₀.comp m).ker ≤ q₁.ker) => Function.Injective mQ)
+end SectionsDraft
+~~~
 
 ## 实施顺序
 
-用 Fin (a+1) 表示定次齐次单项式。对每一对块，验证两个移位交换式，继而由 Ypᵢ=Xpᵢ₊₁ 及 X、Y 互素推出同一个乘子。若走求值正合列，先得 H⁰(φ)=q₀，再从乘 X 的交换式消去目标上的单射，得到 H⁰(φ(-1))=q₋₁。逆向在两个商截面空间构造一次式乘法并证明单射，取对偶恢复全部射影频率。将分裂与两次截面正合分别做成可实例化的接口，最后用 06.02.01 在同一整数次数列表中选有理列。
+1. 目标 1 用 `LinearMap.finrank_range_add_finrank_ker`，由满射把值域替换成 `⊤`，再以 `omega` 化为差。把 `R06_01_02_GeometricReduction.Main.sectionDimension_cons` 与 `Module.finrank_prod` 接到分裂型逐块长度。
+2. 目标 2 可用 `LinearMap.exists_rightInverse_of_surjective` 对 `q₁` 取截面 `s`，定义 `mQ := q₀.comp (m.comp s)`。比较 `s(q₁ x)-x`，它落在核内，故 `q₀(m(s(q₁ x)))=q₀(m x)`。唯一性由 `q₁` 满射及 `LinearMap.ext`。
+3. 目标 3 把 `mQ y=0` 拉回 `y=q₁ x`，由核包含推出 `q₁ x=0`。然后用 `LinearMap.ker_eq_bot`。同一个交换图中，乘任意非零一次式的商映射须单射，再取对偶得到全频率满射。
+4. 几何接合保留 H1/H3 的独立证明任务。H1 需要证明同一丛态射诱导两次满射，而目标 2 只是线性层。H3 需要由截面正合及核关系推出第 3 步的核包含。列在每点独立、含无穷远仍是前提。正向的非负分裂次数来自纸面上的上同调消失条件，单从环境各块次数非负无法推出。
+5. 几何对象引入前，可把核丛的两组截面作为子空间并记录交换式。对偶零化子抽取 `W` 时，分别检查包含关系反转和维数公式；把有理坐标来源与 06.01.01 分开验收。
 
-## 目标声明草图
+~~~bash
+cd lean
+lake build Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_02_GeometricReduction.Main
+~~~
 
-下列签名用于确定接口。辅助谓词及实参按对应模块补齐。
-
-```text
-block_hom_is_multiplication : CommutesWithXY p q → ∃ f, ActsByMultiplication p q f
-kernel_witness_iff : FeasibleSpace W ↔ Nonempty (KernelBundleWitness W)
-```
-
-先在对应成果 Main 中验收中间声明的假设、量词和输出，再用 #print axioms 检查依赖。条件性声明保留实际未完成的几何或成本接口为显式假设，通过后同步登记正文覆盖表及 results.json。
+线性层的 `#print axioms` 仅应含标准公理。纸面 H1、H3 或分裂来源未接时，正式声明保留其有限维前提。

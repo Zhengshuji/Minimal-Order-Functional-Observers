@@ -1,32 +1,20 @@
-# 固定阶 DEC（Paper I Algorithm 1）
+# 03.02 固定阶多项式判定
 
-## 1. 来源
+## 对应理论
 
-- 数学成果：`03.02.01`（固定阶判定的多项式时间上界；实现对应其图册与证书部分）。
-- 旧实现：`q1-functional-observer/verification/algorithms/paper_i/decide.py`。
-- 迁移时保持原算法与 UNKNOWN 语义，仅调整 import 路径。
+- 03.02.01 固定阶判定与多项式时间上界：[03.02.01_固定阶判定与多项式时间上界](../../../docs/%E6%88%90%E6%9E%9C/03_%E5%8F%82%E6%95%B0%E5%8C%96%E4%B8%8E%E5%A4%8D%E6%9D%82%E5%BA%A6/03.02_%E5%9B%BA%E5%AE%9A%E9%98%B6%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%88%A4%E5%AE%9A/03.02.01_%E5%9B%BA%E5%AE%9A%E9%98%B6%E5%88%A4%E5%AE%9A%E4%B8%8E%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%97%B6%E9%97%B4%E4%B8%8A%E7%95%8C.md)
 
-## 2. 输入输出与模型
+## 从成果到算法
 
-- 输入：`A, C, L0` 与指定阶数 `q`。
-- 模型：行槽模型（`row-slots`）。
-- 输出：`FEASIBLE`（带见证并复核 (5a)/(5b)）、`INFEASIBLE`（带精确障碍/证书）或 `UNKNOWN`。
+- 03.02.01 的图卡枚举 + 精确判据落成 `r03_02_01_fixed_order.py`：枚举 Grassmann 图卡，建立图卡线性系统/铅笔常秩条件，必要时调用 Gram 证书与零自由行判定。
+- 实现保留 `FEASIBLE / INFEASIBLE / UNKNOWN` 三值：有限搜索失败不能写成 `INFEASIBLE`，没有完整实代数后端时只能是 `UNKNOWN`。
 
-## 3. 程序框图
+## 模块
 
-```mermaid
-flowchart LR
-  A[压缩与可观测性数据] --> B[图卡枚举 Gr(ω,k)]
-  B --> C[图卡线性系统 / 铅笔常秩 / Gram 证书]
-  C --> D{精确判据}
-  D -- 可行 --> E[有限有理见证搜索]
-  D -- 不可行 --> F[图卡障碍/证书]
-  E --> G[复原 L 并复核 (5a)(5b)]
-  F --> H[INFEASIBLE]
-  G --> I[FEASIBLE]
-  E -- 未找到 --> J[UNKNOWN]
-```
+| 模块 | 内容 | 状态 |
+|---|---|---|
+| `r03_02_01_fixed_order.py` | 固定阶 DEC（含 `UNKNOWN`） | 部分实现 |
 
-## 4. 实现状态
+## 状态
 
-部分实现：具有精确证书的图册搜索；缺少完整实代数可行性后端。有限搜索失败不能解释为数学不可行。
+本 Subsection 的算法状态以上表为准；未列出的 Result 只有理论文档，没有可执行实现。

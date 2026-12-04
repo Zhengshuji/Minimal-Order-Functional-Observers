@@ -1,41 +1,56 @@
-# TODO_LEAN：06.03.04 主定理与复杂度状态
+# TODO_LEAN：06.03.04 原始阶数范围的 DEC、OPT、FIND
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/06_Kronecker结构约化/06.03_行槽模型与复杂度/06.03.04_主定理与复杂度状态.md`。
+**当前状态**：已有 `truncateSlotMinimum`、`truncate_some_iff`、`truncate_minimum_spec`。可独立完成见证保留和有界正确性；位成本依赖 06.03.03，独立行约定依赖 06.03.02。
 
-- 当前状态：**partial**
-- 待补：1 行
+## 可检查的 Lean 目标
 
+`Witness q` 是给定阶的见证类型，`good q w` 可实例化为原始秩条件。先做泛型截断接口。
 
-## 待补的 Lean 内容
+~~~lean
+import Q1.All
 
-- 本条 ｜ — ｜ 未形式化（见审计记录）
+set_option autoImplicit false
 
-## registry 登记的缺口
+open Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
 
-- registry 未单独登记可枚举缺口（或缺口已并入上节）。
+namespace TruncateDraft
+def truncateWitness {Witness : ℕ → Type*} (n : ℕ)
+    (result : Option (Sigma Witness)) : Option (Sigma Witness) :=
+  result.bind (fun x => if x.1 ≤ n then some x else none)
 
-## 已知困难与边界（摘自 §4.1/§4.2）
+-- 1. truncateWitness_some_iff
+#check (fun {Witness : ℕ → Type*} (n : ℕ) (x y : Sigma Witness) =>
+  truncateWitness n (some x) = some y ↔ x.1 ≤ n ∧ x = y)
 
-- 实施边界及验收见下节。
+-- 2. truncateWitness_order_commutes
+#check (fun {Witness : ℕ → Type*} (n : ℕ) (s : Option (Sigma Witness)) =>
+  (truncateWitness n s).map Sigma.fst = truncateSlotMinimum n (s.map Sigma.fst))
 
-## 验收标准
-
-- `lake build Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_04_RowSlotComplexity.Main` 通过（或对应 Section 入口）；
-- 3.2 表的对应行改为「已形式化」并写明声明名；
-- `python3 scripts/lean/check_mapping.py`、`scripts/check_structure.py`、`scripts/lean/check_dependency_closure.py` 全绿；
-- 若状态变化，同步更新 `lean/docs/results.json` 与本 Result 文档的 §1。
+-- 3. truncateWitness_spec
+#check (fun {Witness : ℕ → Type*} (P : ℕ → Prop) (good : ∀ q, Witness q → Prop)
+    (n : ℕ) (s : Option (Sigma Witness))
+    (_ : match s with
+      | none => ∀ k, ¬ P k
+      | some x => P x.1 ∧ good x.1 x.2 ∧ ∀ k, P k → x.1 ≤ k) =>
+  match truncateWitness n s with
+  | none => ∀ k ≤ n, ¬ P k
+  | some x => x.1 ≤ n ∧ P x.1 ∧ good x.1 x.2 ∧ ∀ k ≤ n, P k → x.1 ≤ k)
+end TruncateDraft
+~~~
 
 ## 实施顺序
 
-分别定义 DEC 的双向矩阵规格、OPT 的最小性和 FIND 的有理输出规格，验证输出复化以后满足原始两条秩条件。truncate_minimum_spec 只用于有界行槽 OPT；行满秩与输出独立必须检查全部可达维数的双边区间。把 DP 回溯、一般固定型限缩和带固定行提升串联。先证明实际求解函数满足规格，再接 06.03.03 的执行成本。
+1. 目标 1 拆 `x.1≤n` 后用 `simp [truncateWitness, h]`。目标 2 先 `cases s` 再分支。可直接 `rw` 阶投影的交换等式，把 OPT 截断交给现有 `truncate_minimum_spec`。
+2. 目标 3 从成功分支复用前两条，并沿用原见证附带的 `good`。失败分支用 `truncate_minimum_spec` 证明窗口内无解，或直接从最小性和 `x.1>n` 反证。
+3. 原始行槽问题的见证实例化可令 `Witness q := Matrix (Fin (q-r₀)) (Fin n) ℚ`，把 `r₀≤q`、正确的行数及全部复频率秩条件放进 `good` 或返回子类型。独立行的阶谱可有空档，实例化时用 06.03.02 的区间筛选和所有可达维数。位账本只增加一次阶比较及返回现成见证的开销，前驱无界算法的位界须先闭合。
 
-## 目标声明草图
+## 类型与验收
 
-下列签名用于确定接口。辅助谓词及实参按对应模块补齐。
+`Sigma Witness` 保证每个矩阵与自身阶绑定。用 `Option.some.inj` 比较整体见证，避免先对阶使用 `subst` 产生矩阵类型的强制转换。
 
-```text
-dec_spec : dec model input q = true ↔ ∃ R, MatrixFeasible model input q R
-find_spec : CorrectMinimumWitness model input (find model input)
-```
+~~~bash
+cd lean
+lake build Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_04_RowSlotComplexity.Main
+~~~
 
-先在对应成果 Main 中验收中间声明的假设、量词和输出，再用 #print axioms 检查依赖。条件性声明保留实际未完成的几何或成本接口为显式假设，通过后同步登记正文覆盖表及 results.json。
+对最终声明检查 `#print axioms`，预期只含标准公理的子集。正文和登记分别记录截断正确性与依赖无界算法的位复杂度。
