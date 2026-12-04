@@ -549,10 +549,16 @@
     "reachableFibre",
     "specialized_common_factor",
     "matrix_rowFibre_eq_fibre_prod",
-    "exists_fibre_iff_exists_param"
+    "exists_fibre_iff_exists_param",
+    "exists_clear_denominators",
+    "exists_point_of_gcd_unit",
+    "genericMinorFamily",
+    "genericPencil",
+    "genericPencil_spec",
+    "map_det_submatrix"
    ],
    "missing": [
-    "结论 45 的具体纤维坐标与函数域 gcd 的装配",
+    "结论 45 的 (i)⇒(ii) 方向（子式 λ-首项系数引理）与 T⊓U 基坐标下的具体提升",
     "结论 48 的有理见证及位长"
    ],
    "audit": "pass"

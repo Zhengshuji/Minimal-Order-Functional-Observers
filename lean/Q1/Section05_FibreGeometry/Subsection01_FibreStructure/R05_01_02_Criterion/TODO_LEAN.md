@@ -3,25 +3,31 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
 
 - 当前状态：**partial**
-- 待补：2 项
+- 待补：2 项（结论 45 的 (i)⇒(ii) 方向、结论 48）
 
 
 ## 待补的 Lean 内容
 
-- 结论 45 的具体纤维坐标与 $F=\mathbb C(y)$ 的 gcd 装配 ｜ — ｜ 本条缺口，见 4.2
+- 结论 45 的 (i)$\Rightarrow$(ii) 方向：一般点铅笔某个 $d'\times d'$ 子式的 $\lambda$-首项系数是非零常数 ｜ — ｜ 本条缺口，见 4.2
 - 结论 48（有理见证） ｜ — ｜ 本条缺口，见 4.2
 
 ## registry 登记的缺口
 
-- 结论 45 的具体纤维坐标与函数域 gcd 的装配
+- 结论 45 的 (i)$\Rightarrow$(ii) 方向（子式的 $\lambda$-首项系数引理）
 - 结论 48（有理见证）未形式化
 
 ## 已知困难与边界（摘自 §4.1/§4.2）
 
 - 结论 45 的存在量词换元已由 `exists_fibre_iff_exists_param` 验证。
+- 结论 45 的 (ii)$\Rightarrow$(i) 装配已由 `CriterionAssembly.lean` 的
+  `exists_point_of_gcd_unit` 验证：一般点铅笔 `genericPencil`（仿射参数化
+  `A(t) = b + \sum_r t_r c_r`）的全部子式族 `genericMinorFamily` 的 gcd 为单位时，
+  存在参数点使特化后的铅笔在每个 `\lambda` 处秩 $\ge d$。证明链为
+  Bézout（`Finset.gcd_eq_sum_mul`）→ 清分母（`exists_clear_denominators`，基于
+  `Polynomial.isLocalization`）→ 取非消失点（`MvPolynomial.funext`）→ 特化。
 - 结论 47 的矩阵内蕴形式已由 `intrinsic_criterion` 验证；结论 48 待补。
 - 结论 48 的位长陈述必须带 $H_D$，不能省略为"多项式位长"。
-- 本条的 Lean 模块现已 import 05.01.01 的纤维结构；但函数域参数化与 `∃ G' ∈ F_U` 的装配仍未形式化。
+- 本条的 Lean 模块现已 import 05.01.01 的纤维结构；函数域参数化与 `∃ G' ∈ F_U` 的装配已在仿射参数化层面完成，尚未与 `fibre T U` 的 `T ⊓ U` 基坐标对接。
 
 ## 验收标准
 

@@ -4,10 +4,12 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterio
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Specialize
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.FibreInstance
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.Intrinsic
+import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterion.CriterionAssembly
 
 /-!
 `Q1/Section05_FibreGeometry/Subsection01_FibreStructure/R05_01_02_Criterion/Main.lean`
 
 05.01.02 的入口：函数域上的子式 gcd 判据、必要性方向、特化引理、
-结论 45 的纤维实例化与结论 47 的内蕴形式。
+结论 45 的纤维实例化、结论 47 的内蕴形式，以及结论 45 的
+函数域 gcd 装配（`CriterionAssembly`）。
 -/
