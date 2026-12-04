@@ -844,10 +844,12 @@
     "exists_graphMap_of_shape",
     "pi1_graphMap_range",
     "pi2_graphMap_range_le_pi1",
-    "piLam_graphMap_range"
+    "piLam_graphMap_range",
+    "mem_pairComplex_graph",
+    "piLam_pairComplex_graph"
    ],
    "missing": [
-    "复频率下的 pairComplex 投影像与最小阶 IsLeast 收束（图扩张与实频率投影已形式化）"
+    "紧性等价的最小阶 IsLeast 收束（图扩张与实/复频率投影像已形式化）"
    ]
   },
   {

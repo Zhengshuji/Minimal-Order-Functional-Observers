@@ -1,6 +1,6 @@
 # TODO_LEAN：04.02.02 紧性判据
 
-**当前状态**：图扩张的构造、抽取与实频率投影像已形式化（`graphMap`、`graphMap_range_coe`、`graphMap_injective`、`graphMap_finrank`、`exists_graphMap_of_shape`、`pi1_graphMap_range`、`pi2_graphMap_range_le_pi1`、`piLam_graphMap_range`）。剩余：复频率下的 `pairComplex` 投影像（步骤 4）与最小阶 `IsLeast` 收束（步骤 5）。
+**当前状态**：图扩张的构造/抽取、实频率与复频率投影像均已形式化（`ComplexGraph` 的 `piLam_pairComplex_graph`）。剩余：把复谱维数条件与最小阶 `IsLeast` 收束（步骤 5）。
 
 ## 可检查的 Lean 草图
 
