@@ -479,4 +479,25 @@ theorem finrank_pi1_le_rowSpace_mul {F : Type*} [AddCommGroup F] [Module K F]
   rw [heq]
   exact Submodule.finrank_mono (pi2_pairRowSpace_le_rowSpace_mul L N A)
 
+
+/-- 实数据下，可行的 `pairRowSpace` 维数不超过 `2ℓ`。 -/
+theorem pairRowSpace_finrank_le_two_ell {r : Type*} [Fintype r]
+    (L : Matrix r (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (A : Matrix (Fin n) (Fin n) ℝ) :
+    let W := pairRowSpace (L * N) (L * (A * N))
+    pi2 W ≤ pi1 W →
+    0 < finrank ℝ ↥(pi1 W) →
+    (finrank ℝ ↥(piLam (K := ℝ) (0 : ℝ) W) = finrank ℝ ↥(pi1 W)) →
+    (∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z
+      (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))
+      = finrank ℂ ↥(pi1 (K := ℂ)
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex W))) →
+    finrank ℝ ↥W ≤ 2 * finrank ℝ ↥(rowSpace (A * N)) := by
+  intro W hle hω h0 hspec
+  have hdimW : finrank ℝ ↥W ≤ 2 * finrank ℝ ↥(pi1 (K := ℝ) W) :=
+    feasible_dimW_le_two (F := Fin k → ℝ) hle hω hspec
+  have hpi : finrank ℝ ↥(pi1 (K := ℝ) W) ≤ finrank ℝ ↥(rowSpace (A * N)) :=
+    finrank_pi1_le_rowSpace_mul (K := ℝ) (F := Fin k → ℝ) L N A hle h0
+  omega
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
