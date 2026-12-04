@@ -20,7 +20,7 @@ def graphMap (G : E →ₗ[ℝ] E) (b : E) : (E × ℝ) →ₗ[ℝ] E × E where
     ext
     · simp
     · simp only [Prod.fst_add, Prod.snd_add, map_add, add_smul]
-      abel
+      module
   map_smul' c p := by
     ext
     · simp
@@ -134,5 +134,49 @@ theorem exists_graphMap_of_shape {W : Submodule ℝ (E × E)}
       change ((s p.1 : W) : E × E).2 + c • b = p.2
       rw [show b = (v : E × E).2 from rfl]
       exact h2.symm
+
+
+/-- 图扩张的第一投影是全区。 -/
+theorem pi1_graphMap_range (G : E →ₗ[ℝ] E) (b : E) :
+    pi1 (graphMap G b).range = ⊤ := by
+  apply le_antisymm le_top
+  intro x _
+  exact Submodule.mem_map.mpr ⟨(x, G x), ⟨(x, 0), by simp [graphMap]⟩, rfl⟩
+
+/-- 实投影 `π_λ` 在图扩张上的像：`(λI - G)E + span{b}`。 -/
+theorem piLam_graphMap_range (G : E →ₗ[ℝ] E) (b : E) (lam : ℝ) :
+    piLam lam (graphMap G b).range =
+      (lam • LinearMap.id - G).range ⊔ Submodule.span ℝ ({b} : Set E) := by
+  ext x
+  constructor
+  · intro hx
+    rw [piLam, Submodule.mem_map] at hx
+    obtain ⟨p, hp, hpx⟩ := hx
+    rw [← hpx]
+    obtain ⟨q, rfl⟩ := hp
+    refine Submodule.mem_sup.mpr ⟨((lam • LinearMap.id - G : E →ₗ[ℝ] E) q.1),
+      ⟨q.1, rfl⟩, -(q.2) • b, ?_, ?_⟩
+    · exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_singleton b))
+    · change (lam • q.1 - G q.1) + (-q.2) • b =
+        lam • q.1 - (G q.1 + q.2 • b)
+      module
+  · intro hx
+    rw [Submodule.mem_sup] at hx
+    obtain ⟨y, hy, z, hz, hyz⟩ := hx
+    obtain ⟨h, rfl⟩ := hy
+    rw [Submodule.mem_span_singleton] at hz
+    obtain ⟨c, rfl⟩ := hz
+    refine Submodule.mem_map.mpr ⟨graphMap G b (h, -c), ⟨(h, -c), rfl⟩, ?_⟩
+    rw [← hyz]
+    change lam • h - (G h + (-c) • b) = (lam • h - G h) + c • b
+    module
+
+
+
+/-- 图扩张的第二投影落在第一投影内（后者是全区）。 -/
+theorem pi2_graphMap_range_le_pi1 (G : E →ₗ[ℝ] E) (b : E) :
+    pi2 (graphMap G b).range ≤ pi1 (graphMap G b).range := by
+  rw [pi1_graphMap_range]
+  exact le_top
 
 end Q1.Section04_MinimalOrder.Subsection02_SpectralBounds.SpectralBounds040202
