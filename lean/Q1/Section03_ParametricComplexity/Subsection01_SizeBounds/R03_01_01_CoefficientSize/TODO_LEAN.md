@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：**`h(AN) ≤ 18n²L` 与 `h(D) ≤ 112n⁴L` 均已完成**。`h(D)` 用 `bitLenMat_transpose`、`exists_annihilator_bounded` 的新增 `bitLenMat D ≤ tauM`、`tauM_eighteen_le`（`tauM M (18n²L) ≤ 112n⁴L`）合成。剩余：`h(M) ≤ 18n²L`、`h(h⁰) ≤ 18n²L`、`h(g⁰) ≤ 20n²L`，以及结论 30–34。
+- 进展：**`h(AN) ≤ 18n²L`、`h(D) ≤ 112n⁴L`、`h(h⁰) ≤ 18n²L`、`h(g⁰) ≤ 20n²L` 均已完成**。结论 29 只剩 `h(M) ≤ 18n²L`（需确认 `M` 的 Lean 定义）。随后进入结论 30–34（`X,G` 子式、`ZᵀZ`、`Φ_{ω,J}`、`(R0)`、chart 数据、汇总）。
 
 
 ## 待补的 Lean 内容

@@ -568,4 +568,41 @@ theorem hD_le_eighteen {m n L : ℕ} (M : Matrix (Fin m) (Fin (2 * n)) ℚ)
   obtain ⟨D, hker, _hentry, hbm⟩ := exists_annihilator_bounded M hM
   exact ⟨D, hker, le_trans hbm (tauM_eighteen_le M hrank hn hnL hL4)⟩
 
+
+/-- **结论 29：`h(h⁰) ≤ 18n²L`**，`h⁰ = L₀ N`。 -/
+theorem hh0_le_eighteen {n : ℕ} (L0 N : Matrix (Fin n) (Fin n) ℚ) {L : ℕ}
+    (hL0 : bitLenMat L0 ≤ L) (hN : bitLenMat N ≤ 16 * n ^ 2 * L)
+    (hn : n ≤ L) (hnpos : 1 ≤ n) (hL : 1 ≤ L) :
+    bitLenMat (L0 * N) ≤ 18 * n ^ 2 * L :=
+  hAN_le_eighteen L0 N hL0 hN hn hnpos hL
+
+/-- **结论 29：`h(g⁰) ≤ 20n²L`**，`g⁰ = L₀ (A N)`。 -/
+theorem hg0_le_twenty {n : ℕ} (L0 A N : Matrix (Fin n) (Fin n) ℚ) {L : ℕ}
+    (hL0 : bitLenMat L0 ≤ L) (hA : bitLenMat A ≤ L)
+    (hN : bitLenMat N ≤ 16 * n ^ 2 * L)
+    (hn : n ≤ L) (hnpos : 1 ≤ n) (hL : 1 ≤ L) :
+    bitLenMat (L0 * (A * N)) ≤ 20 * n ^ 2 * L := by
+  have hnsize : n.size ≤ L := by
+    rw [Nat.size_le]
+    exact lt_of_le_of_lt hn L.lt_two_pow_self
+  have hAN : bitLenMat (A * N) ≤ 18 * n ^ 2 * L :=
+    hAN_le_eighteen A N hA hN hn hnpos hL
+  have hmid : bitLenMat (L0 * (A * N)) ≤ L + 18 * n ^ 2 * L + n.size :=
+    bitLenMat_mul_le_add L0 (A * N) hL0 hAN (by omega)
+  have hsq : 1 ≤ n ^ 2 := by
+    have hpos : 0 < n := lt_of_lt_of_le (by decide : 0 < 1) hnpos
+    exact Nat.succ_le_of_lt (pow_pos hpos 2)
+  have hLle : L ≤ n ^ 2 * L := by
+    calc L = 1 * L := (one_mul L).symm
+      _ ≤ n ^ 2 * L := Nat.mul_le_mul_right L hsq
+  have hmid2 : 18 * n ^ 2 * L = 18 * (n ^ 2 * L) := by ring
+  have hgoal : 20 * n ^ 2 * L = 20 * (n ^ 2 * L) := by ring
+  calc bitLenMat (L0 * (A * N)) ≤ L + 18 * n ^ 2 * L + n.size := hmid
+    _ = L + 18 * (n ^ 2 * L) + n.size := by rw [hmid2]
+    _ ≤ (n ^ 2 * L) + 18 * (n ^ 2 * L) + (n ^ 2 * L) := by
+        refine Nat.add_le_add (Nat.add_le_add hLle (le_refl _)) ?_
+        exact le_trans hnsize hLle
+    _ = 20 * (n ^ 2 * L) := by ring
+    _ = 20 * n ^ 2 * L := by rw [hgoal]
+
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

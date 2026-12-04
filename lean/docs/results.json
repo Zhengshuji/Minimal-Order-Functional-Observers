@@ -455,7 +455,9 @@
     "size_succ_le_of_le",
     "tauM_poly",
     "tauM_eighteen_le",
-    "hD_le_eighteen"
+    "hD_le_eighteen",
+    "hh0_le_eighteen",
+    "hg0_le_twenty"
    ],
    "missing": [
     "20(4) 的 Φ/β 定义；附录 A 29–34"
