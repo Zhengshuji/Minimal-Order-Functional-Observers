@@ -152,14 +152,15 @@
     "natAbs_det_le",
     "adjugate_entry_natAbs_le",
     "inv_entry_eq_divInt",
-    "inv_entry_num_den_le"
+    "inv_entry_num_den_le",
+    "integer_completion_coordinate_change"
    ],
    "missing": [
-    "坐标变换到 S 的 Y_S 的位长估计（算法层）"
+    "原始有理输入到整数补基的构造、高度和位成本"
    ],
    "audit": "conditional",
    "notes": [
-    "代数闭域抽象版本 structure_bound / projections_eq_and_contained_S 已形式化"
+    "抽象结构界与实数据全复频率结构界已形式化，给定整数补基的换基及 Cramer 界已装配"
    ]
   },
   {
@@ -284,7 +285,7 @@
    "id": "02.04.01",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_RationalBasis",
-   "status": "partial",
+   "status": "complete",
    "requires": [],
    "claims": [
     "bitLenMat_le_inputLen",
@@ -293,11 +294,13 @@
     "exists_chart_NTS_bounded",
     "exists_inf_basis_bounded",
     "bitLenMat_mul_le",
-    "bitLenMat_vcat_le"
+    "bitLenMat_vcat_le",
+    "exists_chart_data_bounded",
+    "exists_completion_bounded",
+    "rowSpace_ssMat",
+    "bitLenMat_ssMat_le"
    ],
-   "missing": [
-    "结论 19 的 S×S 基矩阵与 E_Q 补全"
-   ]
+   "missing": []
   },
   {
    "id": "03.01.01",
@@ -319,10 +322,15 @@
     "lamCoeff",
     "windowZ",
     "windowZ_gramEntry_bitLen_le_47",
-    "varPencil_minor_lamCoeff_mul_totalDegree_le"
+    "varPencil_minor_lamCoeff_mul_totalDegree_le",
+    "ratPencil",
+    "clearedPencil",
+    "intPencil_minor_coeff_bitLen_le",
+    "ratPencil_minor_coeff_eq_cleared",
+    "intPencil_window_gramEntry_bitLen_le_47"
    ],
    "missing": [
-    "20(3) 的 r=0 清分母与子式枚举；20(4) 的 Φ/β 定义；附录 A 29–34"
+    "20(3) 任意有理输入的分母因子与极大子式枚举；20(4) 的 Φ/β 定义；附录 A 29–34"
    ]
   },
   {
