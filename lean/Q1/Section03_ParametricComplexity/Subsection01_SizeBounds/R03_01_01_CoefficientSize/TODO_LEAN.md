@@ -4,7 +4,7 @@
 
 - 当前状态：**partial**
 - 待补：4 行
-- 进展：`RationalBasis` 新增 `bitLenInt_le_of_mul_eq`（`a·b=z`、`|b|≥1` ⇒ 位长 `a` ≤ 位长 `z`），配合 `bitLenInt_num_div_natCast_le` 可把 `N.num = ±detC / q`（`q = detB_int/N.den ≥ 1`）的位长界到 `bitLenInt detC ≤ tauM`。**下一步**：在 `RationalBasis` 中完成该符号/整除的装配，把 `bitLenMat N ≤ tauM` 并入 `exists_kernel_basis_bounded` 的结论。
+- 进展：`RationalBasis` 新增 `bitLenInt_num_le_of_div`：若 `A.den ∣ D` 且 `A i j = Z i j / D`，则 `bitLenInt (A.num i j) ≤ bitLenInt (Z i j)`。**下一步**：对 `N = N0.submatrix` 取 `D = detB_int.natAbs`、`Z` 为整数子式（枢轴 `±detC`，单位块 `D`/0），用该引理得 `bitLenInt (N.num) ≤ tauM`，并入 `exists_kernel_basis_bounded` 得 `bitLenMat N ≤ tauM`。
 
 
 ## 待补的 Lean 内容

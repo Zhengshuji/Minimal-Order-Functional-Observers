@@ -160,6 +160,40 @@ theorem bitLenInt_le_of_mul_eq {a b z : ℤ} (hb : 1 ≤ b.natAbs) (h : a * b = 
   rw [h] at h1
   exact Nat.size_le_size h1
 
+/-- **放大分子的位长（通分形式）.** 若 `A.den ∣ D` 且每个元素 `A i j = Z i j / D`
+（`Z : ℤ`、`D > 0`），则 `bitLenInt (A.num i j) ≤ bitLenInt (Z i j)`。 -/
+theorem bitLenInt_num_le_of_div {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    {D : ℕ} (hD : 0 < D) (hAD : A.den ∣ D)
+    (Z : Fin m → Fin n → ℤ) (h : ∀ i j, A i j = (Z i j : ℚ) / (D : ℚ)) :
+    ∀ i j, bitLenInt (A.num i j) ≤ bitLenInt (Z i j) := by
+  intro i j
+  have hnum : (A.num i j : ℚ) = (A.den : ℚ) * ((Z i j : ℚ) / (D : ℚ)) := by
+    have h1 : (A.num i j : ℚ) / (A.den : ℚ) = (A i j : ℚ) := by
+      exact_mod_cast Matrix.num_div_den A i j
+    rw [div_eq_iff] at h1
+    · rw [h1, h i j]
+      ring
+    · exact_mod_cast (Matrix.den_ne_zero A)
+  have hdenpos : (0 : ℚ) < (A.den : ℚ) := by exact_mod_cast mat_den_pos A
+  have hDpos : (0 : ℚ) < (D : ℚ) := by exact_mod_cast hD
+  have hdenD : (A.den : ℚ) ≤ (D : ℚ) := by
+    exact_mod_cast Nat.le_of_dvd hD hAD
+  have hQ : |(A.num i j : ℚ)| ≤ |(Z i j : ℚ)| := by
+    rw [hnum, abs_mul, abs_div, abs_of_pos hdenpos, abs_of_pos hDpos]
+    calc (A.den : ℚ) * (|(Z i j : ℚ)| / (D : ℚ))
+        = ((A.den : ℚ) / (D : ℚ)) * |(Z i j : ℚ)| := by ring
+      _ ≤ 1 * |(Z i j : ℚ)| :=
+          mul_le_mul_of_nonneg_right ((div_le_one hDpos).mpr hdenD) (abs_nonneg _)
+      _ = |(Z i j : ℚ)| := one_mul _
+  have hZ : |(A.num i j : ℤ)| ≤ |Z i j| := by
+    exact_mod_cast hQ
+  have hnat : (A.num i j).natAbs ≤ (Z i j).natAbs := by
+    rw [Int.natAbs_le_iff_sq_le]
+    have h1 : (|(A.num i j : ℤ)|)^2 ≤ (|Z i j|)^2 := by
+      nlinarith [hZ, abs_nonneg (A.num i j : ℤ), abs_nonneg (Z i j)]
+    simpa [sq_abs] using h1
+  exact Nat.size_le_size hnat
+
 /-- **Factorial bound.**  For `k ≥ 1`, `k!` has at most `k * (number of bits of k)`
 bits.  Proof by induction: `(k+1)! = k! * (k+1)`, and `k.size ≤ (k+1).size`. -/
 theorem bitLenInt_factorial_le_rat {k : ℕ} (hk : 1 ≤ k) :
