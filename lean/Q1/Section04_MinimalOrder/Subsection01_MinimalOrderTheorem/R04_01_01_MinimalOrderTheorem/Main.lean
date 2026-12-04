@@ -590,4 +590,47 @@ theorem finrank_rowSpace_mul_rowPairMatrix {ι : Type*} [Fintype ι]
   rw [← rowSpace_mul_rowPairMatrix_map (L := L) N A]
   exact (LinearEquiv.finrank_map_eq (splitEquiv (K := K) (k := k)) _).symm
 
+
+/-- 条件形式的 `t_min ≤ 2ℓ`：给定 `DEC` 见证与结构界所需前提。 -/
+theorem minFreeRows_le_two_ell_of_structure {p r0 n k r : ℕ}
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ t, DEC C A L0 t) (R : Matrix (Fin r) (Fin n) ℝ)
+    (hcond : let L := Matrix.fromRows L0 R
+      rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A))
+    (hle : pi2 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N))) ≤
+      pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N))))
+    (hω : 0 < finrank ℝ ↥(pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N)))))
+    (h0 : finrank ℝ ↥(piLam (K := ℝ) (0 : ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N))))
+      = finrank ℝ ↥(pi1 (K := ℝ)
+        (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N)))))
+    (hspec : ∀ z : ℂ, finrank ℂ ↥(piLam (K := ℂ) z
+        (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+          (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N)))))
+        = finrank ℂ ↥(pi1 (K := ℂ)
+          (Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.pairComplex
+            (pairRowSpace (Matrix.fromRows L0 R * N) (Matrix.fromRows L0 R * (A * N)))))) :
+    minFreeRows C A L0 h ≤ 2 * finrank ℝ ↥(rowSpace (A * N)) := by
+  let L := Matrix.fromRows L0 R
+  let Wm := rowSpace (L * rowPairMatrix N A)
+  let Wp := pairRowSpace (L * N) (L * (A * N))
+  have hmin := minFreeRows_le_relativeDim C A L0 N hN r h R hcond
+  have ht : relativeDim (K := ℝ) Wm (rowSpace (L0 * rowPairMatrix N A)) ≤ finrank ℝ ↥Wm :=
+    relativeDim_le_finrank Wm (rowSpace (L0 * rowPairMatrix N A))
+  have hdim : finrank ℝ ↥Wm = finrank ℝ ↥Wp :=
+    finrank_rowSpace_mul_rowPairMatrix L N A
+  have h2 : finrank ℝ ↥Wp ≤ 2 * finrank ℝ ↥(rowSpace (A * N)) :=
+    pairRowSpace_finrank_le_two_ell L N A hle hω h0 hspec
+  calc minFreeRows C A L0 h
+      ≤ relativeDim (K := ℝ) Wm (rowSpace (L0 * rowPairMatrix N A)) := hmin
+    _ ≤ finrank ℝ ↥Wm := ht
+    _ = finrank ℝ ↥Wp := hdim
+    _ ≤ 2 * finrank ℝ ↥(rowSpace (A * N)) := h2
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

@@ -394,10 +394,11 @@
     "exists_rows_realizing_W_self",
     "DEC_at_relativeDim",
     "minFreeRows_le_relativeDim",
-    "finrank_rowSpace_mul_rowPairMatrix"
+    "finrank_rowSpace_mul_rowPairMatrix",
+    "minFreeRows_le_two_ell_of_structure"
    ],
    "missing": [
-    "Claim 6 的上界 t_min ≤ 2ℓ"
+    "Claim 6 的复谱前提接入（无条件 t_min ≤ 2ℓ）"
    ],
    "audit": "pass"
   },
