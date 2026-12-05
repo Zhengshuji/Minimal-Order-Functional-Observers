@@ -39,4 +39,24 @@ lemma kernelPart_mem (A : W →ₗ[K] U) (w : W) : kernelPart A w ∈ LinearMap.
   show A (w - secA A (codA A w)) = 0
   rw [map_sub, h, hw, sub_self]
 
+noncomputable def C (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) :
+    LinearMap.range A →ₗ[K] LinearMap.range A :=
+  (B.comp (secA A)).codRestrict (LinearMap.range A) (fun v => hB ⟨secA A v, rfl⟩)
+
+/-- `D = B|_ker A : ker A → range A`。 -/
+noncomputable def D (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) :
+    LinearMap.ker A →ₗ[K] LinearMap.range A :=
+  (B.comp (LinearMap.ker A).subtype).codRestrict (LinearMap.range A)
+    (fun k => hB ⟨k.val, rfl⟩)
+
+/-- 分解恒等式：`B w = D(w − S(A w)) + C(A w)`。 -/
+theorem B_eq_D_add_C (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) (w : W) :
+    B w = (D A B hB ⟨kernelPart A w, kernelPart_mem A w⟩).val
+      + (C A B hB (codA A w)).val := by
+  have hw : w = kernelPart A w + secA A (codA A w) := by
+    simp [kernelPart]
+  conv_lhs => rw [hw]
+  rw [map_add]
+  simp [D, C]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
