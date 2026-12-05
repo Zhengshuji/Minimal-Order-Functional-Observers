@@ -1,4 +1,5 @@
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.Main
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.SectionBridge
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Structure
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
@@ -508,5 +509,46 @@ theorem prescribedPair_le_matrixObservablePairs [IsAlgClosed K] {p r₀ r n k : 
     rw [pairRowSpace_eq_observablePair_map L₀ A N, pairRowSpace_eq_observablePair_map L A N]
     exact Submodule.map_mono hsub
   exact hpair.trans (le_matrixObservablePairs_of_spectral A Cy N hN L hle hspec)
+
+
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.Reachable
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
+open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+
+variable [IsAlgClosed K] [FiniteDimensional K F]
+
+theorem observablePair_rightKernelLimit (A : End K E) (f : E →ₗ[K] F) (C : Submodule K E)
+    (hC : C ≤ f.ker) :
+    let W : Submodule K (F × F) := (observableSpace A C).map (observablePair A f)
+    rightKernelLimit ((LinearMap.fst K F F).comp W.subtype)
+      ((LinearMap.snd K F F).comp W.subtype) = ⊤ := by
+  intro W
+  have hfeas := observablePair_feasible A f C hC
+  have hpi1 : pi1 W = W.map (LinearMap.fst K F F) := rfl
+  have hA : Submodule.map (LinearMap.fst K F F) W = LinearMap.range ((LinearMap.fst K F F).comp W.subtype) := by
+    rw [LinearMap.range_comp, Submodule.range_subtype]
+  have hs : LinearMap.range ((LinearMap.snd K F F).comp W.subtype) = pi2 W := by
+    rw [LinearMap.range_comp, Submodule.range_subtype]
+    rfl
+  have hf : LinearMap.range ((LinearMap.fst K F F).comp W.subtype) = pi1 W := by
+    rw [LinearMap.range_comp, Submodule.range_subtype]
+    rfl
+  have hB : LinearMap.range ((LinearMap.snd K F F).comp W.subtype)
+      ≤ LinearMap.range ((LinearMap.fst K F F).comp W.subtype) := by
+    rw [hs, hf]
+    exact hfeas.1
+  apply rightKernelLimit_eq_top_of_forall_range _ _ hB
+  intro μ
+  have hlam : piLam μ W = pi1 W := hfeas.2 μ
+  have hcomp : (μ • ((LinearMap.fst K F F).comp W.subtype)
+      - ((LinearMap.snd K F F).comp W.subtype))
+      = (μ • LinearMap.fst K F F - LinearMap.snd K F F).comp W.subtype := by
+    ext x
+    simp
+  rw [hcomp]
+  rw [LinearMap.range_comp, Submodule.range_subtype]
+  rw [show Submodule.map (μ • LinearMap.fst K F F - LinearMap.snd K F F) W = piLam μ W from rfl,
+    hlam, hpi1, ← hA]
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.GeometricReduction060101
