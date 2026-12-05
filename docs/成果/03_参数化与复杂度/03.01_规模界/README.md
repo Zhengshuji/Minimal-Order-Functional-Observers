@@ -9,4 +9,4 @@
 | 03.01.01 | `bitLenInt_mul_le`、`bitLenInt_sum_mul_le`、`nat_size_le_self`、`gramEntry_bitLen_le_of_rows`、`gramEntry_bitLen_le_of_rows_log` | `R03_01_01_CoefficientSize.Main` |
 
 - Subsection Tools：暂无
-- Lean 入口：`lean/Q1/03_参数化与复杂度/03.01_规模界/Main.lean`
+- Lean 入口：`lean/Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/Main.lean`

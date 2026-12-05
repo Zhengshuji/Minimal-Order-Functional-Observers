@@ -10,7 +10,7 @@
 |---|---|---|
 | 05.01.01 | `fibre`、`mem_fibre`、`fibre_nonempty_iff`、`fibre_eq_coset`、`fibre_prod_nonempty_iff`、`fibre_prod_coset` | `R05_01_01_FreeRowFibre.Main` |
 | 05.01.02 | `le_rank_map_of_isUnit_gcd_minor`、`rank_lt_of_gcd_pos`、`specialized_common_factor`、`natDegree_map_eval_of_leadingCoeff_const` | `R05_01_02_Criterion.Main` |
-| 05.01.03 | 未形式化 | — |
+| 05.01.03 | 部分 | — |
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section05_FibreGeometry/05.01_纤维结构与谱判据/Main.lean`

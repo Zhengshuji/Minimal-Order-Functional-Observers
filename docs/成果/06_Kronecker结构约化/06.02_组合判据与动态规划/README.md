@@ -10,7 +10,7 @@
 |---|---|---|
 | 06.02.01 | `tight_union`、`tight_inter`、`hall_sup_of_tight` | `R06_02_01_ColumnSelection.Main` |
 | 06.02.02 | `sup_eq_min`、`hall_iff_prefix`、`hall_iff_prefix_columns` | `R06_02_02_PrefixCriterion.Main` |
-| 06.02.03 | 未形式化 | — |
+| 06.02.03 | 部分 | — |
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section06_Kronecker/Subsection02_Combinatorics/`
