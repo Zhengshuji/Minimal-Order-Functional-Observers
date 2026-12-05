@@ -13,7 +13,7 @@ Section 03 汇总：以阶数 $q$、参数 $\ell=\operatorname{rank}(AN)$ 与输
 
 ## 核心命题（按类型）
 
-- **Theorem**：Theorem 2（03.03.01，以 $\ell$ 为参数的 FPT；条件于 Renegar 后端，Lean 主定理仍为 partial）
+- **Theorem**：Theorem 2（03.03.01，行槽模型、以 $\ell$ 为参数的 FPT；条件于 Renegar 后端，Lean 主定理仍为 partial）
 - **Proposition**：Proposition 1–3
 - 具体编号与逐篇结论见各 Result 的 §2.5；全项目分级见[核心成果摘要](../../核心成果摘要.md)。
 
