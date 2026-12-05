@@ -127,7 +127,7 @@ theorem boundedBinarySearch_spec (accept : ℕ → Bool) (lo hi : ℕ)
   exact boundedSearch_spec accept _ lo hi hmono
     (lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_pow_clog (by decide) _))
 
-/-- For the Paper II window the query bound depends only on `ℓ`. -/
+/-- For the the earlier decision-side manuscriptI window the query bound depends only on `ℓ`. -/
 theorem boundedBinarySearch_calls_le_of_cap (accept : ℕ → Bool) {lo hi ℓ : ℕ}
     (hhi : hi ≤ 2 * ℓ) :
     (boundedBinarySearch accept lo hi).2 ≤ Nat.clog 2 (2 * ℓ + 1) + 1 := by

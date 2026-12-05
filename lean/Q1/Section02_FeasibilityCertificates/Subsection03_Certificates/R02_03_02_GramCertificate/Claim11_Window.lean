@@ -8,7 +8,7 @@ import Q1.Tools.RowSpace
 /-!
 Q1Paper/PaperI/Certificate/Window/Claim11_Window.lean
 
-Claim 11 of Paper I, the Bézout/window half.  For `f : ι → K[X]` of degree at
+Claim 11 of the earlier decision-side manuscript, the Bézout/window half.  For `f : ι → K[X]` of degree at
 most `ω` and `ω ≥ 1`, a degree-bounded Bézout representation of `1` exists if
 and only if the constant window `e₀` lies in the row space of the window matrix
 `Z` (Claim 10).  Over `ℝ` this is combined with Claim 9

@@ -5,9 +5,9 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01
 /-!
 Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutReal.lean
 
-The real-coefficient Bézout lemma of Paper I (Claim 9, labels `lem:bezout`, `sec:bezout`).
+The real-coefficient Bézout lemma of the earlier decision-side manuscript (Claim 9, labels `lem:bezout`, `sec:bezout`).
 
-Paper I needs multipliers `g_i` that are *real* polynomials, because the identity
+the earlier decision-side manuscript needs multipliers `g_i` that are *real* polynomials, because the identity
 `∑ g_i f_i = 1` is substituted into a real system of polynomial equations.  The
 declarations in `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutDeg.lean` and `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutFamily.lean` are stated over an
 arbitrary algebraically closed field and therefore do not give this.
@@ -239,7 +239,7 @@ lemma exists_avoid_complex_roots (f : ι → ℝ[X])
   · rw [show ell' ⟨z, hzs⟩ = imComb f z from h]
     exact him
 
-/-- **Claim 9 of Paper I** (`lem:bezout`): let `f₁,…,f_s ∈ ℝ[λ]` have degree at most `ω`
+/-- **Claim 9 of the earlier decision-side manuscript** (`lem:bezout`): let `f₁,…,f_s ∈ ℝ[λ]` have degree at most `ω`
 and no common complex root.  Then there are *real* polynomials `g_i` with
 `natDegree g_i < ω` and `∑ i, g_i f_i = 1`. -/
 theorem exists_bezout_family_real {f : ι → ℝ[X]} {ω : ℕ}

@@ -54,5 +54,5 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 | 方向 | 关系 |
 |---|---|
 | 前驱 | Section00（压缩与结构界）、Section02（谱条件） |
-| 后继 | 无（Paper V 侧结论） |
+| 后继 | 无（文献 [59] 侧结论） |
 | 被依赖的接口 | `chart_count_le`、`exp_compose` |

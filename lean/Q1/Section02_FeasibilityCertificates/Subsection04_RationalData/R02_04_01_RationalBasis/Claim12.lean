@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 /-!
 Q1Paper/PaperI/Certificate/Gram/Claim12.lean
 
-Claim 12 of Paper I: the Gram certificate for a full-column-rank pencil.
+Claim 12 of the earlier decision-side manuscript: the Gram certificate for a full-column-rank pencil.
 For `X, G : Matrix (Fin q) (Fin ω) ℝ` with `rank X = ω ≥ 1`, the pencil
 `Q(λ) = λ X - G` has rank `ω` for every complex `λ` if and only if the Gram
 system `Z_Qᵀ Z_Q x = e₀` is solvable, where `Z_Q` is the window matrix of the

@@ -9,7 +9,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01
 Q1Paper/PaperI/Certificate/Bezout/BezoutBounded.lean
 
 **Degree-bounded rational Bézout certificate** — the descent step missing from Claim 16 of
-Paper I.
+the earlier decision-side manuscript.
 
 The paper obtains, for a family `f : ι → ℚ[λ]` of polynomials of degree at most `ω`, the
 Bézout identity `∑ g i * f i = 1` with multipliers of degree `< ω` *over `ℝ`*

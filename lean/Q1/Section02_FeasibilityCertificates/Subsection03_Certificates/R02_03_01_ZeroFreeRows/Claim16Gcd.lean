@@ -13,7 +13,7 @@ set_option linter.unnecessarySimpa false
 /-!
 Q1Paper/PaperI/Algorithms/ZeroFreeRows/Claim16Gcd.lean
 
-Claim 16 (`lem:zero`) of Paper I, part (iii), in its **gcd form**, and its link to the
+Claim 16 (`lem:zero`) of the earlier decision-side manuscript, part (iii), in its **gcd form**, and its link to the
 "no common complex root" form (ii).
 
 For `X G : Matrix (Fin q) (Fin ω) ℚ` (the claim assumes `q ≥ ω ≥ 1`; the formal statements

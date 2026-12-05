@@ -1,6 +1,6 @@
 # Minimal-Order Functional Observers
 
-本仓库整理「最小阶功能观测器 / q1」的数学成果：41 篇 Result 按 **Section / Subsection / Result** 树组织，
+本仓库整理**最小阶功能观测器**的数学成果：41 篇 Result 按 **Section / Subsection / Result** 树组织，
 编号 `XX.YY.ZZ` = Section / Subsection / Result。
 
 ## 入口
@@ -11,25 +11,59 @@
 - 模型与阶数：[docs/模型与阶数约定.md](docs/模型与阶数约定.md)
 - 假设登记：[docs/假设登记.md](docs/假设登记.md)
 - 统一符号表：[docs/统一符号表.md](docs/统一符号表.md)
-- 文献位置：[docs/文献综述.md](docs/文献综述.md)
+- 文献综述：[docs/文献综述.md](docs/文献综述.md)
 - Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
 
-## 算法实现
+## 成果树（研究方向）
 
-- 总览：[algorithm/README.md](algorithm/README.md)
-- 算法与成果对照：[algorithm/ALGORITHMS.md](algorithm/ALGORITHMS.md)
-- 统一算例：[algorithm/examples/systems/](algorithm/examples/systems/)
+当前 41 篇成果按 Section / Subsection / Result 组织：
 
-目录与 `docs/成果` 的 Section / Subsection 一一对应；在仓库根目录运行：
+| Section | 主题 | Result 数 |
+|---|---|---|
+| 00 | 原始问题的等价变形与结构刻画 | 7 |
+| 02 | 可行性判定与证书 | 8 |
+| 03 | 参数化与复杂度 | 4 |
+| 04 | 最小阶与构造 | 5 |
+| 05 | 纤维几何与固定行模型 | 8 |
+| 06 | Kronecker 结构约化 | 9 |
 
-```bash
-python -m algorithm.Section06_Kronecker.main --self-test
-python -m algorithm.Section06_Kronecker.main --example
-python -m algorithm.Section06_Kronecker.main algorithm/examples/systems/fernando_2026b.json --mode row-slots
-```
+> Section01（阶数单调性）已并入 04.01.01；编号保留 00、02–06 的缺号。
 
-Paper I 的固定阶、FPT、零自由行模块分别位于
-`algorithm/Section02_...` 与 `algorithm/Section03_...`，可直接按模块运行。
+### Subsection
+
+| 编号 | 名称 | 所属 Section | Result 数 |
+|---|---|---|---|
+| 00.01 | 压缩空间与秩恒等式 | 00 | 2 |
+| 00.02 | 子空间与可实现性 | 00 | 2 |
+| 00.03 | 投影与结构界 | 00 | 3 |
+| 02.01 | 线性约束消元与秩一致性 | 02 | 1 |
+| 02.02 | 谱条件的有限形式 | 02 | 3 |
+| 02.03 | 证书与精确判定 | 02 | 3 |
+| 02.04 | 有理数据与位长 | 02 | 1 |
+| 03.01 | 规模界 | 03 | 1 |
+| 03.02 | 固定阶多项式判定 | 03 | 1 |
+| 03.03 | 参数化与存在论 | 03 | 2 |
+| 04.01 | 最小阶定理 | 04 | 1 |
+| 04.02 | 谱下界与紧性 | 04 | 2 |
+| 04.03 | 判定接口与构造 | 04 | 2 |
+| 05.01 | 纤维结构与谱判据 | 05 | 3 |
+| 05.02 | 坏集与分层几何 | 05 | 2 |
+| 05.03 | 规定行模型与反例 | 05 | 3 |
+| 06.01 | 几何约化 | 06 | 2 |
+| 06.02 | 组合判据与动态规划 | 06 | 3 |
+| 06.03 | 行槽模型与复杂度 | 06 | 4 |
+
+### 说明
+
+- 编号 `XX.YY.ZZ` 只表达分类归属，不表达数学依赖；每个 Result 树形唯一归属。
+- 研究方向不代表假设集合；每条成果的假设见其第 2 节（[假设登记](docs/假设登记.md) 只登记全局假设 G1–G5）。
+- Lean 侧同名 Section/Subsection（`lean/Q1/SectionXX_*/SubsectionYY_*/`）与这里一一对应。
+- 例：`05.02.01` 表示 Section05 的 Subsection02 的第 1 个 Result。
+
+## 算法实现（本地，暂不入库）
+
+`algorithm/` 是与成果树一一对应的参考实现与算例，目前**只在本地维护、未纳入版本库**（已写入 `.gitignore`）。
+其内容与 `docs/成果` 的 Section / Subsection 对应，待稳定后再单独入库。
 
 ## 构建
 
@@ -53,4 +87,4 @@ python scripts/lean/check_no_placeholders.py
 ## 说明
 
 - 数学内容以各 Result 文档为准；Lean 覆盖见其 3.2 节，未完成部分见对应 Lean 文件夹的 `TODO_LEAN.md`。
-- 降级为研究记录的内容在 `docs/研究记录/`，不进入成果索引，不作为可引用成果。
+- 降级为研究记录的内容在 `docs/研究记录/`（本地草稿，已写入 `.gitignore`，不入库、不进入成果索引、不作为可引用成果）。

@@ -6,7 +6,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_
 /-!
 Q1Paper/PaperI/Algorithms/ZeroFreeRows/Prop4.lean
 
-Proposition 4 of Paper I, case `r = 0` (no free rows): the decision problem reduces to the
+Proposition 4 of the earlier decision-side manuscript, case `r = 0` (no free rows): the decision problem reduces to the
 **finite rational linear system** (R0) in the unknown blocks `S_0, …, S_{2ω-2}`, and deciding
 (R0) decides feasibility.
 

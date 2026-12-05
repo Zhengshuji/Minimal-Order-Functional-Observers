@@ -38,5 +38,5 @@ Section 05 研究固定固定行 $L_0$ 后可行 $L$ 的几何。05.01 给出纤
 | 方向 | 关系 |
 |---|---|
 | 前驱 | Section00（$W$、$H$ 的记号与结构界）、Section02（谱条件） |
-| 后继 | 无（Paper V 侧结论） |
+| 后继 | 无（文献 [59] 侧结论） |
 | 被依赖的接口 | `fibre_nonempty_iff`、`fibre_eq_coset`、`gramKernelEval` |

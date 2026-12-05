@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Inventory of the Lean trees used by the q1 project (source-only, no build).
+"""Inventory of the Lean trees used by the this project (source-only, no build).
 
 Produces:
   audit/LEAN_FILE_INVENTORY.csv
