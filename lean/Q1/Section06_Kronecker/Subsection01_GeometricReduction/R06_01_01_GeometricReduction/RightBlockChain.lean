@@ -55,4 +55,11 @@ theorem rightKernelChain_eq_of_stable (A B : W →ₗ[K] U) {N : ℕ}
         rw [rightKernelChain, rightKernelChain, ih, h]
       rw [hstep, ← h]
 
+
+/-- A K_{n+1} = B K_n ∩ A(W)。 -/
+theorem rightKernelChain_map_succ (A B : W →ₗ[K] U) (n : ℕ) :
+    Submodule.map A (rightKernelChain A B (n + 1))
+      = Submodule.map B (rightKernelChain A B n) ⊓ LinearMap.range A := by
+  rw [rightKernelChain, Submodule.map_comap_eq, inf_comm]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
