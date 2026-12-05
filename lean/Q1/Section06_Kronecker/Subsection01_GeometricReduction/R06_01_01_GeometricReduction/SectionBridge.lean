@@ -1,6 +1,9 @@
 import Mathlib
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockChain
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
+
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
 
 variable {K : Type*} [Field K]
 variable {W U : Type*} [AddCommGroup W] [Module K W] [AddCommGroup U] [Module K U]
@@ -58,5 +61,12 @@ theorem B_eq_D_add_C (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap
   conv_lhs => rw [hw]
   rw [map_add]
   simp [D, C]
+
+/-- `A K_{n+1} = B K_n`（作为 `U` 的子空间）。 -/
+theorem map_A_chain_succ (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) (n : ℕ) :
+    Submodule.map A (rightKernelChain A B (n + 1))
+      = Submodule.map B (rightKernelChain A B n) := by
+  rw [rightKernelChain, Submodule.map_comap_eq]
+  exact inf_eq_right.mpr (le_trans (LinearMap.map_le_range) hB)
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge

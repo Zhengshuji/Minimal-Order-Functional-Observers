@@ -1111,7 +1111,8 @@
     "reachableIter_le_reachable",
     "map_pow_range_le_iter",
     "reachable_le_iSup_iter",
-    "reachable_eq_iSup_iter"
+    "reachable_eq_iSup_iter",
+    "map_A_chain_succ"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
