@@ -3,6 +3,7 @@ import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_Geometri
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
 
+open Module
 open Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
 
 variable {K : Type*} [Field K]
@@ -167,5 +168,73 @@ theorem rightKernelChain_model (a n : ℕ) :
   induction n with
   | zero => rw [rightKernelChain, modelChain_zero]
   | succ n ih => rw [rightKernelChain, ih, modelChain_succ]
+
+def extendFn {a n : ℕ} (h : n ≤ a + 1) (y : Fin n → K) : Fin (a + 1) → K :=
+  fun i => if hi : i.val < n then y ⟨i.val, hi⟩ else 0
+
+def extend {a n : ℕ} (h : n ≤ a + 1) : (Fin n → K) →ₗ[K] (Fin (a + 1) → K) where
+  toFun := extendFn h
+  map_add' x y := by
+    funext i
+    simp only [extendFn, Pi.add_apply]
+    split <;> simp
+  map_smul' c x := by
+    funext i
+    simp only [extendFn, Pi.smul_apply]
+    split <;> simp
+
+lemma extend_apply_of_lt {a n : ℕ} (h : n ≤ a + 1) (y : Fin n → K) (i : Fin (a + 1))
+    (hi : i.val < n) : extend h y i = y ⟨i.val, hi⟩ := by
+  simp [extend, extendFn, dif_pos hi]
+
+lemma extend_apply_of_ge {a n : ℕ} (h : n ≤ a + 1) (y : Fin n → K) (i : Fin (a + 1))
+    (hi : ¬ i.val < n) : extend h y i = 0 := by
+  simp [extend, extendFn, dif_neg hi]
+
+lemma extend_mem {a n : ℕ} (h : n ≤ a + 1) (y : Fin n → K) :
+    extend h y ∈ modelChain (K := K) a n := by
+  rw [mem_modelChain]
+  intro i hi
+  exact extend_apply_of_ge h y i (by omega)
+
+lemma extend_injective {a n : ℕ} (h : n ≤ a + 1) : Function.Injective (extend (K := K) h) := by
+  intro x y hxy
+  funext j
+  have := congrFun hxy ⟨j.val, by omega⟩
+  rw [extend_apply_of_lt h x ⟨j.val, by omega⟩ j.isLt,
+    extend_apply_of_lt h y ⟨j.val, by omega⟩ j.isLt] at this
+  exact this
+
+lemma modelChain_le_range {a n : ℕ} (h : n ≤ a + 1) :
+    modelChain (K := K) a n ≤ LinearMap.range (extend (K := K) h) := by
+  intro x hx
+  refine ⟨fun j : Fin n => x ⟨j.val, by omega⟩, ?_⟩
+  funext i
+  by_cases hi : i.val < n
+  · rw [extend_apply_of_lt h _ i hi]
+  · rw [extend_apply_of_ge h _ i hi]
+    exact (hx i (by omega)).symm
+
+lemma finrank_modelChain_of_le {a n : ℕ} (h : n ≤ a + 1) :
+    finrank K (modelChain (K := K) a n) = n := by
+  have hrange : LinearMap.range (extend (K := K) h) = modelChain (K := K) a n := by
+    apply le_antisymm
+    · rintro _ ⟨y, rfl⟩
+      exact extend_mem h y
+    · exact modelChain_le_range h
+  rw [← hrange]
+  have hinj : Function.Injective (extend (K := K) h) := extend_injective h
+  have hker : LinearMap.ker (extend (K := K) h) = ⊥ := LinearMap.ker_eq_bot.mpr hinj
+  have h := LinearMap.finrank_range_add_finrank_ker (extend (K := K) h)
+  rw [hker, finrank_bot, add_zero] at h
+  rw [h]
+  simp
+
+theorem finrank_modelChain (a n : ℕ) :
+    finrank K (modelChain (K := K) a n) = min n (a + 1) := by
+  by_cases h : n ≤ a + 1
+  · rw [finrank_modelChain_of_le h, min_eq_left h]
+  · rw [modelChain_eq_top (by omega), finrank_top, min_eq_right (by omega)]
+    simp
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
