@@ -1,5 +1,7 @@
 import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_02_PrefixCriterion.PinnedPrefix
 import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_02_PrefixCriterion.PinnedPrefixColumns
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_02_PrefixCriterion.PolynomialRankProfile
+import Q1.Section06_Kronecker.Subsection02_Combinatorics.R06_02_02_PrefixCriterion.PinnedSections
 
 /-!
 `Q1/Section06_Kronecker/Subsection02_Combinatorics/R06_02_02_PrefixCriterion/Main.lean`

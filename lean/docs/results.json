@@ -468,10 +468,18 @@
     "Mtau1_le",
     "ops_cube",
     "bit_ops_le",
-    "hM_le"
+    "hM_le",
+    "bitLenInt_prod_le_card_mul_add_one",
+    "bitLenInt_mat_mul_entry_le",
+    "prescribed_pair_numerator_bitLen_le",
+    "candidate_pair_numerator_bitLen_le",
+    "bitLenInt_coeff_signed_product_expansion",
+    "fixedPivotBeta_of_expansion",
+    "grassmannBeta_of_expansion",
+    "explicit_chart_constants"
    ],
    "missing": [
-    "20(4) 的 Φ/β 定义；附录 A 29–34"
+    "将实际整数化的 Φ、Ψ 接到整系数展开与项数预算；验证 chart 的 Cramer 核基、选行补基以及枢轴坐标限制；附录 A 其余接口。"
    ]
   },
   {

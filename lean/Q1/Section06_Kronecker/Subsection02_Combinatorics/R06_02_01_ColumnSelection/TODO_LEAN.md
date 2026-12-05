@@ -1,10 +1,22 @@
 # TODO_LEAN：06.02.01 固定分裂型的选列判据
 
-**当前状态**：已验证异常频率处的商空间独立性，以及一旦有有限非零坏集多项式覆盖，就存在对全部频率同时有效的有理列参数。
+**当前状态**：已验证单个异常频率的最大子式覆盖、仿射频率的异常点有限性、Cramer 可逆主元参数化，以及秩受限仿射关联投影的非零消元多项式。已合成 `exists_rational_full_rank_of_affine_incidences`，其输入为有限个实际支撑关联和异常频率矩阵。
 
-**待接**：接入 06.01.02 的实际评价映射，按支撑和异常频率构造非零坏集多项式覆盖。
+**待接**：从实际右块截面标架构造归一化支撑关联和例外点（含无穷远），用已证的主元商坐标接上秩余量、覆盖和例外点满秩。
 
-本轮声明为 `linearIndependent_map_mkQ`、`exists_avoiding_polynomials`、`exists_rational_avoiding_polynomials`、`global_independence_of_bad_cover`。
+## 实际矩阵接入
+
+1. 对剩余列的秩亏损，调用 `exists_normalized_dependence` 选出非零系数支撑和系数为 1 的列。以仿射频率和其余支撑系数为关联基坐标，维数为支撑大小。
+2. 用紧集 B 的已选列做商。一般频率上调用 `pivotResidual_eq_zero_iff`，在一个非零 B 子式上使用已证明的商坐标，统一乘以非零分母后填入 `M j`。用 `map_pivotResidual` 交换评价与商化，用 `span_weighted_columns_eq` 和 `finrank_map_pivotResidual_add` 得到 `r j ≥ b j + 1`。被排除的 B 子式根也进入异常频率。
+3. 对每个例外频率用 Rado 取得商空间独立代表，再在实际多项式矩阵上建立 `hexception`。另列无穷远，使用现有的异常点商独立引理。
+4. 把前三步填入 `exists_rational_full_rank_of_affine_incidences` 的 `hcover` 和 `hexception`。其结论给出统一有理参数。最后用 `K = ℂ` 的商空间独立性桥还原为原始列族独立。
+
+## 实际矩阵接入
+
+1. 对剩余列的秩亏损，调用 `exists_normalized_dependence` 选出非零系数支撑和系数为 1 的列。以仿射频率和其余支撑系数为关联基坐标，维数为支撑大小。
+2. 用紧集 B 的已选列做商。一般频率上调用 `pivotResidual_eq_zero_iff`，在一个非零 B 子式上使用已证明的商坐标，统一乘以非零分母后填入 `M j`。用 `map_pivotResidual` 交换评价与商化，用 `span_weighted_columns_eq` 和 `finrank_map_pivotResidual_add` 得到 `r j ≥ b j + 1`。被排除的 B 子式根也进入异常频率。
+3. 对每个例外频率用 Rado 取得商空间独立代表，再在实际多项式矩阵上建立 `hexception`。另列无穷远，使用现有的异常点商独立引理。
+4. 把前三步填入 `exists_rational_full_rank_of_affine_incidences` 的 `hcover` 和 `hexception`。其结论给出统一有理参数。最后用 `K = ℂ` 的商空间独立性桥还原为原始列族独立。
 
 ## 可检查的 Lean 目标
 
