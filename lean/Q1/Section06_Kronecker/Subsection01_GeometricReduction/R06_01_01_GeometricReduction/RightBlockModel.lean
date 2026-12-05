@@ -310,4 +310,45 @@ theorem sumChain_increment [Fintype ι] [DecidableEq ι] (a : ι → ℕ) {j : �
     (Finset.univ) (fun i _ => min_le_min (Nat.sub_le j 1) le_rfl)]
   exact sum_min_sub a hj
 
+/-- 过滤计数差：`#{f = k} = #{k ≤ f} − #{k+1 ≤ f}`。 -/
+lemma card_filter_eq_sub [DecidableEq ι] (f : ι → ℕ) (s : Finset ι) (k : ℕ) :
+    (s.filter (fun x => f x = k)).card
+      = (s.filter (fun x => k ≤ f x)).card - (s.filter (fun x => k + 1 ≤ f x)).card := by
+  have hdisj : Disjoint (s.filter (fun x => f x = k)) (s.filter (fun x => k + 1 ≤ f x)) := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    simp only [Finset.mem_filter] at hx hx'
+    omega
+  have hunion : s.filter (fun x => k ≤ f x)
+      = s.filter (fun x => f x = k) ∪ s.filter (fun x => k + 1 ≤ f x) := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_union]
+    constructor
+    · rintro ⟨hx, h⟩
+      rcases eq_or_lt_of_le h with h' | h'
+      · exact Or.inl ⟨hx, h'.symm⟩
+      · exact Or.inr ⟨hx, h'⟩
+    · rintro (⟨hx, h⟩ | ⟨hx, h⟩)
+      · exact ⟨hx, by omega⟩
+      · exact ⟨hx, by omega⟩
+  have hcard := Finset.card_union_of_disjoint hdisj
+  rw [← hunion] at hcard
+  omega
+
+/-- 多块直和的块重数：`#{a_i = k} = d_{k+1} − d_{k+2}`（用维数表示）。 -/
+theorem sumChain_blockCount [Fintype ι] [DecidableEq ι] (a : ι → ℕ) (k : ℕ) :
+    (Finset.univ.filter (fun i => a i = k)).card
+      = (finrank K (sumChain (K := K) a (k + 1)) - finrank K (sumChain (K := K) a k))
+        - (finrank K (sumChain (K := K) a (k + 2)) - finrank K (sumChain (K := K) a (k + 1))) := by
+  rw [card_filter_eq_sub (fun i => a i) Finset.univ k]
+  have h1 : (Finset.univ.filter (fun i => k ≤ a i)).card
+      = finrank K (sumChain (K := K) a (k + 1)) - finrank K (sumChain (K := K) a k) := by
+    have := sumChain_increment (K := K) (a := a) (j := k + 1) (by omega)
+    simpa using this.symm
+  have h2 : (Finset.univ.filter (fun i => k + 1 ≤ a i)).card
+      = finrank K (sumChain (K := K) a (k + 2)) - finrank K (sumChain (K := K) a (k + 1)) := by
+    have := sumChain_increment (K := K) (a := a) (j := k + 2) (by omega)
+    simpa using this.symm
+  rw [h1, h2]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
