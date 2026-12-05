@@ -47,9 +47,9 @@ open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasi
 
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
-/-! ## 1.  整数铅笔的子式系数：以显式上界 `B₁, B₂` 表述 -/
+/-! ## 1.  整数矩阵束的子式系数：以显式上界 `B₁, B₂` 表述 -/
 
-/-- **整数铅笔子式系数位长（显式上界版）。** 与 `intPencil_minor_coeff_bitLen_le`
+/-- **整数矩阵束子式系数位长（显式上界版）。** 与 `intPencil_minor_coeff_bitLen_le`
 相同的 Leibniz 展开，但把输入位长界 `18n²L`、`20n²L` 换成任意 `B₁, B₂`：
 取 `B = max B₁ B₂`，每个排列乘积的系数 `< 2^(ω·B + ω + 1)`，`ω!` 项求和后
 `bitLenInt ≤ ω·B + ω + 1 + size(ω!)`。 -/
@@ -159,7 +159,7 @@ theorem bitLenRat_div_natCast_le (z : ℤ) {D : ℕ} (hD : 0 < D) :
   · calc q.den.size ≤ D.size := Nat.size_le_size (Nat.le_of_dvd hD hden_dvd)
       _ ≤ max (bitLenInt z) D.size := Nat.le_max_right _ _
 
-/-! ## 3.  有理铅笔的精确清分母恒等式 -/
+/-! ## 3.  有理矩阵束的精确清分母恒等式 -/
 
 /-- **清分母恒等式的“除以公分母”形状。** 极大子式的有理 `λ`-系数等于
 清分母整数子式系数除以 `(H.den · H_A.den)^ω`：

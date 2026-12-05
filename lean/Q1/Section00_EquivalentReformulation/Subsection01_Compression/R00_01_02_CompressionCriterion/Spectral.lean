@@ -44,7 +44,7 @@ theorem rank_neg_eq {q k : Type*} [Fintype q] [Fintype k] (M : Matrix q k K) :
   rw [h, Matrix.rank_smul_of_mem_nonZeroDivisors M
     ((mem_nonZeroDivisors_iff_ne_zero).mpr (by norm_num))]
 
-/-- 常秩铅笔在 `λ = 0` 处给出 `rank H_A = rank H`。 -/
+/-- 常秩矩阵束在 `λ = 0` 处给出 `rank H_A = rank H`。 -/
 theorem rank_eq_of_compressedSpectral {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) (h : compressedSpectral H HA) : HA.rank = H.rank := by
   have h0 := h 0
@@ -103,7 +103,7 @@ theorem claim3_pointwise {p q n k : Type*}
   rawSpectral_iff_compressed C CA L LA N hN
 
 /--
-[Claim 3] 铅笔分解 `P(λ) = (λI − F)H`。
+[Claim 3] 矩阵束分解 `P(λ) = (λI − F)H`。
 
 数学内容：由 `H_A = F H` 得 `λH − F H = (λI − F) H`。
 

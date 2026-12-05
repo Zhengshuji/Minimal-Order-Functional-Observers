@@ -55,7 +55,7 @@ theorem mem_rowFibreDirection {n k : ℕ} (N : Matrix (Fin n) (Fin k) K)
 `F_U = ∏ᵢ {Gᵢ ∈ T : Gᵢ + (H_A^0)ᵢ ∈ U}`。
 
 这正是 05.01.02 的 `∃ G' ∈ F_U` 参数化：论文取 `H_A^0 = H Z''`，此时
-`G'ᵢ ∈ T ∩ (U - Hᵢ Z'')`，铅笔为 `λH - H_A^0 - G'`。 -/
+`G'ᵢ ∈ T ∩ (U - Hᵢ Z'')`，矩阵束为 `λH - H_A^0 - G'`。 -/
 theorem matrix_rowFibre_eq_fibre_prod {n k q : ℕ}
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
     (H : Fin q → Fin k → K) (L0 : Fin q → Fin n → K)
@@ -107,12 +107,12 @@ theorem matrix_rowFibre_eq_fibre_prod {n k q : ℕ}
       rw [hHA i]
       simpa [add_comm] using (hG i).2
 
-/-- 铅笔 `λH - H_A`。 -/
+/-- 矩阵束 `λH - H_A`。 -/
 def pencil {q k : ℕ} (H HA : Fin q → Fin k → K) (lam : K) :
     Matrix (Fin q) (Fin k) K :=
   fun i j => lam * H i j - HA i j
 
-/-- 纤维参数化把铅笔写成"基点铅笔减去参数"：
+/-- 纤维参数化把矩阵束写成"基点矩阵束减去参数"：
 `λH - (H_A^0 + G) = (λH - H_A^0) - G`。 -/
 theorem pencil_add_param {q k : ℕ} (H HA0 G : Fin q → Fin k → K) (lam : K) :
     pencil H (fun i => HA0 i + G i) lam

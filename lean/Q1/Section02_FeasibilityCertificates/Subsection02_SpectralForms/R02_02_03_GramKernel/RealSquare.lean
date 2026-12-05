@@ -70,7 +70,7 @@ theorem maximalMinor_map {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (ω
 
 
 
-/-- **推论 16(3) 的复参数形式**：实系数铅笔的 Gram 核在 `(α, star α)` 处
+/-- **推论 16(3) 的复参数形式**：实系数矩阵束的 Gram 核在 `(α, star α)` 处
 等于全部极大子式模长的平方和。 -/
 theorem gramKernelEval_complex {q ℓ : ℕ} (ω : ℕ)
     (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (α : ℂ) :

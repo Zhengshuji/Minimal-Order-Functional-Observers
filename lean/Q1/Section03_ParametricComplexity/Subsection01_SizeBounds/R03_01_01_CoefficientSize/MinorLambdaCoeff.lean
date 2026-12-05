@@ -5,7 +5,7 @@ import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_Coeff
 
 **结论 20(3) 的输入建模（代数侧）：极大子式的 `λ`-系数。**
 
-`MinorShape.lean` 把变量铅笔 `Q(λ) = λX - G` 写成 `MvPolynomial (PencilVar q ω) (Polynomial R)`：
+`MinorShape.lean` 把变量矩阵束 `Q(λ) = λX - G` 写成 `MvPolynomial (PencilVar q ω) (Polynomial R)`：
 `X,G` 的条目是变量，`λ` 留在系数环 `Polynomial R` 里。于是极大子式 `f = det Q_{I,J}`
 是 `X,G` 的齐次 `ω` 次多项式，但结论 20(3) 说的是 `f` 的**每个 `λ`-系数**：
 窗口矩阵 `Z` 的列正是这些系数，`ZᵀZ` 的元素是系数两两乘积之和。
@@ -19,7 +19,7 @@ import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_Coeff
 * `lamCoeff_totalDegree_le`、`lamCoeff_monomial_degree`、`lamCoeff_support_card_le`；
 * `lamCoeff_eq_zero_of_natDegree_lt`：`λ`-次数 `< t` 时系数为 `0`
   （据此子式只有 `0, …, ω` 这些 `λ`-系数，窗口宽 `2ω` 足够）；
-* 变量铅笔的实例：`varPencil_minor_lamCoeff_*`，以及 `ZᵀZ` 元素（两个系数之积）
+* 变量矩阵束的实例：`varPencil_minor_lamCoeff_*`，以及 `ZᵀZ` 元素（两个系数之积）
   的总次数 `≤ 2ω`、support 基数 `≤ (ω!·2^ω)^2`。
 
 **未覆盖部分。** 本文件只做“子式 → 系数”的代数形状；把输入有理数据 `H = L₀N`、
@@ -126,7 +126,7 @@ theorem lamCoeff_eq_zero_of_natDegree_lt {τ : Type*} [DecidableEq τ]
   rw [lamCoeff_coeff]
   simpa using Polynomial.coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (hdeg d) ht)
 
-/-! ## 2.  变量铅笔的极大子式：`λ`-系数 -/
+/-! ## 2.  变量矩阵束的极大子式：`λ`-系数 -/
 
 variable {q ω : ℕ}
 

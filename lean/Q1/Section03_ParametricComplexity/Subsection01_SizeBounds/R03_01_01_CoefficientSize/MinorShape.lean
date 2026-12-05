@@ -5,7 +5,7 @@ import Mathlib
 
 **结论 20(2)：`X,G` 的极大子式的次数与单项式计数。**
 
-本文件形式化变量铅笔 `Q(λ) = λX - G`（`X,G ∈ K^{q×ω}`）的 `ω × ω` 极大子式的
+本文件形式化变量矩阵束 `Q(λ) = λX - G`（`X,G ∈ K^{q×ω}`）的 `ω × ω` 极大子式的
 形状界，以及 `P(λ) = λH - H_A = (λX - G)B`（`H = XB`、`H_A = GB`）的极大子式
 经乘以常数行列式后保持的同一批界。
 
@@ -26,7 +26,7 @@ import Mathlib
 因此 `P` 的极大子式继承齐次 `ω` 次与同一 support 界
 （`varPencilMul_totalDegree_le`、`varPencilMul_support_card_le`）。
 
-**覆盖范围与未覆盖部分。** 本文件只做“变量铅笔的极大子式形状”这一代数片段；
+**覆盖范围与未覆盖部分。** 本文件只做“变量矩阵束的极大子式形状”这一代数片段；
 把 `H = L₀N`、`H_A = L₀AN` 的输入有理数据代入 `B`、并证明 `H = XB` 的建模步骤
 不在本文件内（那是 03.02.01 的压缩构造）。`r = 0` 时 `X,G` 为有理数，本文件的
 次数/单项式计数退化为常数（仍成立），但位长界不属于本文件的结论。
@@ -44,7 +44,7 @@ variable {R : Type*} [CommRing R]
 /-- 变量下标：前一半是 `X` 的 `q × ω` 个条目，后一半是 `G` 的 `q × ω` 个条目。 -/
 abbrev PencilVar (q ω : ℕ) := (Fin q × Fin ω) ⊕ (Fin q × Fin ω)
 
-/-- 变量铅笔 `Q(λ) = λX - G`，其中 `X,G` 的每个条目是一个多项式变量。 -/
+/-- 变量矩阵束 `Q(λ) = λX - G`，其中 `X,G` 的每个条目是一个多项式变量。 -/
 noncomputable def varPencil (q ω : ℕ) :
     Matrix (Fin q) (Fin ω) (MvPolynomial (PencilVar q ω) (Polynomial R)) :=
   fun i j =>
@@ -136,9 +136,9 @@ theorem isHomogeneous_intCast {τ : Type*} (n : ℤ) :
   rw [h]
   exact MvPolynomial.isHomogeneous_C τ (n : R)
 
-/-! ### 变量铅笔的条目 -/
+/-! ### 变量矩阵束的条目 -/
 
-/-- 变量铅笔的每个条目是 support 基数 `≤ 2` 的多项式。 -/
+/-- 变量矩阵束的每个条目是 support 基数 `≤ 2` 的多项式。 -/
 theorem varPencil_entry_support_card_le (q ω : ℕ) (i : Fin q) (j : Fin ω) :
     (varPencil (R := R) q ω i j).support.card ≤ 2 := by
   have h1 : (MvPolynomial.C (Polynomial.X : Polynomial R) *
@@ -159,7 +159,7 @@ theorem varPencil_entry_support_card_le (q ω : ℕ) (i : Fin q) (j : Fin ω) :
     _ ≤ 1 + 1 := Nat.add_le_add h1 h2
     _ = 2 := rfl
 
-/-- 变量铅笔的每个条目是齐次 1 次的多项式。 -/
+/-- 变量矩阵束的每个条目是齐次 1 次的多项式。 -/
 theorem varPencil_entry_isHomogeneous (q ω : ℕ) (i : Fin q) (j : Fin ω) :
     (varPencil (R := R) q ω i j).IsHomogeneous 1 := by
   unfold varPencil
@@ -281,23 +281,23 @@ theorem minorPoly_support_card_le {m n τ : Type*} [DecidableEq τ]
   have := det_support_card_le (M.submatrix r c) h
   simpa using this
 
-/-! ### 变量铅笔的极大子式 -/
+/-! ### 变量矩阵束的极大子式 -/
 
 variable {q ω : ℕ}
 
-/-- **结论 20(2)（次数部分，变量铅笔）。** `Q(λ) = λX - G` 的极大子式
+/-- **结论 20(2)（次数部分，变量矩阵束）。** `Q(λ) = λX - G` 的极大子式
 作为 `X,G` 的多项式，总次数 `≤ ω`。 -/
 theorem varPencil_minor_totalDegree_le (r : Fin ω → Fin q) (c : Fin ω → Fin ω) :
     (minorPoly (varPencil (R := R) q ω) r c).totalDegree ≤ ω :=
   minorPoly_totalDegree_le _ r c (fun i j => varPencil_entry_isHomogeneous q ω i j)
 
-/-- **结论 20(2)（单项式计数，变量铅笔）。** `Q(λ) = λX - G` 的极大子式
+/-- **结论 20(2)（单项式计数，变量矩阵束）。** `Q(λ) = λX - G` 的极大子式
 的 support 基数 `≤ ω! · 2^ω`。 -/
 theorem varPencil_minor_support_card_le (r : Fin ω → Fin q) (c : Fin ω → Fin ω) :
     (minorPoly (varPencil (R := R) q ω) r c).support.card ≤ ω.factorial * 2 ^ ω :=
   minorPoly_support_card_le _ r c (fun i j => varPencil_entry_support_card_le q ω i j)
 
-/-- **结论 20(2)（单项式形状，变量铅笔）。** 极大子式的每个非零单项式
+/-- **结论 20(2)（单项式形状，变量矩阵束）。** 极大子式的每个非零单项式
 总次数恰为 `ω`。 -/
 theorem varPencil_minor_monomial_degree (r : Fin ω → Fin q) (c : Fin ω → Fin ω)
     {d : PencilVar q ω →₀ ℕ} (hd : d ∈ (minorPoly (varPencil (R := R) q ω) r c).support) :

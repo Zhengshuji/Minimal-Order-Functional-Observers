@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Degree.lean`
 
-01.01.09 的辅助层（二）：铅笔 `λH − H_A` 与极大子式的次数界。
+01.01.09 的辅助层（二）：矩阵束 `λH − H_A` 与极大子式的次数界。
 -/
 
 open Matrix Polynomial
@@ -13,7 +13,7 @@ namespace Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.GramKe
 
 variable {K : Type*} [Field K]
 
-/-- 铅笔 `λ H - H_A` 作为多项式矩阵。 -/
+/-- 矩阵束 `λ H - H_A` 作为多项式矩阵。 -/
 noncomputable def pencil {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) :
     Matrix (Fin q) (Fin k) K[X] :=
   fun i j => Polynomial.C (H i j) * Polynomial.X - Polynomial.C (HA i j)
@@ -48,7 +48,7 @@ theorem natDegree_det_le {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n
     _ ≤ 0 + Fintype.card n * d := Nat.add_le_add hε hprod
     _ = Fintype.card n * d := Nat.zero_add _
 
-/-- 铅笔元素的次数 ≤ 1。 -/
+/-- 矩阵束元素的次数 ≤ 1。 -/
 theorem pencil_natDegree_le {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) (i : Fin q)
     (j : Fin k) :
     ((pencil H HA) i j).natDegree ≤ 1 := by
@@ -62,7 +62,7 @@ theorem pencil_natDegree_le {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) (i : F
     simp
   · simp
 
-/-- 铅笔的极大子式次数 ≤ `ω`。 -/
+/-- 矩阵束的极大子式次数 ≤ `ω`。 -/
 theorem natDegree_maximalMinor_le {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) {ω : ℕ}
     (ρ : Fin ω → Fin q) (κ : Fin ω → Fin k) :
     (maximalMinor (pencil H HA) ρ κ).natDegree ≤ ω := by

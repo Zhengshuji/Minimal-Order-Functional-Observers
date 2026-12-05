@@ -14,14 +14,14 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowF
 * `map_det_submatrix`：环同态与子式行列式交换；
 * `exists_clear_denominators`：`F[λ]`（`F = FractionRing K[X]`）中有限族的公共分母，
   由 `Polynomial.isLocalization` 与 `IsLocalization.exist_integer_multiples` 得到；
-* `genericPencil`：纤维参数化的"一般点"铅笔 `λH - (b + ∑ r, X_r • c_r)`，其系数在
+* `genericPencil`：纤维参数化的"一般点"矩阵束 `λH - (b + ∑ r, X_r • c_r)`，其系数在
   纤维坐标环 `K[X_r]` 中；
-* `genericMinorFamily`：一般点铅笔在函数域 `F = K(X_r)` 上的全部 `d × d` 子式；
-* `genericPencil_spec`：把一般点铅笔在 `(t₀, λ)` 处求值得到具体的铅笔；
-* `exists_point_of_gcd_unit`：**结论 45 的 (ii) ⇒ (i)**：若一般点铅笔的全部 `d × d`
-  子式在函数域 `F[λ]` 中的 gcd 是单位，则存在参数点 `t₀`，使特化后的铅笔在所有 `λ`
+* `genericMinorFamily`：一般点矩阵束在函数域 `F = K(X_r)` 上的全部 `d × d` 子式；
+* `genericPencil_spec`：把一般点矩阵束在 `(t₀, λ)` 处求值得到具体的矩阵束；
+* `exists_point_of_gcd_unit`：**结论 45 的 (ii) ⇒ (i)**：若一般点矩阵束的全部 `d × d`
+  子式在函数域 `F[λ]` 中的 gcd 是单位，则存在参数点 `t₀`，使特化后的矩阵束在所有 `λ`
   处秩至少 `d`。
-* `coeff_det_genericPencil_submatrix`：一般点铅笔的 `d × d` 子式的 `λ^d` 系数等于
+* `coeff_det_genericPencil_submatrix`：一般点矩阵束的 `d × d` 子式的 `λ^d` 系数等于
   对应 `H` 子式的行列式 `det H_{IJ}`；`leadingCoeff_det_genericPencil_submatrix`
   由此得到（当 `det H_{IJ} ≠ 0` 时）`λ`-首项系数为非零常数，这正是结论 45 的
   (i) ⇒ (ii) 所缺的引理；
@@ -109,9 +109,9 @@ theorem exists_clear_denominators {σ ι : Type*} (s : Finset ι)
   rw [Polynomial.map_C]
   ring
 
-/-! ### 3. 一般点铅笔 -/
+/-! ### 3. 一般点矩阵束 -/
 
-/-- 由仿射参数化 `t ↦ b + ∑ r, t r • c r` 给出的"一般点"铅笔：
+/-- 由仿射参数化 `t ↦ b + ∑ r, t r • c r` 给出的"一般点"矩阵束：
 `(genericPencil H b c) i j = λ * H i j - (b i j + ∑ r, X_r * c r i j)`，
 系数在纤维坐标环 `K[X_r]` 中。 -/
 noncomputable def genericPencil {σ : Type*} [Fintype σ] {q k : ℕ}
@@ -121,7 +121,7 @@ noncomputable def genericPencil {σ : Type*} [Fintype σ] {q k : ℕ}
     - Polynomial.C (MvPolynomial.C (b i j)
         + ∑ r : σ, MvPolynomial.C (c r i j) * MvPolynomial.X r)
 
-/-- 一般点铅笔在函数域 `F = K(X_r)` 上的全部 `d × d` 子式，下标为选定的行/列对。
+/-- 一般点矩阵束在函数域 `F = K(X_r)` 上的全部 `d × d` 子式，下标为选定的行/列对。
 这就是结论 45 中的族（其 gcd 就是 `g`）。 -/
 noncomputable def genericMinorFamily {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K) :
@@ -129,7 +129,7 @@ noncomputable def genericMinorFamily {σ : Type*} [Fintype σ] {q k d : ℕ}
   fun p => (((genericPencil H b c).map (Polynomial.mapRingHom
     (algebraMap (MvPolynomial σ K) (FractionRing (MvPolynomial σ K))))).submatrix p.1 p.2).det
 
-/-- 一般点铅笔在参数点 `t₀` 与 `λ` 处的值就是普通的铅笔
+/-- 一般点矩阵束在参数点 `t₀` 与 `λ` 处的值就是普通的矩阵束
 `λ H - (b + ∑ r, t₀ r • c r)`。 -/
 theorem genericPencil_spec {σ : Type*} [Fintype σ] {q k : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K) (t0 : σ → K) (lam : K) :
@@ -215,7 +215,7 @@ theorem exists_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
 
 
 /-- **由清分母恒等式得到秩条件.** 若 `C D = ∑ (子式) * c'` 且 `D(t₀) ≠ 0`，
-则特化铅笔在每个 `λ` 处秩至少 `d`。 -/
+则特化矩阵束在每个 `λ` 处秩至少 `d`。 -/
 theorem rank_of_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
     (s : Finset ((Fin d → Fin q) × (Fin d → Fin k)))
@@ -256,9 +256,9 @@ theorem rank_of_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
 
 
 
-/-- **有界有理点（结论 45 的有理版本）.** 设数据在特征零域上，且一般点铅笔
+/-- **有界有理点（结论 45 的有理版本）.** 设数据在特征零域上，且一般点矩阵束
 的全部 `d × d` 子式 gcd 为单位。则存在非零清分母 `D` 与**坐标有界**的参数点
-`m : σ → ℕ`（每个坐标不超过 `D` 的总次数），使特化铅笔在每个 `λ` 处秩至少 `d`。
+`m : σ → ℕ`（每个坐标不超过 `D` 的总次数），使特化矩阵束在每个 `λ` 处秩至少 `d`。
 坐标界只依赖 `D` 的次数，不依赖系数高度。 -/
 theorem exists_bounded_point_of_gcd_unit {σ : Type*} [Fintype σ] [CharZero K] [Infinite K]
     {q k d : ℕ}
@@ -277,8 +277,8 @@ theorem exists_bounded_point_of_gcd_unit {σ : Type*} [Fintype σ] [CharZero K] 
 /-- **结论 45 的充分方向（函数域 gcd ⇒ 存在满足谱条件的纤维参数）.**
 
 设 `H` 是固定的行组，纤维的第二坐标取仿射形式 `A(t) = b + ∑ r, t r • c r`。
-若一般点铅笔 `λH - A(t)` 的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd 是单位
-（即 `deg_λ g = 0`），则存在参数点 `t₀ : σ → K`，使特化后的铅笔在**每个** `λ` 处秩至少 `d`。
+若一般点矩阵束 `λH - A(t)` 的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd 是单位
+（即 `deg_λ g = 0`），则存在参数点 `t₀ : σ → K`，使特化后的矩阵束在**每个** `λ` 处秩至少 `d`。
 这就是结论 45 中"函数域里算一次 gcd"到"纤维中存在好点"的装配。 -/
 theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
@@ -295,9 +295,9 @@ theorem exists_point_of_gcd_unit {σ : Type*} [Fintype σ] [Infinite K] {q k d :
 
 
 
-/-! ### 5. 一般点铅笔子式的 `λ`-首项系数 -/
+/-! ### 5. 一般点矩阵束子式的 `λ`-首项系数 -/
 
-/-- **子式的 `λ^d` 系数.** 一般点铅笔 `λH - (b + ∑ r, X_r • c r)` 的 `d × d` 子式
+/-- **子式的 `λ^d` 系数.** 一般点矩阵束 `λH - (b + ∑ r, X_r • c r)` 的 `d × d` 子式
 按 `λ` 展开时，`λ^d` 的系数是 `H` 对应子式的行列式。
 
 这是"`λ`-首项系数是非零常数"的来源：当 `det H_{IJ} ≠ 0` 时，该子式的 `λ` 次数
@@ -361,7 +361,7 @@ theorem coeff_det_genericPencil_submatrix {σ : Type*} [Fintype σ] {q k d : ℕ
         exact (RingHom.map_det (MvPolynomial.C : K →+* MvPolynomial σ K)
           (Matrix.of (fun i j => H (p.1 i) (p.2 j)))).symm
 
-/-- **子式的 `λ` 次数上界.** 一般点铅笔的每个 `d × d` 子式作为 `λ` 的多项式，
+/-- **子式的 `λ` 次数上界.** 一般点矩阵束的每个 `d × d` 子式作为 `λ` 的多项式，
 次数至多为 `d`（与 `coeff_det_genericPencil_submatrix` 一起定出首项系数）。 -/
 theorem natDegree_det_genericPencil_submatrix_le {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
@@ -402,7 +402,7 @@ theorem natDegree_det_genericPencil_submatrix_le {σ : Type*} [Fintype σ] {q k 
   omega
 
 /-- **子式的 `λ`-首项系数.** 若 `H` 的对应 `d × d` 子式非退化（`det H_{IJ} ≠ 0`），
-则一般点铅笔的该子式 `λ` 次数恰为 `d`，且首项系数是非零常数 `det H_{IJ}`。 -/
+则一般点矩阵束的该子式 `λ` 次数恰为 `d`，且首项系数是非零常数 `det H_{IJ}`。 -/
 theorem leadingCoeff_det_genericPencil_submatrix {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → K) (c : σ → Fin q → Fin k → K)
     (p : (Fin d → Fin q) × (Fin d → Fin k))
@@ -424,13 +424,13 @@ theorem leadingCoeff_det_genericPencil_submatrix {σ : Type*} [Fintype σ] {q k 
 
 /-- **结论 45 的 (i) ⇒ (ii) 的逆否形式.** 设 `H` 有一个非退化的 `d × d` 子式
 （`rank H ≥ d`；由 `leadingCoeff_det_genericPencil_submatrix` 这给出一个 `λ`-首项系数
-为非零常数的子式）。若一般点铅笔的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd
+为非零常数的子式）。若一般点矩阵束的全部 `d × d` 子式在函数域 `F = K(X_r)` 上的 gcd
 不是单位（即 `deg_λ g > 0`），则**每个**参数点都是坏的：对每个 `t₀` 都存在 `λ`，
-使特化后的铅笔秩小于 `d`。
+使特化后的矩阵束秩小于 `d`。
 
 证明：把 gcd 取成首一的正次数代表元 `g`，用
 `CriterionNecessity.rank_lt_of_gcd_pos`（正次数 gcd + 首项系数为非零常数的子式
-⇒ 每点有坏 `λ`）于一般点铅笔，再用 `genericPencil_spec` 把结果读成纤维参数上的铅笔。 -/
+⇒ 每点有坏 `λ`）于一般点矩阵束，再用 `genericPencil_spec` 把结果读成纤维参数上的矩阵束。 -/
 theorem forall_exists_rank_lt_of_gcd_not_isUnit {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → ℂ) (c : σ → Fin q → Fin k → ℂ)
     (p0 : (Fin d → Fin q) × (Fin d → Fin k))
@@ -501,8 +501,8 @@ theorem forall_exists_rank_lt_of_gcd_not_isUnit {σ : Type*} [Fintype σ] {q k d
   rw [← genericPencil_spec (K := ℂ) H b c t0 α]
   exact hα
 
-/-- **结论 45 的 (i) ⇒ (ii).** 若纤维中存在参数点 `t₀`，使特化后的铅笔在每个 `λ`
-处秩至少 `d`，则一般点铅笔的全部 `d × d` 子式在函数域上的 gcd 是单位
+/-- **结论 45 的 (i) ⇒ (ii).** 若纤维中存在参数点 `t₀`，使特化后的矩阵束在每个 `λ`
+处秩至少 `d`，则一般点矩阵束的全部 `d × d` 子式在函数域上的 gcd 是单位
 （即 `deg_λ g = 0`）。这是 `forall_exists_rank_lt_of_gcd_not_isUnit` 的直接逆否。 -/
 theorem isUnit_gcd_of_exists_good_point {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → ℂ) (c : σ → Fin q → Fin k → ℂ)
@@ -520,8 +520,8 @@ theorem isUnit_gcd_of_exists_good_point {σ : Type*} [Fintype σ] {q k d : ℕ}
 
 /-- **结论 45（仿射参数化形式）.** 固定非退化的 `d × d` 子式（`rank H ≥ d`），
 纤维参数取仿射形式 `A(t) = b + ∑ r, t r • c r`。则
-"存在参数点使铅笔在每个 `λ` 处秩至少 `d`" 与
-"一般点铅笔的全部 `d × d` 子式在函数域上的 gcd 是单位" 等价。
+"存在参数点使矩阵束在每个 `λ` 处秩至少 `d`" 与
+"一般点矩阵束的全部 `d × d` 子式在函数域上的 gcd 是单位" 等价。
 
 两个方向分别由 `isUnit_gcd_of_exists_good_point` 与 `exists_point_of_gcd_unit`
 给出；这是结论 45 的完整等价形式（全子式族 `s = univ`）。 -/
@@ -543,7 +543,7 @@ theorem exists_good_point_iff_gcd_isUnit {σ : Type*} [Fintype σ] {q k d : ℕ}
 
 
 /-- **有界有理点（给定清分母恒等式）.** 若 `C D = ∑ 子式 * c'` 且 `D ≠ 0`，
-则存在坐标 `≤ deg D` 的参数点，使特化铅笔每点秩至少 `d`。
+则存在坐标 `≤ deg D` 的参数点，使特化矩阵束每点秩至少 `d`。
 本定理的假设不含 `FractionRing`，便于在具体域（如 `ℚ`）上实例化。 -/
 theorem exists_bounded_point_of_clear_identity {σ : Type*} [Fintype σ] [CharZero K]
     {q k d : ℕ}

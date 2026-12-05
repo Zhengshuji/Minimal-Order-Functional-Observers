@@ -6,7 +6,7 @@
 
 ## 从成果到算法
 
-- 03.02.01 的图卡枚举 + 精确判据落成 `r03_02_01_fixed_order.py`：枚举 Grassmann 图卡，建立图卡线性系统/铅笔常秩条件，必要时调用 Gram 证书与零自由行判定。
+- 03.02.01 的图卡枚举 + 精确判据落成 `r03_02_01_fixed_order.py`：枚举 Grassmann 图卡，建立图卡线性系统/矩阵束常秩条件，必要时调用 Gram 证书与零自由行判定。
 - 实现保留 `FEASIBLE / INFEASIBLE / UNKNOWN` 三值：有限搜索失败不能写成 `INFEASIBLE`，没有完整实代数后端时只能是 `UNKNOWN`。
 
 ## 模块

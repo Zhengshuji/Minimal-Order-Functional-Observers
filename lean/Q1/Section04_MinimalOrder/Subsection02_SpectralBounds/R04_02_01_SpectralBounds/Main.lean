@@ -316,7 +316,7 @@ section RealComplexBridge
 
 open Q1.Tools
 
-/-- 实矩阵对的全复频率谱条件：每个复频率处铅笔的秩等于 `H` 的秩。 -/
+/-- 实矩阵对的全复频率谱条件：每个复频率处矩阵束的秩等于 `H` 的秩。 -/
 def realSpectral040201 {ι : Type*} [Fintype ι] {k : ℕ}
     (H HA : Matrix ι (Fin k) ℝ) : Prop :=
   ∀ z : ℂ, (z • H.map (algebraMap ℝ ℂ) - HA.map (algebraMap ℝ ℂ)).rank = H.rank
@@ -576,7 +576,7 @@ private theorem rawAlgebraic_of_map {a b c : Type*} [Fintype a] [Fintype b] [Fin
   rw [e1, e2] at h
   simpa only [rank_map_real] using h
 
-/-- 实矩阵的 `(λ • M - N).map` 等于 `λ` 复化后的复矩阵铅笔。 -/
+/-- 实矩阵的 `(λ • M - N).map` 等于 `λ` 复化后的复矩阵束。 -/
 private theorem map_smul_sub_real {a b : Type*} [Fintype a] [Fintype b]
     (M N : Matrix a b ℝ) (lam : ℝ) :
     ((lam • M - N).map (algebraMap ℝ ℂ))

@@ -23,7 +23,7 @@ theorem witness_entry_ratSize_le {σ : Type*} [Fintype σ]
 
 /-- **结论 48 的位长形式（ℚ 上，给定清分母恒等式）.** 设
 `C D = ∑ 子式 * c'`、`D ≠ 0`，输入 `b,c` 的元素位长 `≤ L`。
-则存在坐标 `≤ deg D` 的参数点，使特化铅笔每点秩至少 `d`；且见证矩阵
+则存在坐标 `≤ deg D` 的参数点，使特化矩阵束每点秩至少 `d`；且见证矩阵
 `b + ∑ m_r c_r` 的每个元素位长被显式多项式控制。 -/
 theorem exists_witness_bitlength_of_clear_identity {σ : Type*} [Fintype σ] {q k d : ℕ}
     (H b : Fin q → Fin k → ℚ) (c : σ → Fin q → Fin k → ℚ)

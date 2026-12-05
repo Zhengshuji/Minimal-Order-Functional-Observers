@@ -54,7 +54,7 @@ end ChartCostDraft
 
 ## 类型与验收
 
-- 系数域为 `ℚ`，测试点域为 `ℝ`，铅笔频率为 `ℂ`。有理系数到实数的评价统一用 `algebraMap ℚ ℝ`。只在谱接口用 `algebraMap ℝ ℂ`。
+- 系数域为 `ℚ`，测试点域为 `ℝ`，矩阵束频率为 `ℂ`。有理系数到实数的评价统一用 `algebraMap ℚ ℝ`。只在谱接口用 `algebraMap ℝ ℂ`。
 - `chartRankTest` 内部重编号至 `Fin (Fintype.card _)`。先在结构索引上证明项级公式，再用 `Fintype.equivFin` 转回增广秩。用两个独立的 `B` 存在量词会丢失约束的联合性。
 
 ~~~bash

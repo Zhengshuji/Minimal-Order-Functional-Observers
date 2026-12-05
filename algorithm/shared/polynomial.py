@@ -1,4 +1,4 @@
-r"""精确 (S) 判据：铅笔 $P(\lambda)=[(\lambda I-A)V\mid Z]$ 的**极大子式 gcd**（有理系数多项式）。
+r"""精确 (S) 判据：矩阵束 $P(\lambda)=[(\lambda I-A)V\mid Z]$ 的**极大子式 gcd**（有理系数多项式）。
 
 $(S)$ 成立 $\iff$ gcd 是非零常数（对 pole assignability，$\lambda\in\mathbb C$）。
 这是本项目 B.1 的判据，用在 P1/P2 的阶判据上（$Z$ 张成 $\ker[C;L]$，$V$ 张成 $\ker[C;CA]$）。
@@ -106,7 +106,7 @@ def pdet(M):
     return ptrim(acc)
 
 
-# ---------- 铅笔与 gcd ----------
+# ---------- 矩阵束与 gcd ----------
 def build_pencil(A, C, Lmat):
     """返回 (P, h)：P 的元素为多项式（λ 的一次式），h = rank[V|Z]。"""
     n = len(A)

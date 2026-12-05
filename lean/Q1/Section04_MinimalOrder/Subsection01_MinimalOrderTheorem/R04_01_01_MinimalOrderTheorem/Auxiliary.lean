@@ -90,7 +90,7 @@ theorem rowSpace_mul_eq_map {p m n : Type*} [Fintype p] [Fintype m] [Fintype n]
     rw [row_mul_eq_vecMul, ← Matrix.vecMulLinear_apply]
     exact hy
 
-/-- [Lemma] 铅笔 `z X − X A` 的行空间是 `row X` 在 `u ↦ z u − vecMul u A` 下的像。 -/
+/-- [Lemma] 矩阵束 `z X − X A` 的行空间是 `row X` 在 `u ↦ z u − vecMul u A` 下的像。 -/
 theorem rowSpace_pencil_eq_map {p n : Type*} [Fintype p] [Fintype n]
     (X : Matrix p n K) (A : Matrix n n K) (z : K) :
     rowSpace (z • X - X * A)
@@ -120,7 +120,7 @@ theorem rowSpace_mul_congr {p p' m n : Type*} [Fintype p] [Fintype p']
     rowSpace (X * A) = rowSpace (Y * A) := by
   rw [rowSpace_mul_eq_map X A, rowSpace_mul_eq_map Y A, h]
 
-/-- [Lemma] 行空间相等时，铅笔的行空间相等。 -/
+/-- [Lemma] 行空间相等时，矩阵束的行空间相等。 -/
 theorem rowSpace_pencil_congr {p p' n : Type*} [Fintype p] [Fintype p'] [Fintype n]
     {X : Matrix p n K} {Y : Matrix p' n K}
     (h : rowSpace X = rowSpace Y) (A : Matrix n n K) (z : K) :

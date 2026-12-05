@@ -3,7 +3,7 @@ import Mathlib
 /-!
 `Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Definitions.lean`
 
-00.01.02 的定义层：(5a)/(5b) 的原始形式与压缩形式、压缩块、以及铅笔常秩的三种说法。
+00.01.02 的定义层：(5a)/(5b) 的原始形式与压缩形式、压缩块、以及矩阵束常秩的三种说法。
 只含定义，不含证明。
 -/
 
@@ -46,7 +46,7 @@ def compressedHA {q n k : Type*} [Fintype q] [Fintype n] [Fintype k]
     (L : Matrix q n K) (A : Matrix n n K) (N : Matrix n k K) : Matrix q k K :=
   L * A * N
 
-/-- [Definition] 铅笔 `z • H − H_A` 的秩与 `z` 无关。 -/
+/-- [Definition] 矩阵束 `z • H − H_A` 的秩与 `z` 无关。 -/
 def HasConstantRank {q k : Type*} [Fintype q] [Fintype k]
     (H HA : Matrix q k K) : Prop :=
   ∃ r : ℕ, ∀ z : K, (z • H - HA).rank = r

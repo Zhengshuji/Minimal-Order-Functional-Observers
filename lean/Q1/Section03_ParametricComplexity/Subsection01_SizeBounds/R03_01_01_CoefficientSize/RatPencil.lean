@@ -4,16 +4,16 @@ import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_Coeff
 /-!
 `Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/RatPencil.lean`
 
-**结论 20(3) 的 r=0 分支：有理铅笔、清分母与 `22 n³L` 系数界。**
+**结论 20(3) 的 r=0 分支：有理矩阵束、清分母与 `22 n³L` 系数界。**
 
-`r = 0` 时 `X,G` 不再是变量而是**有理矩阵**，铅笔是
+`r = 0` 时 `X,G` 不再是变量而是**有理矩阵**，矩阵束是
 
   `P(λ) = λ H − H_A`，`(P i j) = C (H i j) * X − C (H_A i j) ∈ ℚ[λ]`。
 
-本文件补上 `MinorLambdaCoeff`（变量铅笔的 λ-系数）在 r=0 时的对应物：
+本文件补上 `MinorLambdaCoeff`（变量矩阵束的 λ-系数）在 r=0 时的对应物：
 
-* `ratPencil H HA`：有理铅笔 `λ H − H_A`，`Polynomial ℚ` 系数；
-* `intPencil H HA`：整数铅笔，`Polynomial ℤ` 系数（`H, H_A` 为整数矩阵）；
+* `ratPencil H HA`：有理矩阵束 `λ H − H_A`，`Polynomial ℚ` 系数；
+* `intPencil H HA`：整数矩阵束，`Polynomial ℤ` 系数（`H, H_A` 为整数矩阵）；
 * `prod_fin_affine_coeff_abs_lt`：`∏ᵢ (C aᵢ·X − C bᵢ)` 的每个 λ-系数
   绝对值 `< 2^(k·B + k + 1)`（`|aᵢ|, |bᵢ| < 2^B`）；
 * `bitLenInt_sum_le_of_abs_lt`：`m` 个 `< 2^b` 的整数之和位长 `≤ b + size m`；
@@ -44,14 +44,14 @@ open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasi
 
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
-/-! ## 1.  有理铅笔与整数铅笔 -/
+/-! ## 1.  有理矩阵束与整数矩阵束 -/
 
-/-- **r=0 的有理铅笔** `P(λ) = λ H − H_A`，系数在 `Polynomial ℚ` 中。 -/
+/-- **r=0 的有理矩阵束** `P(λ) = λ H − H_A`，系数在 `Polynomial ℚ` 中。 -/
 noncomputable def ratPencil {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℚ) :
     Matrix (Fin q) (Fin k) (Polynomial ℚ) :=
   fun i j => Polynomial.C (H i j) * Polynomial.X - Polynomial.C (HA i j)
 
-/-- 整数铅笔 `P(λ) = λ H − H_A`，系数在 `Polynomial ℤ` 中；它是 r=0 数据
+/-- 整数矩阵束 `P(λ) = λ H − H_A`，系数在 `Polynomial ℤ` 中；它是 r=0 数据
 清分母后的对象。 -/
 noncomputable def intPencil {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℤ) :
     Matrix (Fin q) (Fin k) (Polynomial ℤ) :=
@@ -152,7 +152,7 @@ theorem bitLenInt_sum_le_of_abs_lt {ι : Type*} (s : Finset ι) (f : ι → ℤ)
     _ = 2 ^ (Nat.size s.card + b) := (Nat.pow_add _ _ _).symm
     _ = 2 ^ (b + Nat.size s.card) := by rw [Nat.add_comm]
 
-/-! ## 5.  整数铅笔的 ω×ω 子式的 λ-系数位长 `≤ 22 n³L` -/
+/-! ## 5.  整数矩阵束的 ω×ω 子式的 λ-系数位长 `≤ 22 n³L` -/
 
 /-- **结论 20(3) / 附录 A 结论 30（整数数据）：`λH − H_A` 的极大子式系数的位长。**
 设 `H, H_A` 是整数矩阵，`h(H) ≤ 18n²L`、`h(H_A) ≤ 20n²L`（按 `bitLenInt`），
@@ -270,9 +270,9 @@ theorem det_eq_div_pow_of_intCast_smul {N : Type*} [Fintype N] [DecidableEq N]
   rw [hdet, Matrix.det_smul]
   field_simp
 
-/-! ## 6b.  有理铅笔的清分母恒等式 -/
+/-! ## 6b.  有理矩阵束的清分母恒等式 -/
 
-/-- **清分母后的整数铅笔。** `H = Hnum/dH`、`H_A = HAnum/dHA`，故把整个子式乘
+/-- **清分母后的整数矩阵束。** `H = Hnum/dH`、`H_A = HAnum/dHA`，故把整个子式乘
 `(dH·dHA)^ω` 后，第 `(i,j)` 个条目变成 `C (dHA·Hnum) * X - C (dH·HAnum)`
 —— 系数为整数。 -/
 noncomputable def clearedPencil {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℚ) :
@@ -282,7 +282,7 @@ noncomputable def clearedPencil {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℚ) 
       - Polynomial.C (((H.den : ℤ) * HA.num i j))
 
 /-- **结论 20(3) / 附录 A 结论 30 的清分母恒等式。**
-`clearedPencil` 是乘以 `d = H.den * HA.den` 后的有理铅笔，因此 ω×ω 子式上
+`clearedPencil` 是乘以 `d = H.den * HA.den` 后的有理矩阵束，因此 ω×ω 子式上
 `map cast clearedDet = C (d^ω) * ratDet`，逐 λ-系数即
 
   `(整数系数 t : ℚ) = (dH·dHA)^ω * (有理系数 t)`。

@@ -7,7 +7,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_
 `Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_01_ZeroFreeRows/Main.lean`
 
 01.01.06 结论 24 的前两条等价（(i) ⇔ (ii)）：
-铅笔 `Q(λ)=λX−G` 在每点秩为 `ω`，当且仅当其极大子式没有公共根。
+矩阵束 `Q(λ)=λX−G` 在每点秩为 `ω`，当且仅当其极大子式没有公共根。
 -/
 
 open Matrix Polynomial

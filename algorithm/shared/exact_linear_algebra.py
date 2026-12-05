@@ -418,7 +418,7 @@ def test_B(seed=2, n_inst=12, n=4):
 
 if __name__ == "__main__":
     print("=" * 74)
-    print("A. (5a)∧(5b) ⟹ α0∈V / ρ≤obs / ρ≤q-1   （原始 4 块与原始铅笔上判）")
+    print("A. (5a)∧(5b) ⟹ α0∈V / ρ≤obs / ρ≤q-1   （原始 4 块与原始矩阵束上判）")
     ra = test_A(seed=1, n_inst=30, n_try=200, qmax=3)
     print(f"   结构化候选 {ra['struct']}，随机候选 {ra['neg_5a']} 个未过 (5a)")
     print(f"   (5a)∧(5b) 成立的样本: {ra['pos']}  （其中 α0∈V: {ra['pos_inV']}, α0∉V: {ra['pos_not']}）")

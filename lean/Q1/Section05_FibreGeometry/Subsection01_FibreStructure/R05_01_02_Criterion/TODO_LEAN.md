@@ -9,7 +9,7 @@
 ## 待补的 Lean 内容
 
 - 已形式化：结论 48 的网格取点（`GridPoint` / `exists_eval_ne_zero_on_grid`）：非零有理多项式在 `{0,…,δ}^N` 上有坐标 `≤ δ` 的非零点。
-- 已形式化：`CriterionAssembly` / `exists_bounded_point_of_gcd_unit` 给出非零清分母 `D` 与坐标 `≤ deg D` 的参数点，使特化铅笔每点秩至少 `d`。
+- 已形式化：`CriterionAssembly` / `exists_bounded_point_of_gcd_unit` 给出非零清分母 `D` 与坐标 `≤ deg D` 的参数点，使特化矩阵束每点秩至少 `d`。
 - 待补：结论 48 的位长与提升 ｜ — ｜ 本条缺口，见 4.2
 
 ## registry 登记的缺口
@@ -20,9 +20,9 @@
 
 - 结论 45 的存在量词换元已由 `exists_fibre_iff_exists_param` 验证。
 - 结论 45 的 (ii)$\Rightarrow$(i) 装配已由 `CriterionAssembly.lean` 的
-  `exists_point_of_gcd_unit` 验证：一般点铅笔 `genericPencil`（仿射参数化
+  `exists_point_of_gcd_unit` 验证：一般点矩阵束 `genericPencil`（仿射参数化
   `A(t) = b + \sum_r t_r c_r`）的全部子式族 `genericMinorFamily` 的 gcd 为单位时，
-  存在参数点使特化后的铅笔在每个 `\lambda` 处秩 $\ge d$。证明链为
+  存在参数点使特化后的矩阵束在每个 `\lambda` 处秩 $\ge d$。证明链为
   Bézout（`Finset.gcd_eq_sum_mul`）→ 清分母（`exists_clear_denominators`，基于
   `Polynomial.isLocalization`）→ 取非消失点（`MvPolynomial.funext`）→ 特化。
 - 结论 47 的矩阵内蕴形式已由 `intrinsic_criterion` 验证；结论 48 的网格取点已补，位长与提升待补。

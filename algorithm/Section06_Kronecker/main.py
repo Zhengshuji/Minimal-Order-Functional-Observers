@@ -151,7 +151,7 @@ def load_instance(path: Path):
 
 
 def run_self_tests():
-    # Fernando 2026b 八维算例：q_min = 4，并做原始铅笔的精确验证。
+    # Fernando 2026b 八维算例：q_min = 4，并做原始矩阵束的精确验证。
     A = matrix_from_data(FERNANDO_2026B_EXAMPLE["A"], "A")
     C = matrix_from_data(FERNANDO_2026B_EXAMPLE["C"], "C", A.cols)
     L0 = matrix_from_data(FERNANDO_2026B_EXAMPLE["L0"], "L0", A.cols)
