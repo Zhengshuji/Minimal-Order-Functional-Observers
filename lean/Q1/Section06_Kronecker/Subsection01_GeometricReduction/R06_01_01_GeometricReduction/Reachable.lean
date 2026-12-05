@@ -4,6 +4,7 @@ namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.Reachable
 
 variable {K : Type*} [Field K]
 variable {V X : Type*} [AddCommGroup V] [Module K V] [AddCommGroup X] [Module K X]
+variable [FiniteDimensional K V] [IsAlgClosed K]
 
 /-- 可达子空间：`Σ_i C^i(im D)`。 -/
 def reachable (C : V →ₗ[K] V) (D : X →ₗ[K] V) : Submodule K V :=
@@ -47,5 +48,62 @@ lemma reachable_le_of_invariant (C : V →ₗ[K] V) (D : X →ₗ[K] V)
               rw [pow_succ', Module.End.mul_eq_comp, Submodule.map_comp]
         _ ≤ Submodule.map C S := Submodule.map_mono ih
         _ ≤ S := hC
+
+/-- PBH 硬方向：若可达子空间不是全空间，则存在 μ 使 range(μI-C) ⊔ range D ≠ ⊤。 -/
+theorem exists_range_ne_top_of_reachable_ne_top (C : V →ₗ[K] V) (D : X →ₗ[K] V)
+    (hR : reachable C D ≠ ⊤) :
+    ∃ μ : K, LinearMap.range (μ • (1 : V →ₗ[K] V) - C) ⊔ LinearMap.range D ≠ ⊤ := by
+  classical
+  set R : Submodule K V := reachable C D with hRdef
+  haveI hnt : Nontrivial (V ⧸ R) := (Submodule.Quotient.nontrivial_iff).mpr hR
+  have hC : Submodule.map C R ≤ R := reachable_invariant C D
+  have hle : R ≤ Submodule.comap C R := (Submodule.map_le_iff_le_comap).mp hC
+  let Cbar : V ⧸ R →ₗ[K] V ⧸ R := Submodule.mapQ R R C hle
+  obtain ⟨μ, hμ⟩ := Module.End.exists_eigenvalue Cbar.dualMap
+  obtain ⟨φbar, hφbar_mem, hφbar_ne⟩ := hμ.exists_hasEigenvector
+  have hφbar_eq : Cbar.dualMap φbar = μ • φbar := by
+    simpa using hφbar_mem
+  let φ : Module.Dual K V := φbar.comp R.mkQ
+  have hφC : ∀ x : V, φ (C x) = μ * φ x := by
+    intro x
+    have h1 : R.mkQ (C x) = Cbar (R.mkQ x) := by
+      simp [Cbar, Submodule.mapQ_apply]
+    calc φ (C x) = φbar (R.mkQ (C x)) := rfl
+      _ = φbar (Cbar (R.mkQ x)) := by rw [h1]
+      _ = (Cbar.dualMap φbar) (R.mkQ x) := by rw [LinearMap.dualMap_apply]
+      _ = (μ • φbar) (R.mkQ x) := by rw [hφbar_eq]
+      _ = μ * φbar (R.mkQ x) := by simp
+      _ = μ * φ x := rfl
+  have hφR : ∀ x ∈ R, φ x = 0 := by
+    intro x hx
+    have hx0 : R.mkQ x = 0 := by
+      rw [Submodule.mkQ_apply]
+      exact (Submodule.Quotient.mk_eq_zero (p := R)).mpr hx
+    simp [φ, hx0]
+  refine ⟨μ, ?_⟩
+  intro htop
+  have hzero : Submodule.map (μ • (1 : V →ₗ[K] V) - C) ⊤ ⊔ LinearMap.range D
+      ≤ LinearMap.ker φ := by
+    apply sup_le
+    · rw [Submodule.map_top]
+      rintro _ ⟨x, rfl⟩
+      show φ ((μ • (1 : V →ₗ[K] V) - C) x) = 0
+      have hx : φ ((μ • (1 : V →ₗ[K] V) - C) x) = μ * φ x - φ (C x) := by
+        simp
+      rw [hx, hφC x]
+      ring
+    · rintro _ ⟨k, rfl⟩
+      exact hφR _ (range_le_reachable C D ⟨k, rfl⟩)
+  have hker : LinearMap.ker φ = ⊤ := top_le_iff.mp (by
+    rw [← htop]
+    simpa [Submodule.map_top] using hzero)
+  have hφ0 : φ = 0 := LinearMap.ker_eq_top.mp hker
+  have hφbar0 : φbar = 0 := by
+    apply LinearMap.ext
+    intro y
+    obtain ⟨x, rfl⟩ := R.mkQ_surjective y
+    have hx0 : φ x = 0 := by rw [hφ0]; rfl
+    simpa [φ] using hx0
+  exact hφbar_ne hφbar0
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.Reachable
