@@ -1041,7 +1041,7 @@
    "id": "06.01.01",
    "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_01_GeometricReduction",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "00.01.02",
     "00.03.01",
@@ -1165,9 +1165,7 @@
     "sumChain_blockCount",
     "blockCount_map_add_two"
    ],
-   "missing": [
-    "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
-   ],
+   "missing": [],
    "audit": "pass"
   },
   {
