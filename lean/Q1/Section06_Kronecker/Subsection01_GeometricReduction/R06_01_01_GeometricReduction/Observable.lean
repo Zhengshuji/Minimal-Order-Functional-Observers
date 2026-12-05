@@ -551,4 +551,20 @@ theorem observablePair_rightKernelLimit (A : End K E) (f : E →ₗ[K] F) (C : S
   rw [show Submodule.map (μ • LinearMap.fst K F F - LinearMap.snd K F F) W = piLam μ W from rfl,
     hlam, hpi1, ← hA]
 
+/-- 可观测空间的维数不超过 `n`。 -/
+theorem matrixObservable_finrank_le {p n : ℕ} (A : Matrix (Fin n) (Fin n) K)
+    (Cy : Matrix (Fin p) (Fin n) K) :
+    finrank K ↥(matrixObservable A Cy) ≤ n := by
+  have h := Submodule.finrank_le (matrixObservable A Cy)
+  simpa using h
+
+/-- `b + a_Σ = dim W_max ≤ n`。 -/
+theorem matrixObservablePairs_finrank_le {p n k : ℕ} (A : Matrix (Fin n) (Fin n) K)
+    (Cy : Matrix (Fin p) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range = (Matrix.fromRows (Cy * A) Cy).mulVecLin.ker) :
+    finrank K ↥(matrixObservablePairs A Cy N) ≤ n := by
+  have h := matrixObservablePairs_finrank_add_ker A Cy N hN
+  have hO := matrixObservable_finrank_le A Cy
+  omega
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.GeometricReduction060101
