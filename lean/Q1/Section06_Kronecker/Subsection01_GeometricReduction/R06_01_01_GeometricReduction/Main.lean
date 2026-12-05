@@ -5,6 +5,7 @@ import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_Geometri
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockChain
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.Reachable
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.SectionBridge
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockModel
 
 /-! 06.01.01 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
 
