@@ -31,3 +31,9 @@ venv/
 # Temporary
 *.tmp
 *.bak
+
+# 研究记录（本地草稿，不入库）
+docs/研究记录/
+
+# 算法实现（本地开发，暂不入库）
+algorithm/
