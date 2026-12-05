@@ -132,7 +132,6 @@
     "structure_bound",
     "rowSpace_mul_eq_map",
     "finrank_rowSpace_mul_isUnit",
-    "rowSpace_mul_isUnit",
     "matrixOfLinearEquiv",
     "rowMul_matrixOfLinearEquiv",
     "rowSpace_mul_matrixOfLinearEquiv",
