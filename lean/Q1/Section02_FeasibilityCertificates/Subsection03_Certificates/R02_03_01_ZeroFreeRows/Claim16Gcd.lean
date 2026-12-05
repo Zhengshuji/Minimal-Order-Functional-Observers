@@ -72,13 +72,10 @@ end of the file):
   degree bound.
 
 What is *not* proved here: the *degree-bounded* rational Bézout family
-`∀ e, (g e).natDegree < ω`, which is exactly the hypothesis of the existing
-`claim16_iii_implies_iv`.  The paper obtains the bound over `ℝ` (`exists_bezout_family_real`,
-via hyperplane avoidance and the fundamental theorem of algebra) and then descends to `ℚ`
-by observing that the defining linear system has rational data; the descent step
-("a rational linear system solvable over `ℝ` is solvable over `ℚ`") is not formalised.
-Because of this, (iii) ⟹ (iv) with the bound `deg S ≤ 2ω−2` is *not* obtained here; only
-the unbounded left inverse and its consequence (i) are.
+`∀ e, (g e).natDegree < ω`.  That bound and the descent to `ℚ` are formalised separately in
+`R02_03_03_ExactDecision/BezoutBounded.lean`
+(`claim16_iii_implies_iv_of_gcd_isConst`); this file only supplies the unbounded left
+inverse and its consequence (i).
 -/
 
 

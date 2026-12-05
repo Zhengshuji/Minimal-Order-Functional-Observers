@@ -34,7 +34,7 @@ Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压�
 
 ## 迁移状态（2026-12-04）
 
-> 来源：旧工作仓库的 `PINNED_*` 文档；逐条对照与规则见 `docs/研究记录/06_Kronecker迁移对照.md`。
+> 来源：旧工作仓库的 `PINNED_*` 文档；迁移规则见本 Section 各 Result 的 5.1 前驱表。
 > 纸面与 Lean 分开记；纸面已迁不等于 Lean 已覆盖。
 
 | Result | 纸面 | Lean |

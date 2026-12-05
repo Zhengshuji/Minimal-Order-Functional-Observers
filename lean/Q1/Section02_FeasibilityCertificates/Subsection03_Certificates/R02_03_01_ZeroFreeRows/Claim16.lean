@@ -46,12 +46,11 @@ What is proved here (no `sorry`, no `admit`, no new axioms):
   degree `< ω` over `ℚ`" ⟹ (iv).  This is the exact output of the paper's Bézout step.
 * `claim16_iii_implies_i`  : the composite (iii) ⟹ (i) over `ℚ`.
 
-Remaining gap: (iii) "the gcd in `ℚ[λ]` of the maximal minors is a nonzero constant" ⟹ the
-degree-bounded Bézout family over `ℚ` used as the hypothesis of
-`claim16_iii_implies_iv`.  The paper obtains it over `ℝ` (`exists_bezout_family_real`); the
-transport back to `ℚ` needs a descent argument for the rational linear system which is not
-formalised here.  Over an algebraically closed field the gap is closed by
-`claim16_ii_implies_iv`.
+The descent from (iii) "the gcd in `ℚ[λ]` of the maximal minors is a nonzero constant" to a
+degree-bounded Bézout family over `ℚ` is formalised in
+`R02_03_03_ExactDecision/BezoutBounded.lean` as
+`claim16_iii_implies_iv_of_gcd_isConst`; this file keeps only the interface that takes the
+bounded family as a hypothesis.
 -/
 
 
