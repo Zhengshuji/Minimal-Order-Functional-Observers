@@ -215,4 +215,37 @@ theorem reachable_eq_top_of_forall_range (A B : W →ₗ[K] U)
     simpa [Submodule.range_subtype] using LinearMap.map_le_range (f := (LinearMap.range A).subtype) (p := S)
   exact hmapne (le_antisymm hmaple hle')
 
+lemma map_ker_eq_bot (A : W →ₗ[K] U) : Submodule.map A (LinearMap.ker A) = ⊥ := by
+  rw [Submodule.eq_bot_iff]
+  rintro y ⟨x, hx, rfl⟩
+  exact LinearMap.mem_ker.mp hx
+
+lemma map_subtype_map_codA (A : W →ₗ[K] U) (K : Submodule K W) :
+    (Submodule.map (codA A) K).map (LinearMap.range A).subtype = Submodule.map A K := by
+  rw [← Submodule.map_comp]
+  rfl
+
+/-- **桥接归纳**：`A K_{n+1} = R_n` 的提升。 -/
+theorem map_A_chain_eq_iter (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) (n : ℕ) :
+    Submodule.map A (rightKernelChain A B (n + 1))
+      = (reachableIter (C A B hB) (D A B hB) n).map (LinearMap.range A).subtype := by
+  induction n with
+  | zero =>
+      rw [rightKernelChain_one, map_ker_eq_bot]
+      rw [reachableIter]
+      rw [Submodule.map_bot]
+  | succ n ih =>
+      rw [map_A_chain_succ A B hB (n + 1)]
+      rw [map_B_chain_eq A B hB (Nat.succ_le_succ (Nat.zero_le n))]
+      have h1 : (Submodule.map (codA A) (rightKernelChain A B (n + 1))).map
+            (LinearMap.range A).subtype
+          = (reachableIter (C A B hB) (D A B hB) n).map (LinearMap.range A).subtype := by
+        rw [map_subtype_map_codA]
+        exact ih
+      have hcod : Submodule.map (codA A) (rightKernelChain A B (n + 1))
+          = reachableIter (C A B hB) (D A B hB) n :=
+        map_subtype_injective h1
+      rw [hcod]
+      rw [reachableIter_succ, Submodule.map_sup, imD, CU]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
