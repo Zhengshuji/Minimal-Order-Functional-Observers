@@ -22,9 +22,9 @@ Section 00 把原始观测器问题改写为压缩形式。00.01 沿 $\ker[C;CA]
 | $C,CA\in K^{p\times n}$，$L,LA\in K^{q\times n}$，$N\in K^{n\times k}$ | 原始数据与压缩矩阵；$\operatorname{col}N=\ker[C;CA]$ | 00.01.02 | 00.01.02 的 $K$ 为任意域 |
 | $H=LN$，$H_A=LAN$ | 总压缩块 | 00.01.02、00.02.02、00.03.01、00.03.02 | 行数为 $q=r_0+r$ |
 | $H_R=RN$，$H_{A,R}=RAN$ | 自由行部分的压缩块 | 00.02.01 | $H=L_0N+H_R$，$H_A=L_0AN+H_{A,R}$ |
-| $r_0$，$r$，$q=r_0+r$ | 固定行数、自由行数、总行数 | 00.02.02、00.03.02 | 00.01.02 只用 $q$ |
+| $r_0$，$r$，$q=r_0+r$ | 规定行数、自由行数、总行数 | 00.02.02、00.03.02 | 00.01.02 只用 $q$ |
 | $W=\operatorname{row}[H\ \ H_A]\subseteq K^{1\times 2k}$ | 压缩行空间 | 00.02.02、00.03.01、00.03.02 | $K=\mathbb R$ 时为 $\mathbb R^{1\times 2k}$ |
-| $W_0=\operatorname{row}(L_0M)$ | 固定行给出的子空间 | 00.02.02、00.03.02 | $M=[N\ \ AN]$ |
+| $W_0=\operatorname{row}(L_0M)$ | 规定行给出的子空间 | 00.02.02、00.03.02 | $M=[N\ \ AN]$ |
 | $\mathcal T=\operatorname{row}[N\ \ AN]$ | 行对空间，$d_0=\dim\mathcal T$ | 00.02.01、00.02.02、00.03.02 | 00.03.02 写作 $\operatorname{row}M$ |
 | $\kappa_{\mathrm{obs}}=r\,d_0$ | 坐标数 | 00.02.01 | |
 | $S=\operatorname{row}(AN)$，$\ell=\dim S$ | 投影落点空间 | 00.03.02 | $S\subseteq\mathbb R^k$ |

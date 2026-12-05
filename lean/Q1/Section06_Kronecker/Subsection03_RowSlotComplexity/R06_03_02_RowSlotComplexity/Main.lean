@@ -43,7 +43,7 @@ theorem acceptsDimension_independentRows_imp_slot {r0 s0 w κ p q : ℕ}
   exact ⟨h.1, h.2.1⟩
 
 
-/-- 固定行秩不足时，任何补行都无法让总行满秩：`rank L ≤ rank L₀ + #R`。 -/
+/-- 规定行秩不足时，任何补行都无法让总行满秩：`rank L ≤ rank L₀ + #R`。 -/
 theorem rank_fromRows_le {K : Type*} [Field K] {r0 r n : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     (R : Matrix (Fin r) (Fin n) K) :
     (Matrix.fromRows L0 R).rank ≤ L0.rank + R.rank := by

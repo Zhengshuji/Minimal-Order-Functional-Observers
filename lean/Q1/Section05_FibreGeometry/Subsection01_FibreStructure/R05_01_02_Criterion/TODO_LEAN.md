@@ -1,6 +1,6 @@
 # TODO_LEAN：05.01.02 纤维上的 gcd 判据（含内蕴形式与有理见证）
 
-> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与固定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
+> 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/05_纤维几何与规定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
 
 - 当前状态：**partial**
 - 待补：结论 48 的见证位长（无条件版）。已有：`RatSize` 的全部位长工具；`exists_bounded_point_of_clear_identity`（给定清分母恒等式的有界点，任意特征零域）；`exists_witness_bitlength_of_clear_identity`（ℚ 上由清分母恒等式直接得到有界见证与逐元素位长界）。剩余唯一缺口：把 `gcd 为单位 ⇒ 存在清分母恒等式`（`exists_clear_identity`）实例化到 ℚ；该实例化在 `FractionRing (MvPolynomial σ ℚ)` 上触发 whnf 超时（Lean 性能问题，不是数学缺口）。

@@ -76,7 +76,7 @@ theorem rowSpace_ne_bot_of_ne_zero {q k : Type*} [Fintype q] [Fintype k]
   have hzero : M i = 0 := by simpa using hmem
   exact congrFun hzero j
 
-/-- 固定行块 `L₀N` 非零时，`W₀` 非零。 -/
+/-- 规定行块 `L₀N` 非零时，`W₀` 非零。 -/
 theorem fixedRows_pairRowSpace_ne_bot {r0 n k : ℕ}
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
     (A : Matrix (Fin n) (Fin n) ℝ) (h : L0 * N ≠ 0) :
@@ -138,7 +138,7 @@ theorem pairRowSpace_fromRows_left_le {K : Type*} [Field K] {r0 r n k : ℕ}
   refine ⟨Sum.inl i, ?_⟩
   ext j <;> simp [Matrix.fromRows_apply_inl]
 
-/-- 矩阵形式的空间谱下界（`W₀` 来自固定行，`W` 来自 `[L₀;R]`）。 -/
+/-- 矩阵形式的空间谱下界（`W₀` 来自规定行，`W` 来自 `[L₀;R]`）。 -/
 theorem spectral_lower_bound_pairRowSpace {r0 r n k : ℕ}
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
     (N : Matrix (Fin n) (Fin k) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
