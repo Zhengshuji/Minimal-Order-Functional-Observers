@@ -5,3 +5,7 @@
 **本轮已验证**：`finrank_mul_range_mod` 给出单个 Smith 因子的商环秩，`finrank_diagonal_range_mod` 按因子求和给出对角乘法的商环秩，`finrank_range_equiv_comp` 传递左右可逆基变换。
 
 **待接**：实例化实际几何前缀轮廓，接入原始评价矩阵的 Smith 形和最大子式 gcd，证明饱和像与无穷远截断的次数公式及其位成本。
+
+## 本轮纸面接口
+- 06.02.03 Claim 10：以齐次系数链建截断核，按次数在 `K_d/(K_{d-1}+tK_{d-1})` 选代表。用等长常数混合与短块三角性证明源、目标基可逆。记录系数链矩阵的尺寸，避免把上一轮商代表写回下一轮构造。
+- 允许截面是各个单项式倍数的规定行零化条件。两图共用同一基，以规定次数逐行倒易。可复用 `pinnedSectionSpace` 和 `rightBlockSectionReciprocal_eval_zero`。对有限图选出的同一列索引，分别建立两图商环线性映射与秩。
