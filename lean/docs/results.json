@@ -1133,7 +1133,9 @@
     "mem_modelChain",
     "modelChain_mono",
     "modelChain_zero",
-    "modelChain_eq_top"
+    "modelChain_eq_top",
+    "modelChain_ne_bot",
+    "modelChain_eq_bot_iff"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"

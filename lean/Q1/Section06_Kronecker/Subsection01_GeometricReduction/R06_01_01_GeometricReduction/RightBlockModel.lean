@@ -42,4 +42,29 @@ lemma modelChain_eq_top {a n : ℕ} (hn : a + 1 ≤ n) : modelChain (K := K) a n
   · intro _ i hi
     exact absurd hi (by omega)
 
+lemma modelChain_ne_bot {a n : ℕ} (hn : 1 ≤ n) : modelChain (K := K) a n ≠ ⊥ := by
+  intro h
+  have hmem : (Pi.single (0 : Fin (a + 1)) (1 : K)) ∈ modelChain (K := K) a n := by
+    rw [mem_modelChain]
+    intro i hi
+    have hi0 : i ≠ 0 := by
+      intro h0
+      subst h0
+      simp at hi
+      omega
+    rw [Pi.single_eq_of_ne (by simpa using hi0)]
+  rw [h, Submodule.mem_bot] at hmem
+  have := congrFun hmem 0
+  simp at this
+
+lemma modelChain_eq_bot_iff {a n : ℕ} :
+    modelChain (K := K) a n = ⊥ ↔ n = 0 := by
+  constructor
+  · intro h
+    by_contra hn
+    exact modelChain_ne_bot (K := K) (by omega) h
+  · intro h
+    subst h
+    exact modelChain_zero a
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
