@@ -237,4 +237,39 @@ theorem finrank_modelChain (a n : ℕ) :
   · rw [modelChain_eq_top (by omega), finrank_top, min_eq_right (by omega)]
     simp
 
+/-- 多块直和的链子空间：逐块 `modelChain`。 -/
+def sumChain (a : ι → ℕ) (n : ℕ) :
+    Submodule K ((i : ι) → Fin (a i + 1) → K) :=
+  Submodule.pi Set.univ (fun i => modelChain (K := K) (a i) n)
+
+lemma mem_sumChain {a : ι → ℕ} {n : ℕ} {x : (i : ι) → Fin (a i + 1) → K} :
+    x ∈ sumChain (K := K) a n ↔ ∀ i, x i ∈ modelChain (K := K) (a i) n := by
+  simp [sumChain]
+
+/-- 直和链与逐块链的乘积分量的线性等价。 -/
+noncomputable def sumChainEquiv (a : ι → ℕ) (n : ℕ) :
+    sumChain (K := K) a n ≃ₗ[K] ((i : ι) → modelChain (K := K) (a i) n) where
+  toFun x i := ⟨x.val i, (mem_sumChain.mp x.2) i⟩
+  invFun y := ⟨fun i => (y i).val, by
+    rw [mem_sumChain]
+    intro i
+    exact (y i).2⟩
+  left_inv x := by
+    ext i
+    rfl
+  right_inv y := by
+    ext i
+    rfl
+  map_add' x y := by
+    ext i
+    rfl
+  map_smul' c x := by
+    ext i
+    rfl
+
+theorem finrank_sumChain [Fintype ι] (a : ι → ℕ) (n : ℕ) :
+    finrank K (sumChain (K := K) a n) = ∑ i, min n (a i + 1) := by
+  rw [(sumChainEquiv (K := K) a n).finrank_eq, Module.finrank_pi_fintype]
+  exact Finset.sum_congr rfl (fun i _ => finrank_modelChain (a i) n)
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
