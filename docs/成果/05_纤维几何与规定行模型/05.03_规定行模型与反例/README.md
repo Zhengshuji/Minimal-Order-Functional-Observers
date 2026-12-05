@@ -13,4 +13,4 @@
 | 05.03.03 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`lean/Q1/05_纤维几何与规定行模型/05.03_规定行模型与反例/Main.lean`
+- Lean 入口：`lean/Q1/Section05_FibreGeometry/05.03_规定行模型与反例/Main.lean`
