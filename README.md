@@ -5,6 +5,7 @@
 
 ## 入口
 
+- **核心成果摘要（先读这个）**：[docs/成果摘要.md](docs/成果摘要.md)
 - 成果索引（Section 总览、全部 Result、证明依赖 DAG）：[docs/成果/索引.md](docs/成果/索引.md)
 - 文档体系说明：[docs/README.md](docs/README.md)
 - 问题定义：[docs/问题定义.md](docs/问题定义.md)
