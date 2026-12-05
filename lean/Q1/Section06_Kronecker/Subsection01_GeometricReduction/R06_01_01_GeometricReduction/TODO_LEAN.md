@@ -8,7 +8,7 @@
 
 ## 可检查的中间目标
 
-目标 1–4 已实现并验证；`chainIncrement_eq_count`、块重数公式 `blockCount_eq_increment_diff` 与共轭分拆恒等式 `sum_min_filter_card`（`r_K = Σ_i min(K, ν_i)`）已在 `ChainIncrement.lean` 中形式化。链分解与右指标、KCF 的对应仍未完成；右块候选链 `rightKernelChain`（`K_0=0`、`K_{n+1}=A^{-1}(B K_n)`）及其单调性已在 `RightBlockChain.lean` 中形式化，稳定性 `rightKernelChain_eq_of_stable` 与像恒等式 `rightKernelChain_map_succ` 也已形式化；稳定极限 `rightKernelLimit`（`⨆ K_n`）及其与稳定步相等也已形式化；待证「满射条件下 `rightKernelLimit = ⊤`」这一右块之和的核心事实。
+目标 1–4 已实现并验证；`chainIncrement_eq_count`、块重数公式 `blockCount_eq_increment_diff` 与共轭分拆恒等式 `sum_min_filter_card`（`r_K = Σ_i min(K, ν_i)`）已在 `ChainIncrement.lean` 中形式化。链分解与右指标、KCF 的对应仍未完成；右块候选链 `rightKernelChain`（`K_0=0`、`K_{n+1}=A^{-1}(B K_n)`）及其单调性已在 `RightBlockChain.lean` 中形式化，稳定性 `rightKernelChain_eq_of_stable` 与像恒等式 `rightKernelChain_map_succ` 也已形式化；稳定极限 `rightKernelLimit`（`⨆ K_n`）及其与稳定步相等也已形式化；可达子空间 `reachable` 及其最小不变性已形式化；待证 PBH（`reachable = ⊤ ↔ ∀λ, range[λI−C,−D] = ⊤`）与「满射条件下 `rightKernelLimit = ⊤`」。
 
 ~~~lean
 import Q1.All

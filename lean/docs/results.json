@@ -1089,7 +1089,12 @@
     "rightKernelChain_map_succ",
     "rightKernelLimit",
     "rightKernelChain_le_limit",
-    "rightKernelLimit_eq_of_stable"
+    "rightKernelLimit_eq_of_stable",
+    "reachable",
+    "map_pow_zero",
+    "range_le_reachable",
+    "reachable_invariant",
+    "reachable_le_of_invariant"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
