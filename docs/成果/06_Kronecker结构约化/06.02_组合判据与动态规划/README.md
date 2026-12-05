@@ -13,4 +13,4 @@
 | 06.02.03 | 未形式化 | — |
 
 - Subsection Tools：暂无
-- Lean 入口：`lean/Q1/06_Kronecker结构约化/06.02_组合判据与动态规划/Main.lean`
+- Lean 入口：`lean/Q1/Section06_Kronecker/Subsection02_Combinatorics/`
