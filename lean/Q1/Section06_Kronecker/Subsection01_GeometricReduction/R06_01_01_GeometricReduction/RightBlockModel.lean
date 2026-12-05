@@ -1,6 +1,9 @@
 import Mathlib
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockChain
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
+
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
 
 variable {K : Type*} [Field K]
 
@@ -66,5 +69,103 @@ lemma modelChain_eq_bot_iff {a n : ℕ} :
   · intro h
     subst h
     exact modelChain_zero a
+
+def modelA (a : ℕ) : (Fin (a + 1) → K) →ₗ[K] (Fin a → K) where
+  toFun x i := x i.succ
+  map_add' x y := by funext i; rfl
+  map_smul' c x := by funext i; rfl
+
+def modelB (a : ℕ) : (Fin (a + 1) → K) →ₗ[K] (Fin a → K) where
+  toFun x i := x i.castSucc
+  map_add' x y := by funext i; rfl
+  map_smul' c x := by funext i; rfl
+
+@[simp] lemma modelA_apply {a : ℕ} (x : Fin (a + 1) → K) (i : Fin a) :
+    modelA (K := K) a x i = x i.succ := rfl
+
+@[simp] lemma modelB_apply {a : ℕ} (x : Fin (a + 1) → K) (i : Fin a) :
+    modelB (K := K) a x i = x i.castSucc := rfl
+
+def shiftUp (a : ℕ) (x : Fin (a + 1) → K) : Fin (a + 1) → K :=
+  fun j => if h : j.val < a then x ⟨j.val + 1, by omega⟩ else 0
+
+lemma shiftUp_apply_lt {a : ℕ} (x : Fin (a + 1) → K) (j : Fin (a + 1))
+    (h : j.val < a) : shiftUp a x j = x ⟨j.val + 1, by omega⟩ := by
+  simp only [shiftUp]
+  rw [dif_pos h]
+
+lemma shiftUp_apply_ge {a : ℕ} (x : Fin (a + 1) → K) (j : Fin (a + 1))
+    (h : ¬ j.val < a) : shiftUp a x j = 0 := by
+  simp only [shiftUp]
+  rw [dif_neg h]
+
+lemma shiftUp_apply_castSucc {a : ℕ} (x : Fin (a + 1) → K) (i : Fin a) :
+    shiftUp a x i.castSucc = x i.succ := by
+  have h : i.castSucc.val < a := by
+    rw [Fin.val_castSucc]
+    exact i.isLt
+  rw [shiftUp_apply_lt _ _ h]
+  congr 1
+
+lemma eq_succ_of_ne_zero {a : ℕ} {i : Fin (a + 1)} (h : i ≠ 0) :
+    ∃ j : Fin a, j.succ = i := by
+  have hpos : 0 < i.val := by
+    rcases Nat.eq_zero_or_pos i.val with h0 | h0
+    · exact absurd (Fin.ext h0) h
+    · exact h0
+  refine ⟨⟨i.val - 1, by omega⟩, ?_⟩
+  ext
+  rw [Fin.val_succ, Fin.val_mk]
+  omega
+
+lemma shiftUp_mem_modelChain {a n : ℕ} {x : Fin (a + 1) → K}
+    (hx : x ∈ modelChain (K := K) a (n + 1)) :
+    shiftUp a x ∈ modelChain (K := K) a n := by
+  rw [mem_modelChain]
+  intro j hj
+  by_cases h : j.val < a
+  · rw [shiftUp_apply_lt _ _ h]
+    apply hx
+    simp only [Fin.val_mk]
+    omega
+  · rw [shiftUp_apply_ge _ _ h]
+
+theorem modelChain_succ (a n : ℕ) :
+    modelChain (K := K) a (n + 1)
+      = Submodule.comap (modelA (K := K) a)
+          (Submodule.map (modelB (K := K) a) (modelChain (K := K) a n)) := by
+  apply le_antisymm
+  · intro x hx
+    rw [Submodule.mem_comap, Submodule.mem_map]
+    exact ⟨shiftUp a x, shiftUp_mem_modelChain hx, by
+      funext i
+      rw [modelB_apply, modelA_apply, shiftUp_apply_castSucc]⟩
+  · intro x hx
+    rw [Submodule.mem_comap, Submodule.mem_map] at hx
+    obtain ⟨z, hz, hzx⟩ := hx
+    rw [mem_modelChain]
+    intro i hi
+    have hi0 : i ≠ 0 := by
+      intro h0
+      rw [h0] at hi
+      simp at hi
+    obtain ⟨j, hj⟩ := eq_succ_of_ne_zero hi0
+    subst hj
+    have h1 : modelB (K := K) a z j = modelA (K := K) a x j := by rw [hzx]
+    rw [modelB_apply, modelA_apply] at h1
+    have h2 : z j.castSucc = 0 := by
+      apply hz
+      rw [Fin.val_castSucc]
+      have := hi
+      rw [Fin.val_succ] at this
+      omega
+    rw [← h1]
+    exact h2
+
+theorem rightKernelChain_model (a n : ℕ) :
+    rightKernelChain (modelA (K := K) a) (modelB (K := K) a) n = modelChain (K := K) a n := by
+  induction n with
+  | zero => rw [rightKernelChain, modelChain_zero]
+  | succ n ih => rw [rightKernelChain, ih, modelChain_succ]
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
