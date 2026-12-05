@@ -62,4 +62,32 @@ theorem rightKernelChain_map_succ (A B : W →ₗ[K] U) (n : ℕ) :
       = Submodule.map B (rightKernelChain A B n) ⊓ LinearMap.range A := by
   rw [rightKernelChain, Submodule.map_comap_eq, inf_comm]
 
+
+/-- A K_{n+1} ⊆ B K_n。 -/
+theorem rightKernelChain_map_le (A B : W →ₗ[K] U) (n : ℕ) :
+    Submodule.map A (rightKernelChain A B (n + 1)) ≤ Submodule.map B (rightKernelChain A B n) := by
+  rw [rightKernelChain_map_succ]
+  exact inf_le_left
+
+
+/-- 右块候选空间的稳定极限（iSup，无需先选稳定步）。 -/
+def rightKernelLimit (A B : W →ₗ[K] U) : Submodule K W := ⨆ n, rightKernelChain A B n
+
+theorem rightKernelChain_le_limit (A B : W →ₗ[K] U) (n : ℕ) :
+    rightKernelChain A B n ≤ rightKernelLimit A B :=
+  le_iSup (fun n => rightKernelChain A B n) n
+
+/-- 若链在第 N 步稳定，则稳定极限就是 K_N。 -/
+theorem rightKernelLimit_eq_of_stable (A B : W →ₗ[K] U) {N : ℕ}
+    (h : rightKernelChain A B N = rightKernelChain A B (N + 1)) :
+    rightKernelLimit A B = rightKernelChain A B N := by
+  apply le_antisymm
+  · apply iSup_le
+    intro n
+    by_cases hn : n ≤ N
+    · exact rightKernelChain_mono A B hn
+    · push_neg at hn
+      rw [rightKernelChain_eq_of_stable A B h n (le_of_lt hn)]
+  · exact rightKernelChain_le_limit A B N
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockChain
