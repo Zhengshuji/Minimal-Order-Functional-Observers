@@ -248,4 +248,52 @@ theorem map_A_chain_eq_iter (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ Li
       rw [hcod]
       rw [reachableIter_succ, Submodule.map_sup, imD, CU]
 
+/-- `A K_R` 等于 `reachable` 的提升。 -/
+theorem map_A_rightKernelLimit (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) :
+    Submodule.map A (rightKernelLimit A B)
+      = (reachable (C A B hB) (D A B hB)).map (LinearMap.range A).subtype := by
+  rw [rightKernelLimit, Submodule.map_iSup, reachable_eq_iSup_iter, Submodule.map_iSup]
+  apply le_antisymm
+  · refine iSup_le ?_
+    intro n
+    cases n with
+    | zero =>
+        rw [rightKernelChain, Submodule.map_bot]
+        exact bot_le
+    | succ n =>
+        rw [map_A_chain_eq_iter A B hB n]
+        exact le_iSup (fun n => (reachableIter (C A B hB) (D A B hB) n).map
+          (LinearMap.range A).subtype) n
+  · refine iSup_le ?_
+    intro n
+    rw [← map_A_chain_eq_iter A B hB n]
+    exact le_iSup (fun n => Submodule.map A (rightKernelChain A B n)) (n + 1)
+
+/-- **主定理**：常秩条件 ⇒ `rightKernelLimit = ⊤`。 -/
+theorem rightKernelLimit_eq_top_of_forall_range (A B : W →ₗ[K] U)
+    (hB : LinearMap.range B ≤ LinearMap.range A)
+    (h : ∀ μ : K, LinearMap.range (μ • A - B) = LinearMap.range A) :
+    rightKernelLimit A B = ⊤ := by
+  have hR : reachable (C A B hB) (D A B hB) = ⊤ :=
+    reachable_eq_top_of_forall_range A B hB h
+  have hmap : Submodule.map A (rightKernelLimit A B) = LinearMap.range A := by
+    rw [map_A_rightKernelLimit A B hB, hR, Submodule.map_top]
+    exact Submodule.range_subtype _
+  have hker : LinearMap.ker A ≤ rightKernelLimit A B := by
+    rw [← rightKernelChain_one A B]
+    exact rightKernelChain_le_limit A B 1
+  rw [Submodule.eq_top_iff']
+  intro w
+  have haw : A w ∈ Submodule.map A (rightKernelLimit A B) := by
+    rw [hmap]
+    exact ⟨w, rfl⟩
+  rw [Submodule.mem_map] at haw
+  obtain ⟨x, hx, hxw⟩ := haw
+  have hwx : w - x ∈ rightKernelLimit A B := by
+    apply hker
+    rw [LinearMap.mem_ker, map_sub, hxw, sub_self]
+  have hw : w = x + (w - x) := by abel
+  rw [hw]
+  exact Submodule.add_mem _ hx hwx
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
