@@ -100,4 +100,30 @@ theorem dual_section_pencil_eq {K E₁ E₀ F₁ F₀ : Type*} [Field K]
       q₀.dualMap.range.map ((a • m₀ + b • m₁).dualMap) = q₁.dualMap.range :=
   fun a b h => dual_section_projection_eq q₁ q₀ _ hsurj (hker a b h)
 
+theorem sectionDimension_eq_sum_add_length (a : List ℕ) :
+    sectionDimension a = a.sum + a.length := by
+  induction a with
+  | nil => rfl
+  | cons e es ih =>
+      simp only [sectionDimension_cons, ih, List.sum_cons, List.length_cons]
+      omega
+
+theorem finrank_dualAnnihilator {K : Type*} [Field K] {E : Type*} [AddCommGroup E]
+    [Module K E] [FiniteDimensional K E] (M : Submodule K E) :
+    finrank K M.dualAnnihilator = finrank K E - finrank K M := by
+  have h := Subspace.finrank_add_finrank_dualAnnihilator_eq M
+  omega
+
+theorem le_dualAnnihilator_iff {K : Type*} [Field K] {E : Type*} [AddCommGroup E]
+    [Module K E] (W₀ : Submodule K (Module.Dual K E)) (M : Submodule K E) :
+    W₀ ≤ M.dualAnnihilator ↔ M ≤ W₀.dualCoannihilator :=
+  Submodule.le_dualAnnihilator_iff_le_dualCoannihilator (U := W₀) (V := M)
+
+theorem dim_dualAnnihilator_section (a es : List ℕ)
+    (M : Submodule ℚ (Fin (sectionDimension a) → ℚ))
+    (hM : finrank ℚ M = sectionDimension es) :
+    finrank ℚ M.dualAnnihilator = (a.sum + a.length) - sectionDimension es := by
+  rw [finrank_dualAnnihilator, hM, sectionDimension_eq_sum_add_length]
+  simp
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.GeometricReduction060102
