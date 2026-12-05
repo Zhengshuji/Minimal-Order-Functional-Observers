@@ -106,4 +106,51 @@ theorem exists_range_ne_top_of_reachable_ne_top (C : V →ₗ[K] V) (D : X →�
     simpa [φ] using hx0
   exact hφbar_ne hφbar0
 
+/-- 迭代可达子空间：`R_0=⊥`，`R_{n+1}=im D ⊔ C(R_n)`。 -/
+def reachableIter (C : V →ₗ[K] V) (D : X →ₗ[K] V) : ℕ → Submodule K V
+  | 0 => ⊥
+  | n + 1 => LinearMap.range D ⊔ Submodule.map C (reachableIter C D n)
+
+lemma reachableIter_succ (C : V →ₗ[K] V) (D : X →ₗ[K] V) (n : ℕ) :
+    reachableIter C D (n + 1)
+      = LinearMap.range D ⊔ Submodule.map C (reachableIter C D n) := rfl
+
+lemma reachableIter_le_reachable (C : V →ₗ[K] V) (D : X →ₗ[K] V) (n : ℕ) :
+    reachableIter C D n ≤ reachable C D := by
+  induction n with
+  | zero => exact bot_le
+  | succ n ih =>
+      rw [reachableIter_succ]
+      apply sup_le
+      · exact range_le_reachable C D
+      · exact le_trans (Submodule.map_mono ih) (reachable_invariant C D)
+
+lemma map_pow_range_le_iter (C : V →ₗ[K] V) (D : X →ₗ[K] V) (n : ℕ) :
+    Submodule.map (C ^ n) (LinearMap.range D) ≤ reachableIter C D (n + 1) := by
+  induction n with
+  | zero =>
+      rw [map_pow_zero]
+      exact le_sup_left
+  | succ n ih =>
+      rw [pow_succ', Module.End.mul_eq_comp, Submodule.map_comp]
+      calc Submodule.map C (Submodule.map (C ^ n) (LinearMap.range D))
+          ≤ Submodule.map C (reachableIter C D (n + 1)) := Submodule.map_mono ih
+        _ ≤ reachableIter C D (n + 2) := le_sup_right
+
+lemma reachable_le_iSup_iter (C : V →ₗ[K] V) (D : X →ₗ[K] V) :
+    reachable C D ≤ ⨆ n, reachableIter C D n := by
+  rw [reachable]
+  refine iSup_le ?_
+  intro n
+  exact le_trans (map_pow_range_le_iter C D n)
+    (le_iSup (fun n => reachableIter C D n) (n + 1))
+
+theorem reachable_eq_iSup_iter (C : V →ₗ[K] V) (D : X →ₗ[K] V) :
+    reachable C D = ⨆ n, reachableIter C D n := by
+  apply le_antisymm
+  · exact reachable_le_iSup_iter C D
+  · refine iSup_le ?_
+    intro n
+    exact reachableIter_le_reachable C D n
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.Reachable
