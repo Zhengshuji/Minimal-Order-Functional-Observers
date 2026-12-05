@@ -272,4 +272,42 @@ theorem finrank_sumChain [Fintype ι] (a : ι → ℕ) (n : ℕ) :
   rw [(sumChainEquiv (K := K) a n).finrank_eq, Module.finrank_pi_fintype]
   exact Finset.sum_congr rfl (fun i _ => finrank_modelChain (a i) n)
 
+lemma sum_sub_sum_eq_sum_sub [DecidableEq ι] (f g : ι → ℕ) (s : Finset ι) (h : ∀ i ∈ s, g i ≤ f i) :
+    (∑ i ∈ s, f i) - (∑ i ∈ s, g i) = ∑ i ∈ s, (f i - g i) := by
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.sum_insert ha, Finset.sum_insert ha]
+      have h1 : g a ≤ f a := h a (Finset.mem_insert_self a s)
+      have h2 : ∀ i ∈ s, g i ≤ f i := fun i hi => h i (Finset.mem_insert_of_mem hi)
+      have hS : (∑ i ∈ s, g i) ≤ ∑ i ∈ s, f i := Finset.sum_le_sum h2
+      have ih' := ih h2
+      omega
+
+lemma min_sub_min_pred (a j : ℕ) (hj : 1 ≤ j) :
+    min j (a + 1) - min (j - 1) (a + 1) = if j - 1 ≤ a then 1 else 0 := by
+  by_cases h : j - 1 ≤ a
+  · rw [if_pos h]
+    have h1 : min j (a + 1) = j := Nat.min_eq_left (by omega)
+    have h2 : min (j - 1) (a + 1) = j - 1 := Nat.min_eq_left (by omega)
+    omega
+  · rw [if_neg h]
+    have h1 : min j (a + 1) = a + 1 := Nat.min_eq_right (by omega)
+    have h2 : min (j - 1) (a + 1) = a + 1 := Nat.min_eq_right (by omega)
+    omega
+
+lemma sum_min_sub [Fintype ι] [DecidableEq ι] (a : ι → ℕ) {j : ℕ} (hj : 1 ≤ j) :
+    (∑ i, (min j (a i + 1) - min (j - 1) (a i + 1)))
+      = (Finset.univ.filter (fun i => j - 1 ≤ a i)).card := by
+  rw [Finset.sum_congr rfl (fun i _ => min_sub_min_pred (a i) j hj)]
+  rw [Finset.card_filter]
+
+theorem sumChain_increment [Fintype ι] [DecidableEq ι] (a : ι → ℕ) {j : ℕ} (hj : 1 ≤ j) :
+    finrank K (sumChain (K := K) a j) - finrank K (sumChain (K := K) a (j - 1))
+      = (Finset.univ.filter (fun i => j - 1 ≤ a i)).card := by
+  rw [finrank_sumChain, finrank_sumChain]
+  rw [sum_sub_sum_eq_sum_sub (fun i => min j (a i + 1)) (fun i => min (j - 1) (a i + 1))
+    (Finset.univ) (fun i _ => min_le_min (Nat.sub_le j 1) le_rfl)]
+  exact sum_min_sub a hj
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.RightBlockModel
