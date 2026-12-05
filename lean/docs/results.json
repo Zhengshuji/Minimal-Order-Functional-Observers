@@ -1118,7 +1118,9 @@
     "imD",
     "CU",
     "map_B_chain_eq",
-    "range_smul_sub_le"
+    "range_smul_sub_le",
+    "map_subtype_injective",
+    "reachable_eq_top_of_forall_range"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"

@@ -1,4 +1,5 @@
 import Mathlib
+import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.Reachable
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.RightBlockChain
 
 namespace Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
@@ -162,5 +163,56 @@ theorem range_smul_sub_le (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ Line
     abel
   rw [← hxval]
   exact Submodule.mem_map_of_mem hxmem
+
+open Q1.Section06_Kronecker.Subsection01_GeometricReduction.Reachable
+
+variable [IsAlgClosed K] [FiniteDimensional K W]
+
+lemma map_subtype_injective {A : W →ₗ[K] U} {S T : Submodule K (LinearMap.range A)}
+    (hST : S.map (LinearMap.range A).subtype = T.map (LinearMap.range A).subtype) : S = T := by
+  apply le_antisymm
+  · intro x hx
+    have hmem : (LinearMap.range A).subtype x ∈ T.map (LinearMap.range A).subtype := by
+      rw [← hST]
+      exact Submodule.mem_map_of_mem hx
+    obtain ⟨y, hy, hyx⟩ := Submodule.mem_map.mp hmem
+    have hyx' : y = x := Subtype.ext hyx
+    rwa [hyx'] at hy
+  · intro x hx
+    have hmem : (LinearMap.range A).subtype x ∈ S.map (LinearMap.range A).subtype := by
+      rw [hST]
+      exact Submodule.mem_map_of_mem hx
+    obtain ⟨y, hy, hyx⟩ := Submodule.mem_map.mp hmem
+    have hyx' : y = x := Subtype.ext hyx
+    rwa [hyx'] at hy
+
+/-- 常秩条件 ⇒ 可达子空间为全空间。 -/
+theorem reachable_eq_top_of_forall_range (A B : W →ₗ[K] U)
+    (hB : LinearMap.range B ≤ LinearMap.range A)
+    (h : ∀ μ : K, LinearMap.range (μ • A - B) = LinearMap.range A) :
+    reachable (C A B hB) (D A B hB) = ⊤ := by
+  by_contra hR
+  obtain ⟨μ, hμ⟩ := exists_range_ne_top_of_reachable_ne_top (C A B hB) (D A B hB) hR
+  set S : Submodule K (LinearMap.range A) :=
+    LinearMap.range (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB)
+      ⊔ LinearMap.range (D A B hB) with hS
+  have htop : (⊤ : Submodule K (LinearMap.range A)).map (LinearMap.range A).subtype
+      = LinearMap.range A := by
+    rw [Submodule.map_top]
+    exact Submodule.range_subtype _
+  have hmapne : S.map (LinearMap.range A).subtype ≠ LinearMap.range A := by
+    intro heq
+    apply hμ
+    apply map_subtype_injective
+    rw [heq, htop]
+  have hle : LinearMap.range (μ • A - B) ≤ S.map (LinearMap.range A).subtype :=
+    range_smul_sub_le A B hB μ
+  have hEq : LinearMap.range (μ • A - B) = LinearMap.range A := h μ
+  have hle' : LinearMap.range A ≤ S.map (LinearMap.range A).subtype := by
+    calc LinearMap.range A = LinearMap.range (μ • A - B) := hEq.symm
+      _ ≤ S.map (LinearMap.range A).subtype := hle
+  have hmaple : S.map (LinearMap.range A).subtype ≤ LinearMap.range A := by
+    simpa [Submodule.range_subtype] using LinearMap.map_le_range (f := (LinearMap.range A).subtype) (p := S)
+  exact hmapne (le_antisymm hmaple hle')
 
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
