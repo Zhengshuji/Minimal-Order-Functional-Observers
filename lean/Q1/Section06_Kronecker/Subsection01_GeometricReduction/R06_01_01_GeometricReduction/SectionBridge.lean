@@ -130,4 +130,37 @@ theorem map_B_chain_eq (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearM
     rw [map_add]
     rfl
 
+/-- `range(μA−B)` 落在 `range(μI−C) ⊔ range D` 的提升中。 -/
+theorem range_smul_sub_le (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A)
+    (μ : K) :
+    LinearMap.range (μ • A - B)
+      ≤ (LinearMap.range (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB)
+          ⊔ LinearMap.range (D A B hB)).map (LinearMap.range A).subtype := by
+  rintro y ⟨w, rfl⟩
+  set k : LinearMap.ker A := ⟨kernelPart A w, kernelPart_mem A w⟩ with hk
+  set x : LinearMap.range A :=
+    (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB) (codA A w) - D A B hB k
+  have h1 : (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB) (codA A w)
+      ∈ LinearMap.range (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB) :=
+    LinearMap.mem_range.mpr ⟨codA A w, rfl⟩
+  have h2 : D A B hB k ∈ LinearMap.range (D A B hB) :=
+    LinearMap.mem_range.mpr ⟨k, rfl⟩
+  have hxmem : x ∈ LinearMap.range (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB)
+      ⊔ LinearMap.range (D A B hB) := by
+    have h := Submodule.add_mem_sup h1 (Submodule.neg_mem _ h2)
+    have hxeq : x = (μ • (1 : LinearMap.range A →ₗ[K] LinearMap.range A) - C A B hB) (codA A w)
+        + (-(D A B hB k)) := by
+      simp [x, sub_eq_add_neg]
+    rw [hxeq]
+    simpa using h
+  have hxval : ((LinearMap.range A).subtype) x = (μ • A - B) w := by
+    have hdec := B_eq_D_add_C A B hB w
+    simp only [x, k, LinearMap.sub_apply, LinearMap.smul_apply, map_sub]
+    rw [hdec]
+    simp [C, D, map_add]
+    rw [show ((codA A w : LinearMap.range A) : U) = A w from rfl]
+    abel
+  rw [← hxval]
+  exact Submodule.mem_map_of_mem hxmem
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
