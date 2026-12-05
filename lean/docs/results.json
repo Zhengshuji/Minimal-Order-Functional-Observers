@@ -476,7 +476,17 @@
     "bitLenInt_coeff_signed_product_expansion",
     "fixedPivotBeta_of_expansion",
     "grassmannBeta_of_expansion",
-    "explicit_chart_constants"
+    "explicit_chart_constants",
+    "bitLenMat_le_of_shared_rep",
+    "compressedPairMatrix",
+    "compressedPairMatrix_bitLen_le_add",
+    "compressedPairMatrix_bitLen_le",
+    "compressedPairMatrix_annihilator_bound",
+    "compressedPairMatrix_transpose_eq_vcat",
+    "input_compressedPair_annihilator_bound",
+    "rational_gram_sum_bitLen_le",
+    "fullMinorWindow",
+    "rational_fullMinorWindow_gram_bitLen_le"
    ],
    "missing": [
     "将实际整数化的 Φ、Ψ 接到整系数展开与项数预算；验证 chart 的 Cramer 核基、选行补基以及枢轴坐标限制；附录 A 其余接口。"
@@ -1084,7 +1094,7 @@
    "id": "06.01.01",
    "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_01_GeometricReduction",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.01.02",
     "00.03.01",
@@ -1208,14 +1218,17 @@
     "sumChain_blockCount",
     "blockCount_map_add_two"
    ],
-   "missing": [],
+   "missing": [
+    "一般矩阵束到右块直和的几何等价未完全形式化",
+    "右块几何接口"
+   ],
    "audit": "pass"
   },
   {
    "id": "06.01.02",
    "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_02_GeometricReduction",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "06.01.01"
    ],
@@ -1233,7 +1246,10 @@
     "range_dualMap_eq_dualAnnihilator_ker",
     "finrank_range_dualMap_eq"
    ],
-   "missing": [],
+   "missing": [
+    "Lemma 3（相容截面映射→丛映射）未形式化",
+    "矩阵束到丛映射的桥接"
+   ],
    "audit": "pass"
   },
   {
