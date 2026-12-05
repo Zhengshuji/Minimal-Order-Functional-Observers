@@ -110,4 +110,18 @@ theorem sum_min_filter_card (d : ℕ → ℕ) (K : ℕ) (hd : ∀ j < K, d j ≤
     omega
   rw [hfilter, Finset.card_range]
 
+/-- 链侧块计数的重标号：`ν_i = a_i + 2`。 -/
+lemma blockCount_map_add_two (a : List ℕ) (k : ℕ) :
+    ((a.map (fun x => x + 2)).filter (fun l => l = k + 2)).length
+      = (a.filter (fun x => x = k)).length := by
+  induction a with
+  | nil => simp
+  | cons x t ih =>
+      simp only [List.map_cons, List.filter_cons, List.length_cons]
+      by_cases h : x = k
+      · have h2 : x + 2 = k + 2 := by omega
+        simp [h, h2, ih]
+      · have h2 : x + 2 ≠ k + 2 := by omega
+        simp [h, h2, ih]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.PinnedChains

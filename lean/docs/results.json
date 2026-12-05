@@ -1162,7 +1162,8 @@
     "sum_min_sub",
     "sumChain_increment",
     "card_filter_eq_sub",
-    "sumChain_blockCount"
+    "sumChain_blockCount",
+    "blockCount_map_add_two"
    ],
    "missing": [
     "从 KCF 的严格等价证明该最大像对应右块之和，并把可观测链与右最小指标、可计算的标准块坐标接合。"
