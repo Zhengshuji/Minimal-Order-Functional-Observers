@@ -1172,7 +1172,7 @@
    "id": "06.01.02",
    "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_02_GeometricReduction",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "06.01.01"
    ],
@@ -1190,9 +1190,7 @@
     "range_dualMap_eq_dualAnnihilator_ker",
     "finrank_range_dualMap_eq"
    ],
-   "missing": [
-    "形式化 H1 的块态射与核丛分裂，并由 H3 的截面正合和乘法关系推出实际移位核等式。"
-   ],
+   "missing": [],
    "audit": "pass"
   },
   {
