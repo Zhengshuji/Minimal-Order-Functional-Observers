@@ -339,7 +339,8 @@
    "status": "complete",
    "requires": [
     "02.03.01",
-    "02.03.02"
+    "02.03.02",
+    "02.04.01"
    ],
    "claims": [
     "decR0_correct",
@@ -685,6 +686,7 @@
    "folder": "R06_02_01_ColumnSelection",
    "status": "partial",
    "requires": [
+    "02.03.01",
     "06.01.02"
    ],
    "claims": [
@@ -698,10 +700,25 @@
     "linearIndependent_map_mkQ",
     "exists_avoiding_polynomials",
     "exists_rational_avoiding_polynomials",
-    "global_independence_of_bad_cover"
+    "global_independence_of_bad_cover",
+    "exists_bad_poly_of_full_column_rank",
+    "exists_poly_vanishing_on_rational_image",
+    "incidence_pivot_chart",
+    "exists_poly_vanishing_on_incidence_pivot",
+    "finite_low_rank_frequencies",
+    "exists_poly_vanishing_on_affine_incidence",
+    "exists_rational_full_rank_of_affine_incidences",
+    "exists_normalized_dependence",
+    "span_weighted_columns_eq",
+    "pivotResidual",
+    "pivotResidual_eq_zero_iff",
+    "map_pivotResidual",
+    "pivotResidualLinear",
+    "ker_pivotResidualLinear",
+    "finrank_map_pivotResidual_add"
    ],
    "missing": [
-    "接入 06.01.02 的实际评价映射，按支撑和异常频率构造非零坏集多项式覆盖。"
+    "从 pinned 截面标架构造归一化支撑关联与全部例外点，将主元商的秩公式接到严格余量和关联覆盖。"
    ],
    "audit": "pass"
   },
@@ -719,10 +736,26 @@
     "sup_eq_min",
     "pointwiseCapacity",
     "pointwiseCapacity_spec",
-    "pointwise_hall_iff_capacity"
+    "pointwise_hall_iff_capacity",
+    "exists_finite_rank_profile",
+    "nowhere_zero_polynomial_section_iff",
+    "rightBlockSectionEval",
+    "exists_section_capacity_profile",
+    "rightBlockSectionReciprocal",
+    "rightBlockSectionReciprocal_eval_zero",
+    "rightBlockSection_chart_overlap",
+    "shiftSection",
+    "pinnedSectionSpace",
+    "pinnedSectionSpace_antitone",
+    "shift_mem_pinnedSectionSpace",
+    "pinnedEvaluation",
+    "pinnedEvaluation_image_antitone",
+    "pinnedSectionSpace_finite",
+    "exists_pinned_section_frame",
+    "exists_pinned_capacity_profile"
    ],
    "missing": [
-    "证明实际评价矩阵给出 c(e)、g(e) 和 D_det(e)，以及紧前缀的行列式和次数条件。"
+    "接入原始观测器压缩到右块多项式坐标的等价，证明紧前缀的饱和行列式确实给出次数差，并与 06.02.01 的全频率充分性合并。"
    ],
    "audit": "pass"
   },
@@ -780,10 +813,13 @@
     "tableMax_sound",
     "tableMax_complete",
     "tableMax_readback_dimension_iff",
-    "mem_allDimensions_iff"
+    "mem_allDimensions_iff",
+    "finrank_mul_range_mod",
+    "finrank_diagonal_range_mod",
+    "finrank_range_equiv_comp"
    ],
    "missing": [
-    "实例化实际几何前缀轮廓，并证明 D_det 的商环公式及其程序位成本。"
+    "实例化实际几何前缀轮廓，接入原始评价矩阵的 Smith 形和最大子式 gcd，证明饱和像与无穷远截断的次数公式及其位成本。"
    ],
    "audit": "pass"
   },
