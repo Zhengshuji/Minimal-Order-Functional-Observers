@@ -11,6 +11,12 @@ Section 00 汇总：原始功能观测器问题的等价变形与结构刻画。
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section00_EquivalentReformulation/`
 
+## 核心命题（按类型）
+
+- **Theorem**：无
+- **Proposition**：Proposition 1–7
+- 具体编号与逐篇结论见各 Result 的 §2.5；全项目分级见[核心成果摘要](../../核心成果摘要.md)。
+
 ## 主要内容
 
 Section 00 把原始观测器问题改写为压缩形式。00.01 沿 $\ker[C;CA]$ 压缩，得到秩恒等式与压缩判据（行空间、因子化、每点秩、秩相等四种形式）。00.02 把自由行换成行对空间 $\mathcal T_{\mathrm{pair}}$ 与子空间 $W$，给出夹逼 $W_0\subseteq W\subseteq\mathcal T$、商维数界与逆向可实现性，以及坐标计数 $\kappa_{\mathrm{obs}}=r\,d_0$。00.03 把两条压缩条件翻译为投影条件 $\pi_2(W)\subseteq\pi_1(W)$、$\dim\pi_\lambda(W)=\dim\pi_1(W)$，并给出结构界 $\omega+1\le\dim W\le 2\omega$ 与投影落在 $S$ 的结论；00.03.03 把坐标变换 `Y_S` 的整数补基、清分母与位长估计单独整理。
@@ -24,8 +30,8 @@ Section 00 把原始观测器问题改写为压缩形式。00.01 沿 $\ker[C;CA]
 | $H_R=RN$，$H_{A,R}=RAN$ | 自由行部分的压缩块 | 00.02.01 | $H=L_0N+H_R$，$H_A=L_0AN+H_{A,R}$ |
 | $r_0$，$r$，$q=r_0+r$ | 规定行数、自由行数、总行数 | 00.02.02、00.03.02 | 00.01.02 只用 $q$ |
 | $W=\operatorname{row}[H\ \ H_A]\subseteq K^{1\times 2k}$ | 压缩行空间 | 00.02.02、00.03.01、00.03.02 | $K=\mathbb R$ 时为 $\mathbb R^{1\times 2k}$ |
-| $W_0=\operatorname{row}(L_0M)$ | 规定行给出的子空间 | 00.02.02、00.03.02 | $M=[N\ \ AN]$ |
-| $\mathcal T=\operatorname{row}[N\ \ AN]$ | 行对空间，$d_0=\dim\mathcal T$ | 00.02.01、00.02.02、00.03.02 | 00.03.02 写作 $\operatorname{row}M$ |
+| $W_0=\operatorname{row}(L_0M_{\mathrm{pair}})$ | 规定行给出的子空间 | 00.02.02、00.03.02 | $M_{\mathrm{pair}}=[N\ \ AN]$ |
+| $\mathcal T_{\mathrm{pair}}=\operatorname{row}[N\ \ AN]$ | 行对空间，$d_0=\dim\mathcal T$ | 00.02.01、00.02.02、00.03.02 | 00.03.02 写作 $\operatorname{row}M$ |
 | $\kappa_{\mathrm{obs}}=r\,d_0$ | 坐标数 | 00.02.01 | |
 | $S=\operatorname{row}(AN)$，$\ell=\dim S$ | 投影落点空间 | 00.03.02 | $S\subseteq\mathbb R^k$ |
 | $\omega=\operatorname{rank}H=\dim\pi_1(W)$ | 压缩维数 | 00.01.02、00.03.01、00.03.02 | 可行时 $\dim\pi_1(W)=\dim\pi_2(W)$ |

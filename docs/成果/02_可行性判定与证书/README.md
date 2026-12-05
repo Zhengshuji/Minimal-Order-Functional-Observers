@@ -12,6 +12,12 @@ Section 02 汇总：线性约束消元与秩一致性、谱条件的有限形式
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/`
 
+## 核心命题（按类型）
+
+- **Theorem**：Theorem 1（02.03.01，零自由行矩阵束的五条等价）
+- **Proposition**：Proposition 1–7
+- 具体编号与逐篇结论见各 Result 的 §2.5；全项目分级见[核心成果摘要](../../核心成果摘要.md)。
+
 ## 主要内容
 
 Section 02 把"存在观测器"的判定拆成四层。第一层把线性系统 $Mb=c$ 的相容性化为秩等式与初等对称函数形式（02.01）。第二层把谱条件 $(5b)$ 化为有限对象：Bézout 次数界、次数窗口矩阵，以及 Gram 核的 Cauchy–Binet 形式（02.02）。第三层给出零自由行情形的五条等价、Gram 证书与精确有理判定（02.03）。第四层给出有理基、零化子与 chart 数据的位长界（02.04）。

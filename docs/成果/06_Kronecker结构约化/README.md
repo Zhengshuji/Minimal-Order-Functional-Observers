@@ -11,6 +11,12 @@ Section 06 汇总：Kronecker 结构约化、组合判据与动态规划，以�
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section06_Kronecker/`
 
+## 核心命题（按类型）
+
+- **Theorem**：Theorem 4（06.03.04，三种约定的 DEC/OPT/FIND 状态）
+- **Proposition**：Proposition 1–8
+- 具体编号与逐篇结论见各 Result 的 §2.5；全项目分级见[核心成果摘要](../../核心成果摘要.md)。
+
 ## 主要内容
 
 Section 06 把观测器问题约化到 Kronecker 图卡。06.01 给出原始压缩与右块提取、子丛表示与维数公式。06.02 给出固定分裂型的选列判据、前缀判据，以及动态规划与压缩算法。06.03 给出行槽模型的最小阶、三种阶数约定、位复杂度账本与主定理的复杂度状态。

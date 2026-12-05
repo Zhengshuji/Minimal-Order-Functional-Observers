@@ -11,6 +11,12 @@ Section 03 汇总：以阶数 $q$、参数 $\ell=\operatorname{rank}(AN)$ 与输
 - Section Tools：暂无
 - Lean 入口：`lean/Q1/Section03_ParametricComplexity/`
 
+## 核心命题（按类型）
+
+- **Theorem**：Theorem 2（03.03.01，以 $\ell$ 为参数的 FPT）
+- **Proposition**：Proposition 1–3
+- 具体编号与逐篇结论见各 Result 的 §2.5；全项目分级见[核心成果摘要](../../核心成果摘要.md)。
+
 ## 主要内容
 
 Section 03 给出复杂度的参数化账本。03.01 估计系数与中间量的位长，并逐项核算输入数据、压缩数据、零自由行数据与固定阶系统的规模。03.02 给出固定阶判定的多项式时间上界。03.03 给出以 $\ell$ 为参数的 FPT 上界，以及存在论实数归属下的判定时间界。
