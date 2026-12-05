@@ -126,4 +126,20 @@ theorem dim_dualAnnihilator_section (a es : List ℕ)
   rw [finrank_dualAnnihilator, hM, sectionDimension_eq_sum_add_length]
   simp
 
+/-- 满射的对偶像等于核的零化子。 -/
+theorem range_dualMap_eq_dualAnnihilator_ker {K : Type*} [Field K]
+    {E : Type*} [AddCommGroup E] [Module K E]
+    {F : Type*} [AddCommGroup F] [Module K F]
+    (q : E →ₗ[K] F) (hq : Function.Surjective q) :
+    q.dualMap.range = q.ker.dualAnnihilator :=
+  LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective q hq
+
+/-- 对偶像的维数 = `dim E − dim ker q`，与 `finrank_section_quotient` 同一恒等式。 -/
+theorem finrank_range_dualMap_eq {K : Type*} [Field K]
+    {E : Type*} [AddCommGroup E] [Module K E] [FiniteDimensional K E]
+    {F : Type*} [AddCommGroup F] [Module K F]
+    (q : E →ₗ[K] F) (hq : Function.Surjective q) :
+    finrank K q.dualMap.range = finrank K E - finrank K q.ker := by
+  rw [range_dualMap_eq_dualAnnihilator_ker q hq, finrank_dualAnnihilator]
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.GeometricReduction060102

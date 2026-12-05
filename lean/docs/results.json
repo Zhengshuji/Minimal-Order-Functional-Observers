@@ -1186,7 +1186,9 @@
     "sectionDimension_eq_sum_add_length",
     "finrank_dualAnnihilator",
     "le_dualAnnihilator_iff",
-    "dim_dualAnnihilator_section"
+    "dim_dualAnnihilator_section",
+    "range_dualMap_eq_dualAnnihilator_ker",
+    "finrank_range_dualMap_eq"
    ],
    "missing": [
     "形式化 H1 的块态射与核丛分裂，并由 H3 的截面正合和乘法关系推出实际移位核等式。"
