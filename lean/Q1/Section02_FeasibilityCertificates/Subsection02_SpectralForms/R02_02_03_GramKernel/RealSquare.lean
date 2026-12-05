@@ -3,7 +3,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/RealSquare.lean`
 
-01.01.09 推论 16(3) 的实参数版本：`K(α,α) = ∑ f_{I,J}(α)^2`，从而非负、
+02.02.03 Proposition 4 的复参数形式 的实参数版本：`K(α,α) = ∑ f_{I,J}(α)^2`，从而非负、
 且为零当且仅当全部极大子式在 `α` 处消失（实系数情形）。
 -/
 
@@ -70,7 +70,7 @@ theorem maximalMinor_map {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (ω
 
 
 
-/-- **推论 16(3) 的复参数形式**：实系数矩阵束的 Gram 核在 `(α, star α)` 处
+/-- **Proposition 4 的复参数形式 的复参数形式**：实系数矩阵束的 Gram 核在 `(α, star α)` 处
 等于全部极大子式模长的平方和。 -/
 theorem gramKernelEval_complex {q ℓ : ℕ} (ω : ℕ)
     (P : Matrix (Fin q) (Fin ℓ) ℝ[X]) (α : ℂ) :

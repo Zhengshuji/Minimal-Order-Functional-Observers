@@ -4,11 +4,11 @@ import Q1.Tools.RowSpace
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_02_GramCertificate/GramSystem.lean`
 
-01.01.07 的 Gram 方程部分：对实矩阵 `Z` 与向量 `e0`，
+02.03.02 的 Gram 方程部分：对实矩阵 `Z` 与向量 `e0`，
 
 `e0 ∈ row Z ↔ ∃ x, (Zᵀ Z) x = e0`。
 
-这是结论 13/14 的最后一步（"行空间包含 ↔ Gram 方程可解"）；
+这是Proposition 5 的最后一步（"行空间包含 ↔ Gram 方程可解"）；
 "(5b) ↔ e0 ∈ row Z" 的 Bézout/窗口部分尚未迁入。
 -/
 
@@ -55,7 +55,7 @@ theorem mem_range_transpose_iff_exists_gram {m k : Type*} [Fintype m] [Fintype k
   rw [← range_transpose_mul_self Z]
   exact LinearMap.mem_range
 
-/-- **Gram 证书**（结论 13/14 的 Gram 方程部分）：
+/-- **Gram 证书**（Proposition 5 的 Gram 方程部分）：
 `e0 ∈ row Z` 当且仅当 `ZᵀZ x = e0` 有解。 -/
 theorem gram_certificate {m k : Type*} [Fintype m] [Fintype k] [DecidableEq m]
     (Z : Matrix m k ℝ) (e0 : k → ℝ) :

@@ -4,7 +4,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_03_ExactDecision/Definitions.lean`
 
-01.01.08 的接口层：`DEC`（同域）与 `DECℂ`（实设计、复谱）的定义，以及
+02.03.03 的接口层：`DEC`（同域）与 `DECℂ`（实设计、复谱）的定义，以及
 压缩判据在这两个问题上的组装。主定理（r=0 的 (R0) 判定）尚未迁入。
 -/
 

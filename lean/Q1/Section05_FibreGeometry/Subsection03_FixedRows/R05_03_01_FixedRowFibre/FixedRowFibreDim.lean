@@ -4,7 +4,7 @@ import Q1.Section05_FibreGeometry.Subsection03_FixedRows.R05_03_01_FixedRowFibre
 /-!
 Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibreDim.lean
 
-§VI, Theorem 28 (**the dimension of the fixed-row fibre**: `r · dim(T ⊓ U)`).
+§VI, Proposition 6 (**the dimension of the fixed-row fibre**: `r · dim(T ⊓ U)`).
 
 The fibre itself is a product of `r` cosets of `T ⊓ U` (`FixedRowFibre.lean`,
 `fixedRowFibre_eq_coset`); this file supplies its direction and its dimension, mirroring
@@ -69,7 +69,7 @@ noncomputable def fixedRowDirEquiv {r0 r : ℕ} (T U : Submodule K E) :
     apply Subtype.ext
     rfl
 
-/-- **Theorem 28 (dimension).**  The direction of the fixed-row fibre has dimension `r · dim (T ⊓ U)`,
+/-- **Proposition 6 (dimension).**  The direction of the fixed-row fibre has dimension `r · dim (T ⊓ U)`,
 the paper's `r a = (q - r₀) a`. -/
 theorem finrank_fixedRowDir {r0 r : ℕ} (T U : Submodule K E) [FiniteDimensional K E] :
     Module.finrank K ↥(fixedRowDir (r0 := r0) (r := r) T U)

@@ -4,7 +4,7 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowF
 /-!
 Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibre.lean
 
-§VI, Theorem 28 (**the fixed-row fibre**).
+§VI, Proposition 6 (**the fixed-row fibre**).
 
 Paper statement (verbatim):
 
@@ -55,7 +55,7 @@ theorem mem_fixedRowFibre {r0 r : ℕ} {T U : Submodule K E} {b0 : Fin r0 → E}
       G.1 = g0 ∧ (∀ i, G.1 i ∈ T ∧ b0 i + G.1 i ∈ U) ∧ ∀ i, G.2 i ∈ fibre T U (b i) :=
   Iff.rfl
 
-/-- **Theorem 28 (nonemptiness).**  The fixed-row fibre is nonempty exactly when the prescribed rows
+/-- **Proposition 6 (nonemptiness).**  The fixed-row fibre is nonempty exactly when the prescribed rows
 are attainable and satisfy `(5a)`, and every free row's translate lies in `U + T`. -/
 theorem fixedRowFibre_nonempty_iff {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin r0 → E)
     (b : Fin r → E) (g0 : Fin r0 → E) :
@@ -74,7 +74,7 @@ theorem fixedRowFibre_nonempty_iff {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin 
     choose gf hgf using fun i => (fibre_nonempty_iff T U (b i)).mpr (hfree i)
     exact ⟨(g0, gf), rfl, fun i => ⟨hT0 i, hU0 i⟩, hgf⟩
 
-/-- **Theorem 28 (the paper's `U Z'' ⊆ U + T`).**  Once the prescribed rows are admissible, the
+/-- **Proposition 6 (the paper's `U Z'' ⊆ U + T`).**  Once the prescribed rows are admissible, the
 fixed-row fibre is nonempty exactly when every free row's translate lies in `U + T`. -/
 theorem fixedRowFibre_nonempty_iff_sup {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin r0 → E)
     (b : Fin r → E) (g0 : Fin r0 → E) (hT0 : ∀ i, g0 i ∈ T)
@@ -83,7 +83,7 @@ theorem fixedRowFibre_nonempty_iff_sup {r0 r : ℕ} (T U : Submodule K E) (b0 : 
   rw [fixedRowFibre_nonempty_iff]
   exact ⟨fun h => h.2, fun h => ⟨⟨hT0, hU0⟩, h⟩⟩
 
-/-- **Theorem 28 (product of `r` cosets).**  If the fibre is nonempty, then there is a point `gf` of
+/-- **Proposition 6 (product of `r` cosets).**  If the fibre is nonempty, then there is a point `gf` of
 the free block such that a pair lies in the fibre exactly when its prescribed block is `g₀` and its
 free block differs from `gf` by a tuple from `(T ⊓ U)^r`. -/
 theorem fixedRowFibre_eq_coset {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin r0 → E)

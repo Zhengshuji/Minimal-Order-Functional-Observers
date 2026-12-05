@@ -14,7 +14,7 @@ variable {K E F : Type*} [Field K]
   [AddCommGroup E] [Module K E] [FiniteDimensional K E]
   [AddCommGroup F] [Module K F] [FiniteDimensional K F]
 
-/-- [Main Theorem] **结论 3（可达行对与有效维数）**。设 `f` 满射（`N` 列满秩，`f x = x N`），则
+/-- [Proposition] **Proposition 3（可达行对与有效维数）**。设 `f` 满射（`N` 列满秩，`f x = x N`），则
 
 1. `kappa_obs = r · d₀`，其中 `d₀ = finrank (freePairSpace f g)`；
 2. `y` 属于自由行对空间当且仅当它是某个 `x` 的像 `(f x, g x)`；
@@ -46,7 +46,7 @@ theorem unique_pair_coordinates (f g : E →ₗ[K] F) (z : freePairSpace f g) :
   intro c hc
   rw [← hc, LinearEquiv.apply_symm_apply]
 
-/-- **结论 3（矩阵版）**：取 `f = rowMul N`、`g = rowMul (A*N)`，把 `attainable_pairs`
+/-- **Proposition 3（矩阵版）**：取 `f = rowMul N`、`g = rowMul (A*N)`，把 `attainable_pairs`
 翻译成行对矩阵 `T = row[N AN]` 的行空间陈述。 -/
 theorem attainable_pairs_matrix (r : ℕ) (N : Matrix (Fin n) (Fin k) K)
     (A : Matrix (Fin n) (Fin n) K) (hN : Function.Surjective (rowMul N)) :

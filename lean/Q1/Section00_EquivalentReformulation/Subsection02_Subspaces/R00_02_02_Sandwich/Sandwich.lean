@@ -16,7 +16,7 @@ open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCr
 
 variable {K : Type*} [Field K]
 
-/-- [Claim 1] **结论 5，正向（夹逼）**：对 `L = [L₀; R]`，
+/-- [Claim 1] **Proposition 4，正向（夹逼）**：对 `L = [L₀; R]`，
 
 `row (L₀ M) ⊆ row ([L₀;R] M) ⊆ row M`，且 `dim row([L₀;R] M) ≤ dim row(L₀ M) + r`；
 并且 `T = row M` 的每个元素都是某个自由行的像。 -/
@@ -46,7 +46,7 @@ theorem sandwich {n0 r m n : Type*} [Fintype n0] [Fintype r] [Fintype m] [Fintyp
   · intro w hw
     exact (mem_rowSpace_iff_exists_vecMul M w).mp hw
 
-/-- [Claim 2] **结论 5，逆向（可实现性）**：若 `W₀ ⊆ W ⊆ row M` 且
+/-- [Claim 2] **Proposition 4，逆向（可实现性）**：若 `W₀ ⊆ W ⊆ row M` 且
 `dim W ≤ dim W₀ + r`，则存在恰有 `r` 行的 `R`，使
 `row ([L₀;R] M) = W`。 -/
 theorem sandwich_converse {r0 r n : ℕ} {m : Type*} [Fintype m]

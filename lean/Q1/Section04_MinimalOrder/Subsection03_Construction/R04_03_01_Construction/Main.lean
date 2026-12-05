@@ -187,7 +187,7 @@ theorem boundedBinarySearch_qMin {p r0 n : ℕ}
 
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
 
-/-- **结论 39(2) 的行提升.** 给定目标行 `Z`（每行落在 `W` 中，且与 `W₀` 一起张成 `W`），
+/-- **Proposition 3(2) 的行提升.** 给定目标行 `Z`（每行落在 `W` 中，且与 `W₀` 一起张成 `W`），
 存在恰有 `t` 行的 `R`，使 `R * M = Z` 且 `[L₀;R] * M` 的行空间恰为 `W`。
 这就是"解 `t` 个相容线性系统"的矩阵形式：每个 `Z i ∈ rowSpace M` 给出一行 `u i`。 -/
 theorem exists_lift_rows_of_basis {K : Type*} [Field K] {r0 n t : ℕ} {k : Type*}

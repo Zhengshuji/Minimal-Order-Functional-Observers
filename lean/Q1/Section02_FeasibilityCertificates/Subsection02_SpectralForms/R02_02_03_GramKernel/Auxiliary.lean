@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Auxiliary.lean`
 
-01.01.09 的辅助层：多项式矩阵的极大子式、求值、列选择与行/列嵌入。
+02.02.03 的辅助层：多项式矩阵的极大子式、求值、列选择与行/列嵌入。
 -/
 
 open Matrix Polynomial

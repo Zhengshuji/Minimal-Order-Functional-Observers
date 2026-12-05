@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Kernel.lean`
 
-01.01.09 结论 15（Gram 核的 Cauchy–Binet 形式）：
+02.02.03 Proposition 4（Gram 核的 Cauchy–Binet 形式）：
 `K(λ,μ) = ∑_{I,J} f_{I,J}(λ) f_{I,J}(μ)`。
 -/
 
@@ -25,7 +25,7 @@ noncomputable def gramKernelEval {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q) (F
     (((selectedCols P J).map (Polynomial.eval lam))ᵀ *
       ((selectedCols P J).map (Polynomial.eval mu))).det
 
-/-- **结论 15**：Gram 核等于全部极大子式的双重和。 -/
+/-- **Proposition 4**：Gram 核等于全部极大子式的双重和。 -/
 theorem gramKernelEval_eq_double_sum {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q) (Fin ℓ) K[X])
     (lam mu : K) :
     gramKernelEval ω P lam mu =

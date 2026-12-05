@@ -9,7 +9,7 @@ Section 06 汇总：Kronecker 结构约化、组合判据与动态规划，以�
 | 06.03_行槽模型与复杂度 | 行槽模型与复杂度 | 06.03.01、06.03.02、06.03.03、06.03.04 |
 
 - Section Tools：暂无
-- Lean 入口：`lean/Q1/06_Kronecker结构约化/Main.lean`
+- Lean 入口：`lean/Q1/Section06_Kronecker/`
 
 ## 主要内容
 

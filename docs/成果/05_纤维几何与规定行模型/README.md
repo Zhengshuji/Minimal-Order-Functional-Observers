@@ -9,7 +9,7 @@ Section 05 汇总：纤维的仿射结构、坏集的闭性，以及规定行模
 | 05.03_规定行模型与反例 | 规定行模型与反例 | 05.03.01、05.03.02、05.03.03 |
 
 - Section Tools：暂无
-- Lean 入口：`lean/Q1/05_纤维几何与规定行模型/Main.lean`
+- Lean 入口：`lean/Q1/Section05_FibreGeometry/`
 
 ## 主要内容
 

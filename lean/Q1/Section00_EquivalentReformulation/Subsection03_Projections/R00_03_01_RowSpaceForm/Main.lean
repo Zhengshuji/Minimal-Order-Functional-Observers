@@ -15,7 +15,7 @@ open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCr
 
 variable {K : Type*} [Field K]
 
-/-- [Main Theorem] **结论 6（条件只依赖 W）**。对 `W = row [H  H_A]`：
+/-- [Proposition] **Proposition 5（条件只依赖 W）**。对 `W = row [H  H_A]`：
 
 1. `compressedAlgebraic H H_A`（即 (5a)）⟺ `π₂(W) ≤ π₁(W)`；
 2. `compressedSpectral H H_A`（即 (5b)）⟺ 对每个 `λ`，`dim π_λ(W) = dim π₁(W)`。

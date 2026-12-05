@@ -6,7 +6,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_01_ZeroFreeRows/Main.lean`
 
-01.01.06 结论 24 的前两条等价（(i) ⇔ (ii)）：
+02.03.01 Theorem 1 的前两条等价（(i) ⇔ (ii)）：
 矩阵束 `Q(λ)=λX−G` 在每点秩为 `ω`，当且仅当其极大子式没有公共根。
 -/
 
@@ -32,7 +32,7 @@ theorem rank_eq_iff_minor {q ω : ℕ} (M : Matrix (Fin q) (Fin ω) K) :
     simpa using Matrix.rank_le_card_width M
   exact rank_eq_iff_exists_det_submatrix_ne_zero M hle
 
-/-- **结论 24，(i) ⇔ (ii)**：`∀ z, rank(λX−G)=ω` 当且仅当极大子式没有公共根。 -/
+/-- **Theorem 1，(i) ⇔ (ii)**：`∀ z, rank(λX−G)=ω` 当且仅当极大子式没有公共根。 -/
 theorem spectral_iff_minors {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) K) :
     (∀ z : K, (z • X - G).rank = ω) ↔
       ∀ z : K, ∃ (ρ : Fin ω → Fin q) (κ : Fin ω → Fin ω),

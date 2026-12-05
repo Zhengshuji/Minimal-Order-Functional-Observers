@@ -3,11 +3,11 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowF
 import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_01_FreeRowFibre.Fibre
 
 /-!
-05.01.02 结论 45 的纤维实例化：把 05.01.01 结论 43 的仿射集
+05.01.02 Proposition 2 的纤维实例化：把 05.01.01 Proposition 1 的仿射集
 `matrix_rowFibre_eq_coset` 与结论 44 的纤维参数化
 `F_U = ∏ᵢ (T ∩ (U - (H_A^0)ᵢ))` 对接。
 
-固定 `H = L₀ N`。结论 43 说可达的 `H_A` 是 `H_A^0 + T^q`，其中
+固定 `H = L₀ N`。Proposition 1 说可达的 `H_A` 是 `H_A^0 + T^q`，其中
 `T = {z (A N) : z N = 0}`、`H_A^0 = L₀ (A N)`。本文件证明：再加上 (5a)
 条件（每行落在 `U = row H`）后，可行集恰是
 `H_A^0 + ∏ᵢ {Gᵢ ∈ T : Gᵢ + (H_A^0)ᵢ ∈ U}`，
@@ -48,7 +48,7 @@ theorem mem_rowFibreDirection {n k : ℕ} (N : Matrix (Fin n) (Fin k) K)
     exact ⟨z, by simpa [Matrix.vecMulLinear_apply] using hz,
       by simpa [Matrix.vecMulLinear_apply] using hzx⟩
 
-/-- **结论 45 的纤维实例化（参数化对接）.** 固定 `H = L₀ N`，令
+/-- **Proposition 2 的纤维实例化（参数化对接）.** 固定 `H = L₀ N`，令
 `U = row H`、`T = {z (A N) : z N = 0}`、`H_A^0 = L₀ (A N)`。则既可达
 （`H_A = L (A N)`，`L N = H`）又满足 (5a)（每行落在 `U` 中）的 `H_A`
 恰是 `H_A^0 + F_U`，其中
@@ -73,7 +73,7 @@ theorem matrix_rowFibre_eq_fibre_prod {n k q : ℕ}
   ext HA
   constructor
   · rintro ⟨⟨L, hLN, hLA⟩, hU⟩
-    -- 用结论 43 把 `H_A` 写成 `H_A^0 + Z (A N)`（`Z N = 0`）
+    -- 用Proposition 1 把 `H_A` 写成 `H_A^0 + Z (A N)`（`Z N = 0`）
     have hmem : HA ∈ {HA : Fin q → Fin k → K |
         ∃ L : Fin q → Fin n → K,
           (∀ i, Matrix.vecMul (L i) N = H i) ∧
@@ -121,10 +121,10 @@ theorem pencil_add_param {q k : ℕ} (H HA0 G : Fin q → Fin k → K) (lam : K)
   simp [pencil]
   ring
 
-/-- **结论 45 的纤维实例化（存在性形式）.** 在纤维上存在满足谱条件
+/-- **Proposition 2 的纤维实例化（存在性形式）.** 在纤维上存在满足谱条件
 `rank (λH - H_A) = d` 的点，当且仅当在参数空间
 `F_U = ∏ᵢ {Gᵢ ∈ T : Gᵢ + (H_A^0)ᵢ ∈ U}` 中存在参数 `G`，使
-`rank (λH - H_A^0 - G) = d` 对每个 `λ` 成立。这是把 05.01.02 结论 45 的
+`rank (λH - H_A^0 - G) = d` 对每个 `λ` 成立。这是把 05.01.02 Proposition 2 的
 存在性部分从 `H_A` 搬到参数 `G' ∈ F_U` 的入口；gcd 判据本身由
 `Criterion.le_rank_map_of_isUnit_gcd_minor` 等定理负责。 -/
 theorem exists_fibre_iff_exists_param {n k q d : ℕ}

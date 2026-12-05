@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Degree.lean`
 
-01.01.09 的辅助层（二）：矩阵束 `λH − H_A` 与极大子式的次数界。
+02.02.03 的辅助层（二）：矩阵束 `λH − H_A` 与极大子式的次数界。
 -/
 
 open Matrix Polynomial

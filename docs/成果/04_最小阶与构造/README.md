@@ -9,7 +9,7 @@ Section 04 汇总：最小阶定理、谱下界与紧性，以及最小阶的判
 | 04.03_判定接口与构造 | 判定接口与构造 | 04.03.01、04.03.02 |
 
 - Section Tools：暂无
-- Lean 入口：`lean/Q1/04_最小阶与构造/Main.lean`
+- Lean 入口：`lean/Q1/Section04_MinimalOrder/`
 
 ## 主要内容
 
