@@ -69,4 +69,65 @@ theorem map_A_chain_succ (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ Linea
   rw [rightKernelChain, Submodule.map_comap_eq]
   exact inf_eq_right.mpr (le_trans (LinearMap.map_le_range) hB)
 
+lemma rightKernelChain_one (A B : W →ₗ[K] U) :
+    rightKernelChain A B 1 = LinearMap.ker A := by
+  change Submodule.comap A (Submodule.map B (⊥ : Submodule K W)) = LinearMap.ker A
+  rw [Submodule.map_bot, Submodule.comap_bot]
+
+lemma ker_le_rightKernelChain (A B : W →ₗ[K] U) {n : ℕ} (hn : 1 ≤ n) :
+    LinearMap.ker A ≤ rightKernelChain A B n := by
+  rw [← rightKernelChain_one A B]
+  exact rightKernelChain_mono A B hn
+
+noncomputable def imD (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A) :
+    Submodule K U :=
+  (LinearMap.range (D A B hB)).map (LinearMap.range A).subtype
+
+noncomputable def CU (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A)
+    (R : Submodule K (LinearMap.range A)) : Submodule K U :=
+  (Submodule.map (C A B hB) R).map (LinearMap.range A).subtype
+
+theorem map_B_chain_eq (A B : W →ₗ[K] U) (hB : LinearMap.range B ≤ LinearMap.range A)
+    {n : ℕ} (hn : 1 ≤ n) :
+    Submodule.map B (rightKernelChain A B n)
+      = imD A B hB ⊔ CU A B hB (Submodule.map (codA A) (rightKernelChain A B n)) := by
+  ext y
+  constructor
+  · intro hy
+    rw [Submodule.mem_map] at hy
+    obtain ⟨x, hx, rfl⟩ := hy
+    rw [Submodule.mem_sup]
+    refine ⟨(D A B hB ⟨kernelPart A x, kernelPart_mem A x⟩).val, ?_,
+      (C A B hB (codA A x)).val, ?_, ?_⟩
+    · exact Submodule.mem_map.mpr ⟨D A B hB ⟨kernelPart A x, kernelPart_mem A x⟩,
+        LinearMap.mem_range.mpr ⟨⟨kernelPart A x, kernelPart_mem A x⟩, rfl⟩, rfl⟩
+    · exact Submodule.mem_map.mpr ⟨C A B hB (codA A x),
+        Submodule.mem_map.mpr ⟨codA A x, Submodule.mem_map.mpr ⟨x, hx, rfl⟩, rfl⟩, rfl⟩
+    · exact (B_eq_D_add_C A B hB x).symm
+  · intro hy
+    rw [Submodule.mem_sup] at hy
+    obtain ⟨y1, hy1, y2, hy2, hyz⟩ := hy
+    rw [imD, Submodule.mem_map] at hy1
+    obtain ⟨u, hu, rfl⟩ := hy1
+    rw [LinearMap.mem_range] at hu
+    obtain ⟨k, rfl⟩ := hu
+    rw [CU, Submodule.mem_map] at hy2
+    obtain ⟨v, hv, rfl⟩ := hy2
+    rw [Submodule.mem_map] at hv
+    obtain ⟨w, hw, rfl⟩ := hv
+    rw [Submodule.mem_map] at hw
+    obtain ⟨x, hx, rfl⟩ := hw
+    have hker : LinearMap.ker A ≤ rightKernelChain A B n := ker_le_rightKernelChain A B hn
+    have hk : k.val ∈ rightKernelChain A B n := hker k.2
+    have hS : secA A (codA A x) ∈ rightKernelChain A B n := by
+      have hkp : kernelPart A x ∈ rightKernelChain A B n := hker (kernelPart_mem A x)
+      have hseq : secA A (codA A x) = x - kernelPart A x := by
+        simp [kernelPart]
+      rw [hseq]
+      exact Submodule.sub_mem _ hx hkp
+    rw [← hyz]
+    refine Submodule.mem_map.mpr ⟨k.val + secA A (codA A x), Submodule.add_mem _ hk hS, ?_⟩
+    rw [map_add]
+    rfl
+
 end Q1.Section06_Kronecker.Subsection01_GeometricReduction.SectionBridge
