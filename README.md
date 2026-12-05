@@ -5,12 +5,12 @@
 
 ## 入口
 
-- **核心成果摘要（先读这个）**：[docs/成果摘要.md](docs/成果摘要.md)
+- **核心成果摘要（先读这个）**：[docs/核心成果摘要.md](docs/核心成果摘要.md)
 - 成果索引（Section 总览、全部 Result、证明依赖 DAG）：[docs/成果/索引.md](docs/成果/索引.md)
 - 文档体系说明：[docs/README.md](docs/README.md)
 - 问题定义：[docs/问题定义.md](docs/问题定义.md)
-- 模型与阶数：[docs/模型与阶数约定.md](docs/模型与阶数约定.md)
-- 假设登记：[docs/假设登记.md](docs/假设登记.md)
+- 模型与阶数：[docs/模型、阶数、问题约定.md](docs/模型、阶数、问题约定.md)
+- 全局建模约定与附加假设：[docs/全局建模约定与附加假设.md](docs/全局建模约定与附加假设.md)
 - 统一符号表：[docs/统一符号表.md](docs/统一符号表.md)
 - 文献综述：[docs/文献综述.md](docs/文献综述.md)
 - Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
@@ -57,7 +57,7 @@
 ### 说明
 
 - 编号 `XX.YY.ZZ` 只表达分类归属，不表达数学依赖；每个 Result 树形唯一归属。
-- 研究方向不代表假设集合；每条成果的假设见其第 2 节（[假设登记](docs/假设登记.md) 只登记全局假设 G1–G5）。
+- 研究方向不代表假设集合；每条成果的假设见其第 2 节（[全局建模约定与附加假设](docs/全局建模约定与附加假设.md) 只登记全局假设 G1–G5）。
 - Lean 侧同名 Section/Subsection（`lean/Q1/SectionXX_*/SubsectionYY_*/`）与这里一一对应。
 - 例：`05.02.01` 表示 Section05 的 Subsection02 的第 1 个 Result。
 
