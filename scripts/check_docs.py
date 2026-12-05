@@ -16,7 +16,7 @@ LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 TITLES = ["## 1. 成果信息", "## 2. 问题设置与假设", "## 3. 核心陈述", "## 4. 证明",
           "## 5. 推论与边界", "## 6. 成果关系", "## 7. 证明状态与证据", "## 8. 历史与修订记录"]
 
-TITLES_NEW = ["## 1. 证明状态", "## 2. 核心陈述", "## 3. 证明", "## 4. 边界", "## 5. 关系"]
+TITLES_NEW = ["## 1. 概述", "## 2. 核心陈述", "## 3. 证明", "## 4. 边界", "## 5. 关系"]
 STATUS = {"proved", "conditional", "candidate", "conjecture", "refuted", "open"}
 errors = []
 
@@ -89,8 +89,12 @@ def parse_result(p, did):
     if not lines or not lines[0].startswith(f"# {did} "):
         errors.append(f"[title] {p.name}")
     text = "\n".join(lines)
-    new_schema = "## 1. 证明状态" in text
-    titles = TITLES_NEW if new_schema else TITLES
+    new_schema = ("## 1. 概述" in text) or ("## 1. 证明状态" in text)
+    if new_schema:
+        first = "## 1. 概述" if "## 1. 概述" in text else "## 1. 证明状态"
+        titles = [first] + TITLES_NEW[1:]
+    else:
+        titles = TITLES
     pos = -1
     for s in titles:
         j = text.find(s)
