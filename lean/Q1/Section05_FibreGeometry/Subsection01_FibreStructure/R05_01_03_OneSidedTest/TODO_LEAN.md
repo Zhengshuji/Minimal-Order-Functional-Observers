@@ -2,7 +2,7 @@
 
 - 状态：**partial**
 - 未完成：结论 49/50，具体是：
-  1. 固定尺寸 Sylvester 行列式的“公共根 ⇒ `det=0`”单向引理；
+  1. 扩域的“公共根 ⇒ `det=0`”（同域版本已由 `resultant_eq_zero_of_common_root` 完成；`resultant` 就是 `sylvester.det`）；
   2. 好系数下非零消元多项式与失败点计数；
   3. `sample_count_bound` 的概率/计数界。
 - 为什么没有完成：本条需要有限网格上的 Schwartz–Zippel 型计数和“两阶段抽样”的概率并集界；当前 Lean 树没有现成的 Schwartz–Zippel/均匀有限概率框架，Sylvester 行列式也还没有以固定尺寸接口定义。
@@ -31,3 +31,24 @@
 1. `sylvesterMatrix` 的固定尺寸定义及 `det=0` 单向引理；
 2. Schwartz–Zippel 或等价的有限网格零点计数引理（含次数/网格大小假设）；
 3. 两阶段抽样的计数接口；若概率层过重，可先做确定性计数版再除网格基数。
+
+## 针对详细问题的解答
+
+下面的例子已在本仓库 `lake env lean --stdin` 下通过。`Polynomial.sylvester f g m n` 已提供固定尺寸矩阵；零阶空矩阵行列式为 1，代码中的非零尺寸条件有实质作用。
+
+```lean
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
+import Mathlib.Algebra.MvPolynomial.SchwartzZippel
+
+example {K : Type*} [Field K] (f g : Polynomial K) (m n : ℕ)
+    (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n) (h : m ≠ 0 ∨ n ≠ 0)
+    (a : K) (ha : f.eval a = 0) (hb : g.eval a = 0) :
+    f.resultant g m n = 0 := by
+  obtain ⟨p, q, _, _, he⟩ :=
+    Polynomial.exists_mul_add_mul_eq_C_resultant f g hf hg h
+  simpa [ha, hb] using (congrArg (Polynomial.eval a) he).symm
+
+#check MvPolynomial.schwartz_zippel_totalDegree
+```
+
+对扩域公共根，先把 f,g 映到扩域，应用同一引理，再用 `resultant_map_map` 和域嵌入的单射性返回。网格引理直接给出 `ℚ≥0` 上的比例界。取非空 S 后才交叉相乘。两阶段使用 `bad.card ≤ bad₁.card * grid₂.card + good₁.card * B₂`，其中 B₂ 要对每个好第一阶段点统一成立。
