@@ -47,7 +47,7 @@ end ChartCostDraft
 
 ## 仍待完成
 
-- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；`D *ᵥ Sum.elim` 的拆分已由 `mulVec_sum_elim` 完成；最后一步是把 `chartLhs` 的 `D.map`、`Sum.elim` 与 `sum_D_mul_single_left/right` 在 `eval₂` 的 D 分支里对齐——当前 `rw [mulVec_sum_elim]` 后仍有 `D.map`/矩阵函数类型不匹配的未闭合目标。
+- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；`D *ᵥ Sum.elim` 的拆分已由 `mulVec_sum_elim` 完成；`D` 分支的求值等式已独立为 `D_branch_eval`。仍差：`chartLhs` 里的 `(X * fun a l => Pi.single u 1 (a,l))` 与 `D_branch_eval` 中的 `X * Matrix.of ...` 定义不统一，`rw` 不能直接匹配；需要先用 `Matrix.of`/`of_apply` 统一表达式，或给 `chartLhs` 的 `B` 加一条 `Matrix.of` 形式。
 - 实际 `D`（Cramer 核基/零化子）与高度账本。
 
 ## 实施顺序

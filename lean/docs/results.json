@@ -522,6 +522,7 @@
     "sum_D_mul_single_left",
     "sum_D_mul_single_right",
     "mulVec_sum_elim",
+    "D_branch_eval",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",
