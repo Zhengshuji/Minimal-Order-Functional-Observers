@@ -314,4 +314,13 @@ def SlotCandidate.ofRowList {n r : ℕ} {K : Type*} (rows : List (Fin n → K))
     (rows : List (Fin n → K)) (h : rows.length = r) :
     (SlotCandidate.ofRowList rows h).rows = r := rfl
 
+
+/-- 把扫描器输出的行向量列表直接包装成候选（行数等于列表长度）。 -/
+def candidateOfRows {n : ℕ} (rows : List (Fin n → ℚ)) :
+    SlotCandidate rows.length n ℚ :=
+  SlotCandidate.ofRowList rows rfl
+
+@[simp] theorem candidateOfRows_rows {n : ℕ} (rows : List (Fin n → ℚ)) :
+    (candidateOfRows rows).rows = rows.length := rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
