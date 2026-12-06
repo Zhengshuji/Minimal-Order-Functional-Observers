@@ -31,3 +31,7 @@
 并说明如何用 03.02.01 的 `chartPoly_eval` 把单张图卡的赋值接到 `chartMatrix`。如果已有 Mathlib 的实代数公式/半代数集接口，请给出具体模块和用法。
 
 **验收。** `chart_sat_iff_dec` 的陈述要显式写出早接受分支与图卡析取；不要只证一个“抽象满足关系”。
+
+## 针对详细问题的解答
+
+可把存在量词放在外层：`Atom ν := eqZero (MvPolynomial ν ℚ) | neZero ...`，`Formula ν := atom | all (List ...) | any (List ...)`（递归定义也可用二元 and/or 加 true/false）；`Sat x (eqZero p) := eval₂ (algebraMap ℚ ℝ) x p = 0`，闭包为 `∃ x : ν → ℝ, Sat x φ`。变量 ν 用带标签的 X/G/x 三类坐标，复用 `chartPoly_eval` 时将其中 X/G 两类的和嵌入 ν，先证重命名后评价等式。秩原子在编码前展开为子式等式或不等式；秩零的下界为真。最终目标 `DEC input ↔ early input ∨ ∃ i : ChartIndex …, ∃ x, Sat x (chartFormula input i)`；FPT 核算必须计入实际展开的子式数。

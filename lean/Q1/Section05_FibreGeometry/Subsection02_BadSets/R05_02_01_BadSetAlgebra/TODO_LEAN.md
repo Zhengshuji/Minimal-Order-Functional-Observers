@@ -32,3 +32,7 @@
 3. 把 `d×d` 子式展开为频率/参数多项式的模板。
 
 **不要的替代。** 不接受把结论 53 的维数假设作为显式假设收尾；需要实际几何接口。
+
+## 针对详细问题的解答
+
+导入 `Mathlib.Algebra.MvPolynomial.Funext`。在无限域上，目标 `p = 0` 可用 `apply MvPolynomial.funext` 归结为各赋值处的等式。把纤维变量取为外层 `MvPolynomial`，频率变量取为系数 `Polynomial K`；对 `M.submatrix ri ci` 取 det，固定频率后映射系数到 K 再应用 funext。检查反向量词时用 `f(t,x)=x-t` 作反例测试：每个 t 都有根，但无固定根。真实规定行模型必须指出排除这种移动根的结构，并从模型证明相应维数界；不可约性单独无法完成此步。

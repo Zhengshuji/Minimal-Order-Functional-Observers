@@ -27,3 +27,7 @@
 3. 后端成本接口：输入编码长度、公式大小、判定时间的关系；如果是条件定理，也请明确条件而不是笼统“存在后端”。
 
 **验收。** `encode_dec_correct` 与两条时间界都要有具体声明名和 `#print axioms`；不能只给“可编码”的存在性。
+
+## 针对详细问题的解答
+
+建议将 `encode_dec_correct` 分成 `decode (encode φ) = some φ` 和 `ClosedSat (encodeDECFormula I) ↔ DEC I`。编码用前缀标签及自定界自然数：例如正数先写二进制位长的一元码、再写有效位；零单列。单项式编码非零指数对列表和既约有理系数，记录列表长度，变量编号要有界。后端给 `run : Bits → Bool × ℕ`，分别证明在合法编码上 `run(b).1 = true ↔ ClosedSat φ` 和 `run(b).2 ≤ T(vars φ, degree φ, b.length)`；两条条件时间界均加上构造编码的实际成本。若后端使用共享电路，长度定理也须针对该电路的编码。

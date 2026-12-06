@@ -20,3 +20,7 @@
 **期望帮助。** 需要 06.03.01 的 `ReachableDimensions` 定义与两侧包含关系；对三种阶数约定分别展开秩守卫，用 `pinned_lift_iff`、`slot_matrix_iff` 把表成员转成矩阵，再从矩阵取像回填。请给出 `hDims` 的目标签名。
 
 **不要的替代。** 不把 `hDims` 作为显式假设。
+
+## 针对详细问题的解答
+
+`accepts_reachable_iff_has_bounded_matrix` 要求的精确接口是 `∀ w, w ∈ dimensions ↔ ∃ W, feasible W ∧ rowSpace (L₀ * M) ≤ W ∧ W ≤ rowSpace M ∧ finrank K ↥W = w`。取 dimensions 为实际 cfg 的 `allDimensions cfg sourceSize`，用 06.03.01 的双向定理直接传参。另一个独立前提是 `rowSpace Cy ≤ (Matrix.vecMulLinear M).ker`，需从压缩构造证明。三种约定的差异由 `acceptsDimension` 的秩参数承担；如果 feasible 随模型改变，就要对相应 feasible 重新验证这条 iff。

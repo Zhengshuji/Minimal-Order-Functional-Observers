@@ -27,3 +27,7 @@
 3. 或给出 Mathlib 中已有的“多项式环上 gcd 为单位 ⇒ 存在清分母恒等式”实现。
 
 **不要的替代。** 不接受把 `exists_clear_identity` 降级为公理；目标仍是让 `lake build` 通过。
+
+## 针对详细问题的解答
+
+现有 `exists_clear_identity` 已对一般 K 证明。先在只导入定义模块的新文件测试 `example := @exists_clear_identity`（使用实际命名空间），再用与原声明逐字一致的 `H b c s hgcd` 类型测试 `exact exists_clear_identity (K := ℚ) H b c s hgcd`；不要在这个包装里 `simp [genericMinorFamily]`。若此包装成功而调用处卡住，单独陈述调用处 gcd 与 `genericMinorFamily` 的改写引理，并让主证明只 `rw` 一次。若包装本身超时，把清分母证明参数化为 `[Field F] [Algebra R F] [IsFractionRing R F]`，保留显式环同态和单射参数，最后一层才特化 F。区分声明类型 elaboration 与证明耗时，可逐条启用 `set_option profiler true in`。这些是定位步骤，当前尚未验证能消除所报 1227s 超时。

@@ -27,3 +27,7 @@
 3. 或明确指出 Mathlib 中可复用的 Bareiss/Sylvester 恒等式，或可接受的下游装配方式（例如从 03.01.01 的 `bitLenInt_bMinor_le_size` 取子式界）。
 
 **验收接口。** 最终声明应形如 `bitLen (iterate k step) ≤ polynomial(k, inputSize)`，并显式列出“表项=子式”的不变量；不能把整体位界直接作为公理。
+
+## 针对详细问题的解答
+
+建议把步数放进状态类型：`Rows : Fin k ↪ Fin m`、`Cols : Fin k ↪ Fin n` 保存有序枢轴，`entry i j` 只取未用指标。规格 `entry i j = det A[Rows ++ [i], Cols ++ [j]]` 中把新指标追加在末尾，以固定符号；`prev = det A[Rows,Cols]` 在 k=0 时为 1。选定活动格 (u,v) 非零后，用相邻子式恒等式先证明 `prev ∣ num`，再以 `prev ≠ 0` 消去乘因子，得到 `num / prev` 等于下一阶子式。归纳目标应同时包含不变量、存储高度与累计成本：`cost k ≤ ∑ t ∈ range k, calls t * opCost (H t)`；在后继步展开 `Finset.sum_range_succ`。这里 H(t) 用 t+1 阶子式界实例化；扫描全零时停机，不再做除法。

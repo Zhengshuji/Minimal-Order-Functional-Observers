@@ -21,3 +21,7 @@
 - DP 表成员 → 实际可行子空间（用 06.02.01 的选列/标架）；
 - 实际可行子空间 → DP 表成员（用 06.01.02 的核丛约化）。
 如果已有 `mem_allDimensions_iff` 的实例化目标，请给出具体签名。
+
+## 针对详细问题的解答
+
+与现有签名对齐，定义 `ReachableDimension w := ∃ W, feasible W ∧ rowSpace (L₀ * M) ≤ W ∧ W ≤ rowSpace M ∧ finrank K ↥W = w`。`mem_allDimensions_iff cfg sourceSize w` 的右边依次给 `degrees.length ≤ cfg.maxCount`、`ReadbackOK cfg degrees`、`sourceSize - (degrees.sum + degrees.length) = w`。因此两个中间引理可直接以这个三元合取为输入/输出：正向从同一列组构造 W 并以最后的等式改写，逆向从实际 W 提取 degrees、返回两条约束及维数等式。最后用 `rw [mem_allDimensions_iff]` 拼成 iff；这两条引理都需以实际压缩矩阵和判据实例化。
