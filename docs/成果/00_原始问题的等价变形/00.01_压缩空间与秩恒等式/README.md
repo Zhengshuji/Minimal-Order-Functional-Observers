@@ -7,7 +7,7 @@
 
 | Result | 核心接口 | Lean 入口 |
 |---|---|---|
-| 00.01.01 | `R00_01_01_RankIdentity`、`rank_fromRows_add_map`、`finrank_range_prod`、`range_mulVecLin_eq_ker_of_forall`、`rank_fromRows_eq_rank_add_rank_mul` | `R00_01_01_RankIdentity.Main` |
+| 00.01.01 | `R00_01_01_RankIdentity`、`rank_fromRows_add_map`、`finrank_range_prod`、`range_mulVecLin_eq_ker_of_forall`、`rank_fromRows_eq_rank_add_rank_mul`、`ker_dualAnnihilator_eq_rowSpace` | `R00_01_01_RankIdentity.Main` |
 | 00.01.02 | `R00_01_02_CompressionCriterion`、`claim1_rowSpace`、`claim1_rowSpace_compressed`、`claim2_factor`、`claim3_pointwise`、`claim3_pencil_eq` | `R00_01_02_CompressionCriterion.Main` |
 
 - Subsection Tools：暂无

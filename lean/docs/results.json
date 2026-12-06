@@ -14,7 +14,9 @@
     "pairMap",
     "range_mulVecLin_eq_ker_of_forall",
     "rank_fromRows_add_map",
-    "rank_fromRows_eq_rank_add_rank_mul"
+    "rank_fromRows_eq_rank_add_rank_mul",
+    "ker_dualAnnihilator_eq_rowSpace",
+    "map_range_dualMap_dotProduct"
    ],
    "missing": [],
    "audit": "pass"
