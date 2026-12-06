@@ -48,3 +48,5 @@ one 时列表无该行数、some 时给出命中候选；
 `simpa [slotScanSolver]` 与 `convert` 都无法把 `slotScanSolver L N` 的 `match` motive
 与 `scanSolver L.lifter N` 的规格统一（打印出的类型相同，但仍报 type mismatch）。
 `slotScanSolver_spec` 已有 DEC/SlotGood 版；lifter 级规格暂缺。
+
+**补充。** 把 slotScanSolver 从 def 改成 bbrev 后，simpa 仍报同一 type mismatch；问题不在 reducibility，而在 match motive 的依赖消除。
