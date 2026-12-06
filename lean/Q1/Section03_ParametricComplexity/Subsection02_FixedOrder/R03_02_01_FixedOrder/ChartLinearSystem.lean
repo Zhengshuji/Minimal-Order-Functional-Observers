@@ -114,6 +114,14 @@ noncomputable def chartMatrix {r₀ r q k ω : ℕ} {d : Type*} [Fintype d] [Dec
     Matrix (EquationIndex r₀ r k ω d) (Fin ω × Fin k) ℝ :=
   LinearMap.toMatrix' (chartLinear e j X G D)
 
+/-- `chartMatrix` 与 `chartLhs` 的公开接口：乘一个系数向量等于对应的线性式。 -/
+theorem chartMatrix_mulVec_eq_chartLhs {r₀ r q k ω : ℕ} {d : Type*}
+    [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q)
+    (j : Fin ω → Fin k) (X G : Matrix (Fin q) (Fin ω) ℝ)
+    (D : Matrix d (Fin k ⊕ Fin k) ℝ) (b : Fin ω × Fin k → ℝ) :
+    chartMatrix e j X G D *ᵥ b = chartLhs e j X G D b :=
+  LinearMap.congr_fun (Matrix.toLin'_toMatrix' (chartLinear e j X G D)) b
+
 theorem exists_chartMatrix_solution_iff {r₀ r q n k ω : ℕ} {d : Type*}
     [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q) (j : Fin ω → Fin k)
     (L₀ : Matrix (Fin r₀) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)

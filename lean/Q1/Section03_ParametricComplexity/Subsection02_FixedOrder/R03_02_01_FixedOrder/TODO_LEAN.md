@@ -50,7 +50,8 @@ end ChartCostDraft
 - 目标 1 的方程索引计数：`card_equationIndex`（`EquationIndex` 的基数为 $\omega^2+r_0k+r_0k+r d$）。
 - 目标 4 的图卡变量计数：`BlockVar`、`ChartVar`、`card_blockVar`、`card_chartVar`（基数为 $2q\omega$、$2q\omega+2\omega$）。
 - 目标 2 已由 `rank_test_iff_finite_elemSymm` 完成（用 02.01.01 的 `elemSymmGen` 判据）。
-- 目标 3 尚未实现。卡点：需要把 `chartMatrix` / `chartLhs` 的单项公式按四个行索引分支展开（常数、`X`、`G`、`D` 加权），并给出实际 `D`（Cramer 核基/零化子）和高度账本；不是矩阵代数恒等式。
+- 目标 3 的公开接口已完成：`chartMatrix_mulVec_eq_chartLhs`。
+- 目标 3 仍未完成的部分：把 `P` 的单项公式按四个行索引分支展开为 `MvPolynomial`，并给出实际 `D`（Cramer 核基/零化子）和高度账本；不是矩阵代数恒等式。
 
 ## 实施顺序
 
