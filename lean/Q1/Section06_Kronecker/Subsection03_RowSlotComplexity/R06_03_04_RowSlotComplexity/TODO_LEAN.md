@@ -5,7 +5,8 @@
   1. 构造 `SlotLifter` 的**可计算** `lifter`：把 DP/traceback 的次数列变成矩阵见证（接口与扫描规格已完成，`classicalSlotLifter` 只证明接口非空）；
   2. 位成本与 FIND 输出位长；
   3. 独立变体的实际可达维数表。
-- 为什么没有完成：`scanSolver` 已把“升序扫描 + 返回第一个见证/无解证明”做成可计算骨架，但还没有从 DP traceback 取出实际次数列并接到提升器；位成本和可达维数表也未接。
+- 为什么没有完成：`scanSolver`、`SlotLifter`、`slotScanSolver_spec` 已完成，`classicalSlotLifter` 也证明接口非空；但 06.02.03 的 `traceback` 只返回次数列，06.03.02 的补基存在性用 `choose` 不返回矩阵，因此还没有**可计算**的提升器。若强行用 `classicalSlotLifter`，得到的是非计算 FIND，不是可执行算法。要完成可计算 FIND，需要 06.02.03 返回矩阵数据，或给出构造性补基。
+- 已知边界：若合法路径只给 `∃ M`，则 FIND 无法实现；此时只能保留 DEC/扫描部分，并在文档中明确 FIND 不可计算。
 - 需要的帮助（Lean 框架/方法）：
   - 提供可计算的搜索/DP 回溯接口（`Option`/`List` 计算 + 正确性规格），替换经典选择；
   - 提供位成本接口（同 06.03.03）；
