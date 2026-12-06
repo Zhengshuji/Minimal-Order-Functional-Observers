@@ -68,7 +68,7 @@ def check_layout():
     """成果/索引.md + 三位树：XX_名称 / XX.YY_名称 / XX.YY.ZZ_名称.md。"""
     for p in RES.iterdir():
         if p.is_file():
-            if p.name != "索引.md":
+            if p.name not in ("索引.md", "Agent.md"):
                 errors.append(f"[layout] stray file {p.name}")
             continue
         if not re.match(r"^\d{2}_", p.name):
