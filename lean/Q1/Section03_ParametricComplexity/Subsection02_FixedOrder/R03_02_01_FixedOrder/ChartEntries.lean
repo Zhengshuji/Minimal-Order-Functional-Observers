@@ -44,4 +44,35 @@ theorem mul_single_apply {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) ℝ)
       simp [Pi.single_eq_of_ne hne]
     simp [hzero, hl]
 
+
+/-- `D` 左块的求和收缩：只有 `x = u.2` 留下 `D(inl u.2) * X i u.1`。 -/
+theorem sum_D_mul_single_left {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) ℝ)
+    (u : Fin ω × Fin k) (D : Fin k ⊕ Fin k → ℚ) (i : Fin q) :
+    (∑ x, (D (Sum.inl x) : ℝ) *
+      (X * (Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a, l)))) i x)
+      = (D (Sum.inl u.2) : ℝ) * X i u.1 := by
+  rw [Finset.sum_eq_single u.2]
+  · rw [mul_single_apply]
+    simp
+  · intro b _ hb
+    rw [mul_single_apply]
+    simp [hb]
+  · intro h
+    exact False.elim (h (Finset.mem_univ _))
+
+/-- `D` 右块的求和收缩。 -/
+theorem sum_D_mul_single_right {q k ω : ℕ} (G : Matrix (Fin q) (Fin ω) ℝ)
+    (u : Fin ω × Fin k) (D : Fin k ⊕ Fin k → ℚ) (i : Fin q) :
+    (∑ x, (D (Sum.inr x) : ℝ) *
+      (G * (Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a, l)))) i x)
+      = (D (Sum.inr u.2) : ℝ) * G i u.1 := by
+  rw [Finset.sum_eq_single u.2]
+  · rw [mul_single_apply]
+    simp
+  · intro b _ hb
+    rw [mul_single_apply]
+    simp [hb]
+  · intro h
+    exact False.elim (h (Finset.mem_univ _))
+
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart

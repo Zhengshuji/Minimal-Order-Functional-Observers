@@ -47,9 +47,7 @@ end ChartCostDraft
 
 ## 仍待完成
 
-- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支仍卡在把
-  `Σ_x D(inl x) * (X*B)(i,x) + Σ_x D(inr x)*(G*B)(i,x)` 收缩为
-  `D(inl u.2)*X(i,u.1)+D(inr u.2)*G(i,u.1)`。
+- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；剩余是把 `D *ᵥ Sum.elim` 拆成左右两个求和并与这两条引理对接。
 - 实际 `D`（Cramer 核基/零化子）与高度账本。
 
 ## 实施顺序
