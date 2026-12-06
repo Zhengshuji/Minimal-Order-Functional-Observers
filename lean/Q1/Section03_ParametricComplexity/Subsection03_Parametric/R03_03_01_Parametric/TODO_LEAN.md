@@ -9,7 +9,7 @@
 - 需要的帮助（Lean 框架/方法）：
   - 建议给出一个最小的 `ChartFormula` AST（变量、线性式、秩/Gram 条件）+ `Satisfies` 语义；
   - 或提供把 `MvPolynomial` 方程组编码为 `∃ x, ...` 的模板；
-  - 需要 Renegar 型实代数判定后端的成本接口；短期可把它作为显式假设，只证归约正确性。
+  - 需要 Renegar 型实代数判定后端的实际成本接口，不能只以显式假设收尾。
 - 验收：`lake build ...R03_03_01...Main` 通过；`chart_sat_iff_dec` 与上界声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 数学内容见 `docs/成果/03_参数化与复杂度/03.03_参数化与存在论/03.03.01_固定参数判定与 FPT 上界.md`。

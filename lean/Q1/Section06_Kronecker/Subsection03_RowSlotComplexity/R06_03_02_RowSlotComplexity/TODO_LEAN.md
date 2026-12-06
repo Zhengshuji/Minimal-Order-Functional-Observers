@@ -6,7 +6,7 @@
 - 需要的帮助（Lean 框架/方法）：
   - 同 06.03.01：先给 `ReachableDimensions` 谓词和两侧包含关系；
   - 提供从 `pinnedSectionSpace` 到 DP 表维数的映射接口；
-  - 若几何桥短期不可用，建议把 `hDims` 作为显式假设，保留其余矩阵层定理为无条件结果。
+  - 需要实际的几何桥；不把 `hDims` 作为显式假设来降低结论。
 - 验收：`lake build ...R06_03_02...Main` 通过；hDims 相关声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 ## 对现有问题的回复
