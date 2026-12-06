@@ -1387,6 +1387,8 @@
     "listLifterAux",
     "listLifterAux_spec",
     "listSlotLifter",
+    "SlotCandidate.ofMatrix",
+    "candidateAt_ofMatrix",
     "classicalSlotLifter",
     "classicalSlotScan_spec"
    ],

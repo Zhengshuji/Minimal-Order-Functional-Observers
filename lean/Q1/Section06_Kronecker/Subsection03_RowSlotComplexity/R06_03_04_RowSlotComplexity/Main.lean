@@ -292,4 +292,15 @@ def listSlotLifter {K : Type*} [Field K] {p r0 n N : ℕ}
         · rw [hM]
           simpa [candidateAt] using hsound.2
 
+
+/-- 把恰好 `r` 行的矩阵包装成 `SlotCandidate r n K`。 -/
+def SlotCandidate.ofMatrix {n r : ℕ} {K : Type*} (M : Matrix (Fin r) (Fin n) K) :
+    SlotCandidate r n K :=
+  ⟨r, M, le_rfl⟩
+
+/-- `ofMatrix` 的 `candidateAt` 就是原矩阵。 -/
+@[simp] theorem candidateAt_ofMatrix {n r : ℕ} {K : Type*}
+    (M : Matrix (Fin r) (Fin n) K) :
+    candidateAt (SlotCandidate.ofMatrix M) r rfl = M := rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
