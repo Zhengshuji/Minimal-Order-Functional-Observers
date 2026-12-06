@@ -1,68 +1,14 @@
 # TODO_LEAN：03.02.01 固定阶判定与多项式时间上界
 
-**当前状态**：`fixed_order_charts_iff` 已合并零秩与正秩。每个正秩图卡的单位主元、规定行和自由行须共用一个坐标矩阵，已由一个增广秩测试消去。待完成的是显式多项式编码及位账本。
+- 状态：**partial**
+- 未完成：
+  1. 实际有理 `D`（Cramer 核基/零化子）的具体构造与高度；
+  2. 位长账本：矩阵增广与 Gram 方程的系数高度、总位成本。
+- 为什么没有完成：现有 `exists_rat_rowPair_annihilator` 只给出“存在某个有理 `D`”，来自商空间选择；还没有从 `exists_chart_data_bounded` 的核基/补基构造出具体 `D`，也没有把 `D`、右端和多项式系数的位长接到一起。
+- 需要的帮助（Lean 框架/方法）：
+  - 提供“有理零空间基 → 零化子矩阵”的构造模板（Cramer/余子式 + 清分母）；
+  - 提供 `exists_chart_data_bounded` 的补基输出到 `D` 的桥接接口；
+  - 给出位长账本的统一模板（逐矩阵/逐多项式相加，最后取 max），避免手工追常数。
+- 验收：`lake build ...R03_02_01...Main` 通过；实际 `D` 与位长声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
-## 可检查的 Lean 目标
-
-下面的临时草图先验收索引、矩阵与多项式评价接口。目标 3 的 `P` 是待构造对象。目标 4 专门规定输入变量个数。
-
-~~~lean
-import Q1.All
-
-set_option autoImplicit false
-
-open Matrix
-open Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8ElemSymm
-
-namespace ChartCostDraft
-abbrev BlockVar (q ω : ℕ) := (Fin q × Fin ω) ⊕ (Fin q × Fin ω)
-abbrev ChartVar (q ω : ℕ) := BlockVar q ω ⊕ Fin (2 * ω)
-
--- 1. card_equationIndex  (含单位主元的行数)
-#check (fun (r₀ r k ω d : ℕ) =>
-  Fintype.card (EquationIndex r₀ r k ω (Fin d)) = ω * ω + r₀ * k + r₀ * k + r * d)
-
--- 2. rank_test_iff_finite_elemSymm
-#check (fun {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) =>
-  (augment M c).rank = M.rank ↔
-    ∃ s ≤ n, 0 < elemSymm M s ∧ elemSymmGen (augment M c) (s + 1) = 0)
-
--- 3. chart_coeff_eval  (P 的构造与高度另证)
-#check (fun {r₀ r q k ω d : ℕ} (e : Fin r₀ ⊕ Fin r ≃ Fin q) (j : Fin ω → Fin k)
-    (D : Matrix (Fin d) (Fin k ⊕ Fin k) ℚ)
-    (P : Matrix (EquationIndex r₀ r k ω (Fin d)) (Fin ω × Fin k)
-      (MvPolynomial (BlockVar q ω) ℚ))
-    (X G : Matrix (Fin q) (Fin ω) ℝ) =>
-  ∀ a u, MvPolynomial.eval₂ (algebraMap ℚ ℝ)
-    (fun z => Sum.elim (fun v => X v.1 v.2) (fun v => G v.1 v.2) z) (P a u) =
-    chartMatrix e j X G (D.map (algebraMap ℚ ℝ)) a u)
-
--- 4. card_chart_variables
-#check (fun (q ω : ℕ) => Fintype.card (ChartVar q ω) = 2 * q * ω + 2 * ω)
-end ChartCostDraft
-~~~
-
-## 仍待完成
-
-- 实际 `D`（Cramer 核基/零化子）。
-- 高度账本：`chartPoly` 每个系数的总次数至多 1 已由 `chartPoly_totalDegree_le_one` 完成；剩余位长、矩阵增广与 Gram 的次数。
-
-## 实施顺序
-
-1. **有理数据与高度**。用 `R02_04_01_RationalBasis.ChartFinal.exists_chart_data_bounded` 取得输入基和高度。当前 `R03_02_01_FixedOrder.PivotChart.exists_rat_rowPair_annihilator` 的选择来自商空间，按存在性使用。改用 Section 02 的有理零空间基构造具体 `D`，证明其零空间是同一个行对空间，再用 `chart_annihilator_rat_real` 扩张到实数。维护 `D`、右端和多项式系数的位长，不沿用推导前的常数作为新系统的高度证明。
-2. **总成本**。数清联合系统列数 `ω*k`，秩析取及 Gram 方程用同一 `ChartVar`。把高度、次数、分支计数接到 `R03_01_01` 与本成果的 `ChartCount`，将后端的复杂度写成显式输入。最终规则只对原始合法阶数执行。
-
-## 类型与验收
-
-- 系数域为 `ℚ`，测试点域为 `ℝ`，矩阵束频率为 `ℂ`。有理系数到实数的评价统一用 `algebraMap ℚ ℝ`。只在谱接口用 `algebraMap ℝ ℂ`。
-- `chartRankTest` 内部重编号至 `Fin (Fintype.card _)`。先在结构索引上证明项级公式，再用 `Fintype.equivFin` 转回增广秩。用两个独立的 `B` 存在量词会丢失约束的联合性。
-
-~~~bash
-cd lean
-lake build Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.Main
-~~~
-
-对新增的系数评价及秩析取声明运行 `#print axioms`。只有同时完成显式构造、位长、系统规模和后端成本接合后，才把本成果登记为完整。
+数学内容见 `docs/成果/03_参数化与复杂度/03.02_固定阶多项式判定/03.02.01_固定阶判定与多项式时间上界.md`。
