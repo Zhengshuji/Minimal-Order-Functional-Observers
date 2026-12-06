@@ -1,4 +1,5 @@
 import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.ChartLinearSystem
+import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.ChartIndexCard
 
 /-! 03.02.01 的条目级接口：图卡矩阵条目与单点列乘法。 -/
 
@@ -95,5 +96,23 @@ theorem D_branch_eval {q k ω : ℕ} {d : Type*} [Fintype d] (D : Matrix d (Fin 
   simp [sum_D_mul_single_left, sum_D_mul_single_right]
 
 
+
+
+/-- pivot 行在单点列上的求值：`if p=(u.1,j u.2) then 1 else 0`。 -/
+theorem eval_pivot_entry {q k ω : ℕ} (j : Fin ω → Fin k)
+    (p : Fin ω × Fin ω) (u : Fin ω × Fin k) :
+    MvPolynomial.eval₂ (algebraMap ℚ ℝ)
+      (fun z => Sum.elim (fun v : Fin q × Fin ω => (0 : ℝ))
+        (fun v : Fin q × Fin ω => (0 : ℝ)) z)
+      (if p.1 = u.1 ∧ j p.2 = u.2 then
+        (1 : MvPolynomial (BlockVar q ω) ℚ) else 0) =
+      (Pi.single u 1 : Fin ω × Fin k → ℝ) (p.1, j p.2) := by
+  by_cases h : p.1 = u.1 ∧ j p.2 = u.2
+  · have hp : (p.1, j p.2) = u := Prod.ext h.1 h.2
+    simp [h, hp]
+  · have hp : (p.1, j p.2) ≠ u := by
+      intro hh
+      exact h ⟨congrArg Prod.fst hh, congrArg Prod.snd hh⟩
+    simp [h, hp]
 
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
