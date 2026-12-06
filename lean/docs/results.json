@@ -1318,7 +1318,8 @@
     "truncate_minimum_spec",
     "truncateWitness_some_iff",
     "truncateWitness_order_commutes",
-    "truncateWitness_spec"
+    "truncateWitness_spec",
+    "claim5_exists_rows"
    ],
    "missing": [
     "把无界求解器正确性实例化为真实问题。复杂度结论依赖 06.03.03，独立变体还需实际可达维数表。"
