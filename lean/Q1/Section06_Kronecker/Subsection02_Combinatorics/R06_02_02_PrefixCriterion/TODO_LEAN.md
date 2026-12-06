@@ -11,3 +11,7 @@
   - 提供“行列式截面转移指数 `D_det(e)-Σe_i`”的 Lean 模板；
   - 若 06.02.03 的 Smith 形未就绪，建议先证条件版（假设商环秩=次数差），再合并。
 - 验收：`lake build ...R06_02_02...Main` 通过；前缀判据声明有 `#print axioms`；文档 §3.2 与 registry 同步。
+
+## 对现有问题的回复
+
+`pointwise_hall_iff_capacity` 已给出 Hall 数值化入口。先在两张图分别写原始压缩与右块截面的双向映射，验证在交集上一致且与评价交换。紧前缀上对饱和像取行列式线；只在已证标架可逆的区域取过渡行列式，并计算源线丛贡献的 Σeᵢ。用 `rightBlockSection_chart_overlap` 核对坐标反演及指数符号，再应用 `nowhere_zero_polynomial_section_iff`。单个紧前缀可行为存在命题，最后需对同一组列证明全部前缀同时成立，才能调用 06.02.01。

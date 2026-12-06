@@ -11,3 +11,7 @@
   - 提供最大子式 gcd 与商环秩/次数差的连接引理；
   - 若 Smith 形过重，建议先做“假设 Smith 形已给”的条件版本，把 DP 正确性独立出来。
 - 验收：`lake build ...R06_02_03...Main` 通过；次数公式与位成本声明有 `#print axioms`；文档 §3.2 与 registry 同步。
+
+## 对现有问题的回复
+
+从 `exists_section_capacity_profile` 取容量数据，逐点证明传给 `prefixCheck` 的三个函数分别等于几何容量、一般秩和行列式次数。商环侧复用 `QuotientRank.lean` 的 `finrank_diagonal_range_mod` 与 `finrank_range_equiv_comp`：给定左右可逆变换先证明模所选多项式后仍可逆，再把模后像维数归约到对角项。最大子式 gcd 只取非零秩阶子式，秩零单列；有限图贡献和倒数图零点的截断分别计算并证明拼合公式。`traceback` 已返回合法次数列，几何见证仍需前缀充分性。给定 Smith 数据的规格及实际求取数据的位成本可分两次验收。

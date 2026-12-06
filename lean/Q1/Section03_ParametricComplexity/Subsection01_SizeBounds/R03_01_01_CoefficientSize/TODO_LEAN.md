@@ -12,3 +12,7 @@
 - 验收：`lake build ...R03_01_01...Main` 通过；每条系统界有声明名与 `#print axioms`；registry 与文档 §3.2 同步。
 
 数学内容见 `docs/成果/03_参数化与复杂度/03.01_规模界/03.01.01_系数规模界.md`。
+
+## 对现有问题的回复
+
+现可直接从 `MinorEnum.lean` 的 `windowZ_gramEntry_eq_sum_all_minors` 和 `PairAndGramBounds.lean` 的 `rational_fullMinorWindow_gram_bitLen_le` 接续，无需再写全子式枚举。先为实际图卡逐项给出到窗口行列索引的映射；对移位超出范围的条目证明为零，其余用系数等式重写。对 `H=L₀N`、`H_A=(L₀A)N` 分别展开矩阵乘积，记录每次内维数和输入高度，再把结果代入 `RatPencilInputModel.lean` 的左因子引理。最终分别实例化固定阶与固定参数的条目界，再取共同上界；零自由行用空索引的和为零单独验收。

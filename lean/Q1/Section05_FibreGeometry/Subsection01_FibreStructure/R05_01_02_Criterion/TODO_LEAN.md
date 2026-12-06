@@ -10,3 +10,7 @@
 - 验收：`lake build ...R05_01_02...Main` 通过；位长声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 数学内容见 `docs/成果/05_纤维几何与规定行模型/05.01_纤维结构与谱判据/05.01.02_纤维上的gcd判据.md`。
+
+## 对现有问题的回复
+
+将 `R := MvPolynomial σ ℚ` 与 `K := FractionRing R` 固定在一个小节，只在 `K[X]` 上做一元 Bézout。把每个 Bézout 系数多项式的有限个系数写为分式，对所有分母取积 b，并证明 b 非零。逐系数提升得到 `R[X]` 中的恒等式，等式可经系数环到分式域的单射验证。避免直接对整条矩阵/多项式塔 `simp`，将常数映射、乘积清分母和 map 的单射各自封成小引理。先用两个一元多项式测试，再泛化有限族并代入 `exists_witness_bitlength_of_clear_identity`。多元系数环本身不能直接套 PID 的 Bézout。

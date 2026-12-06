@@ -8,3 +8,7 @@
   - 提供从 `pinnedSectionSpace` 到 DP 表维数的映射接口；
   - 若几何桥短期不可用，建议把 `hDims` 作为显式假设，保留其余矩阵层定理为无条件结果。
 - 验收：`lake build ...R06_03_02...Main` 通过；hDims 相关声明有 `#print axioms`；文档 §3.2 与 registry 同步。
+
+## 对现有问题的回复
+
+直接复用 06.03.01 对同一输入、同一可行模型证明的维数集合等式。对每种阶数约定单独展开秩守卫，先将表内成员变成实际子空间，再用 `pinned_lift_iff` 和 `slot_matrix_iff` 转成矩阵；逆向从矩阵取像并按相同守卫回填。独立行要求秩等于行数，允许冗余行时只需对应上界，不能互换。用零行、零秩和恰满秩三个边界核对 `accepts_reachable_iff_has_bounded_matrix` 的量词及维数范围。

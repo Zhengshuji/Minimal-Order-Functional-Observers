@@ -10,3 +10,7 @@
 - 验收：`lake build ...R06_02_01...Main` 通过；最终全局声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 数学内容见 `docs/成果/06_Kronecker结构约化/06.02_组合判据与动态规划/06.02.01_固定分裂型的选列判据.md`。
+
+## 对现有问题的回复
+
+先从 06.02.02 `PinnedSections.lean` 的 `exists_pinned_section_frame` 取标架，从 `PolynomialRankProfile.lean` 的 `rightBlockSection_chart_overlap` 对齐两张图。固定支撑及非零枢轴，把相关系数除以该枢轴，另证所得规范化解可反向恢复相关性。用 `ker_pivotResidualLinear` 识别商化的核，用 `finrank_map_pivotResidual_add` 核算纤维维数。对每个支撑分别证明坏点包含在给定真闭集，有限频率之外另测倒数图的零点；再把覆盖和例外集证明交给 `global_of_bad_locus_polynomial`。点点存在独立选列仍缺一组同时有效的参数。
