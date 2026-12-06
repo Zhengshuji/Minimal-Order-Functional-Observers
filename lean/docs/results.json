@@ -518,6 +518,7 @@
     "rank_test_iff_finite_elemSymm",
     "chartMatrix_mulVec_eq_chartLhs",
     "chartMatrix_entry_eq_chartLhs_single",
+    "mul_single_apply",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",

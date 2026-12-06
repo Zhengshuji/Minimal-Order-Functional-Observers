@@ -52,7 +52,7 @@ end ChartCostDraft
 - 目标 2 已由 `rank_test_iff_finite_elemSymm` 完成（用 02.01.01 的 `elemSymmGen` 判据）。
 - 目标 3 的公开接口已完成：`chartMatrix_mulVec_eq_chartLhs`。
 - 目标 3 仍未完成的部分：把 `P` 的单项公式按四个行索引分支展开为 `MvPolynomial`，并给出实际 `D`（Cramer 核基/零化子）和高度账本；不是矩阵代数恒等式。
-- 尝试记录（2026-12-06）：直接定义 `chartPoly` 后，`eval₂` 的每个行分支需要先把 `chartMatrix a u` 写成 `chartLhs (Pi.single u 1) a`，再化简 `X * B`（`B = Pi.single u 1`）的单点列；当前 `simp [chartLhs, Matrix.mulVec_single_one]` 在四个分支都留下未闭合目标。“矩阵条目 = 单点列线性式”已由 `chartMatrix_entry_eq_chartLhs_single` 完成；仍缺“`X * Pi.single` 的条目公式”（本次尝试 `mul_single_apply` 时 `Finset.sum_eq_single` 的副作用未闭合），补上后可重试 `P` 构造。
+- 尝试记录（2026-12-06）：直接定义 `chartPoly` 后，`eval₂` 的每个行分支需要先把 `chartMatrix a u` 写成 `chartLhs (Pi.single u 1) a`，再化简 `X * B`（`B = Pi.single u 1`）的单点列；当前 `simp [chartLhs, Matrix.mulVec_single_one]` 在四个分支都留下未闭合目标。两条条目引理均已完成：`chartMatrix_entry_eq_chartLhs_single`、`mul_single_apply`。重试 `chartPoly` 时，pivot/固定行三个分支已过，`D` 加权分支仍卡在把 `Σ_x D(inl x) * (X*B)(i,x) + Σ_x D(inr x)*(G*B)(i,x)` 用 `mul_single_apply` 收缩为 `D(inl u.2)*X(i,u.1)+D(inr u.2)*G(i,u.1)`；下一步需先补这两个求和收缩引理。
 
 ## 实施顺序
 
