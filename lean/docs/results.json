@@ -882,7 +882,8 @@
     "03.03.01"
    ],
    "claims": [
-    "threshold_iff_at_cap"
+    "threshold_iff_at_cap",
+    "mindec_iff_capped"
    ],
    "missing": [
     "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的图卡多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
