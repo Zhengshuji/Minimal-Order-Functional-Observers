@@ -1,5 +1,5 @@
 import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.SolveCriterion
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
+import Q1.Tools.MinorRank
 
 
 

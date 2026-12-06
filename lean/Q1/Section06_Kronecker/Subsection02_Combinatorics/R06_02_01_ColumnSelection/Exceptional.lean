@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.BasisExtraction
+import Q1.Tools.BasisExtraction
 import Mathlib
 
 /-!

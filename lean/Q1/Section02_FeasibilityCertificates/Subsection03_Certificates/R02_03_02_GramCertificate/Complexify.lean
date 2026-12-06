@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_01_ZeroFreeRows.MinorRank
+import Q1.Tools.MinorRank
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 

@@ -24,7 +24,7 @@
 | 00.01.02 | `lean/Q1/Section00_EquivalentReformulation/Subsection01_Compression/R00_01_02_CompressionCriterion/Main.lean` | `claim1_rowSpace`、`claim1_rowSpace_compressed`、`claim2_factor`、`claim3_pointwise`、`claim4_rank_eq`、`compression_criterion` |
 
 - 00.01.01：Lemma 1（湮灭子）与 Proposition 1 均已形式化。
-- 00.01.02：Claim 1–4 与 Proposition 2 的前两段已形式化；Claim 5 与 Corollary 3（gcd 判据）尚未形式化。
+- 00.01.02：Claim 1–5、Proposition 2 与 Corollary 1–3 均已形式化；gcd 形式要求代数闭域。
 
 - Subsection Tools：暂无
 - Lean 入口：lean/Q1/Section00_EquivalentReformulation/Subsection01_Compression/Main.lean

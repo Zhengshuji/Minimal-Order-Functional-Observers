@@ -37,7 +37,14 @@
     "claim3_pencil_eq",
     "claim3_pointwise",
     "claim4_rank_eq",
-    "compression_criterion"
+    "compression_criterion",
+    "PencilFamilyGcdIsConst",
+    "PencilNoCommonRoot",
+    "pencilGcd_isConst_iff_noCommonRoot",
+    "pencilMatrix",
+    "pencilMinorFamily",
+    "spectral_iff_noCommonRoot_minors",
+    "claim5_gcd_criterion"
    ],
    "missing": [],
    "audit": "conditional"
