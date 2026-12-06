@@ -675,4 +675,15 @@ theorem minFreeRows_le_two_ell {p r₀ n k : ℕ}
     _ = finrank K ↥W := finrank_rowSpace_mul_rowPairMatrix L N A
     _ ≤ 2 * finrank K ↥(rowSpace (A * N)) := by omega
 
+/-- **Theorem 3 的上界**：`q_min ≤ r₀ + 2ℓ`，其中 `ℓ = rank(A N)`。 -/
+theorem qMin_le_two_ell {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ r, DEC C A L0 r) :
+    qMin C A L0 h ≤ r0 + 2 * finrank K ↥(rowSpace (A * N)) := by
+  rw [qMin_eq]
+  exact Nat.add_le_add_left (minFreeRows_le_two_ell C A L0 N hN h) r0
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
