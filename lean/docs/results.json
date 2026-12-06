@@ -532,6 +532,7 @@
     "chartPoly",
     "chartPoly_eval",
     "chartPoly_totalDegree_le_one",
+    "exists_chartPoly_rat",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",
