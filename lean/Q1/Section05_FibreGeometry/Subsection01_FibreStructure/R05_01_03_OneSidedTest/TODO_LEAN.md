@@ -51,3 +51,9 @@ example {K : Type*} [Field K] (f g : Polynomial K) (m n : ℕ)
 ```
 
 对扩域公共根，先把 f,g 映到扩域，应用同一引理，再用 `resultant_map_map` 和域嵌入的单射性返回。网格引理直接给出 `ℚ≥0` 上的比例界。取非空 S 后才交叉相乘。两阶段使用 `bad.card ≤ bad₁.card * grid₂.card + good₁.card * B₂`，其中 B₂ 要对每个好第一阶段点统一成立。
+
+**附加尝试（未通过）。** 为 Lemma 1 试证辅助命题 `exists_forall_linearMap_ne_zero`：有限多个非零线性泛函存在共同非零点。用 `Finset` 归纳时卡在两处：
+1. `rcases Finset.mem_insert.mp hi with rfl | hi` 会替换掉 `a`，后续仍引用 `a` 导致 unknown identifier；
+2. `map_add`/`map_smul`/`smul_eq_mul` 的化简在 `v + t • w` 上未闭合。
+需要一个标准的“有限个真超平面不覆盖”模板，或 `LinearMap` 避核引理。
+
