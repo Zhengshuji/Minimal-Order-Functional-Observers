@@ -197,4 +197,15 @@ noncomputable def classicalSlotLifter {K : Type*} [Field K] {p r0 n : ℕ}
       exact by simpa [SlotGood] using Classical.choose_spec h
     · simp [h]
 
+
+/-- `classicalSlotLifter` 版的扫描规格。 -/
+theorem classicalSlotScan_spec {K : Type*} [Field K] {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : ℕ) :
+    match slotScanSolver (classicalSlotLifter C A L0) N with
+    | none => ∀ q ≤ N, ¬ DEC C A L0 (q - r0)
+    | some x => x.1 ≤ N ∧ DEC C A L0 (x.1 - r0) ∧
+        SlotGood C A L0 x.2 ∧ ∀ q < x.1, ¬ DEC C A L0 (q - r0) :=
+  slotScanSolver_spec (classicalSlotLifter C A L0) N
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
