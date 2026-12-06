@@ -28,11 +28,16 @@
 
 **明确要求。** FIND 是成果文档的要求，不能降级为只做 DEC/扫描；若现有接口只给 `∃ M`，应补强 06.02.03/06.03.02，而不是修改 FIND 目标。
 
-**已尝试但未通过的实现。** 用 `List.find?` 构造 `SlotLifter` 试了两种候选：
-1. 依赖类型 `Sigma (fun r => Matrix (Fin r) ...)`：`List.find?_some` 的谓词/结果类型与 `Sigma` 的依赖 cast 在 `match` 的 motive 中不统一；
-2. 非依赖 `SlotCandidate`（`rows`、固定 `N` 行矩阵、`rows≤N`）：`correct` 的 `match` motive 仍依赖 `lifter` 内的 `have hc`，`cases h`/`generalize` 失败。
+**已完成（候选列表版 lifter）。** 用非依赖 SlotCandidate + 递归 listLifterAux 构造了可计算 SlotLifter：
+- candidateAt 从固定 N 行矩阵取 
+ows 行；
+- listLifterAux 按列表顺序找第一个 
+ows = r 的候选；
+- listLifterAux_spec 证明 
+one 时列表无该行数、some 时给出命中候选；
+- listSlotLifter 在给定 sound/complete 时满足 SlotLifter 的 correct。
 
-`SlotCandidate` 结构本身已保留；缺的是一个 dependent `List.find?`/`Option.map` 消除模板，或直接改用 `Option.rec` + proof irrelevance 手写 lift 函数。
+剩余：从 DP/traceback 实际生成这份穷尽候选列表，并证明 sound/complete；以及位成本。
 
 ## 针对详细问题的解答
 

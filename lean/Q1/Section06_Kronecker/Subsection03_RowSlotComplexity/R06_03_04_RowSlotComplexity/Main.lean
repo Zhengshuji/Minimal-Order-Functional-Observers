@@ -225,4 +225,71 @@ structure SlotCandidate (N n : ℕ) (K : Type*) where
   matrix : Matrix (Fin N) (Fin n) K
   le_rows : rows ≤ N
 
+
+/-- 从候选 `c` 取出其 `rows` 行，并按 `c.rows = r` 重新索引到 `Fin r`。 -/
+def candidateAt {n N : ℕ} {K : Type*} (c : SlotCandidate N n K) (r : ℕ)
+    (h : c.rows = r) : Matrix (Fin r) (Fin n) K :=
+  c.matrix.submatrix (Fin.castLE (h ▸ c.le_rows)) id
+
+/-- 按列表顺序找第一个 `rows = r` 的候选，返回其 `r` 行矩阵。 -/
+def listLifterAux {n N : ℕ} {K : Type*} :
+    List (SlotCandidate N n K) → ∀ r : ℕ, Option (Matrix (Fin r) (Fin n) K)
+  | [], _ => none
+  | c :: cs, r =>
+      if h : c.rows = r then some (candidateAt c r h) else listLifterAux cs r
+
+/-- `listLifterAux` 的规格：`none` 时列表中没有该行数，`some` 时给出命中候选。 -/
+theorem listLifterAux_spec {n N : ℕ} {K : Type*} (cs : List (SlotCandidate N n K))
+    (r : ℕ) :
+    match listLifterAux cs r with
+    | none => ∀ c ∈ cs, c.rows ≠ r
+    | some M => ∃ c ∈ cs, ∃ h : c.rows = r, M = candidateAt c r h := by
+  induction cs with
+  | nil => simp [listLifterAux]
+  | cons c cs ih =>
+      by_cases h : c.rows = r
+      · simp [listLifterAux, h]
+      · simp only [listLifterAux, h, dite_false]
+        cases hcs : listLifterAux cs r with
+        | none =>
+            have ih' : ∀ c' ∈ cs, c'.rows ≠ r := by simpa [hcs] using ih
+            intro c' hc'
+            rcases List.mem_cons.mp hc' with rfl | hc'
+            · exact h
+            · exact ih' c' hc'
+        | some M =>
+            have ih' : ∃ c' ∈ cs, ∃ h' : c'.rows = r, M = candidateAt c' r h' := by
+              simpa [hcs] using ih
+            obtain ⟨c', hc', h', hM⟩ := ih'
+            exact ⟨c', List.mem_cons_of_mem _ hc', h', hM⟩
+
+/-- 由穷尽候选列表构造可计算 `SlotLifter`。 -/
+def listSlotLifter {K : Type*} [Field K] {p r0 n N : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K)
+    (candidates : List (SlotCandidate N n K))
+    (sound : ∀ c ∈ candidates,
+      DEC C A L0 c.rows ∧
+        SlotGood C A L0 (c.matrix.submatrix (Fin.castLE c.le_rows) id))
+    (complete : ∀ r, DEC C A L0 r → ∃ c ∈ candidates, c.rows = r) :
+    SlotLifter C A L0 where
+  lifter r := listLifterAux candidates r
+  correct r := by
+    have hs := listLifterAux_spec candidates r
+    cases h : listLifterAux candidates r with
+    | none =>
+        rw [h] at hs
+        intro hr
+        obtain ⟨c, hc, hcr⟩ := complete r hr
+        exact hs c hc hcr
+    | some M =>
+        rw [h] at hs
+        obtain ⟨c, hc, hcr, hM⟩ := hs
+        have hsound := sound c hc
+        subst r
+        refine ⟨?_, ?_⟩
+        · simpa using hsound.1
+        · rw [hM]
+          simpa [candidateAt] using hsound.2
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
