@@ -686,4 +686,18 @@ theorem qMin_le_two_ell {p r0 n k : ℕ}
   rw [qMin_eq]
   exact Nat.add_le_add_left (minFreeRows_le_two_ell C A L0 N hN h) r0
 
+
+/-- **Theorem 3（合并形式）**：最小阶的上界与可达性。 -/
+theorem theorem3 {p r0 n k : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
+    (hN : N.mulVecLin.range =
+      (Matrix.fromRows (C * A) C).mulVecLin.ker)
+    (h : ∃ r, DEC C A L0 r) :
+    qMin C A L0 h ≤ r0 + 2 * finrank K ↥(rowSpace (A * N)) ∧
+      ∃ R : Matrix (Fin (qMin C A L0 h - r0)) (Fin n) K,
+        let L := Matrix.fromRows L0 R
+        rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A) :=
+  ⟨qMin_le_two_ell C A L0 N hN h, qMin_attained C A L0 h⟩
+
 end Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder

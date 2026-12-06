@@ -586,6 +586,7 @@
     "qMin_eq",
     "qMin_attained",
     "qMin_le_two_ell",
+    "theorem3",
     "relativeDim_le_finrank",
     "pi1_eq_pi2_of_feasible",
     "pi2_pairRowSpace_le_rowSpace_mul",
