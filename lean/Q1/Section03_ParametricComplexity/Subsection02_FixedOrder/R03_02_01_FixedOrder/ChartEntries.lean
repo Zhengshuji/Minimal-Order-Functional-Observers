@@ -115,4 +115,31 @@ theorem eval_pivot_entry {q k ω : ℕ} (j : Fin ω → Fin k)
       exact h ⟨congrArg Prod.fst hh, congrArg Prod.snd hh⟩
     simp [h, hp]
 
+
+/-- 固定行 `X` 在单点列上的线性式。 -/
+theorem chartLhs_fixed_single {r₀ r q k ω : ℕ} {d : Type*}
+    [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q)
+    (j : Fin ω → Fin k) (X G : Matrix (Fin q) (Fin ω) ℝ)
+    (D : Matrix d (Fin k ⊕ Fin k) ℝ) (p : Fin r₀ × Fin k) (u : Fin ω × Fin k) :
+    chartLhs e j X G D (fun q => (Pi.single u 1 : Fin ω × Fin k → ℝ) q)
+        (Sum.inr (Sum.inl p)) =
+      if p.2 = u.2 then X (e (Sum.inl p.1)) u.1 else 0 := by
+  simp only [chartLhs]
+  change (X * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l)))
+      (e (Sum.inl p.1)) p.2 = if p.2 = u.2 then X (e (Sum.inl p.1)) u.1 else 0
+  rw [mul_single_apply]
+
+/-- 固定行 `HA` 在单点列上的线性式。 -/
+theorem chartLhs_HA_single {r₀ r q k ω : ℕ} {d : Type*}
+    [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q)
+    (j : Fin ω → Fin k) (X G : Matrix (Fin q) (Fin ω) ℝ)
+    (D : Matrix d (Fin k ⊕ Fin k) ℝ) (p : Fin r₀ × Fin k) (u : Fin ω × Fin k) :
+    chartLhs e j X G D (fun q => (Pi.single u 1 : Fin ω × Fin k → ℝ) q)
+        (Sum.inr (Sum.inr (Sum.inl p))) =
+      if p.2 = u.2 then G (e (Sum.inl p.1)) u.1 else 0 := by
+  simp only [chartLhs]
+  change (G * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l)))
+      (e (Sum.inl p.1)) p.2 = if p.2 = u.2 then G (e (Sum.inl p.1)) u.1 else 0
+  rw [mul_single_apply]
+
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart

@@ -524,6 +524,8 @@
     "mulVec_sum_elim",
     "D_branch_eval",
     "eval_pivot_entry",
+    "chartLhs_fixed_single",
+    "chartLhs_HA_single",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",
