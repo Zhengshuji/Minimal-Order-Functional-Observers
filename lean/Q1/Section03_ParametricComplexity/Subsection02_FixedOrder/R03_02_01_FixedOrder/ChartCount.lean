@@ -5,9 +5,9 @@ import Mathlib
 /-!
 Q1Paper/PaperI/Algorithms/FixedOrder/ChartCount.lean
 
-**Chart-count arithmetic for Theorem 1.**
+**Chart-count arithmetic for Proposition 2（论文 Theorem 1）.**
 
-Theorem 1 of the paper combines the chart count
+Proposition 2（论文 Theorem 1） of the paper combines the chart count
 `Nch = (q + 1) * k ^ q`  (with `k ≤ n ≤ L`)
 with a per-chart cost, and the final bound has the shape
 `C * (L + 1) ^ (d * (q + 1) ^ 2)`.

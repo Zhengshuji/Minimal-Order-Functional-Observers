@@ -6,11 +6,11 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterio
 /-!
 Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Gauss.lean
 
-§III, the Gauss step of Theorem 4's necessity direction.
+§III, the Gauss step of Proposition 2（论文 Theorem 4）'s necessity direction.
 
 The paper's `g` is the monic gcd, over the fibre's function field `K = ℂ(t)`, of the
 `d'`-minors of the pencil.  Its positive degree has to be turned into an honest common
-divisor over the coordinate ring `R = ℂ[t]` before Corollary 10 can specialise it.
+divisor over the coordinate ring `R = ℂ[t]` before Proposition 2 的必要性步骤 can specialise it.
 This file supplies that step:
 
 * `exists_primitive_divisor_of_monic_dvd`: a monic `g ∈ K[X]` of positive degree that
@@ -18,7 +18,7 @@ This file supplies that step:
   `h.leadingCoeff = 1`, `1 ≤ h.natDegree`, and `h ∣ f i` for every `i` whose image `g`
   divides;
 * `exists_common_root_of_gcd`: consequently every specialisation of the family has a
-  common root — the pointwise badness of Corollary 10, now with the Gauss step included.
+  common root — the pointwise badness of Proposition 2 的必要性步骤, now with the Gauss step included.
 
 The integrality input is `IsIntegrallyClosed.eq_map_mul_C_of_dvd` from Mathlib's Gauss
 lemma file; `MvPolynomial σ ℂ` is integrally closed because `ℂ` is.
@@ -86,7 +86,7 @@ theorem exists_primitive_divisor_of_monic_dvd
       (IsFractionRing.injective (MvPolynomial σ ℂ) (FractionRing (MvPolynomial σ ℂ))) h, hmap]
   omega
 
-/-- **Corollary 10 with the Gauss step.**  If the monic gcd `g` over `ℂ(t)[λ]` of the
+/-- **Proposition 2 的必要性步骤 with the Gauss step.**  If the monic gcd `g` over `ℂ(t)[λ]` of the
 family has positive degree, then every specialisation of the family has a common root:
 every point of the fibre is bad. -/
 theorem exists_common_root_of_gcd
@@ -103,7 +103,7 @@ theorem exists_common_root_of_gcd
     exists_primitive_divisor_of_monic_dvd f F hF g hg hdeg hgdvdF hgdvd
   exact exists_common_root_of_divisor f h t0 1 (by rw [hlead]; rfl) one_ne_zero hdeg' hdvd
 
-/-- **Corollary 10, with the Gauss step and no extra data.**  Suppose the family has a
+/-- **Proposition 2 的必要性步骤, with the Gauss step and no extra data.**  Suppose the family has a
 member with nonzero constant `λ`-leading coefficient (as the `d'`-minors do when
 `rank H = d'`), and a monic `g ∈ K[X]` of positive degree divides every member over `K`.
 Then every specialisation has a common root. -/

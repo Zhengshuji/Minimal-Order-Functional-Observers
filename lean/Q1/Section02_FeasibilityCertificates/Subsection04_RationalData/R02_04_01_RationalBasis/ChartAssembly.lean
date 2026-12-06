@@ -72,7 +72,7 @@ theorem exists_chart_NTS_bounded {n p : ℕ} (C : Matrix (Fin p) (Fin n) ℚ)
   have hCA : bitLenMat (C * A) ≤ prodBitLen n L L := bitLenMat_mul_le C A hC hA
   have hcc : bitLenMat (vcat C (C * A)) ≤ catBitLen L (prodBitLen n L L) :=
     bitLenMat_vcat_le C (C * A) hC hCA
-  -- (2) the kernel basis `N` by Claim 18
+  -- (2) the kernel basis `N` by Claim 1 的核基部分（论文 Claim 18）
   obtain ⟨N, hN0, hNrank, hNbound, _hNden⟩ := exists_kernel_basis_bounded (vcat C (C * A)) hcc
   -- (3) the matrix bit length of `N`
   have hB : 1 ≤ chartNTau C A L := one_le_tauM (vcat C (C * A)) (catBitLen L (prodBitLen n L L))

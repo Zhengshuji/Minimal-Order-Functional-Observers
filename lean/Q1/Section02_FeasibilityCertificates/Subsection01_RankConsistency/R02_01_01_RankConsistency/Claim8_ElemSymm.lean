@@ -5,7 +5,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_
 /-!
 Q1Paper/PaperI/Reduction/Subspace/Claim8_ElemSymm.lean
 
-**Claim 8 in the paper's literal form: the disjunction for `Γ' = M Mᵀ + c cᵀ`.**
+**Proposition 1（论文 Claim 8） in the paper's literal form: the disjunction for `Γ' = M Mᵀ + c cᵀ`.**
 
 `PaperI/Claim8_SumSquares.lean` defines `elemSymm M j` (sum of the principal `j × j` minors of
 `Γ = M * Mᵀ`) for `M : Matrix (Fin m) (Fin n) ℝ`, i.e. with the column index fixed to `Fin n`,
@@ -152,7 +152,7 @@ theorem withCol_rank_eq_augment {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c 
     (withCol M c).rank = (Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c).rank := rfl
 
 /-- **`Γ' = M Mᵀ + c cᵀ` is the Gram matrix of `[M  c]`.**  This is the paper's second Gram
-matrix of Claim 8. -/
+matrix of Proposition 1（论文 Claim 8）. -/
 theorem withCol_mul_transpose {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : Fin m → ℝ) :
     withCol M c * (withCol M c)ᵀ = M * Mᵀ + Matrix.vecMulVec c c :=
   Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment_mul_transpose M c
@@ -170,9 +170,9 @@ theorem rank_le_rank_withCol {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (c : F
   calc M.rank = ((withCol M c).submatrix id Sum.inl).rank := by rw [hmat]
     _ ≤ (withCol M c).rank := Matrix.rank_submatrix_le (withCol M c) id Sum.inl
 
-/-! ## 3.  Claim 8, the paper's literal disjunction -/
+/-! ## 3.  Proposition 1（论文 Claim 8）, the paper's literal disjunction -/
 
-/-- **Claim 8 in the paper's literal form.**  For `M : Matrix (Fin m) (Fin n) ℝ` and
+/-- **Proposition 1（论文 Claim 8） in the paper's literal form.**  For `M : Matrix (Fin m) (Fin n) ℝ` and
 `c : Fin m → ℝ`, the system `M b = c` is solvable iff the disjunction
 
   `∨_t [ e_t(Γ) > 0 ∧ e_{t+1}(Γ) = 0 ∧ e_{t+1}(Γ') = 0 ]`,

@@ -5,9 +5,9 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterio
 /-!
 Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Necessity.lean
 
-§III, the specialisation step of Theorem 4's necessity direction (Corollary 10).
+§III, the specialisation step of Proposition 2（论文 Theorem 4）'s necessity direction (Proposition 2 的必要性步骤).
 
-Paper statement (Corollary 10, verbatim shape): if a positive-degree polynomial `h` with
+Paper statement (Proposition 2 的必要性步骤, verbatim shape): if a positive-degree polynomial `h` with
 constant nonzero `λ`-leading coefficient divides every `d'`-minor, then every point of the
 fibre is bad: every specialisation of the minor family has a common root.
 
@@ -15,14 +15,14 @@ This file formalises the step that was previously only in the paper:
 
 * over an algebraically closed field, a polynomial of positive `natDegree` has a root
   (`exists_root_of_natDegree_pos`);
-* specialisation preserves the positive degree (Lemma 5, `Specialize.lean`);
+* specialisation preserves the positive degree (特化引理, `Specialize.lean`);
 * specialisation preserves divisibility (`map_dvd_of_dvd`);
 
 hence the specialised divisor has a root, and that root is a common root of the
 specialised family.
 
 What this file does **not** contain is the Gauss step that produces `h` from the gcd over
-the fraction field `ℂ(t)[λ]`.  That step is the remaining paper-side input of Theorem 4's
+the fraction field `ℂ(t)[λ]`.  That step is the remaining paper-side input of Proposition 2（论文 Theorem 4）'s
 necessity direction; `Claims.lean` records it as such.
 
 No `sorry`, no axioms beyond Lean's three standard ones.
@@ -46,7 +46,7 @@ theorem exists_root_of_natDegree_pos {K : Type*} [Field K] [IsAlgClosed K]
     exact_mod_cast (Nat.ne_of_gt hp)
   exact IsAlgClosed.exists_root p hdeg
 
-/-- **Corollary 10, specialisation step.**  If `h` has constant nonzero `λ`-leading
+/-- **Proposition 2 的必要性步骤, specialisation step.**  If `h` has constant nonzero `λ`-leading
 coefficient, positive degree, and divides every member of the family `f`, then at every
 specialisation `t0` the family `f` has a common root: the fibre point is bad. -/
 theorem exists_common_root_of_divisor

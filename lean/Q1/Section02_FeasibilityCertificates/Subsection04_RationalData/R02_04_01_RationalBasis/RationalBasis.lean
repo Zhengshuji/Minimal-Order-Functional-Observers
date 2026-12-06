@@ -7,7 +7,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_
 /-!
 Q1Paper/PaperI/Algorithms/Rationality/RationalBasis.lean
 
-Claim 13 (`lem:rationalbasis`) of the earlier decision-side manuscript: rational bases and
+Claim 1（论文 Claim 13） (`lem:rationalbasis`) of the earlier decision-side manuscript: rational bases and
 annihilators with an explicit bit-length bound.
 
 The claim (existence + explicit bit bound; the "computed in polynomially many bit
@@ -300,7 +300,7 @@ theorem bitLenInt_one : bitLenInt (1 : ℤ) = 1 := by decide
 /-- `bitLenRat 1 = 1`. -/
 theorem bitLenRat_one : bitLenRat (1 : ℚ) = 1 := by decide
 
-/-- The Claim 13 bit bound. -/
+/-- The Claim 1（论文 Claim 13） bit bound. -/
 noncomputable def tauM {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) (tau : ℕ) : ℕ :=
   2 * MM.rank * ((n + 1) * tau + (MM.rank + 1).size + 1) + 1
 
@@ -449,7 +449,7 @@ theorem exists_row_coefficients {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
     Matrix.submatrix_apply, id_eq] at h ⊢
   exact h.symm
 
-/-- For positive rank, the input bit length `tau` is below the Claim 13 constant. -/
+/-- For positive rank, the input bit length `tau` is below the Claim 1（论文 Claim 13） constant. -/
 theorem tau_le_tauM {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ) {tau : ℕ} (hpos : 1 ≤ MM.rank) :
     tau ≤ tauM MM tau := by
   have h1 : tau ≤ (n + 1) * tau := Nat.le_mul_of_pos_left tau (by omega)
@@ -931,7 +931,7 @@ theorem exists_annihilator_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
   · rw [bitLenMat_transpose]
     exact hbm
 
-/-- **Claim 13 (`lem:rationalbasis`), existence and bit bound.**  For a rational
+/-- **Claim 1（论文 Claim 13） (`lem:rationalbasis`), existence and bit bound.**  For a rational
 matrix `M` with `bitLenMat M ≤ tau` and `r = M.rank` there are
 
 * `N`, whose columns are a basis of `ker M` (`M * N = 0`, `N.rank = n - r`),

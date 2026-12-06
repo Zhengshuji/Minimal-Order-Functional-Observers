@@ -5,7 +5,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_
 /-!
 Q1Paper/PaperI/Algorithms/BitComplexity/BareissBase.lean
 
-Claim 13 / Claim 21 support: the *Bareiss fraction-free elimination*
+Claim 13 / Claim 4（论文 Claim 21） support: the *Bareiss fraction-free elimination*
 layer (design-report companion).
 
 The general theorem — "every entry of the Bareiss tableau is a bordered minor of
@@ -33,7 +33,7 @@ The first non-vacuous instance (needs a00 ≠ 0):
 * `bareiss_step_one_dvd` / `bareiss_step_one_exact` : exact division at step 1;
 * `bareiss_three_two_two` : the 3 × 3 algorithm's last entry is `det A`.
 
-Claim 21 bound:
+Claim 4（论文 Claim 21） bound:
 * `bitLenInt_bMinor_le`           : ω·b + bitLen ω! bits for a minor;
 * `bitLenInt_bMinor_le_factorial` : ω ≤ N upgraded to N·b + bitLen N!;
 * `bitLenInt_bMinor_le_size`      : closed form N·b + N·(N.size) + 1.
@@ -176,7 +176,7 @@ theorem bareiss_three_two_two (A : Matrix (Fin 3) (Fin 3) ℤ) (h : A 0 0 ≠ 0)
       A.det := by
   rw [sylvester_three, Int.mul_ediv_cancel_left _ h]
 
-/-! ## 4.  The Claim 21 bit-length bound for minors -/
+/-! ## 4.  The Claim 4（论文 Claim 21） bit-length bound for minors -/
 
 /-- **A minor has ω·b + bitLen ω! bits.**  If every entry of `M` satisfies
 `|M i j| < 2^b`, then every ω × ω minor does too, and
@@ -201,7 +201,7 @@ theorem nat_size_pow_le (a k : ℕ) : (a ^ k).size ≤ k * a.size + 1 := by
         _ = (k + 1) * a.size + 1 := by ring
 
 /-- **`bitLenInt n! ≤ n * bitLenInt n + 1`.**  From `n! ≤ n^n` and the power
-bound above: this is the `log2(n!)` term of Claim 21, bounded by
+bound above: this is the `log2(n!)` term of Claim 4（论文 Claim 21）, bounded by
 `n * log2 n + 1`. -/
 theorem bitLenInt_factorial_le (n : ℕ) : bitLenInt (n.factorial : ℤ) ≤ n * n.size + 1 := by
   rw [bitLenInt_natCast]
@@ -214,7 +214,7 @@ theorem bitLenInt_factorial_mono {m n : ℕ} (h : m ≤ n) :
   rw [bitLenInt_natCast, bitLenInt_natCast]
   exact Nat.size_le_size (Nat.factorial_le h)
 
-/-- **Claim 21 for every intermediate entry.**  If `ω ≤ N` and every entry of the
+/-- **Claim 4（论文 Claim 21） for every intermediate entry.**  If `ω ≤ N` and every entry of the
 N × N integer matrix `M` satisfies `|M i j| < 2^b`, then every ω × ω minor of
 `M` — in particular every entry of the Bareiss tableau, which is such a minor —
 has at most `N * b + bitLenInt N!` bits. -/

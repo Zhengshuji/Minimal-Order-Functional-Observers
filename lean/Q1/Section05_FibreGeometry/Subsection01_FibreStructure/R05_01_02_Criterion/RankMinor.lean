@@ -80,7 +80,7 @@ theorem exists_submatrix_det_ne_zero_of_le_rank {K : Type*} [Field K] {q k d : �
 
 /-- The converse: a nonzero `d × d` minor forces rank at least `d`. Together with
 `exists_submatrix_det_ne_zero_of_le_rank` this gives "rank ≥ d ↔ some `d`-minor is nonzero",
-which is what lets the gcd criterion of Theorem 4 be read pointwise. -/
+which is what lets the gcd criterion of Proposition 2（论文 Theorem 4） be read pointwise. -/
 theorem le_rank_of_det_submatrix_ne_zero {K : Type*} [Field K] {q k d : ℕ}
     (M : Matrix (Fin q) (Fin k) K) (e : Fin d → Fin q) (f : Fin d → Fin k)
     (h : (M.submatrix e f).det ≠ 0) : d ≤ M.rank := by

@@ -6,7 +6,7 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterio
 /-!
 Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/CriterionNecessity.lean
 
-§III, Theorem 4's necessity direction in matrix form.
+§III, Proposition 2（论文 Theorem 4）'s necessity direction in matrix form.
 
 The chain `Necessity.lean` + `Gauss.lean` produces a common root of a family of
 polynomials.  This file feeds the actual object of the paper into that chain: the
@@ -19,7 +19,7 @@ then at every fibre point `t0` there is a `λ = α` where the evaluated matrix h
 strictly below `d`: the point is bad.
 
 This is the bundling step: it connects `minor`, the root step and the Gauss step into one
-statement about `M`, so Theorem 4's necessity no longer has to be assembled by hand.
+statement about `M`, so Proposition 2（论文 Theorem 4）'s necessity no longer has to be assembled by hand.
 
 No `sorry`, no axioms beyond Lean's three standard ones.
 -/
@@ -38,7 +38,7 @@ noncomputable def minorR {q k d : ℕ}
     (p : (Fin d → Fin q) × (Fin d → Fin k)) : Polynomial (MvPolynomial σ ℂ) :=
   (M.submatrix p.1 p.2).det
 
-/-- **Theorem 4, necessity (matrix form).**  A positive-degree monic common divisor of the
+/-- **Proposition 2（论文 Theorem 4）, necessity (matrix form).**  A positive-degree monic common divisor of the
 `d`-minors over `ℂ(t)[λ]`, together with one minor of nonzero constant leading coefficient,
 forces rank `< d` at some `λ` for every specialisation `t0`. -/
 theorem rank_lt_of_gcd_pos

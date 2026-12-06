@@ -6,7 +6,7 @@ Q1Paper/PaperV/Algebra/Polynomial/GcdRoot.lean
 
 §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**.
 
-Paper statement (Theorem 4, step (i) ⟺ (ii)): the minors of the pencil have constant rank
+Paper statement (Proposition 2（论文 Theorem 4）, step (i) ⟺ (ii)): the minors of the pencil have constant rank
 `d'` for all `λ` exactly when their greatest common divisor is a *unit*, equivalently has
 degree zero.  Over `K = ℂ(t)` this is the statement proved here for an algebraically closed
 field, instantiated later at the algebraic closure of the function field.
@@ -71,7 +71,7 @@ theorem exists_root_of_not_isUnit [IsAlgClosed K] {d : K[X]} (hd : d ≠ 0)
     ne_of_gt ((Polynomial.natDegree_pos_iff_degree_pos (p := d)).mp hpos)
   exact IsAlgClosed.exists_root d hdpos
 
-/-- **Theorem 4's algebraic core (normalization-free).** Two nonzero polynomials over an
+/-- **Proposition 2（论文 Theorem 4）'s algebraic core (normalization-free).** Two nonzero polynomials over an
 algebraically closed field are coprime iff they have no common root.  "Coprime" is the
 unit-normalized form of "the gcd is a unit", so this needs no convention for `gcd`. -/
 theorem isCoprime_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0)
@@ -123,7 +123,7 @@ theorem gcd_eq_one_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0
                  dvd_iff_isRoot.mp (hxd.trans (EuclideanDomain.gcd_dvd_right f g))⟩
     exact (Monic.natDegree_eq_zero hmon).mp hdeg
 
-/-- **Theorem 4 (converse shape).** Over an algebraically closed field, a gcd that is not a unit forces a
+/-- **Proposition 2（论文 Theorem 4） (converse shape).** Over an algebraically closed field, a gcd that is not a unit forces a
 common root: this is the step "a generic gcd of positive degree makes the fibre bad", used in the converse
 direction of the criterion. -/
 theorem exists_common_root_of_not_isUnit {K : Type*} [Field K] [IsAlgClosed K]

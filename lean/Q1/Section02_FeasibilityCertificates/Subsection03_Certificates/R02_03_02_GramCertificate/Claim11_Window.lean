@@ -8,14 +8,14 @@ import Q1.Tools.RowSpace
 /-!
 Q1Paper/PaperI/Certificate/Window/Claim11_Window.lean
 
-Claim 11 of the earlier decision-side manuscript, the Bézout/window half.  For `f : ι → K[X]` of degree at
+Proposition 5（论文 Claim 11） of the earlier decision-side manuscript, the Bézout/window half.  For `f : ι → K[X]` of degree at
 most `ω` and `ω ≥ 1`, a degree-bounded Bézout representation of `1` exists if
 and only if the constant window `e₀` lies in the row space of the window matrix
 `Z` (Claim 10).  Over `ℝ` this is combined with Claim 9
 (`exists_bezout_family_real`, whose hypothesis is already "no common complex
 root") to obtain the equivalence with the pointwise no-common-root condition.
 
-The remaining step of Claim 11, `(5b) ↔ no common complex root`, is the
+The remaining step of Proposition 5（论文 Claim 11）, `(5b) ↔ no common complex root`, is the
 rank/minors equivalence and is not part of this file.
 -/
 
@@ -37,7 +37,7 @@ theorem windowOne_eq_toFn (ω : ℕ) :
   funext t
   simp [windowOne, Polynomial.coeff_one]
 
-/-- **Claim 11, window step.**  A degree-bounded Bézout representation of `1`
+/-- **Proposition 5（论文 Claim 11）, window step.**  A degree-bounded Bézout representation of `1`
 exists exactly when the constant window lies in the row space of `Z`. -/
 theorem exists_bezout_iff_mem_rowSpace_window {ι : Type*} [Fintype ι]
     (f : ι → K[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω) :
@@ -67,7 +67,7 @@ theorem exists_bezout_iff_mem_rowSpace_window {ι : Type*} [Fintype ι]
         Polynomial.natDegree_sum_le_of_forall_le Finset.univ (fun i => g i * f i) (fun i _ => hterm i)
       omega
 
-/-- **Claim 11, Bézout side over `ℝ`.**  No common complex root implies that the
+/-- **Proposition 5（论文 Claim 11）, Bézout side over `ℝ`.**  No common complex root implies that the
 constant window lies in the row space (this is Claim 9 plus the window step). -/
 theorem mem_rowSpace_window_of_no_common_complex_root {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω)
@@ -76,7 +76,7 @@ theorem mem_rowSpace_window_of_no_common_complex_root {ι : Type*} [Fintype ι]
   (exists_bezout_iff_mem_rowSpace_window (K := ℝ) f hω hdeg).mp
     (Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.BezoutBound.exists_bezout_family_real hω hdeg hroot)
 
-/-- **Claim 11, Bézout side over `ℝ`, converse.**  If the constant window lies in
+/-- **Proposition 5（论文 Claim 11）, Bézout side over `ℝ`, converse.**  If the constant window lies in
 the row space, the `f_i` have no common complex root. -/
 theorem no_common_complex_root_of_mem_rowSpace_window {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω)
@@ -102,7 +102,7 @@ theorem no_common_complex_root_of_mem_rowSpace_window {ι : Type*} [Fintype ι]
   rw [hsum] at hz
   simp at hz
 
-/-- **Claim 11, Bézout/window equivalence over `ℝ`.**  The constant window lies
+/-- **Proposition 5（论文 Claim 11）, Bézout/window equivalence over `ℝ`.**  The constant window lies
 in the row space of `Z` exactly when the `f_i` have no common complex root. -/
 theorem mem_rowSpace_window_iff_no_common_complex_root {ι : Type*} [Fintype ι]
     (f : ι → ℝ[X]) {ω : ℕ} (hω : 1 ≤ ω) (hdeg : ∀ i, (f i).natDegree ≤ ω) :

@@ -5,7 +5,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_
 /-!
 Q1Paper/PaperI/Algorithms/Rationality/BitLenAdd.lean
 
-Second bit-length module for Claim 13.  It extends `Q1Paper.PaperI.BitLen` by
+Second bit-length module for Claim 1（论文 Claim 13）.  It extends `Q1Paper.PaperI.BitLen` by
 
 * the additive growth of the rational bit length
   `bitLenRat (q₁ + q₂) ≤ 1 + bitLenRat q₁ + bitLenRat q₂` (`bitLenRat_add`),

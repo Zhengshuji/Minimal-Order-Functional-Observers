@@ -30,7 +30,7 @@ theorem not_mulVec_injective_of_zero_col {K : Type*} [Field K]
   exact (hli.ne_zero j) (by ext i; exact hj i)
 
 
-/-- 零列给出标准基核向量：Claim 4 的矩阵层见证。 -/
+/-- 零列给出标准基核向量：Claim 2 的矩阵层见证。 -/
 theorem exists_nonzero_kernel_of_zero_col {K : Type*} [Field K]
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) (j : Fin n)
     (hj : ∀ i, A i j = 0) :
@@ -44,7 +44,7 @@ theorem exists_nonzero_kernel_of_zero_col {K : Type*} [Field K]
     simpa [hj i]
 
 
-/-- 成比例列给出具体非零核向量：Claim 5 的矩阵层见证。 -/
+/-- 成比例列给出具体非零核向量：Claim 3 的矩阵层见证。 -/
 theorem exists_nonzero_kernel_of_col_eq_smul {K : Type*} [Field K]
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) {j l : Fin n}
     (hjl : j ≠ l) (a : K) (h : A.col j = a • A.col l) :

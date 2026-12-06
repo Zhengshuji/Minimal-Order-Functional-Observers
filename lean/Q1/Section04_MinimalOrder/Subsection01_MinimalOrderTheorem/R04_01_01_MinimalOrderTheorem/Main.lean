@@ -418,14 +418,14 @@ theorem DEC_saturation_slot_of_le {p r0 n k : ℕ}
   DEC_of_le C A L0 ht (DEC_saturation_slot C A L0 N hN r h)
 
 
-/-- Claim 6 的公式部分：`q_min = r₀ + t_min`。 -/
+/-- Theorem 3 的公式部分：`q_min = r₀ + t_min`。 -/
 theorem qMin_eq {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
     (h : ∃ r, DEC C A L0 r) :
     qMin C A L0 h = r0 + minFreeRows C A L0 h := rfl
 
 
-/-- Claim 6 的可达性：`qMin` 处存在具体见证 `R`。 -/
+/-- Theorem 3 的可达性：`qMin` 处存在具体见证 `R`。 -/
 theorem qMin_attained {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K)
     (h : ∃ r, DEC C A L0 r) :

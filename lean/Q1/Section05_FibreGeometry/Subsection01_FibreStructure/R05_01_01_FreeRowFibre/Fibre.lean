@@ -4,7 +4,7 @@ import Mathlib
 /-!
 Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean
 
-§II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**).
+§II, Proposition 1（论文 Theorem 2） (**the fibre is a coset of `T ⊓ U`**).
 
 Paper statement (verbatim):
 
@@ -43,7 +43,7 @@ def fibre (T U : Submodule K E) (y : E) : Set E := {x | x ∈ T ∧ x + y ∈ U}
 theorem mem_fibre {T U : Submodule K E} {y x : E} :
     x ∈ fibre T U y ↔ x ∈ T ∧ x + y ∈ U := Iff.rfl
 
-/-- **Theorem 2 (nonemptiness).** The fibre is empty exactly when the translate misses,
+/-- **Proposition 1（论文 Theorem 2） (nonemptiness).** The fibre is empty exactly when the translate misses,
 i.e. `y ∉ U + T`.  This is the paper's `T ∩ (U - x) ≠ ∅ ⇔ x ∈ U + T`. -/
 theorem fibre_nonempty_iff (T U : Submodule K E) (y : E) :
     (fibre T U y).Nonempty ↔ y ∈ U ⊔ T := by
@@ -62,7 +62,7 @@ theorem fibre_nonempty_iff (T U : Submodule K E) (y : E) :
     rw [this]
     exact hu
 
-/-- **Theorem 2 (coset form).** Any point of the fibre generates it as a coset of the
+/-- **Proposition 1（论文 Theorem 2） (coset form).** Any point of the fibre generates it as a coset of the
 direction `T ⊓ U`; hence the fibre is affine with direction `T ⊓ U`. -/
 theorem fibre_eq_coset (T U : Submodule K E) (y : E) {x₀ : E}
     (hx : x₀ ∈ fibre T U y) :
@@ -82,14 +82,14 @@ theorem fibre_eq_coset (T U : Submodule K E) (y : E) {x₀ : E}
     rw [this]
     exact add_mem hxU hzU
 
-/-- **Theorem 2 (product over the rows).** The fibre of the paper is the product of the
+/-- **Proposition 1（论文 Theorem 2） (product over the rows).** The fibre of the paper is the product of the
 per-row fibres, so it is nonempty exactly when every row's translate lies in `U + T`;
 that is the paper's criterion `U Z'' ⊆ U + T`, read row by row. -/
 theorem fibre_prod_nonempty_iff {q : ℕ} (T U : Submodule K E) (y : Fin q → E) :
     (∀ i, (fibre T U (y i)).Nonempty) ↔ ∀ i, y i ∈ U ⊔ T :=
   forall_congr' fun i => fibre_nonempty_iff T U (y i)
 
-/-- **Theorem 2 (assembled coset form).** When every row's translate lies in `U + T` --- the paper's
+/-- **Proposition 1（论文 Theorem 2） (assembled coset form).** When every row's translate lies in `U + T` --- the paper's
 `U Z'' ⊆ U + T` read row by row --- the product of the row fibres is a coset of `(T ⊓ U)^q`:
 there is a point `g` of the product such that a tuple `x` lies in the product exactly when
 `x - g` lies in `(T ⊓ U)^q` row by row. -/

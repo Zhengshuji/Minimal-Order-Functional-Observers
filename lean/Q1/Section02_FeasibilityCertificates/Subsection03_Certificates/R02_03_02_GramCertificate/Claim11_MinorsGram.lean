@@ -9,7 +9,7 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 /-!
 Q1Paper/PaperI/Certificate/Minors/Claim11_MinorsGram.lean
 
-The final assembly of Claim 11:
+The final assembly of Proposition 5（论文 Claim 11）:
 
 * `maximalMinor_map`: minors commute with coefficient maps;
 * `natDegree_det_le`, `natDegree_maximalMinor_le`: the degree bound
@@ -125,7 +125,7 @@ theorem spectral_real_iff_minors {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ)
     obtain ⟨ρ, κ, hρ, hκ, hz⟩ := h z
     exact ⟨ρ, κ, hρ, hκ, by rwa [hminor]⟩
 
-/-! ### D/E. The final Claim 11 statement -/
+/-! ### D/E. The final Proposition 5（论文 Claim 11） statement -/
 
 /-- The index type of all ω × ω minors: pairs of injective row/column maps. -/
 abbrev minorIndex (q k ω : ℕ) : Type :=
@@ -137,7 +137,7 @@ noncomputable def minorFamily {q k ω : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ)
     minorIndex q k ω → ℝ[X] :=
   fun i => maximalMinor (pencil H HA) i.1.1 i.2.1
 
-/-- **Claim 11, final form.**  The pencil λ H - H_A has rank ω at every complex
+/-- **Proposition 5（论文 Claim 11）, final form.**  The pencil λ H - H_A has rank ω at every complex
 z exactly when the Gram system Zᵀ Z x = e₀ is solvable, where Z is the window
 matrix of the maximal minors. -/
 theorem claim11_iff_gram {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) ℝ) {ω : ℕ}

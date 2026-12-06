@@ -18,7 +18,7 @@
 | 04.01.01 | `lean/Q1/Section04_MinimalOrder/Subsection01_MinimalOrderTheorem/R04_01_01_MinimalOrderTheorem/Main.lean` | `DEC`、`DEC_succ`、`fromRows_zero_mul`、`fromRows_zero_pencil`、`rowSpace_fromRows_zero`、`rank_fromRows_zero`、`rawConditions_congr` |
 
 - 补零、秩不变式、单调性与饱和性已有 Lean 结果。
-- 最小阶公式与结构上界的完整端到端连接仍为部分形式化，见 04.01.01 的 3.2。
+- Theorem 3 的公式、上界与可达性已形式化；与 DP 可达维数、构造流程的端到端接入仍为部分形式化。
 
 - Subsection Tools：暂无
 - Lean 入口：`lean/Q1/Section04_MinimalOrder/Subsection01_MinimalOrderTheorem/Main.lean`

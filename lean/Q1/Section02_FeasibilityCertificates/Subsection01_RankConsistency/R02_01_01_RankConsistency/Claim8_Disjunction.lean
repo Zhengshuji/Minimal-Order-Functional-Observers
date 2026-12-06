@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_
 /-!
 Q1Paper/PaperI/Reduction/Subspace/Claim8_Disjunction.lean
 
-**Claim 8 (rank consistency): the disjunctive form.**  This file wires the paper's
+**Proposition 1（论文 Claim 8） (rank consistency): the disjunctive form.**  This file wires the paper's
 disjunction
 
   `∨_t [ e_t(Γ) > 0 ∧ e_{t+1}(Γ) = 0 ∧ e_{t+1}(Γ') = 0 ]`,     `Γ = M * Mᵀ`,
@@ -34,7 +34,7 @@ What is proved here (each docstring names the part of the paper's disjunction it
                                    written with both Gram matrices `Γ = M * Mᵀ` and
                                    `Γ' = M' * M'ᵀ`.
 
-Not wired: the paper's Claim 8 uses `Γ' = Γ + c cᵀ`, the Gram matrix of the *augmented*
+Not wired: the paper's Proposition 1（论文 Claim 8） uses `Γ' = Γ + c cᵀ`, the Gram matrix of the *augmented*
 matrix `[M  c]`.  `Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment` (in `GramRankAugmented.lean`) lives on the column index type
 `Fin n ⊕ Fin 1`, while `elemSymm` in `Claim8_SumSquares.lean` is stated for column index `Fin n`;
 applying `elemSymm` to `[M  c]` therefore needs either a reindexing `Fin n ⊕ Fin 1 ≃ Fin (n+1)`
@@ -163,7 +163,7 @@ theorem exists_rank_disjunct_pair {m n₁ n₂ : ℕ} (M : Matrix (Fin m) (Fin n
 
 /-! ## 6.  What is missing for the paper's literal `Γ' = Γ + c cᵀ` (not proved here)
 
-The paper's Claim 8 takes `Γ' = M Mᵀ + c cᵀ`, the Gram matrix of the augmented matrix
+The paper's Proposition 1（论文 Claim 8） takes `Γ' = M Mᵀ + c cᵀ`, the Gram matrix of the augmented matrix
 `[M  c] = Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.augment M c`.  `augment M c` has column index `Fin n ⊕ Fin 1`, whereas
 `elemSymm` (`PaperI/Claim8_SumSquares.lean`) is stated for column index `Fin n`.  So the literal
 disjunct `e_{t+1}(Γ') = 0` cannot be written with `elemSymm` without one of
@@ -176,7 +176,7 @@ disjunct `e_{t+1}(Γ') = 0` cannot be written with `elemSymm` without one of
   `PaperI/CauchyBinet.lean` is already stated for a general `ι`; only `Claim8_SumSquares.lean`
   specialises the column index to `Fin n`.)
 
-With either of these, the paper's Claim 8 in disjunctive form would read
+With either of these, the paper's Proposition 1（论文 Claim 8） in disjunctive form would read
 
   `(∃ b, M.mulVec b = c) ↔ ∃ t, 0 < elemSymm M t ∧ elemSymm M (t + 1) = 0 ∧ e_{t+1}(Γ') = 0`,
 

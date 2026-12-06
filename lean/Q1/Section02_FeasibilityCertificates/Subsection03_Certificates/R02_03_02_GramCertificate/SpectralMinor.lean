@@ -6,7 +6,7 @@ import Mathlib.Algebra.Polynomial.Eval.Defs
 /-!
 Q1Paper/PaperI/Certificate/Minors/SpectralMinor.lean
 
-The pencil-level rank/minors equivalence behind Claim 11:
+The pencil-level rank/minors equivalence behind Proposition 5（论文 Claim 11）:
 
   `(∀ z, rank (z • H - H_A) = ω)  ↔  ∀ z, some ω × ω minor of the pencil is nonzero`.
 
@@ -42,7 +42,7 @@ theorem pencil_map_eval {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) (z : K) :
     Polynomial.eval_C, Polynomial.eval_X, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
   ring
 
-/-- **Claim 11, the middle equivalence.**  For `H_A = F H` and `rank H = ω`, the
+/-- **Proposition 5（论文 Claim 11）, the middle equivalence.**  For `H_A = F H` and `rank H = ω`, the
 pencil has rank `ω` at every `z` exactly when its maximal minors have no common
 root. -/
 theorem spectral_iff_minors {q k : ℕ} (H HA : Matrix (Fin q) (Fin k) K) {ω : ℕ}

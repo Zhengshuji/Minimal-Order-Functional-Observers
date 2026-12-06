@@ -7,7 +7,7 @@ import Q1.Tools.BasisExtraction
 /-!
 Q1Paper/PaperI/Reduction/Subspace/Claim8_SumSquares.lean
 
-**The algebraic core of Claim 8's disjunction, with no spectral theorem.**
+**The algebraic core of Proposition 1（论文 Claim 8）'s disjunction, with no spectral theorem.**
 
 For `M : Matrix (Fin m) (Fin n) ℝ` let `Γ := M * Mᵀ` be the Gram matrix of the rows of `M`,
 and let `elemSymm M j` be the `j`-th elementary symmetric function of `Γ`, i.e. the sum of its
@@ -249,7 +249,7 @@ theorem exists_gramBlock_ne_zero_of_le_rank {j : ℕ} (M : Matrix (Fin m) (Fin n
 
 /-! ## 6.  Main theorem -/
 
-/-- **Claim 8's algebraic fact.**  For `M : Matrix (Fin m) (Fin n) ℝ` and any `j`, the `j`-th
+/-- **Proposition 1（论文 Claim 8）'s algebraic fact.**  For `M : Matrix (Fin m) (Fin n) ℝ` and any `j`, the `j`-th
 elementary symmetric function of the Gram matrix `M * Mᵀ` is positive iff `j ≤ rank M`.
 
 No spectral theorem is used: the proof is Cauchy–Binet plus `rank = size of the largest

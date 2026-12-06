@@ -7,7 +7,7 @@ import Q1.Section05_FibreGeometry.Subsection01_FibreStructure.R05_01_02_Criterio
 /-!
 Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Criterion.lean
 
-§III, Theorem 4 in Lean form (sufficiency direction).
+§III, Proposition 2（论文 Theorem 4） in Lean form (sufficiency direction).
 
 Chain assembled here:
 
@@ -38,7 +38,7 @@ noncomputable def minor {q k d : ℕ} (M : Matrix (Fin q) (Fin k) (Polynomial K)
     (p : (Fin d → Fin q) × (Fin d → Fin k)) : Polynomial K :=
   (M.submatrix p.1 p.2).det
 
-/-- **Theorem 4, sufficiency.** If the family of `d`-minors of a polynomial matrix has unit gcd, then
+/-- **Proposition 2（论文 Theorem 4）, sufficiency.** If the family of `d`-minors of a polynomial matrix has unit gcd, then
 the matrix obtained by evaluating at any `x` has rank at least `d`. -/
 theorem le_rank_map_of_isUnit_gcd_minor {q k d : ℕ}
     (M : Matrix (Fin q) (Fin k) (Polynomial K))

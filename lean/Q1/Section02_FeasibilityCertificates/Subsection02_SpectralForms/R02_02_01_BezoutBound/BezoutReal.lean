@@ -5,7 +5,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_01
 /-!
 Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_01_BezoutBound/BezoutReal.lean
 
-The real-coefficient Bézout lemma of the earlier decision-side manuscript (Claim 9, labels `lem:bezout`, `sec:bezout`).
+The real-coefficient Bézout lemma of the earlier decision-side manuscript (Proposition 2（论文 Claim 9）, labels `lem:bezout`, `sec:bezout`).
 
 the earlier decision-side manuscript needs multipliers `g_i` that are *real* polynomials, because the identity
 `∑ g_i f_i = 1` is substituted into a real system of polynomial equations.  The
@@ -19,7 +19,7 @@ Main results:
   polynomial of positive degree has a complex root);
 * `isCoprime_of_no_common_complex_root` : two real polynomials without a common complex
   root are coprime in `ℝ[X]` (steps 1–2 of the paper's proof);
-* `exists_bezout_family_real` : Claim 9 — for a finite family `f_i ∈ ℝ[λ]` of degree at most
+* `exists_bezout_family_real` : Proposition 2（论文 Claim 9） — for a finite family `f_i ∈ ℝ[λ]` of degree at most
   `ω ≥ 1` without a common complex root there are real `g_i` with `∑ g_i f_i = 1` and
   `natDegree g_i < ω` (step 3).
 
@@ -239,7 +239,7 @@ lemma exists_avoid_complex_roots (f : ι → ℝ[X])
   · rw [show ell' ⟨z, hzs⟩ = imComb f z from h]
     exact him
 
-/-- **Claim 9 of the earlier decision-side manuscript** (`lem:bezout`): let `f₁,…,f_s ∈ ℝ[λ]` have degree at most `ω`
+/-- **Proposition 2（论文 Claim 9） of the earlier decision-side manuscript** (`lem:bezout`): let `f₁,…,f_s ∈ ℝ[λ]` have degree at most `ω`
 and no common complex root.  Then there are *real* polynomials `g_i` with
 `natDegree g_i < ω` and `∑ i, g_i f_i = 1`. -/
 theorem exists_bezout_family_real {f : ι → ℝ[X]} {ω : ℕ}

@@ -7,7 +7,7 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 /-!
 Q1Paper/PaperI/Certificate/Gram/Claim12.lean
 
-Claim 12 of the earlier decision-side manuscript: the Gram certificate for a full-column-rank pencil.
+02.03.01 Theorem 1（论文 Claim 12） of the earlier decision-side manuscript: the Gram certificate for a full-column-rank pencil.
 For `X, G : Matrix (Fin q) (Fin ω) ℝ` with `rank X = ω ≥ 1`, the pencil
 `Q(λ) = λ X - G` has rank `ω` for every complex `λ` if and only if the Gram
 system `Z_Qᵀ Z_Q x = e₀` is solvable, where `Z_Q` is the window matrix of the
@@ -46,7 +46,7 @@ theorem exists_left_inverse_of_rank_eq {q ω : ℕ} (X : Matrix (Fin q) (Fin ω)
   rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_mul, Matrix.mulVecLin_one, hXL]
   exact hg
 
-/-- **Claim 12.**  The full-column-rank pencil `λ X - G` has rank `ω` at every
+/-- **02.03.01 Theorem 1（论文 Claim 12）.**  The full-column-rank pencil `λ X - G` has rank `ω` at every
 complex `λ` exactly when `Z_Qᵀ Z_Q x = e₀` is solvable. -/
 theorem claim12_iff_gram {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) ℝ)
     (hω : 1 ≤ ω) (hrank : X.rank = ω) :

@@ -5,7 +5,7 @@ import Mathlib
 /-!
 Q1Paper/PaperI/Algorithms/Rationality/BitLen.lean
 
-Bit-length foundation for Claim 13.
+Bit-length foundation for Claim 1（论文 Claim 13）.
 
 Contents:
 * `bitLenInt` : scalar bit length of an integer, with the convention `bitLenInt 0 = 0`;

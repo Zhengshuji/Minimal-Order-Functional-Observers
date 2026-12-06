@@ -6,7 +6,7 @@ Q1Paper/PaperV/Algebra/Polynomial/FamilyGcd.lean
 
 §III, the finite-family form of the criterion's algebraic core.
 
-Paper statement (Theorem 4, family form): a finite family of nonzero polynomials over an
+Paper statement (Proposition 2（论文 Theorem 4）, family form): a finite family of nonzero polynomials over an
 algebraically closed field has a greatest common divisor which is a unit exactly when the family
 admits no common root.  This is the form actually used in the paper, where the family is the set of
 all `d'`-minors of the pencil.
@@ -26,7 +26,7 @@ attribute [local instance] Classical.decEq
 
 namespace Q1.Section05_FibreGeometry.Subsection01_FibreStructure.Criterion
 
-/-- **Theorem 4, family form.** For a finite family of nonzero polynomials over an algebraically
+/-- **Proposition 2（论文 Theorem 4）, family form.** For a finite family of nonzero polynomials over an algebraically
 closed field, the gcd of the family is a unit iff the family has no common root. -/
 theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
     {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (hne : ∀ i ∈ s, f i ≠ 0) :
@@ -54,7 +54,7 @@ theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
       Polynomial.dvd_iff_isRoot.mp
         (dvd_trans (Polynomial.dvd_iff_isRoot.mpr hx) (Finset.gcd_dvd hi))
 
-/-- **Theorem 4, sufficiency at a point.** If the family of minors has gcd one, then at every `x` at
+/-- **Proposition 2（论文 Theorem 4）, sufficiency at a point.** If the family of minors has gcd one, then at every `x` at
 least one member of the family is nonzero at `x`: this is the step "the pencil has full rank at every
 `λ`" in the criterion. -/
 theorem exists_eval_ne_zero_of_isUnit_gcd {K : Type*} [Field K] [IsAlgClosed K]
@@ -66,7 +66,7 @@ theorem exists_eval_ne_zero_of_isUnit_gcd {K : Type*} [Field K] [IsAlgClosed K]
   exact ⟨i, hi, by simpa [Polynomial.IsRoot.def] using hne0⟩
 
 
-/-- **Theorem 4, necessity at a point.** If some `x` makes every member of the family vanish, the gcd
+/-- **Proposition 2（论文 Theorem 4）, necessity at a point.** If some `x` makes every member of the family vanish, the gcd
 cannot be a unit: this is the shape used when a single fibre point already fails the rank condition. -/
 theorem not_isUnit_gcd_of_forall_eval_eq_zero {K : Type*} [Field K] [IsAlgClosed K]
     {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (x : K)
