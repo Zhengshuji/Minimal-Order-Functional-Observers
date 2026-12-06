@@ -45,4 +45,4 @@ Section 04 回答"最小阶是多少、如何判定、如何构造"。04.01 给�
 |---|---|
 | 前驱 | Section00（结构界）、Section02（谱条件） |
 | 后继 | 无（本 Section 是文献 [57] 结论的收口） |
-| 被依赖的接口 | 无独立 Lean；接口见各 Result 的 3.2 节 |
+| 被依赖的接口 | R04_01_01_MinimalOrderTheorem、R04_02_01_SpectralBounds、R04_02_02_SpectralBounds、R04_03_01_Construction、R04_03_02_Construction |
