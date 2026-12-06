@@ -799,7 +799,9 @@
     "pinnedEvaluation_image_antitone",
     "pinnedSectionSpace_finite",
     "exists_pinned_section_frame",
-    "exists_pinned_capacity_profile"
+    "exists_pinned_capacity_profile",
+    "exists_forall_eval_ne_zero",
+    "exists_common_witness_of_prefix_polynomials"
    ],
    "missing": [
     "接入原始观测器压缩到右块多项式坐标的等价，证明紧前缀的饱和行列式确实给出次数差，并与 06.02.01 的全频率充分性合并。",
