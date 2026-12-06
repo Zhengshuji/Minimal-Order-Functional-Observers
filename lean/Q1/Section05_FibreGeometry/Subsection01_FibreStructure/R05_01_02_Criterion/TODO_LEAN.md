@@ -16,3 +16,14 @@
 ## 对现有问题的回复
 
 将 `R := MvPolynomial σ ℚ` 与 `K := FractionRing R` 固定在一个小节，只在 `K[X]` 上做一元 Bézout。把每个 Bézout 系数多项式的有限个系数写为分式，对所有分母取积 b，并证明 b 非零。逐系数提升得到 `R[X]` 中的恒等式，等式可经系数环到分式域的单射验证。避免直接对整条矩阵/多项式塔 `simp`，将常数映射、乘积清分母和 map 的单射各自封成小引理。先用两个一元多项式测试，再泛化有限族并代入 `exists_witness_bitlength_of_clear_identity`。多元系数环本身不能直接套 PID 的 Bézout。
+
+## 详细问题与期望帮助
+
+**问题。** 数学部分已完整；唯一缺口是把 `exists_clear_identity` 实例化到 `ℚ`。构造 `RatClear.lean` 后，单文件 `lake env lean` 曾返回 0，但完整 `lake build` 在 `set_option maxHeartbeats 10000000` 下仍于 **1227s** 触发 `whnf` 超时。问题集中在 `FractionRing (MvPolynomial σ ℚ)` 的展开，不是心跳设小。
+
+**期望帮助。** 希望得到具体的 Lean 性能绕法：
+1. 不用 `FractionRing`，先在一元 `Polynomial (MvPolynomial σ ℚ)` 上做 Bézout，再逐系数清分母并提升；
+2. 或提供 `IsFractionRing` 的轻量局部化接口/`opaque` 包装，使 `exists_clear_identity` 的实例化不展开整条分式域塔；
+3. 或给出 Mathlib 中已有的“多项式环上 gcd 为单位 ⇒ 存在清分母恒等式”实现。
+
+**不要的替代。** 不接受把 `exists_clear_identity` 降级为公理；目标仍是让 `lake build` 通过。

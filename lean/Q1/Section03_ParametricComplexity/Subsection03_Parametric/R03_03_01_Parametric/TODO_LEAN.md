@@ -17,3 +17,17 @@
 ## 对现有问题的回复
 
 先在单张 `ChartIndex` 上固定坐标类型，把枢轴块填单位阵、自由块填变量。复用 03.02.01 的 `chartPoly_eval` 验证每个条目的赋值。公式原子可取整数多项式等零及不等零，秩至多 r 用所有 (r+1) 阶子式为零，秩至少 r 用某个 r 阶子式非零。先证单图卡的赋值 ↔ 兼容矩阵，再用图卡覆盖和早接受分支拼成 `chart_sat_iff_dec`。逻辑等价证明后另算分支数、单公式编码大小与后端成本；检查输入规模的指数是否独立于参数，才能称作 FPT。
+
+## 详细问题与期望帮助
+
+**问题。** 目前只有 `ChartIndex` 结构及其基本界；没有公式语法，也没有 `chartMatrix`/`chartCompatible`/`chartFormula` 的显式定义。`chart_sat_iff_dec` 需要先把图卡的方程写成存在实数公式（变量 `X,G,x`，秩条件用子式，Gram 条件用多项式），而当前 Lean 树没有这层 AST/编码。
+
+**期望帮助。** 希望给出一个最小 `ChartFormula` 设计，例如：
+- 原子：`eqZero p`、`neZero p`、`rankLe r`、`rankGe r`；
+- 组合：`and`、`or`、`exists`；
+- 语义 `Satisfies : ChartFormula → (X,G,x) → Prop`；
+- 编码函数 `encode : ChartFormula → String/List` 及长度界。
+
+并说明如何用 03.02.01 的 `chartPoly_eval` 把单张图卡的赋值接到 `chartMatrix`。如果已有 Mathlib 的实代数公式/半代数集接口，请给出具体模块和用法。
+
+**验收。** `chart_sat_iff_dec` 的陈述要显式写出早接受分支与图卡析取；不要只证一个“抽象满足关系”。

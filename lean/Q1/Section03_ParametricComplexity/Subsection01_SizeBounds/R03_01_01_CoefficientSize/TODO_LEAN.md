@@ -16,3 +16,14 @@
 ## 对现有问题的回复
 
 现可直接从 `MinorEnum.lean` 的 `windowZ_gramEntry_eq_sum_all_minors` 和 `PairAndGramBounds.lean` 的 `rational_fullMinorWindow_gram_bitLen_le` 接续，无需再写全子式枚举。先为实际图卡逐项给出到窗口行列索引的映射；对移位超出范围的条目证明为零，其余用系数等式重写。对 `H=L₀N`、`H_A=(L₀A)N` 分别展开矩阵乘积，记录每次内维数和输入高度，再把结果代入 `RatPencilInputModel.lean` 的左因子引理。最终分别实例化固定阶与固定参数的条目界，再取共同上界；零自由行用空索引的和为零单独验收。
+
+## 详细问题与期望帮助
+
+**问题。** 现有 `ExplicitChartBounds.lean` 已有若干“给定矩阵乘积”的位长界，但还不是实际图卡系统：`chartMatrix` 的行、窗口移位、Gram 条目与 `MinorEnum.windowZ_gramEntry_eq_sum_all_minors` 的索引还没有显式对应；`H=L₀N`、`H_A=(L₀A)N` 的实际乘积装配、固定阶/固定参数两套系统也尚未接到同一声明。另一个细节是极大子式枚举目前不是“全部子式遍历”，`ri,ci` 是任意选取。
+
+**期望帮助。** 需要：
+1. 一个把实际图卡行映射到窗口行列索引的接口（并对越界项证明为零）；
+2. 整数多项式矩阵展开与有限子式枚举的 Lean 模板（`Matrix.det` 排列展开 + `MvPolynomial` 支撑/次数）；
+3. 把 `chartMatrix`、右端、Gram 条目的位长逐项接到 `bitLenRat_*` 引理的桥。
+
+**期望的验收方式。** 每个系统（固定阶、固定参数、零自由行）各有一个带显式输入位长的声明，最后取共同上界；不要用“抽象界 + 显式假设”代替实际系统。

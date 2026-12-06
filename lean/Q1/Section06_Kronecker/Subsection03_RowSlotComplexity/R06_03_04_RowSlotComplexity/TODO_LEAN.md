@@ -16,3 +16,14 @@
 ## 对现有问题的回复
 
 先做显式表与可计算提升器参数化的求解器：在已证截回上界内按升序扫描阶数，对每个候选用该约定的秩守卫过滤；命中后恢复次数列，调用返回矩阵数据及正确性证明的提升器。若合法路径只给 `∃ M`，则 FIND 的 Lean 实现仍缺（需补强 06.02.03/06.03.02，不能改 FIND 目标）。用扫描前缀均失败证明返回阶最小，用截回定理证明扫描结束返回 `none` 当且仅当无解。将独立行与可冗余行两种维数表分别实例化，最后对读取输入、扫描、回溯、提升及输出计费。保留 `unboundedSlotSolver_spec` 作为结果对照。
+
+## 详细问题与期望帮助
+
+**问题。** `scanSolver`、`SlotLifter`、`slotScanSolver_spec`、`classicalSlotLifter`、`classicalSlotScan_spec` 已完成。但这些仍不是可执行 FIND：`classicalSlotLifter` 用 `Classical.choice`；06.02.03 的 `traceback` 只返回次数列，06.03.02 的补基存在性用 `choose` 不返回矩阵。因此 `FIND` 的 Lean 实现缺一个“把 DP 次数列变成实际矩阵”的可计算 lifter。
+
+**期望帮助。** 需要：
+1. 06.02.03 的 `traceback` 返回 `R`（矩阵）及正确性证明，或 06.03.02 给出构造性补基并返回矩阵；
+2. 一个可计算 `SlotLifter`：对每个 `q`，从候选次数列/秩守卫得到 `Option (Matrix ...)`，并证明 `none ↔ ¬DEC`、`some R → DEC ∧ SlotGood`；
+3. 读取输入、扫描、回溯、提升、输出矩阵的位成本。
+
+**明确要求。** FIND 是成果文档的要求，不能降级为只做 DEC/扫描；若现有接口只给 `∃ M`，应补强 06.02.03/06.03.02，而不是修改 FIND 目标。

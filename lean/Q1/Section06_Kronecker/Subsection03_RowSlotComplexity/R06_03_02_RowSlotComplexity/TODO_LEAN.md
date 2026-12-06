@@ -12,3 +12,11 @@
 ## 对现有问题的回复
 
 直接复用 06.03.01 对同一输入、同一可行模型证明的维数集合等式。对每种阶数约定单独展开秩守卫，先将表内成员变成实际子空间，再用 `pinned_lift_iff` 和 `slot_matrix_iff` 转成矩阵；逆向从矩阵取像并按相同守卫回填。独立行要求秩等于行数，允许冗余行时只需对应上界，不能互换。用零行、零秩和恰满秩三个边界核对 `accepts_reachable_iff_has_bounded_matrix` 的量词及维数范围。
+
+## 详细问题与期望帮助
+
+**问题。** 矩阵层已完成：`exists_fromRows_basis_of_le`、`slot_matrix_iff`、`output_independent_subspace_iff`、`accepts_iff_has_matrix`，以及给定准确可达维数表时的 `q≤n` 截断。唯一缺口是 `hDims`：把原始实例代入有理压缩数据，并由 06.01.02、06.02.01 证明 DP 可达表恰为实际可达维数。
+
+**期望帮助。** 需要 06.03.01 的 `ReachableDimensions` 定义与两侧包含关系；对三种阶数约定分别展开秩守卫，用 `pinned_lift_iff`、`slot_matrix_iff` 把表成员转成矩阵，再从矩阵取像回填。请给出 `hDims` 的目标签名。
+
+**不要的替代。** 不把 `hDims` 作为显式假设。

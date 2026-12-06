@@ -16,3 +16,14 @@
 ## 对现有问题的回复
 
 `pointwise_hall_iff_capacity` 已给出 Hall 数值化入口。先在两张图分别写原始压缩与右块截面的双向映射，验证在交集上一致且与评价交换。紧前缀上对饱和像取行列式线；只在已证标架可逆的区域取过渡行列式，并计算源线丛贡献的 Σeᵢ。用 `rightBlockSection_chart_overlap` 核对坐标反演及指数符号，再应用 `nowhere_zero_polynomial_section_iff`。单个紧前缀可行为存在命题，最后需对同一组列证明全部前缀同时成立，才能调用 06.02.01。
+
+## 详细问题与期望帮助
+
+**问题。** `exists_pinned_section_frame` 只对单个 `(a,e)` 给出标架；`pointwise_hall_iff_capacity` 已把逐点 Hall 数值化。但前缀判据需要**同一组列**对所有前缀 `e` 同时有效。当前 Lean 没有跨 `e` 同时选列的定理，也没有反例说明它一般不成立。另一个缺口是紧前缀的饱和行列式给出次数差 `D_det(e)-Σe_i`，需要 `rightBlockSection_chart_overlap` 的坐标反演与指数符号。
+
+**期望帮助。** 希望得到：
+1. 一个跨前缀同时选列的定理（flag matroid/有限选择/紧性）或明确反例；
+2. `D_det` 与商环秩/次数差的桥接引理；
+3. 用 `nowhere_zero_polynomial_section_iff` 的目标签名。
+
+**不要的替代。** 不接受“假设商环秩=次数差”的条件版收尾。

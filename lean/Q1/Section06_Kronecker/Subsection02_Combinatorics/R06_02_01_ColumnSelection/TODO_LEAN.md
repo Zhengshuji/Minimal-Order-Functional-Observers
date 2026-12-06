@@ -14,3 +14,12 @@
 ## 对现有问题的回复
 
 先从 06.02.02 `PinnedSections.lean` 的 `exists_pinned_section_frame` 取标架，从 `PolynomialRankProfile.lean` 的 `rightBlockSection_chart_overlap` 对齐两张图。固定支撑及非零枢轴，把相关系数除以该枢轴，另证所得规范化解可反向恢复相关性。用 `ker_pivotResidualLinear` 识别商化的核，用 `finrank_map_pivotResidual_add` 核算纤维维数。对每个支撑分别证明坏点包含在给定真闭集，有限频率之外另测倒数图的零点；再把覆盖和例外集证明交给 `global_of_bad_locus_polynomial`。点点存在独立选列仍缺一组同时有效的参数。
+
+## 详细问题与期望帮助
+
+**问题。** 纯组合/多项式部分已完成：`exists_coeff_at_point_iff_hall`、`exists_greatest_tight`、`global_independence_implies_pointwise_hall`、`global_of_bad_locus_polynomial`，以及 `exists_rational_full_rank_of_affine_incidences` 的抽象合成。缺的是实际右块截面标架：
+- 06.01.02 的具体评价映射 `ev` 与 `pinnedSectionSpace` 标架；
+- 把秩亏损列转成 `exists_normalized_dependence` 的支撑；
+- 构造 `hcover`/`hexception` 所需的实际支撑关联与例外点（含无穷远）。
+
+**期望帮助。** 希望 06.01.02 给出具体的 `ev` 和标架，并提供“评价与商化交换”的引理；再给出把实际列条件映射到抽象合成输入的目标签名。没有这些，组合层无法接实际矩阵。
