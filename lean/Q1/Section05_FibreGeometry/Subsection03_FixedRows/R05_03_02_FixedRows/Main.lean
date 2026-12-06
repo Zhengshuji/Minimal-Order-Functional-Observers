@@ -29,4 +29,27 @@ theorem finite_monic_divisors {K : Type*} [Field K] {f : K[X]} (hf : f ≠ 0) :
   · simpa [hmonic.leadingCoeff] using
       (Polynomial.leadingCoeff_mul_prod_normalizedFactors g)
 
+
+/-- 不可约空间不能被有限个真闭集覆盖。 -/
+theorem exists_not_mem_finite_closed {X : Type*} [TopologicalSpace X] [IrreducibleSpace X]
+    {ι : Type*} [Fintype ι] (F : ι → Set X)
+    (hclosed : ∀ i, IsClosed (F i)) (hproper : ∀ i, F i ≠ Set.univ) :
+    ∃ x : X, ∀ i, x ∉ F i := by
+  classical
+  by_contra h
+  push_neg at h
+  let t : Finset (Set X) := Finset.univ.image F
+  have htclosed : ∀ z ∈ t, IsClosed z := by
+    intro z hz
+    obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hz
+    exact hclosed i
+  have hcover : (Set.univ : Set X) ⊆ ⋃₀ (t : Set (Set X)) := by
+    intro x _
+    obtain ⟨i, hi⟩ := h x
+    exact Set.mem_sUnion.mpr ⟨F i, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩, hi⟩
+  obtain ⟨z, hz, hsub⟩ :=
+    (isIrreducible_iff_sUnion_isClosed.mp (IrreducibleSpace.isIrreducible_univ X)) t htclosed hcover
+  obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hz
+  exact hproper i (Set.eq_univ_of_univ_subset hsub)
+
 end Q1.Section05_FibreGeometry.Subsection03_FixedRows.FixedRows050302

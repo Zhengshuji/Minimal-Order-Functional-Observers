@@ -7,7 +7,7 @@
 - 为什么没有完成：05.03.01 的模型层实例化（`H₀/G₀/W₀` 代入、`G₀∈T^{r₀}`、`UZ''⊆U+T`）尚未迁入 Lean；射影关联簇的维数接口仍缺；“固定次数首一多项式有限”已由 `finite_monic_divisors` 完成。
 - 需要的帮助（Lean 框架/方法）：
   - 先提供 05.03.01 的模型实例化接口，把 `fixedIncidence` 接到真实矩阵；
-  - 提供射影维数/交集维数估计的 Lean 接口；
+  - 射影维数/交集维数估计仍需接口；不可约空间有限闭覆盖分支已由 `exists_not_mem_finite_closed` 提供。
   - 首一因子有限性已由 `finite_monic_divisors` 提供，无需再申请。
 - 验收：`lake build ...R05_03_02...Main` 通过；定理 29 的声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
