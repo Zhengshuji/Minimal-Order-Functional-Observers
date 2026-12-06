@@ -303,4 +303,15 @@ def SlotCandidate.ofMatrix {n r : ℕ} {K : Type*} (M : Matrix (Fin r) (Fin n) K
     (M : Matrix (Fin r) (Fin n) K) :
     candidateAt (SlotCandidate.ofMatrix M) r rfl = M := rfl
 
+
+/-- 由长度恰为 `r` 的行向量列表构造候选。 -/
+def SlotCandidate.ofRowList {n r : ℕ} {K : Type*} (rows : List (Fin n → K))
+    (h : rows.length = r) : SlotCandidate r n K :=
+  SlotCandidate.ofMatrix (fun i j => (rows.get (Fin.cast h.symm i)) j)
+
+/-- `ofRowList` 的行数就是列表长度。 -/
+@[simp] theorem SlotCandidate.ofRowList_rows {n r : ℕ} {K : Type*}
+    (rows : List (Fin n → K)) (h : rows.length = r) :
+    (SlotCandidate.ofRowList rows h).rows = r := rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

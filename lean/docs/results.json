@@ -1388,6 +1388,8 @@
     "listLifterAux_spec",
     "listSlotLifter",
     "SlotCandidate.ofMatrix",
+    "SlotCandidate.ofRowList",
+    "SlotCandidate.ofRowList_rows",
     "candidateAt_ofMatrix",
     "classicalSlotLifter",
     "classicalSlotScan_spec"
