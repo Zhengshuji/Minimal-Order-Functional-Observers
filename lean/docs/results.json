@@ -637,6 +637,9 @@
     "fibre_prod_coset",
     "fibre_prod_nonempty_iff",
     "matrix_rowFibre_eq_coset",
+    "matrix_rowFibre_eq_coset_leftInverse",
+    "Tker",
+    "Tker_eq_rowSpace",
     "rowFibre_eq_coset",
     "rowFibre_prod_eq_coset"
    ],

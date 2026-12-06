@@ -70,4 +70,66 @@ theorem matrix_rowFibre_eq_coset {n k q : ℕ}
   simpa [Matrix.vecMulLinear_apply] using
     (rowFibre_prod_eq_coset (Matrix.vecMulLinear N) (Matrix.vecMulLinear (A * N)) H L0 hL0)
 
+
+/-- **具体左逆表示**：取 `N` 的左逆 `S`（`S*N=1`），固定 `H` 后纤维的基点可写成
+`H ᵥ* (S * (A*N)) = H ᵥ* (S*A*N)`。 -/
+theorem matrix_rowFibre_eq_coset_leftInverse {n k q : ℕ}
+    (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
+    (S : Matrix (Fin k) (Fin n) K) (hS : S * N = 1)
+    (H : Fin q → Fin k → K) :
+    {HA : Fin q → Fin k → K | ∃ L : Fin q → Fin n → K,
+        (∀ i, Matrix.vecMul (L i) N = H i) ∧
+          ∀ i, Matrix.vecMul (L i) (A * N) = HA i}
+      = {HA : Fin q → Fin k → K | ∃ Z : Fin q → Fin n → K,
+          (∀ i, Matrix.vecMul (Z i) N = 0) ∧
+            ∀ i, HA i = Matrix.vecMul (H i) (S * (A * N)) + Matrix.vecMul (Z i) (A * N)} := by
+  have hL0 : ∀ i, Matrix.vecMul (Matrix.vecMul (H i) S) N = H i := by
+    intro i
+    rw [Matrix.vecMul_vecMul, hS]
+    simp
+  have h := matrix_rowFibre_eq_coset N A H (fun i => Matrix.vecMul (H i) S) hL0
+  simpa [Matrix.vecMul_vecMul] using h
+
+
+/-- `T_ker = {l (A*N) | l N = 0}`，作为 `Fin k → K` 的子空间。 -/
+def Tker {n k : ℕ} (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K) :
+    Submodule K (Fin k → K) :=
+  (LinearMap.ker (Matrix.vecMulLinear N)).map (Matrix.vecMulLinear (A * N))
+
+/-- 具体左逆下的 `T_ker` 行空间表示：`T_ker = row((I-N*S)*(A*N))`。 -/
+theorem Tker_eq_rowSpace {n k : ℕ} (N : Matrix (Fin n) (Fin k) K)
+    (A : Matrix (Fin n) (Fin n) K) (S : Matrix (Fin k) (Fin n) K)
+    (hS : S * N = 1) :
+    Tker N A = Submodule.span K
+      (Set.range (((1 : Matrix (Fin n) (Fin n) K) - N * S) * (A * N)).row) := by
+  classical
+  let M : Matrix (Fin n) (Fin k) K := ((1 : Matrix (Fin n) (Fin n) K) - N * S) * (A * N)
+  ext v
+  constructor
+  · rintro ⟨l, hl, rfl⟩
+    have hl0 : Matrix.vecMul l N = 0 := by
+      simpa [Matrix.vecMulLinear_apply] using hl
+    have hzero : Matrix.vecMul l (N * S) = 0 := by
+      rw [← Matrix.vecMul_vecMul, hl0]
+      simp
+    have hl' : l = Matrix.vecMul l ((1 : Matrix (Fin n) (Fin n) K) - N * S) := by
+      rw [Matrix.vecMul_sub, Matrix.vecMul_one, hzero, sub_zero]
+    change Matrix.vecMul l (A * N) ∈ Submodule.span K (Set.range M.row)
+    rw [hl', Matrix.vecMul_vecMul]
+    rw [Matrix.vecMul_eq_sum]
+    refine Submodule.sum_mem _ fun i _ => ?_
+    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  · intro hv
+    refine Submodule.span_le.mpr ?_ hv
+    rintro _ ⟨j, rfl⟩
+    refine ⟨Matrix.vecMul (Pi.single j 1) ((1 : Matrix (Fin n) (Fin n) K) - N * S), ?_, ?_⟩
+    · change Matrix.vecMul (Matrix.vecMul (Pi.single j 1) ((1 : Matrix (Fin n) (Fin n) K) - N * S)) N = 0
+      rw [Matrix.vecMul_vecMul]
+      have hzero : ((1 : Matrix (Fin n) (Fin n) K) - N * S) * N = 0 := by
+        rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, hS, Matrix.mul_one, sub_self]
+      rw [hzero]
+      simp
+    · change Matrix.vecMul (Matrix.vecMul (Pi.single j 1) ((1 : Matrix (Fin n) (Fin n) K) - N * S)) (A * N) = M.row j
+      rw [Matrix.vecMul_vecMul, Matrix.single_one_vecMul]
+
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.FreeRowFibre
