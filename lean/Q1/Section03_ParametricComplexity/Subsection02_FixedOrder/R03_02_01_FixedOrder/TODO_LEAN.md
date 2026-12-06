@@ -52,10 +52,8 @@ end ChartCostDraft
 
 ## 实施顺序
 
-1. **索引与秩析取**。目标 1 与 4 用 `Fintype.card_sum`、`Fintype.card_prod`、`Fintype.card_fin`，再用 `ring` 化简。目标 2 同时用 `elemSymm_pos_iff_rank_ge` 和 `elemSymmGen_eq_zero_iff_rank_lt`。增广矩阵列为 `Fin n ⊕ Fin 1`，用 `Claim8ElemSymm` 的一般版。证明接一列只增不减的下界，取旧矩阵的列嵌入，调用 `Matrix.rank_submatrix_le`。选择 `s=M.rank` 证明正向。注意 `s=0` 也要进入析取。
-2. **显式系数**。复用 `R03_02_01_FixedOrder.ChartLinearSystem.chartLhs` 和 `chartMatrix`。先公开并证明单项公式 `chartMatrix ... a u = chartLhs ... (Pi.single u 1) a`。当前 `chartLinear` 是 private，可把公开引理放在同一文件。随后四个行索引分支分别给出常数、`X` 的变量、`G` 的变量、由 `D` 加权的线性式。用 `eval₂_add`、`eval₂_mul` 和有限求和验证目标 3。给出每个系数的总次数至多 1，再处理矩阵增广与 Gram 的次数。
-3. **有理数据与高度**。用 `R02_04_01_RationalBasis.ChartFinal.exists_chart_data_bounded` 取得输入基和高度。当前 `R03_02_01_FixedOrder.PivotChart.exists_rat_rowPair_annihilator` 的选择来自商空间，按存在性使用。改用 Section 02 的有理零空间基构造具体 `D`，证明其零空间是同一个行对空间，再用 `chart_annihilator_rat_real` 扩张到实数。维护 `D`、右端和多项式系数的位长，不沿用推导前的常数作为新系统的高度证明。
-4. **总成本**。数清联合系统列数 `ω*k`，秩析取及 Gram 方程用同一 `ChartVar`。把高度、次数、分支计数接到 `R03_01_01` 与本成果的 `ChartCount`，将后端的复杂度写成显式输入。最终规则只对原始合法阶数执行。
+1. **有理数据与高度**。用 `R02_04_01_RationalBasis.ChartFinal.exists_chart_data_bounded` 取得输入基和高度。当前 `R03_02_01_FixedOrder.PivotChart.exists_rat_rowPair_annihilator` 的选择来自商空间，按存在性使用。改用 Section 02 的有理零空间基构造具体 `D`，证明其零空间是同一个行对空间，再用 `chart_annihilator_rat_real` 扩张到实数。维护 `D`、右端和多项式系数的位长，不沿用推导前的常数作为新系统的高度证明。
+2. **总成本**。数清联合系统列数 `ω*k`，秩析取及 Gram 方程用同一 `ChartVar`。把高度、次数、分支计数接到 `R03_01_01` 与本成果的 `ChartCount`，将后端的复杂度写成显式输入。最终规则只对原始合法阶数执行。
 
 ## 类型与验收
 
