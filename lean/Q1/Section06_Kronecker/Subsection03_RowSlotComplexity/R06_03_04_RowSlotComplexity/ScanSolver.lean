@@ -75,4 +75,19 @@ theorem scanSolver_spec_P {Witness : ℕ → Type u} (lifter : ∀ q, Option (Wi
         rw [hnone] at hqP
         exact hqP
 
+
+theorem scanSolver_eq_none_iff {Witness : ℕ → Type u} (lifter : ∀ q, Option (Witness q)) (N : ℕ) :
+    scanSolver lifter N = none ↔ ∀ q ≤ N, lifter q = none := by
+  constructor
+  · intro h q hq
+    have hs := scanSolver_spec lifter N
+    rw [h] at hs
+    exact hs q hq
+  · intro h
+    induction N with
+    | zero => simpa [scanSolver] using h 0 le_rfl
+    | succ N ih =>
+        have hN : scanSolver lifter N = none := ih (fun q hq => h q (by omega))
+        simp [scanSolver, hN, h (N + 1) le_rfl]
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

@@ -1,9 +1,7 @@
 # TODO_LEAN：03.02.01 固定阶判定与多项式时间上界
 
 - 状态：**partial**
-- 未完成：
-  1. 显式 Cramer 核基/零化子的**高度常数**（`D` 的存在性桥已由 `exists_chartPoly_rat` 接上，当前 `D` 仍是选择式）；
-  2. 位长账本：矩阵增广与 Gram 方程的系数高度、总位成本。
+- 未完成：位长账本：`D`（选择式或显式 Cramer）的高度、矩阵增广与 Gram 方程的系数高度、总位成本。
 - 为什么没有完成：现有 `exists_rat_rowPair_annihilator` 只给出“存在某个有理 `D`”，来自商空间选择；`exists_chartPoly_rat` 已把 `exists_rat_rowPair_annihilator` 的 `D` 接到 `chartPoly` 并验证求值；但 `D` 仍是选择式，不是从 `exists_chart_data_bounded` 的 Cramer 核基具体构造，且 `D`、右端、多项式系数的位长尚未接到一起。
 - 需要的帮助（Lean 框架/方法）：
   - 提供“有理零空间基 → 零化子矩阵”的构造模板（Cramer/余子式 + 清分母）；
