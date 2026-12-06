@@ -43,4 +43,17 @@ theorem exists_nonzero_kernel_of_zero_col {K : Type*} [Field K]
     ext i
     simpa [hj i]
 
+
+/-- 成比例列给出具体非零核向量：Claim 5 的矩阵层见证。 -/
+theorem exists_nonzero_kernel_of_col_eq_smul {K : Type*} [Field K]
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) {j l : Fin n}
+    (hjl : j ≠ l) (a : K) (h : A.col j = a • A.col l) :
+    ∃ v : Fin n → K, v ≠ 0 ∧ A.mulVec v = 0 := by
+  refine ⟨Pi.single j 1 - a • Pi.single l 1, ?_, ?_⟩
+  · intro hv
+    have h1 := congrFun hv j
+    simp [Pi.single_eq_same, Pi.single_eq_of_ne hjl] at h1
+  · rw [Matrix.mulVec_sub, Matrix.mulVec_smul, Matrix.mulVec_single_one,
+      Matrix.mulVec_single_one, h, sub_eq_zero]
+
 end Q1.Section05_FibreGeometry.Subsection02_BadSets.StratifiedClosure050202
