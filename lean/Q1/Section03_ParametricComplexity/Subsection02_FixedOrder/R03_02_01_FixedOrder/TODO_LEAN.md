@@ -47,8 +47,8 @@ end ChartCostDraft
 
 ## 仍待完成
 
-- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；`D *ᵥ Sum.elim` 的拆分已由 `mulVec_sum_elim` 完成；`D` 分支的求值等式已独立为 `D_branch_eval`。仍差：`chartLhs` 里的 `(X * fun a l => Pi.single u 1 (a,l))` 与 `D_branch_eval` 中的 `X * Matrix.of ...` 定义不统一，`rw` 不能直接匹配；需要先用 `Matrix.of`/`of_apply` 统一表达式，或给 `chartLhs` 的 `B` 加一条 `Matrix.of` 形式。pivot 行已由 `eval_pivot_entry` 覆盖；固定行 X/HA 已由 `chartLhs_fixed_single`、`chartLhs_HA_single` 覆盖。剩余是 D 行 `chartLhs` 的对应引理（需把 `D_branch_eval` 从 ℚ 系数接到 ℝ 系数）。
-- 实际 `D`（Cramer 核基/零化子）与高度账本。
+- 实际 `D`（Cramer 核基/零化子）。
+- 高度账本：每个系数的总次数至多 1，以及矩阵增广与 Gram 的次数。
 
 ## 实施顺序
 

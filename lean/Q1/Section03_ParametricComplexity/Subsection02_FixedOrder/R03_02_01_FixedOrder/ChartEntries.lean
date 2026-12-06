@@ -142,4 +142,51 @@ theorem chartLhs_HA_single {r₀ r q k ω : ℕ} {d : Type*}
       (e (Sum.inl p.1)) p.2 = if p.2 = u.2 then G (e (Sum.inl p.1)) u.1 else 0
   rw [mul_single_apply]
 
+
+/-- 实系数 `D` 左块求和收缩。 -/
+theorem sum_D_mul_single_left_real {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) ℝ)
+    (u : Fin ω × Fin k) (D : Fin k ⊕ Fin k → ℝ) (i : Fin q) :
+    (∑ x, D (Sum.inl x) *
+      (X * (Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a, l)))) i x)
+      = D (Sum.inl u.2) * X i u.1 := by
+  rw [Finset.sum_eq_single u.2]
+  · rw [mul_single_apply]
+    simp
+  · intro b _ hb
+    rw [mul_single_apply]
+    simp [hb]
+  · intro h
+    exact False.elim (h (Finset.mem_univ _))
+
+/-- 实系数 `D` 右块求和收缩。 -/
+theorem sum_D_mul_single_right_real {q k ω : ℕ} (G : Matrix (Fin q) (Fin ω) ℝ)
+    (u : Fin ω × Fin k) (D : Fin k ⊕ Fin k → ℝ) (i : Fin q) :
+    (∑ x, D (Sum.inr x) *
+      (G * (Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a, l)))) i x)
+      = D (Sum.inr u.2) * G i u.1 := by
+  rw [Finset.sum_eq_single u.2]
+  · rw [mul_single_apply]
+    simp
+  · intro b _ hb
+    rw [mul_single_apply]
+    simp [hb]
+  · intro h
+    exact False.elim (h (Finset.mem_univ _))
+
+/-- `chartLhs` 的 `D` 行在单点列上的实系数线性式。 -/
+theorem chartLhs_D_single {r₀ r q k ω : ℕ} {d : Type*}
+    [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q)
+    (j : Fin ω → Fin k) (X G : Matrix (Fin q) (Fin ω) ℝ)
+    (D : Matrix d (Fin k ⊕ Fin k) ℝ) (p : Fin r × d) (u : Fin ω × Fin k) :
+    chartLhs e j X G D (fun q => (Pi.single u 1 : Fin ω × Fin k → ℝ) q)
+        (Sum.inr (Sum.inr (Sum.inr p))) =
+      D p.2 (Sum.inl u.2) * X (e (Sum.inr p.1)) u.1 +
+        D p.2 (Sum.inr u.2) * G (e (Sum.inr p.1)) u.1 := by
+  simp only [chartLhs]
+  change (D *ᵥ Sum.elim
+      ((X * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l))) (e (Sum.inr p.1)))
+      ((G * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l))) (e (Sum.inr p.1)))) p.2 = _
+  rw [mulVec_sum_elim]
+  simp [sum_D_mul_single_left_real, sum_D_mul_single_right_real]
+
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
