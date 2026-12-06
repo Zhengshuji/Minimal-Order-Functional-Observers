@@ -1087,7 +1087,9 @@
     "05.02.01"
    ],
    "claims": [
-    "no_feasible_iff_subset"
+    "no_feasible_iff_subset",
+    "not_mulVec_injective_of_not_linearIndependent",
+    "not_mulVec_injective_of_zero_col"
    ],
    "missing": [
     "以常交维数层的子类型为 X。用系数判据描述坏集，在局部图卡上证明其闭性并粘合；再在相容层取补，最后在每个相交的不可约分支上应用非空开集稠密性。"
