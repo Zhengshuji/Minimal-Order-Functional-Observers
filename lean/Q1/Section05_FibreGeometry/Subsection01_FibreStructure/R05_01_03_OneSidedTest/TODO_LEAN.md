@@ -57,3 +57,4 @@ example {K : Type*} [Field K] (f g : Polynomial K) (m n : ℕ)
 2. `map_add`/`map_smul`/`smul_eq_mul` 的化简在 `v + t • w` 上未闭合。
 需要一个标准的“有限个真超平面不覆盖”模板，或 `LinearMap` 避核引理。
 
+**补充（2026-12-06）。** 改用 subst i 避免  被清除后，	 * f i w = - f i v 的 linarith 与 htbad 分支仍未闭合；该辅助引理尚未通过。
