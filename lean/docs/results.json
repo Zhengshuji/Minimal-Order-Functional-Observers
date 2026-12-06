@@ -1281,6 +1281,7 @@
     "output_independent_subspace_iff",
     "rank_fromRows_eq_card_iff",
     "matrixRankGuard",
+    "slot_matrix_iff",
     "accepts_iff_has_matrix",
     "accepts_reachable_iff_has_bounded_matrix"
    ],

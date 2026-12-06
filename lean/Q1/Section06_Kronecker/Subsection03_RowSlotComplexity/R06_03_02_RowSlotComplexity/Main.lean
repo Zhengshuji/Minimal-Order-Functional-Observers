@@ -334,4 +334,23 @@ theorem accepts_reachable_iff_has_bounded_matrix {K : Type*} [Field K] {p r₀ r
     exact ⟨hn, finrank K ↥W, (hDims _).mpr ⟨W, hf, ha, hb, rfl⟩,
       (accepts_iff_has_matrix model Cy L₀ M W ha hb hY).mpr h⟩
 
+
+/-- **行槽矩阵接口**：补 `r` 行能实现 `W` 当且仅当 `dim W` 不超过
+`dim row(L₀M)` 加 `r`。 -/
+theorem slot_matrix_iff {K : Type*} [Field K] {r0 r n m : ℕ}
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) (Fin m) K)
+    (W : Submodule K (Fin m → K))
+    (hA : rowSpace (L0 * M) ≤ W) (hW : W ≤ rowSpace M) :
+    (∃ R : Matrix (Fin r) (Fin n) K,
+        rowSpace (Matrix.fromRows L0 R * M) = W) ↔
+      finrank K ↥W ≤ finrank K ↥(rowSpace (L0 * M)) + r := by
+  constructor
+  · rintro ⟨R, hR⟩
+    have h := (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.sandwich_criterion
+      (K := K) (r := r) L0 M).1 R
+    exact hR ▸ h.2.2.1
+  · intro hdim
+    exact (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.sandwich_criterion
+      (K := K) (r := r) L0 M).2 W hA hW hdim
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060302

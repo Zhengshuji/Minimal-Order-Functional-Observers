@@ -4,6 +4,13 @@
 
 **待接**：把原始实例代入有理压缩数据，并由 06.01.02、06.02.01 证明 DP 可达表的 hDims 前提。
 
+## 已由现有声明覆盖的目标
+
+- 目标 1 `exists_fromRows_basis_of_le` 已在 `Main.lean`。
+- 目标 2 `slot_matrix_iff` 已由 `sandwich_criterion` 推出并加入 `Main.lean`。
+- 目标 3 `output_independent_subspace_iff` 已在 `Main.lean`。
+- 仍待：原始实例的 hDims 前提。卡点：需要把 06.01.02 的核丛约化与 06.02.01 的实际标架接入 DP 表，当前 Lean 只有抽象 `W` 与 `dimensions` 接口，尚无“DP 可达维数 = 实际可行维数”的桥。
+
 ## 可检查的 Lean 目标
 
 `r` 是自由行数，`r₀+r` 是总行数。下面的局部谓词是拟采用的接口。每条 `#check` 末尾是实施接口。
