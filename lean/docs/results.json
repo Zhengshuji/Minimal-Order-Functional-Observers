@@ -741,6 +741,7 @@
     "rado_iff",
     "exists_coeff_at_point_iff_hall",
     "global_independence_implies_pointwise_hall",
+    "global_of_bad_locus_polynomial",
     "exists_greatest_tight",
     "linearIndependent_map_mkQ",
     "exists_avoiding_polynomials",

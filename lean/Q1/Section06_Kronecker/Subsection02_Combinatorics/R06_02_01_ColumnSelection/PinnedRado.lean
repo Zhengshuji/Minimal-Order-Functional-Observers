@@ -564,5 +564,20 @@ theorem global_independence_implies_pointwise_hall {ι S X : Type*}
   exact (exists_coeff_at_point_iff_hall (K := K) (ev z)).mp
     ⟨h.choose, h.choose_spec z⟩ J
 
+
+/-- 坏轨迹被一个非零多项式包含时，取该多项式不消失的参数即得全局独立代表。 -/
+theorem global_of_bad_locus_polynomial {ι S X : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup S] [Module K S] {m : ℕ}
+    (ev : X → ι → S →ₗ[K] V) (decode : (Fin m → K) → ι → S)
+    (P : MvPolynomial (Fin m) K) (hP : ∃ t, MvPolynomial.eval t P ≠ 0)
+    (hbad : ∀ t : Fin m → K, ∀ z : X,
+      ¬ LinearIndependent K (fun i => ev z i (decode t i)) →
+        MvPolynomial.eval t P = 0) :
+    ∃ c : ι → S, ∀ z : X, LinearIndependent K (fun i => ev z i (c i)) := by
+  obtain ⟨t, ht⟩ := hP
+  exact ⟨decode t, fun z => by
+    by_contra h
+    exact ht (hbad t z h)⟩
+
 end Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 

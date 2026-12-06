@@ -52,12 +52,6 @@ variable (ev : X → ι → S →ₗ[K] V) (x : X)
   ∀ z : X, ∀ J : Finset ι,
     J.card ≤ finrank K ↥(J.sup (fun i => (ev z i).range)))
 
--- 4. global_of_bad_locus_polynomial  (P 的构造另证)
-#check (fun {m : ℕ} (decode : (Fin m → K) → ι → S)
-    (P : MvPolynomial (Fin m) K) (_ : ∃ t, MvPolynomial.eval t P ≠ 0)
-    (_ : ∀ t z, ¬ LinearIndependent K (fun i => ev z i (decode t i)) →
-      MvPolynomial.eval t P = 0) =>
-  ∃ c : ι → S, ∀ z : X, LinearIndependent K (fun i => ev z i (c i)))
 end ColumnDraft
 ~~~
 
@@ -65,7 +59,7 @@ end ColumnDraft
 
 1. 目标 1 使用 `R06_02_01_ColumnSelection.PinnedRado.rado_iff`，取子空间为 `LinearMap.range (ev x i)`。用 `LinearMap.mem_range`、`choose` 把独立代表拉回系数空间。目标 3 随即由每个点套用目标 1。
 2. 目标 2 先在 `Finset.univ.powerset` 过滤所有紧集。空集是紧的，`PinnedTightSets.tight_union` 保持紧性。归纳对过滤后的有限族取并，每个紧集都包含在所得并内。建议先证明“有限族全紧则其并紧”，再取全族。
-3. 06.01.02 提供具体评价映射后再接合逐点条件。对最大紧集的商空间复用 `hall_sup_of_tight`。对每个非空支撑使用实际的维数余量和异常主元分支构造坏集消失多项式。这里需先完成 §3.1 的闭包论证。目标 4 把这份欠缺作为显式假设，证明只需取 `P` 不消失的参数并反证。正式有理见证需保证所有因子在同一参数空间，并给出可用的有理点避免结论。
+3. 06.01.02 提供具体评价映射后再接合逐点条件。对最大紧集的商空间复用 `hall_sup_of_tight`。对每个非空支撑使用实际的维数余量和异常主元分支构造坏集消失多项式。这里需先完成 §3.1 的闭包论证。坏轨迹多项式这一步已完成（`global_of_bad_locus_polynomial`）：取 `P` 不消失的参数即得全局独立代表。正式有理见证需保证所有因子在同一参数空间，并给出可用的有理点避免结论。
 
 ## 类型和验收
 
