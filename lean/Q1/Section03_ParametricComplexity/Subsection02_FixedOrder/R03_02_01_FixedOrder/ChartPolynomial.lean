@@ -51,4 +51,44 @@ theorem chartPoly_eval {r₀ r q k ω : ℕ} {d : Type*} [Fintype d] [DecidableE
     rw [chartLhs_D_single]
     simp
 
+
+/-- `chartPoly` 的每个条目关于 `BlockVar` 的总次数至多 1。 -/
+theorem chartPoly_totalDegree_le_one {r₀ r q k ω : ℕ} {d : Type*}
+    [Fintype d] [DecidableEq d] (e : Fin r₀ ⊕ Fin r ≃ Fin q)
+    (j : Fin ω → Fin k) (D : Matrix d (Fin k ⊕ Fin k) ℚ)
+    (a : EquationIndex r₀ r k ω d) (u : Fin ω × Fin k) :
+    (chartPoly e j D a u).totalDegree ≤ 1 := by
+  rcases a with p | p | p | p
+  · by_cases h : p.1 = u.1 ∧ j p.2 = u.2 <;>
+      simp [chartPoly, h, MvPolynomial.totalDegree_C, MvPolynomial.totalDegree_X,
+        MvPolynomial.totalDegree_zero]
+  · by_cases h : p.2 = u.2 <;>
+      simp [chartPoly, h, MvPolynomial.totalDegree_C, MvPolynomial.totalDegree_X,
+        MvPolynomial.totalDegree_zero]
+  · by_cases h : p.2 = u.2 <;>
+      simp [chartPoly, h, MvPolynomial.totalDegree_C, MvPolynomial.totalDegree_X,
+        MvPolynomial.totalDegree_zero]
+  · simp only [chartPoly]
+    have h1 : (MvPolynomial.C (D p.2 (Sum.inl u.2)) *
+        MvPolynomial.X (Sum.inl (e (Sum.inr p.1), u.1)) :
+        MvPolynomial (BlockVar q ω) ℚ).totalDegree ≤ 1 := by
+      calc
+        _ ≤ (MvPolynomial.C (D p.2 (Sum.inl u.2)) :
+              MvPolynomial (BlockVar q ω) ℚ).totalDegree +
+            (MvPolynomial.X (Sum.inl (e (Sum.inr p.1), u.1)) :
+              MvPolynomial (BlockVar q ω) ℚ).totalDegree :=
+          MvPolynomial.totalDegree_mul _ _
+        _ = 1 := by simp [MvPolynomial.totalDegree_C, MvPolynomial.totalDegree_X]
+    have h2 : (MvPolynomial.C (D p.2 (Sum.inr u.2)) *
+        MvPolynomial.X (Sum.inr (e (Sum.inr p.1), u.1)) :
+        MvPolynomial (BlockVar q ω) ℚ).totalDegree ≤ 1 := by
+      calc
+        _ ≤ (MvPolynomial.C (D p.2 (Sum.inr u.2)) :
+              MvPolynomial (BlockVar q ω) ℚ).totalDegree +
+            (MvPolynomial.X (Sum.inr (e (Sum.inr p.1), u.1)) :
+              MvPolynomial (BlockVar q ω) ℚ).totalDegree :=
+          MvPolynomial.totalDegree_mul _ _
+        _ = 1 := by simp [MvPolynomial.totalDegree_C, MvPolynomial.totalDegree_X]
+    exact le_trans (MvPolynomial.totalDegree_add _ _) (max_le h1 h2)
+
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart

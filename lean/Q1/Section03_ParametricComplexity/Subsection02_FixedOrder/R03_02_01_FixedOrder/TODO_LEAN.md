@@ -48,7 +48,7 @@ end ChartCostDraft
 ## 仍待完成
 
 - 实际 `D`（Cramer 核基/零化子）。
-- 高度账本：每个系数的总次数至多 1，以及矩阵增广与 Gram 的次数。
+- 高度账本：`chartPoly` 每个系数的总次数至多 1 已由 `chartPoly_totalDegree_le_one` 完成；剩余位长、矩阵增广与 Gram 的次数。
 
 ## 实施顺序
 
