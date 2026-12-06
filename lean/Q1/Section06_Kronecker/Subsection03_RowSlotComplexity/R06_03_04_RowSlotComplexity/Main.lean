@@ -208,4 +208,12 @@ theorem classicalSlotScan_spec {K : Type*} [Field K] {p r0 n : ℕ}
         SlotGood C A L0 x.2 ∧ ∀ r < x.1, ¬ DEC C A L0 r :=
   slotScanSolver_spec (classicalSlotLifter C A L0) N
 
+
+/-- `slotScanSolver` 返回 `none` 当且仅当新增行数 `0..N` 内没有见证。 -/
+theorem slotScanSolver_eq_none_iff {K : Type*} [Field K] {p r0 n : ℕ}
+    {C : Matrix (Fin p) (Fin n) K} {A : Matrix (Fin n) (Fin n) K}
+    {L0 : Matrix (Fin r0) (Fin n) K} (L : SlotLifter C A L0) (N : ℕ) :
+    slotScanSolver L N = none ↔ ∀ r ≤ N, L.lifter r = none := by
+  simpa [slotScanSolver] using scanSolver_eq_none_iff L.lifter N
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
