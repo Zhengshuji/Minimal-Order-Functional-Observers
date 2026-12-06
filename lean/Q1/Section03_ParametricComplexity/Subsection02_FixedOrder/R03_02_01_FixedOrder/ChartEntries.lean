@@ -77,21 +77,23 @@ theorem sum_D_mul_single_right {q k ω : ℕ} (G : Matrix (Fin q) (Fin ω) ℝ)
 
 
 /-- `D *ᵥ Sum.elim H HA` 拆成左右两个求和。 -/
-theorem mulVec_sum_elim {k d : ℕ} (D : Matrix (Fin d) (Fin k ⊕ Fin k) ℝ)
-    (H HA : Fin k → ℝ) (t : Fin d) :
+theorem mulVec_sum_elim {k : ℕ} {d : Type*} [Fintype d] (D : Matrix d (Fin k ⊕ Fin k) ℝ)
+    (H HA : Fin k → ℝ) (t : d) :
     (D *ᵥ Sum.elim H HA) t =
       (∑ x, D t (Sum.inl x) * H x) + ∑ x, D t (Sum.inr x) * HA x := by
   simp [Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
 
 
 /-- `D` 加权图卡分支的求值：`D.map` 作用在单点列上只剩 `u.2` 两个系数。 -/
-theorem D_branch_eval {q k d ω : ℕ} (D : Matrix (Fin d) (Fin k ⊕ Fin k) ℚ)
-    (X G : Matrix (Fin q) (Fin ω) ℝ) (i : Fin q) (u : Fin ω × Fin k) (t : Fin d) :
+theorem D_branch_eval {q k ω : ℕ} {d : Type*} [Fintype d] (D : Matrix d (Fin k ⊕ Fin k) ℚ)
+    (X G : Matrix (Fin q) (Fin ω) ℝ) (i : Fin q) (u : Fin ω × Fin k) (t : d) :
     (D.map (algebraMap ℚ ℝ) *ᵥ
         Sum.elim ((X * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l))) i)
           ((G * Matrix.of (fun a l => (Pi.single u 1 : Fin ω × Fin k → ℝ) (a,l))) i)) t =
       (D t (Sum.inl u.2) : ℝ) * X i u.1 + (D t (Sum.inr u.2) : ℝ) * G i u.1 := by
   rw [mulVec_sum_elim]
   simp [sum_D_mul_single_left, sum_D_mul_single_right]
+
+
 
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
