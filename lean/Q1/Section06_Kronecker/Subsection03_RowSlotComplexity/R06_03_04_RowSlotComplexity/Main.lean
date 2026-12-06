@@ -181,4 +181,20 @@ theorem slotScanSolver_spec {K : Type*} [Field K] {p r0 n : ℕ}
       rw [hnone] at hc
       exact hc
 
+
+/-- 用经典选择得到的 `SlotLifter`：证明接口非空，但仍是不可计算的。 -/
+noncomputable def classicalSlotLifter {K : Type*} [Field K] {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) : SlotLifter C A L0 := by
+  classical
+  refine ⟨?_, ?_⟩
+  · intro q
+    exact if h : DEC C A L0 (q - r0) then some (Classical.choose h) else none
+  · intro q
+    dsimp
+    by_cases h : DEC C A L0 (q - r0)
+    · simp [h]
+      exact by simpa [SlotGood] using Classical.choose_spec h
+    · simp [h]
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
