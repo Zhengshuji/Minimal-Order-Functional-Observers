@@ -216,4 +216,13 @@ theorem slotScanSolver_eq_none_iff {K : Type*} [Field K] {p r0 n : ℕ}
     slotScanSolver L N = none ↔ ∀ r ≤ N, L.lifter r = none := by
   simpa [slotScanSolver] using scanSolver_eq_none_iff L.lifter N
 
+
+
+/-- 非依赖的候选表示：固定最大行数 `N`，候选记录行数与截断矩阵。
+用于避免 `Sigma (fun r => Matrix (Fin r) ...)` 的依赖 cast。 -/
+structure SlotCandidate (N n : ℕ) (K : Type*) where
+  rows : ℕ
+  matrix : Matrix (Fin N) (Fin n) K
+  le_rows : rows ≤ N
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

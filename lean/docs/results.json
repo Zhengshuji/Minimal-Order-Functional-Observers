@@ -1382,6 +1382,7 @@
     "slotScanSolver",
     "slotScanSolver_spec",
     "slotScanSolver_eq_none_iff",
+    "SlotCandidate",
     "classicalSlotLifter",
     "classicalSlotScan_spec"
    ],

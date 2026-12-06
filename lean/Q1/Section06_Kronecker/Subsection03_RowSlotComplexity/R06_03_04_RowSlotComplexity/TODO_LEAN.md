@@ -28,7 +28,11 @@
 
 **明确要求。** FIND 是成果文档的要求，不能降级为只做 DEC/扫描；若现有接口只给 `∃ M`，应补强 06.02.03/06.03.02，而不是修改 FIND 目标。
 
-**已尝试但未通过的实现。** 用 `List.find?` 从穷尽候选列表构造 `SlotLifter` 时，候选是依赖类型 `Sigma (fun r => Matrix (Fin r) ...)`；`List.find?_some` 的谓词/结果类型与 `Sigma` 的依赖 cast 在 `match` 的 motive 中不统一，`dsimp` 后也无法直接 `cases`。需要 Mathlib 中 dependent lookup/cast 的模板，或把候选改成非依赖的 `(r, Matrix (Fin N) ...)` + 行截断。
+**已尝试但未通过的实现。** 用 `List.find?` 构造 `SlotLifter` 试了两种候选：
+1. 依赖类型 `Sigma (fun r => Matrix (Fin r) ...)`：`List.find?_some` 的谓词/结果类型与 `Sigma` 的依赖 cast 在 `match` 的 motive 中不统一；
+2. 非依赖 `SlotCandidate`（`rows`、固定 `N` 行矩阵、`rows≤N`）：`correct` 的 `match` motive 仍依赖 `lifter` 内的 `have hc`，`cases h`/`generalize` 失败。
+
+`SlotCandidate` 结构本身已保留；缺的是一个 dependent `List.find?`/`Option.map` 消除模板，或直接改用 `Option.rec` + proof irrelevance 手写 lift 函数。
 
 ## 针对详细问题的解答
 
