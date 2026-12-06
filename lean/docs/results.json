@@ -829,7 +829,9 @@
     "slotMinimum",
     "slotMinimum_spec",
     "finiteSlotOpt",
-    "finiteSlotOpt_spec"
+    "finiteSlotOpt_spec",
+    "ReachableDimension",
+    "reachableDimension_iff"
    ],
    "missing": [
     "以 06.01.02 和 06.02.01 的几何正确性证明数值 DP 可达维数恰为原始实例实际可达的维数。"

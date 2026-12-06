@@ -6,7 +6,7 @@
 - 需要的帮助（Lean 框架/方法）：
   - 06.01.02 给出具体的核丛/评价映射接口；
   - 06.02.01 给出实际标架到 DP 表的维数映射；
-  - 建议先定义一个显式的 `ReachableDimensions` 谓词，再分别证 DP ⊆ 实际、实际 ⊆ DP。
+  - `ReachableDimension` 定义已放在 `ReachableDimension.lean`；剩余是分别证 DP ⊆ 实际、实际 ⊆ DP。
 - 验收：`lake build ...R06_03_01...Main` 通过；`hDims` 桥声明有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 ## 对现有问题的回复
