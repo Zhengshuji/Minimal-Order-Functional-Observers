@@ -2,9 +2,8 @@
 
 - 状态：**partial**
 - 未完成：结论 49/50，具体是：
-  1. 扩域的“公共根 ⇒ `det=0`”（同域版本已由 `resultant_eq_zero_of_common_root` 完成；`resultant` 就是 `sylvester.det`）；
-  2. 好系数下非零消元多项式与失败点计数；
-  3. `sample_count_bound` 的概率/计数界。
+  1. 好系数下非零消元多项式与失败点计数；
+  2. `sample_count_bound` 的概率/计数界。
 - 为什么没有完成：本条需要有限网格上的 Schwartz–Zippel 型计数和“两阶段抽样”的概率并集界；当前 Lean 树没有现成的 Schwartz–Zippel/均匀有限概率框架，Sylvester 行列式也还没有以固定尺寸接口定义。
 - 需要的帮助（Lean 框架/方法）：
   - 提供 Schwartz–Zippel 引理或等价的“非零多项式在有限网格上零点数 ≤ 次数 × 网格^{n-1}”接口；
@@ -25,7 +24,7 @@
 - 好系数下非零消元多项式与失败点计数；
 - `sample_count_bound` 的有限网格/Schwartz–Zippel 型界。
 
-当前 Lean 树没有 Sylvester 矩阵的固定尺寸接口，也没有 Schwartz–Zippel 或“有限网格上非零多项式零点数”的现成框架。
+固定尺寸 resultant 的“公共根 ⇒ 零”已在同域与扩域完成；当前缺的是好系数下的非零消元多项式、失败点计数和 Schwartz–Zippel 型网格界。
 
 **期望帮助。** 需要：
 1. `sylvesterMatrix` 的固定尺寸定义及 `det=0` 单向引理；

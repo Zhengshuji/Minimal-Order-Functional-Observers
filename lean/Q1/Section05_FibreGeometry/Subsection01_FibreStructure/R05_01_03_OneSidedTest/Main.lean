@@ -20,4 +20,25 @@ theorem resultant_eq_zero_of_common_root {K : Type*} [Field K]
     Polynomial.exists_mul_add_mul_eq_C_resultant f g hf hg h
   simpa [ha, hb] using (congrArg (Polynomial.eval a) he).symm
 
+
+/-- 扩域上的公共根同样使基域 resultant 为零。 -/
+theorem resultant_eq_zero_of_common_root_map {K L : Type*} [Field K] [Field L]
+    [Algebra K L] (f g : Polynomial K) (m n : ℕ)
+    (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n)
+    (h : m ≠ 0 ∨ n ≠ 0) (a : L)
+    (ha : (f.map (algebraMap K L)).eval a = 0)
+    (hb : (g.map (algebraMap K L)).eval a = 0) :
+    f.resultant g m n = 0 := by
+  have hf' : (f.map (algebraMap K L)).natDegree ≤ m :=
+    le_trans Polynomial.natDegree_map_le hf
+  have hg' : (g.map (algebraMap K L)).natDegree ≤ n :=
+    le_trans Polynomial.natDegree_map_le hg
+  have hzero : (f.map (algebraMap K L)).resultant (g.map (algebraMap K L)) m n = 0 :=
+    resultant_eq_zero_of_common_root (f.map (algebraMap K L)) (g.map (algebraMap K L))
+      m n hf' hg' h a ha hb
+  have hmap := Polynomial.resultant_map_map (f := f) (g := g)
+    (φ := algebraMap K L) m n
+  rw [hmap] at hzero
+  exact (algebraMap K L).injective (by simpa using hzero)
+
 end Q1.Section05_FibreGeometry.Subsection01_FibreStructure.OneSidedTest050103

@@ -1058,7 +1058,8 @@
    ],
    "claims": [
     "accept_sound",
-    "resultant_eq_zero_of_common_root"
+    "resultant_eq_zero_of_common_root",
+    "resultant_eq_zero_of_common_root_map"
    ],
    "missing": [
     "取 D 为固定尺寸的 Sylvester 行列式。利用公共根证明 vanishes，再以不掉次的首成员排除特化退化。对可行纤维分别控制坏系数和坏特化点的网格计数，假设两个网格非空且独立抽取。"
