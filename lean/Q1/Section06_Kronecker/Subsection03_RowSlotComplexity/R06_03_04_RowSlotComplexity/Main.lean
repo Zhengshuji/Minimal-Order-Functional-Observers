@@ -133,4 +133,52 @@ theorem unboundedSlotSolver_spec {K : Type*} [Field K] {p r0 n : ℕ}
     intro r hr
     exact h ⟨r, hr⟩
 
+
+/-- 可计算 FIND 的输入接口：每个阶给出一个矩阵见证，并带正确性证明。 -/
+structure SlotLifter {K : Type*} [Field K] {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) where
+  lifter : ∀ q, Option (Matrix (Fin (q - r0)) (Fin n) K)
+  correct : ∀ q, match lifter q with
+    | none => ¬ DEC C A L0 (q - r0)
+    | some R => DEC C A L0 (q - r0) ∧ SlotGood C A L0 R
+
+/-- 给定提升器时，FIND 在 `0..N` 内的可计算版本。 -/
+def slotScanSolver {K : Type*} [Field K] {p r0 n : ℕ}
+    {C : Matrix (Fin p) (Fin n) K} {A : Matrix (Fin n) (Fin n) K}
+    {L0 : Matrix (Fin r0) (Fin n) K} (L : SlotLifter C A L0) (N : ℕ) :
+    Option (Sigma (fun q => Matrix (Fin (q - r0)) (Fin n) K)) :=
+  scanSolver L.lifter N
+
+/-- `slotScanSolver` 的规格：返回上界内的最小可行阶及见证，或穷尽否定。 -/
+theorem slotScanSolver_spec {K : Type*} [Field K] {p r0 n : ℕ}
+    {C : Matrix (Fin p) (Fin n) K} {A : Matrix (Fin n) (Fin n) K}
+    {L0 : Matrix (Fin r0) (Fin n) K} (L : SlotLifter C A L0) (N : ℕ) :
+    match slotScanSolver L N with
+    | none => ∀ q ≤ N, ¬ DEC C A L0 (q - r0)
+    | some x => x.1 ≤ N ∧ DEC C A L0 (x.1 - r0) ∧
+        SlotGood C A L0 x.2 ∧ ∀ q < x.1, ¬ DEC C A L0 (q - r0) := by
+  classical
+  have hs := scanSolver_spec L.lifter N
+  cases hscan : scanSolver L.lifter N with
+  | none =>
+      rw [hscan] at hs
+      simp only [slotScanSolver, hscan]
+      intro q hq
+      have hnone := hs q hq
+      have hc := L.correct q
+      rw [hnone] at hc
+      exact hc
+  | some x =>
+      rw [hscan] at hs
+      simp only [slotScanSolver, hscan]
+      have hx := L.correct x.1
+      rw [hs.2.1] at hx
+      refine ⟨hs.1, hx.1, hx.2, ?_⟩
+      intro q hq
+      have hnone := hs.2.2 q hq
+      have hc := L.correct q
+      rw [hnone] at hc
+      exact hc
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

@@ -2,7 +2,7 @@
 
 - 状态：**partial**
 - 未完成：
-  1. 把 DP/traceback 的实际次数列接成 `scanSolver` 的提升器（当前只有通用扫描骨架，没有实际 `lifter`）；
+  1. 构造 `SlotLifter` 的实际 `lifter`：把 DP/traceback 的次数列变成矩阵见证（接口与扫描规格 `slotScanSolver_spec` 已完成）；
   2. 位成本与 FIND 输出位长；
   3. 独立变体的实际可达维数表。
 - 为什么没有完成：`scanSolver` 已把“升序扫描 + 返回第一个见证/无解证明”做成可计算骨架，但还没有从 DP traceback 取出实际次数列并接到提升器；位成本和可达维数表也未接。
