@@ -323,4 +323,11 @@ def candidateOfRows {n : ℕ} (rows : List (Fin n → ℚ)) :
 @[simp] theorem candidateOfRows_rows {n : ℕ} (rows : List (Fin n → ℚ)) :
     (candidateOfRows rows).rows = rows.length := rfl
 
+
+/-- ofRowList 的矩阵条目就是列表中对应行的条目。 -/
+@[simp] theorem SlotCandidate.ofRowList_matrix {n r : ℕ} {K : Type*}
+    (rows : List (Fin n → K)) (h : rows.length = r) (i : Fin r) (j : Fin n) :
+    (SlotCandidate.ofRowList rows h).matrix i j =
+      (rows.get (Fin.cast h.symm i)) j := rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

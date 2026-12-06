@@ -1392,6 +1392,7 @@
     "SlotCandidate.ofRowList_rows",
     "candidateOfRows",
     "candidateOfRows_rows",
+    "SlotCandidate.ofRowList_matrix",
     "candidateAt_ofMatrix",
     "classicalSlotLifter",
     "classicalSlotScan_spec"
