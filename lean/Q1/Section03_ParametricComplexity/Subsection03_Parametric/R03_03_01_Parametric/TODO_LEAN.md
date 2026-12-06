@@ -3,17 +3,12 @@
 > 本文件说明本条尚未形式化的内容、卡点与验收标准；数学内容见 `docs/成果/03_参数化与复杂度/03.03_参数化与存在论/03.03.01_固定参数判定与 FPT 上界.md`。
 
 - 当前状态：**partial**
-- 待补：1 行
+- 待补：`chartMatrix`/`chartCompatible`/`chartFormula` 与 `chart_sat_iff_dec`。
 
-
-## 已完成
-
-- `ChartIndex` 的基本界：`t_le_m`、`t_le_r`、`t_le_two_ell`、`rank_pos`、`rank_le_ell`。
-- 仍缺：`chartMatrix`、`chartCompatible`、`chartFormula` 及 `chart_sat_iff_dec`；这些需要先把图卡的显式系数与存在公式定义出来，属于难项。
 
 ## 待补的 Lean 内容
 
-- 本条 ｜ — ｜ 未形式化（见审计记录）
+- 图卡显式系数与存在公式 ｜ — ｜ 未形式化；已有 `ChartIndex` 基本界
 
 ## registry 登记的缺口
 

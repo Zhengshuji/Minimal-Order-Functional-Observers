@@ -45,14 +45,12 @@ abbrev ChartVar (q ω : ℕ) := BlockVar q ω ⊕ Fin (2 * ω)
 end ChartCostDraft
 ~~~
 
-## 已完成（2026-12-06）
+## 仍待完成
 
-- 目标 1 的方程索引计数：`card_equationIndex`（`EquationIndex` 的基数为 $\omega^2+r_0k+r_0k+r d$）。
-- 目标 4 的图卡变量计数：`BlockVar`、`ChartVar`、`card_blockVar`、`card_chartVar`（基数为 $2q\omega$、$2q\omega+2\omega$）。
-- 目标 2 已由 `rank_test_iff_finite_elemSymm` 完成（用 02.01.01 的 `elemSymmGen` 判据）。
-- 目标 3 的公开接口已完成：`chartMatrix_mulVec_eq_chartLhs`。
-- 目标 3 仍未完成的部分：把 `P` 的单项公式按四个行索引分支展开为 `MvPolynomial`，并给出实际 `D`（Cramer 核基/零化子）和高度账本；不是矩阵代数恒等式。
-- 尝试记录（2026-12-06）：直接定义 `chartPoly` 后，`eval₂` 的每个行分支需要先把 `chartMatrix a u` 写成 `chartLhs (Pi.single u 1) a`，再化简 `X * B`（`B = Pi.single u 1`）的单点列；当前 `simp [chartLhs, Matrix.mulVec_single_one]` 在四个分支都留下未闭合目标。两条条目引理均已完成：`chartMatrix_entry_eq_chartLhs_single`、`mul_single_apply`。重试 `chartPoly` 时，pivot/固定行三个分支已过，`D` 加权分支仍卡在把 `Σ_x D(inl x) * (X*B)(i,x) + Σ_x D(inr x)*(G*B)(i,x)` 用 `mul_single_apply` 收缩为 `D(inl u.2)*X(i,u.1)+D(inr u.2)*G(i,u.1)`；下一步需先补这两个求和收缩引理。
+- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支仍卡在把
+  `Σ_x D(inl x) * (X*B)(i,x) + Σ_x D(inr x)*(G*B)(i,x)` 收缩为
+  `D(inl u.2)*X(i,u.1)+D(inr u.2)*G(i,u.1)`。
+- 实际 `D`（Cramer 核基/零化子）与高度账本。
 
 ## 实施顺序
 
