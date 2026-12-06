@@ -1,5 +1,6 @@
 import Mathlib
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_02_RowSlotComplexity.Main
+import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_04_RowSlotComplexity.ScanSolver
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
 
 /-! 06.03.04 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
