@@ -1,3 +1,4 @@
+import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.ReachableDimension
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Main
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
@@ -352,5 +353,25 @@ theorem slot_matrix_iff {K : Type*} [Field K] {r0 r n m : ℕ}
   · intro hdim
     exact (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.sandwich_criterion
       (K := K) (r := r) L0 M).2 W hA hW hdim
+
+
+/-- 用共享的 `ReachableDimension` 表述 `hDims` 的同一矩阵桥。 -/
+theorem accepts_reachable_iff_has_bounded_matrix_reachable {K : Type*} [Field K]
+    {p r₀ r n m : ℕ}
+    (model : OrderConvention) (Cy : Matrix (Fin p) (Fin n) K)
+    (L₀ : Matrix (Fin r₀) (Fin n) K) (M : Matrix (Fin n) (Fin m) K)
+    (feasible : Submodule K (Fin m → K) → Prop) (dimensions : Finset ℕ)
+    (hY : rowSpace Cy ≤ (Matrix.vecMulLinear M).ker)
+    (hDims : ∀ w, w ∈ dimensions ↔
+      Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotOrder060301.ReachableDimension
+        feasible L₀ M w) :
+    (r₀ + r ≤ n ∧ ∃ w ∈ dimensions,
+      acceptsDimension model (L₀.rank = r₀) ((Matrix.fromRows Cy L₀).rank = p + r₀)
+        r₀ (finrank K ↥(rowSpace (L₀ * M))) w (finrank K ↥(Matrix.vecMulLinear M).ker)
+        p (r₀ + r)) ↔
+      r₀ + r ≤ n ∧ ∃ W, feasible W ∧ rowSpace (L₀ * M) ≤ W ∧ W ≤ rowSpace M ∧
+        ∃ R : Matrix (Fin r) (Fin n) K,
+          rowSpace (Matrix.fromRows L₀ R * M) = W ∧ matrixRankGuard model Cy L₀ R :=
+  accepts_reachable_iff_has_bounded_matrix model Cy L₀ M feasible dimensions hY hDims
 
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060302
