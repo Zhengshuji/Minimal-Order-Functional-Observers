@@ -28,6 +28,8 @@
 
 **明确要求。** FIND 是成果文档的要求，不能降级为只做 DEC/扫描；若现有接口只给 `∃ M`，应补强 06.02.03/06.03.02，而不是修改 FIND 目标。
 
+**已尝试但未通过的实现。** 用 `List.find?` 从穷尽候选列表构造 `SlotLifter` 时，候选是依赖类型 `Sigma (fun r => Matrix (Fin r) ...)`；`List.find?_some` 的谓词/结果类型与 `Sigma` 的依赖 cast 在 `match` 的 motive 中不统一，`dsimp` 后也无法直接 `cases`。需要 Mathlib 中 dependent lookup/cast 的模板，或把候选改成非依赖的 `(r, Matrix (Fin N) ...)` + 行截断。
+
 ## 针对详细问题的解答
 
 `SlotLifter` 已改为按**新增行数** `r` 索引：`lifter : ∀ r, Option (Matrix (Fin r) (Fin n) K)`，`correct` 对所有 `r` 要求 `none → ¬DEC … r`。这样 `r=0` 是合法的“零新增行”情形，`q<r₀` 的 `q-r₀=0` 减法边界不再出现；总阶由调用方以 `q=r₀+r` 恢复。若已取得有理目标行空间的显式生成元，`scanRationalCoordinateRows_two_batches input extra` 给出保留前缀的独立行扫描及 span 规格，可据实际扫描结果取新增行；需另外证明原始规定行得到保留、行数足够及冗余行补零合法。此步骤仍依赖由次数列生成有理列组和提升前像的算法；只实现补基不能独立完成 FIND。
