@@ -42,3 +42,9 @@ one 时列表无该行数、some 时给出命中候选；
 ## 针对详细问题的解答
 
 `SlotLifter` 已改为按**新增行数** `r` 索引：`lifter : ∀ r, Option (Matrix (Fin r) (Fin n) K)`，`correct` 对所有 `r` 要求 `none → ¬DEC … r`。这样 `r=0` 是合法的“零新增行”情形，`q<r₀` 的 `q-r₀=0` 减法边界不再出现；总阶由调用方以 `q=r₀+r` 恢复。若已取得有理目标行空间的显式生成元，`scanRationalCoordinateRows_two_batches input extra` 给出保留前缀的独立行扫描及 span 规格，可据实际扫描结果取新增行；需另外证明原始规定行得到保留、行数足够及冗余行补零合法。此步骤仍依赖由次数列生成有理列组和提升前像的算法；只实现补基不能独立完成 FIND。
+
+**附加尝试（未通过）。** 给 `slotScanSolver` 加 lifter 级规格
+`none → ∀ r≤N, lifter r = none` / `some x → lifter x.1 = some x.2` 时，
+`simpa [slotScanSolver]` 与 `convert` 都无法把 `slotScanSolver L N` 的 `match` motive
+与 `scanSolver L.lifter N` 的规格统一（打印出的类型相同，但仍报 type mismatch）。
+`slotScanSolver_spec` 已有 DEC/SlotGood 版；lifter 级规格暂缺。
