@@ -6,6 +6,11 @@
 - 待补：1 行
 
 
+## 已完成
+
+- `ChartIndex` 的基本界：`t_le_m`、`t_le_r`、`t_le_two_ell`、`rank_pos`、`rank_le_ell`。
+- 仍缺：`chartMatrix`、`chartCompatible`、`chartFormula` 及 `chart_sat_iff_dec`；这些需要先把图卡的显式系数与存在公式定义出来，属于难项。
+
 ## 待补的 Lean 内容
 
 - 本条 ｜ — ｜ 未形式化（见审计记录）

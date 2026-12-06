@@ -866,7 +866,12 @@
     "02.03.03"
    ],
    "claims": [
-    "ChartIndex"
+    "ChartIndex",
+    "ChartIndex.t_le_m",
+    "ChartIndex.t_le_r",
+    "ChartIndex.t_le_two_ell",
+    "ChartIndex.rank_pos",
+    "ChartIndex.rank_le_ell"
    ],
    "missing": [
     "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的图卡。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一图卡。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
