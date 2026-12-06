@@ -2,15 +2,13 @@
 
 - 状态：**partial**
 - 未完成：结论 54（层上闭性）、55（闭性定理）、56（不可行刻画）、57/58（列消失/列相关充分条件）。
-- 已完成（矩阵层）：`not_mulVec_injective_of_not_linearIndependent`、`not_mulVec_injective_of_zero_col`、`exists_nonzero_kernel_of_zero_col`、`exists_nonzero_kernel_of_col_eq_smul`；57/58 的几何充分条件仍未接。
 - 为什么没有完成：
   - 54/55 需要常交维数 Grassmann 图卡上的局部化/Cramer 特解、射影化与射影投影闭性、相对开覆盖粘合；
   - 56 需要不可约分支上的非空开集稠密性；
-  - 57/58 需要矩阵列秩/核维数的独立引理。
+  - 57/58 的矩阵层已完成；剩余是把它接到实际几何条件。
 - 需要的帮助（Lean 框架/方法）：
   - 提供 Grassmann 图卡/局部化环中 Cramer 解的接口；
   - 提供射影闭性/投影闭映射、不可约分支稠密性的 Lean 接口；
-  - 57/58 可以先独立做，建议先给“列零/核维数”矩阵层引理，不被几何层阻塞。
 - 验收：`lake build ...R05_02_02...Main` 通过；57/58 与闭性声明分别有 `#print axioms`；文档 §3.2 与 registry 同步。
 
 数学内容见 `docs/成果/05_纤维几何与规定行模型/05.02_坏集与分层几何/05.02.02_分层闭性与不可行刻画.md`。
