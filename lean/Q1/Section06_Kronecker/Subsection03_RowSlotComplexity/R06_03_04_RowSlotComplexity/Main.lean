@@ -330,4 +330,21 @@ def candidateOfRows {n : ℕ} (rows : List (Fin n → ℚ)) :
     (SlotCandidate.ofRowList rows h).matrix i j =
       (rows.get (Fin.cast h.symm i)) j := rfl
 
+
+/-- 把长度不超过 `N` 的行列表补零成 `SlotCandidate N n K`。 -/
+def SlotCandidate.ofRowListLe {n N : ℕ} {K : Type*} [Zero K] (rows : List (Fin n → K))
+    (h : rows.length ≤ N) : SlotCandidate N n K where
+  rows := rows.length
+  matrix i j := if hi : i.val < rows.length then rows.get ⟨i.val, hi⟩ j else 0
+  le_rows := h
+
+@[simp] theorem SlotCandidate.ofRowListLe_rows {n N : ℕ} {K : Type*} [Zero K]
+    (rows : List (Fin n → K)) (h : rows.length ≤ N) :
+    (SlotCandidate.ofRowListLe rows h).rows = rows.length := rfl
+
+@[simp] theorem SlotCandidate.ofRowListLe_matrix {n N : ℕ} {K : Type*} [Zero K]
+    (rows : List (Fin n → K)) (h : rows.length ≤ N) (i : Fin N) (j : Fin n) :
+    (SlotCandidate.ofRowListLe rows h).matrix i j =
+      if hi : i.val < rows.length then rows.get ⟨i.val, hi⟩ j else 0 := rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304
