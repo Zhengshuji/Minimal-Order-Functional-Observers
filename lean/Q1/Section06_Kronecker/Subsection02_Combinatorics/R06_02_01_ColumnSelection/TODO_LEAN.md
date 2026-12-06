@@ -4,6 +4,11 @@
 
 **待接**：从实际右块截面标架构造归一化支撑关联和例外点（含无穷远），用已证的主元商坐标接上秩余量、覆盖和例外点满秩。
 
+## 已完成（2026-12-06）
+
+- `global_independence_implies_pointwise_hall`：全局独立代表在每个频率点给出逐点 Hall 条件。
+- `exists_coeff_at_point_iff_hall`、`exists_greatest_tight` 已在 `PinnedRado.lean`。
+
 ## 实际矩阵接入
 
 1. 对剩余列的秩亏损，调用 `exists_normalized_dependence` 选出非零系数支撑和系数为 1 的列。以仿射频率和其余支撑系数为关联基坐标，维数为支撑大小。

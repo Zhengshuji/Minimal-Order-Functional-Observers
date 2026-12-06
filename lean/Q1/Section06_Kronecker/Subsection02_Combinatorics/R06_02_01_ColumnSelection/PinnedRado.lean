@@ -308,6 +308,7 @@ theorem optionEquiv_apply_none (i0 : ι) : optionEquiv i0 none = i0 := rfl
 theorem optionEquiv_apply_some (i0 : ι) (j : {i : ι // i ≠ i0}) :
     optionEquiv i0 (some j) = j.val := rfl
 
+
 end Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 
 
@@ -551,6 +552,17 @@ theorem exists_greatest_tight {ι : Type*} [Fintype ι] [DecidableEq ι]
   intro J hJ
   have hmem : J ∈ T := Finset.mem_filter.mpr ⟨Finset.mem_univ J, hJ⟩
   exact Finset.le_sup (f := id) hmem
+
+/-- 全局独立代表在每个频率点给出逐点 Hall 条件。 -/
+theorem global_independence_implies_pointwise_hall {ι S X : Type*}
+    [Fintype ι] [DecidableEq ι] [AddCommGroup S] [Module K S]
+    (ev : X → ι → S →ₗ[K] V)
+    (h : ∃ c : ι → S, ∀ z : X, LinearIndependent K (fun i => ev z i (c i))) :
+    ∀ z : X, ∀ J : Finset ι, J.card ≤
+      finrank K ↥(J.sup (fun i => (ev z i).range)) := by
+  rintro z J
+  exact (exists_coeff_at_point_iff_hall (K := K) (ev z)).mp
+    ⟨h.choose, h.choose_spec z⟩ J
 
 end Q1.Section06_Kronecker.Subsection02_Combinatorics.ColumnSelection
 
