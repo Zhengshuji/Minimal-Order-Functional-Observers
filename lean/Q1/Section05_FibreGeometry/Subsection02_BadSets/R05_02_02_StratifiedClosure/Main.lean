@@ -29,4 +29,18 @@ theorem not_mulVec_injective_of_zero_col {K : Type*} [Field K]
   intro hli
   exact (hli.ne_zero j) (by ext i; exact hj i)
 
+
+/-- 零列给出标准基核向量：Claim 4 的矩阵层见证。 -/
+theorem exists_nonzero_kernel_of_zero_col {K : Type*} [Field K]
+    {m n : ℕ} (A : Matrix (Fin m) (Fin n) K) (j : Fin n)
+    (hj : ∀ i, A i j = 0) :
+    ∃ v : Fin n → K, v ≠ 0 ∧ A.mulVec v = 0 := by
+  refine ⟨Pi.single j 1, ?_, ?_⟩
+  · intro h
+    have h1 := congrFun h j
+    simpa using h1
+  · rw [Matrix.mulVec_single_one]
+    ext i
+    simpa [hj i]
+
 end Q1.Section05_FibreGeometry.Subsection02_BadSets.StratifiedClosure050202
