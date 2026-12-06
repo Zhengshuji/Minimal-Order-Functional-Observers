@@ -45,6 +45,12 @@ abbrev ChartVar (q ω : ℕ) := BlockVar q ω ⊕ Fin (2 * ω)
 end ChartCostDraft
 ~~~
 
+## 已完成（2026-12-06）
+
+- 目标 1 的方程索引计数：`card_equationIndex`（`EquationIndex` 的基数为 $\omega^2+r_0k+r_0k+r d$）。
+- 目标 4 的图卡变量计数：`BlockVar`、`ChartVar`、`card_blockVar`、`card_chartVar`（基数为 $2q\omega$、$2q\omega+2\omega$）。
+- 目标 2/3 的秩析取与显式系数尚未实现；见下文。
+
 ## 实施顺序
 
 1. **索引与秩析取**。目标 1 与 4 用 `Fintype.card_sum`、`Fintype.card_prod`、`Fintype.card_fin`，再用 `ring` 化简。目标 2 同时用 `elemSymm_pos_iff_rank_ge` 和 `elemSymmGen_eq_zero_iff_rank_lt`。增广矩阵列为 `Fin n ⊕ Fin 1`，用 `Claim8ElemSymm` 的一般版。证明接一列只增不减的下界，取旧矩阵的列嵌入，调用 `Matrix.rank_submatrix_le`。选择 `s=M.rank` 证明正向。注意 `s=0` 也要进入析取。

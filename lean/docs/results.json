@@ -510,6 +510,11 @@
    ],
    "claims": [
     "beta_le_L_pow",
+    "BlockVar",
+    "ChartVar",
+    "card_equationIndex",
+    "card_blockVar",
+    "card_chartVar",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",
