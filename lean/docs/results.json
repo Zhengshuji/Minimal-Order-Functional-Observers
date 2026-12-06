@@ -515,6 +515,7 @@
     "card_equationIndex",
     "card_blockVar",
     "card_chartVar",
+    "rank_test_iff_finite_elemSymm",
     "chart_count_le",
     "chart_count_le_pow",
     "exists_pivot_factorization",
