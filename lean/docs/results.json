@@ -274,7 +274,7 @@
    "id": "02.02.03",
    "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
    "folder": "R02_02_03_GramKernel",
-   "status": "partial",
+   "status": "complete",
    "requires": [
     "02.02.02"
    ],
@@ -290,9 +290,11 @@
     "gramKernel_factor",
     "maximalMinor_map",
     "selectedCols_mul_map_C",
+    "pairMatrix",
+    "tail_columns_zero",
     "windowGram_eq_compressed"
    ],
-   "missing": ["零尾列压缩（W⊆V_cand ⇒ P_{:,j}=0, j>ℓ）未形式化"]
+   "missing": []
   },
   {
    "id": "02.03.01",
