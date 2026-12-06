@@ -75,4 +75,12 @@ theorem sum_D_mul_single_right {q k ω : ℕ} (G : Matrix (Fin q) (Fin ω) ℝ)
   · intro h
     exact False.elim (h (Finset.mem_univ _))
 
+
+/-- `D *ᵥ Sum.elim H HA` 拆成左右两个求和。 -/
+theorem mulVec_sum_elim {k d : ℕ} (D : Matrix (Fin d) (Fin k ⊕ Fin k) ℝ)
+    (H HA : Fin k → ℝ) (t : Fin d) :
+    (D *ᵥ Sum.elim H HA) t =
+      (∑ x, D t (Sum.inl x) * H x) + ∑ x, D t (Sum.inr x) * HA x := by
+  simp [Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
+
 end Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart

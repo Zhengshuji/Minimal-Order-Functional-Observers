@@ -47,7 +47,7 @@ end ChartCostDraft
 
 ## 仍待完成
 
-- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；剩余是把 `D *ᵥ Sum.elim` 拆成左右两个求和并与这两条引理对接。
+- 目标 3 的 `P` 构造：pivot/固定行分支已通过；`D` 加权分支的左右求和收缩已由 `sum_D_mul_single_left`、`sum_D_mul_single_right` 完成；`D *ᵥ Sum.elim` 的拆分已由 `mulVec_sum_elim` 完成；最后一步是把 `chartLhs` 的 `D.map`、`Sum.elim` 与 `sum_D_mul_single_left/right` 在 `eval₂` 的 D 分支里对齐——当前 `rw [mulVec_sum_elim]` 后仍有 `D.map`/矩阵函数类型不匹配的未闭合目标。
 - 实际 `D`（Cramer 核基/零化子）与高度账本。
 
 ## 实施顺序
