@@ -29,7 +29,7 @@ Section 05 研究自由行与规定行模型下的纤维结构、谱可行性及
 | $U$ | $\operatorname{row}H$；规定行对应 $U_0=\operatorname{row}(L_0N)$ | 05.01.01 |
 | $\mathcal B$ | 坏集（$\mathcal F_U\ne\varnothing$ 且每一点都坏的 $U$ 的集合） | 05.02.02 |
 | $\deg g$ | 坏点多项式的次数 | 05.02.01 |
-| $\mathrm{Gr}(d',k)$ | 行空间参数空间 | 05.02.02 |
+| $\mathrm{Gr}(\omega,k)$ | 行空间参数空间 | 05.02.02 |
 | $\gcd$ | 谱条件的有限判据 | 05.01.02、05.03.02 |
 | $\tau$ | 纤维方向空间维数 $\dim T$ | 05.01.01 |
 
