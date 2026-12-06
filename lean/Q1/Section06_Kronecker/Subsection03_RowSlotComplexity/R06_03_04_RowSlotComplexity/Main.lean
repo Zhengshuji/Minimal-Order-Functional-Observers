@@ -1,5 +1,6 @@
 import Mathlib
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_02_RowSlotComplexity.Main
+import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
 
 /-! 06.03.04 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
 
@@ -91,5 +92,44 @@ theorem claim5_exists_rows {K : Type*} [Field K] {p r₀ q n m : ℕ}
   rw [hq']
   rw [Nat.add_sub_cancel_left]
   exact accepts_iff_has_matrix model Cy L₀ M W hA hW hY
+
+
+open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
+
+/-- 行见证满足原始两条秩条件。 -/
+def SlotGood {K : Type*} [Field K] {p r0 r n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) (R : Matrix (Fin r) (Fin n) K) : Prop :=
+  let L := Matrix.fromRows L0 R
+  rawAlgebraic C (C * A) L (L * A) ∧ rawSpectral C (C * A) L (L * A)
+
+/-- 经典的（非可计算）无界行槽求解器：存在可行自由行数时取 `qMin` 及其见证。 -/
+noncomputable def unboundedSlotSolver {K : Type*} [Field K] {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) :
+    Option (Sigma (fun q => Matrix (Fin (q - r0)) (Fin n) K)) := by
+  classical
+  exact if h : ∃ r, DEC C A L0 r then
+    some ⟨qMin C A L0 h, Classical.choose (qMin_attained C A L0 h)⟩
+  else none
+
+/-- 无界求解器的规格：无解时穷尽否定，有解时返回最小阶和满足原始条件的见证。 -/
+theorem unboundedSlotSolver_spec {K : Type*} [Field K] {p r0 n : ℕ}
+    (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
+    (L0 : Matrix (Fin r0) (Fin n) K) :
+    match unboundedSlotSolver C A L0 with
+    | none => ∀ r, ¬ DEC C A L0 r
+    | some x => DEC C A L0 (x.1 - r0) ∧
+        SlotGood C A L0 (r := x.1 - r0) x.2 ∧
+        ∀ r, DEC C A L0 r → x.1 ≤ r0 + r := by
+  classical
+  by_cases h : ∃ r, DEC C A L0 r
+  · simp [unboundedSlotSolver, h]
+    have hspec := Classical.choose_spec (qMin_attained C A L0 h)
+    exact ⟨DEC_qMin C A L0 h, by simpa [SlotGood] using hspec, fun r hr =>
+      qMin_le C A L0 h (q := r0 + r) (by omega) (by simpa using hr)⟩
+  · simp [unboundedSlotSolver, h]
+    intro r hr
+    exact h ⟨r, hr⟩
 
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

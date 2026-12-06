@@ -1329,10 +1329,13 @@
     "truncateWitness_some_iff",
     "truncateWitness_order_commutes",
     "truncateWitness_spec",
-    "claim5_exists_rows"
+    "claim5_exists_rows",
+    "SlotGood",
+    "unboundedSlotSolver",
+    "unboundedSlotSolver_spec"
    ],
    "missing": [
-    "把无界求解器正确性实例化为真实问题。复杂度结论依赖 06.03.03，独立变体还需实际可达维数表。"
+    "可执行无界求解器与位成本；经典规格已形式化。复杂度依赖 06.03.03，独立变体需实际可达维数表。"
    ],
    "audit": "pass"
   }
