@@ -90,4 +90,48 @@ theorem scanSolver_eq_none_iff {Witness : ℕ → Type u} (lifter : ∀ q, Optio
         have hN : scanSolver lifter N = none := ih (fun q hq => h q (by omega))
         simp [scanSolver, hN, h (N + 1) le_rfl]
 
+
+/-- `scanSolver` 返回 `some x` 的精确刻画。 -/
+theorem scanSolver_eq_some_iff {Witness : ℕ → Type u} (lifter : ∀ q, Option (Witness q))
+    (N : ℕ) (x : Sigma Witness) :
+    scanSolver lifter N = some x ↔
+      x.1 ≤ N ∧ lifter x.1 = some x.2 ∧ ∀ q < x.1, lifter q = none := by
+  constructor
+  · intro h
+    have hs := scanSolver_spec lifter N
+    rwa [h] at hs
+  · rintro ⟨hxN, hxl, hxmin⟩
+    cases h : scanSolver lifter N with
+    | none =>
+        have hs := scanSolver_spec lifter N
+        rw [h] at hs
+        have hnone := hs x.1 hxN
+        rw [hxl] at hnone
+        cases hnone
+    | some y =>
+        have hs := scanSolver_spec lifter N
+        rw [h] at hs
+        rcases hs with ⟨hyN, hyl, hymin⟩
+        have hfst : x.1 = y.1 := by
+          by_contra hne
+          rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
+          · have hnone := hymin x.1 hlt
+            rw [hxl] at hnone
+            cases hnone
+          · have hnone := hxmin y.1 hlt
+            rw [hyl] at hnone
+            cases hnone
+        cases x with
+        | mk rx mx =>
+        cases y with
+        | mk ry my =>
+        dsimp at hfst
+        subst ry
+        dsimp at hxl hyl
+        have hm : mx = my := by
+          have := hxl.symm.trans hyl
+          exact Option.some.inj this
+        subst hm
+        rfl
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

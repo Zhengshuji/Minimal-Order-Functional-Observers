@@ -347,4 +347,14 @@ def SlotCandidate.ofRowListLe {n N : ℕ} {K : Type*} [Zero K] (rows : List (Fin
     (SlotCandidate.ofRowListLe rows h).matrix i j =
       if hi : i.val < rows.length then rows.get ⟨i.val, hi⟩ j else 0 := rfl
 
+
+/-- slotScanSolver 返回 some x 的精确刻画。 -/
+theorem slotScanSolver_eq_some_iff {K : Type*} [Field K] {p r0 n : ℕ}
+    {C : Matrix (Fin p) (Fin n) K} {A : Matrix (Fin n) (Fin n) K}
+    {L0 : Matrix (Fin r0) (Fin n) K} (L : SlotLifter C A L0) (N : ℕ)
+    (x : Sigma (fun r => Matrix (Fin r) (Fin n) K)) :
+    slotScanSolver L N = some x ↔
+      x.1 ≤ N ∧ L.lifter x.1 = some x.2 ∧ ∀ q < x.1, L.lifter q = none := by
+  simpa [slotScanSolver] using scanSolver_eq_some_iff L.lifter N x
+
 end Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.RowSlotComplexity060304

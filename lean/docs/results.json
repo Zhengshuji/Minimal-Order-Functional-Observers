@@ -1382,6 +1382,8 @@
     "slotScanSolver",
     "slotScanSolver_spec",
     "slotScanSolver_eq_none_iff",
+    "scanSolver_eq_some_iff",
+    "slotScanSolver_eq_some_iff",
     "SlotCandidate",
     "candidateAt",
     "listLifterAux",
