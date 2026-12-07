@@ -83,6 +83,26 @@ theorem finrank_complexifySubmodule [FiniteDimensional ℝ E] (W : Submodule ℝ
       map_smul' := by intro c p; rfl }
   exact LinearEquiv.finrank_eq e
 
+/-- 复化子空间就是 `(w, 0)`（`w ∈ W`）的 `ℂ`-张成。 -/
+theorem complexifySubmodule_eq_span (W : Submodule ℝ E) :
+    complexifySubmodule W =
+      Submodule.span ℂ ((fun w : E => ((w, (0 : E)) : E × E)) '' (W : Set E)) := by
+  refine le_antisymm ?_ ?_
+  · intro p hp
+    have ha : ((p.1, (0 : E)) : E × E) ∈
+        Submodule.span ℂ ((fun w : E => ((w, (0 : E)) : E × E)) '' (W : Set E)) :=
+      Submodule.subset_span ⟨p.1, hp.1, rfl⟩
+    have hb : ((p.2, (0 : E)) : E × E) ∈
+        Submodule.span ℂ ((fun w : E => ((w, (0 : E)) : E × E)) '' (W : Set E)) :=
+      Submodule.subset_span ⟨p.2, hp.2, rfl⟩
+    have hsum : ((p.1, (0 : E)) : E × E) + Complex.I • ((p.2, (0 : E)) : E × E) = p := by
+      refine Prod.ext ?_ ?_ <;> simp
+    rw [← hsum]
+    exact Submodule.add_mem _ ha (Submodule.smul_mem _ _ hb)
+  · rw [Submodule.span_le]
+    rintro _ ⟨w, hw, rfl⟩
+    exact ⟨hw, W.zero_mem⟩
+
 end Complexification
 
 end Q1.Tools
