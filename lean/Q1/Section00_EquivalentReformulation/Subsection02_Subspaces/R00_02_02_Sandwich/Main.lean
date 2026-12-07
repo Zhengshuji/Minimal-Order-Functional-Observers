@@ -1,4 +1,5 @@
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
+import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.RankConverse
 
 /-!
 Formalization of the Main Theorem of 00.02.02: the compressed row space of `L = [L₀; R]` is exactly an intermediate subspace `W₀ ⊆ W ⊆ T` with `dim (W / W₀) ≤ r`.

@@ -93,7 +93,8 @@
     "sandwich",
     "sandwich_converse",
     "sandwich_criterion",
-    "sandwich_converse_zero"
+    "sandwich_converse_zero",
+    "sandwich_converse_rank"
    ],
    "missing": [],
    "notes": [
