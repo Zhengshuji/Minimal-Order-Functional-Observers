@@ -11,7 +11,7 @@
 - 问题定义：[docs/问题定义.md](docs/问题定义.md)
 - 模型与阶数：[docs/模型、阶数、问题约定.md](docs/模型、阶数、问题约定.md)
 - 全局建模约定与附加假设：[docs/全局建模约定与附加假设.md](docs/全局建模约定与附加假设.md)
-- 统一符号表：[docs/统一符号表.md](docs/统一符号表.md)
+- 全局定义表（符号表）：[docs/全局定义表.md](docs/全局定义表.md)
 - 文献综述：[docs/文献综述.md](docs/文献综述.md)
 - Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
 
