@@ -70,4 +70,13 @@ theorem attainable_pairs_matrix (r : ℕ) (N : Matrix (Fin n) (Fin k) K)
     rw [← hdim]
     exact h.2.2.2 hr
 
+/-- [Corollary 1] 维数界：`f` 满射时 `dim F ≤ d₀ ≤ 2 · dim F`，且 `r ≥ 1` 时 `d₀ ≤ κ_obs`。 -/
+theorem dimension_bounds (r : ℕ) (f g : E →ₗ[K] F) (hf : Function.Surjective f) :
+    finrank K F ≤ finrank K (freePairSpace f g) ∧
+    finrank K (freePairSpace f g) ≤ 2 * finrank K F ∧
+    (1 ≤ r → finrank K (freePairSpace f g) ≤ kappaObs r f g) :=
+  ⟨finrank_le_freePairSpace_of_surjective f g hf,
+    finrank_freePairSpace_le_two_mul f g,
+    fun hr => (attainable_pairs r f g hf).2.2.2 hr⟩
+
 end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs

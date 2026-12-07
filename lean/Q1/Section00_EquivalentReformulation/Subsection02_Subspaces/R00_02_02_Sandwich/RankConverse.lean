@@ -19,7 +19,7 @@ variable {K : Type*} [Field K]
 使 `row ([L₀;R] M) = W`、`rank R = dim W − dim W₀`，且 `row (R M)` 与 `W₀` 在 `W` 中互补。 -/
 theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
     (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) m K)
-    (W : Submodule K (Fin m → K))
+    (W : Submodule K (m → K))
     (hW0 : rowSpace (L0 * M) ≤ W)
     (hWT : W ≤ rowSpace M)
     (hdim : Module.finrank K W ≤ Module.finrank K (rowSpace (L0 * M)) + r) :
@@ -55,29 +55,28 @@ theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
   let d := Module.finrank K ↥(W ⊓ V)
   have hdr' : d ≤ r := hdr
   let b : Basis (Fin d) K ↥(W ⊓ V) := Module.finBasis K ↥(W ⊓ V)
-  have hpre : ∀ i : Fin d, ∃ u : Fin n → K, Matrix.vecMul u M = ((b i) : Fin m → K) := by
+  have hpre : ∀ i : Fin d, ∃ u : Fin n → K, Matrix.vecMul u M = ((b i) : m → K) := by
     intro i
-    exact (mem_rowSpace_iff_exists_vecMul M ((b i) : Fin m → K)).mp
+    exact (mem_rowSpace_iff_exists_vecMul M ((b i) : m → K)).mp
       (hWT (Submodule.mem_inf.mp (b i).2).1)
   choose u hu using hpre
-  let w : Fin r → (Fin m → K) := fun i =>
-    if h : (i : ℕ) < d then ((b ⟨i, h⟩) : Fin m → K) else 0
-  let R : Matrix (Fin r) (Fin n) K := Matrix.of (fun i =>
-    if h : (i : ℕ) < d then u ⟨i, h⟩ else 0)
-  have hR : ∀ i, (R * M) i = w i := by
+  let w : Fin r → (m → K) := fun i =>
+    if h : (i : ℕ) < d then ((b ⟨i, h⟩) : m → K) else 0
+  let R : Matrix (Fin r) (Fin n) K := fun i j =>
+    if h : (i : ℕ) < d then u ⟨i, h⟩ j else 0
+  have hRw : ∀ i, (R * M) i = w i := by
     intro i
     have h1 : (R * M) i = Matrix.vecMul (R i) M := by
       ext j
-      rw [Matrix.vecMul_apply_eq_sum, Matrix.mul_apply]
-      rfl
+      simp [Matrix.mul_apply, Matrix.vecMul_apply_eq_sum]
     rw [h1]
     by_cases h : (i : ℕ) < d
-    · have hRi : R i = u ⟨i, h⟩ := by simp [R, h]
-      have hwi : w i = ((b ⟨i, h⟩) : Fin m → K) := by simp [w, h]
+    · have hRi : R i = u ⟨i, h⟩ := by funext j; simp [R, h]
+      have hwi : w i = ((b ⟨i, h⟩) : m → K) := by simp [w, h]
       rw [hRi, hwi]
       exact hu ⟨i, h⟩
-    · have hRi : R i = (0 : Fin n → K) := by simp [R, h]
-      have hwi : w i = (0 : Fin m → K) := by simp [w, h]
+    · have hRi : R i = (0 : Fin n → K) := by funext j; simp [R, h]
+      have hwi : w i = (0 : m → K) := by simp [w, h]
       rw [hRi, hwi]
       simp
   have hRU : rowSpace (R * M) = W ⊓ V := by
@@ -85,12 +84,12 @@ theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
     · rw [rowSpace, Submodule.span_le]
       rintro _ ⟨i, rfl⟩
       change (R * M) i ∈ (W ⊓ V)
-      rw [hR i]
+      rw [hRw i]
       by_cases h : (i : ℕ) < d
       · simpa [w, h] using (b ⟨i, h⟩).2
       · simp [w, h]
     · have himg : ⇑(W ⊓ V).subtype '' (Set.range ⇑b)
-          = Set.range (fun i : Fin d => ((b i) : Fin m → K)) := by
+          = Set.range (fun i : Fin d => ((b i) : m → K)) := by
         ext x
         constructor
         · rintro ⟨y, ⟨i, rfl⟩, rfl⟩
@@ -98,16 +97,17 @@ theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
         · rintro ⟨i, rfl⟩
           exact ⟨_, ⟨i, rfl⟩, rfl⟩
       have hspan : Submodule.span K
-          (Set.range (fun i : Fin d => ((b i) : Fin m → K))) = W ⊓ V := by
+          (Set.range (fun i : Fin d => ((b i) : m → K))) = W ⊓ V := by
         have h := congrArg (Submodule.map (W ⊓ V).subtype) b.span_eq
         rw [Submodule.map_span, Submodule.map_top, Submodule.range_subtype, himg] at h
         exact h
       rw [← hspan, Submodule.span_le]
       rintro _ ⟨i, rfl⟩
-      change ((b i) : Fin m → K) ∈ rowSpace (R * M)
+      dsimp only
+      change ((b i) : m → K) ∈ rowSpace (R * M)
       have hi : (i : ℕ) < r := lt_of_lt_of_le i.isLt hdr'
-      have hrow : (R * M) ⟨i, hi⟩ = ((b i) : Fin m → K) := by
-        rw [hR]
+      have hrow : (R * M) ⟨i, hi⟩ = ((b i) : m → K) := by
+        rw [hRw]
         simp [w, i.isLt]
       rw [← hrow]
       exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
@@ -115,23 +115,25 @@ theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
     refine le_antisymm ?_ ?_
     · rw [Submodule.span_le]
       rintro _ ⟨i, rfl⟩
+      dsimp only
       have hi : (i : ℕ) < r := lt_of_lt_of_le i.isLt hdr'
-      have hrow : R ⟨i, hi⟩ = u i := by simp [R, i.isLt]
+      have hrow : R ⟨i, hi⟩ = u i := by funext j; simp [R, i.isLt]
       rw [← hrow]
       exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
     · rw [rowSpace, Submodule.span_le]
       rintro _ ⟨i, rfl⟩
+      dsimp only
       by_cases h : (i : ℕ) < d
-      · have hRi : R i = u ⟨i, h⟩ := by simp [R, h]
+      · have hRi : R i = u ⟨i, h⟩ := by funext j; simp [R, h]
         rw [hRi]
         exact Submodule.subset_span ⟨⟨i, h⟩, rfl⟩
-      · have hRi : R i = (0 : Fin n → K) := by simp [R, h]
+      · have hRi : R i = (0 : Fin n → K) := by funext j; simp [R, h]
         rw [hRi]
         exact Submodule.zero_mem _
   have hind : LinearIndependent K u := by
     rw [Fintype.linearIndependent_iff]
     intro g hg j
-    have h1 : (∑ i : Fin d, g i • ((b i) : Fin m → K)) = 0 := by
+    have h1 : (∑ i : Fin d, g i • ((b i) : m → K)) = 0 := by
       have h0 : Matrix.vecMulLinear M (∑ i : Fin d, g i • u i) = 0 := by
         rw [hg]
         simp
@@ -141,7 +143,7 @@ theorem sandwich_converse_rank {r0 r n : ℕ} {m : Type*} [Fintype m]
       simpa using h1
     exact (Fintype.linearIndependent_iff.mp b.linearIndependent) g h2 j
   have hrank : Matrix.rank R = d := by
-    rw [rank_eq_finrank_rowSpace, ← hspanU, hind.finrank_span_eq_card]
+    rw [rank_eq_finrank_rowSpace, ← hspanU, finrank_span_eq_card hind]
     simp
   refine ⟨R, ?_, ?_, ?_, ?_⟩
   · rw [Matrix.fromRows_mul, rowSpace_fromRows, hRU, hsup]

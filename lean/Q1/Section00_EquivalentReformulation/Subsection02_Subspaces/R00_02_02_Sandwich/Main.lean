@@ -43,4 +43,20 @@ theorem sandwich_criterion {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
   ⟨fun R => by simpa using sandwich L0 R M,
    fun W hW0 hWT hdim => sandwich_converse L0 M W hW0 hWT hdim⟩
 
+/-- [Corollary 1] 最少自由行数：`W` 可由恰有 `r` 行的 `R` 实现，当且仅当
+`dim W ≤ dim W₀ + r`，即 `dim (W / W₀) ≤ r`。 -/
+theorem exists_witness_iff_finrank_le {r0 r n : ℕ} {m : Type*} [Fintype m]
+    (L0 : Matrix (Fin r0) (Fin n) K) (M : Matrix (Fin n) m K)
+    (W : Submodule K (m → K))
+    (hW0 : rowSpace (L0 * M) ≤ W) (hWT : W ≤ rowSpace M) :
+    (∃ R : Matrix (Fin r) (Fin n) K, rowSpace (Matrix.fromRows L0 R * M) = W) ↔
+      Module.finrank K W ≤ Module.finrank K (rowSpace (L0 * M)) + r := by
+  classical
+  constructor
+  · rintro ⟨R, hR⟩
+    have h := (sandwich L0 R M).2.2.1
+    rw [hR] at h
+    simpa using h
+  · exact fun h => sandwich_converse L0 M W hW0 hWT h
+
 end Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich

@@ -74,7 +74,8 @@
     "freePairSpace_eq_map_rowPairSpace",
     "rowMul_mul",
     "rowMulEquiv",
-    "finrank_freePairSpace_basis_change"
+    "finrank_freePairSpace_basis_change",
+    "dimension_bounds"
    ],
    "missing": [],
    "notes": [
@@ -94,7 +95,8 @@
     "sandwich_converse",
     "sandwich_criterion",
     "sandwich_converse_zero",
-    "sandwich_converse_rank"
+    "sandwich_converse_rank",
+    "exists_witness_iff_finrank_le"
    ],
    "missing": [],
    "notes": [
