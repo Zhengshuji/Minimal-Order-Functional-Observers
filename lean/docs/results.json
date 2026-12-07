@@ -44,7 +44,9 @@
     "pencilMatrix",
     "pencilMinorFamily",
     "spectral_iff_noCommonRoot_minors",
-    "claim5_gcd_criterion"
+    "claim5_gcd_criterion",
+    "rawSpectral_iff_compressed",
+    "rank_HA_eq_rank_H_of_rawSpectral"
    ],
    "missing": [],
    "audit": "conditional"
@@ -62,7 +64,17 @@
     "attainable_pairs_matrix",
     "freePairSpace",
     "kappaObs",
-    "rowPairMatrix_basis_change"
+    "rowPairMatrix_basis_change",
+    "mem_freePairSpace_iff",
+    "pairCoordinates",
+    "unique_pair_coordinates",
+    "kappaObs_eq_mul_freePairSpace",
+    "finrank_le_freePairSpace_of_surjective",
+    "finrank_freePairSpace_le_two_mul",
+    "freePairSpace_eq_map_rowPairSpace",
+    "rowMul_mul",
+    "rowMulEquiv",
+    "finrank_freePairSpace_basis_change"
    ],
    "missing": [],
    "notes": [
@@ -78,10 +90,10 @@
     "00.02.01"
    ],
    "claims": [
-    "rowSpace_mul_le",
     "sandwich",
     "sandwich_converse",
-    "sandwich_criterion"
+    "sandwich_criterion",
+    "sandwich_converse_zero"
    ],
    "missing": [],
    "notes": [
@@ -114,7 +126,16 @@
     "rowPairLinear_apply",
     "map_complexifySubmodule_pairRowSpace'",
     "conditions_via_W_complex_of_real",
-    "piLam_zero"
+    "piLam_zero",
+    "pi1",
+    "pi2",
+    "piLam",
+    "pi1_pairRowSpace",
+    "pi2_pairRowSpace",
+    "piLam_pairRowSpace",
+    "conditions_via_W_complex",
+    "pi1_eq_pi2_of_spectral",
+    "pi1_eq_pi2_of_le_of_finrank_eq"
    ],
    "missing": [],
    "notes": [
@@ -156,7 +177,9 @@
     "exists_matrix_rowSpace_eq_firstCoord",
     "mem_firstCoordSubmodule_iff",
     "exists_matrix_rows_tail_zero",
-    "finrank_rowSpace_mul_matrixOfLinearEquiv"
+    "finrank_rowSpace_mul_matrixOfLinearEquiv",
+    "finrank_le_two_mul_of_pi1_eq_pi2",
+    "finrank_add_one_le_of_spectral"
    ],
    "missing": [],
    "audit": "conditional",

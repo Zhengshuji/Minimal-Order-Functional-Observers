@@ -20,7 +20,7 @@
 
 | Result | Lean 模块 | 主要声明 |
 |---|---|---|
-| 00.03.01 | `lean/Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_01_RowSpaceForm/Main.lean` | `pi1`、`pi2`、`piLam`、`pairRowSpace`、`pi1_pairRowSpace`、`pi2_pairRowSpace`、`piLam_pairRowSpace`、`conditions_via_W`、`conditions_via_W_complex_of_real`、`raw_conditions_via_W` |
+| 00.03.01 | `lean/Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_01_RowSpaceForm/Main.lean` | `pi1`、`pi2`、`piLam`、`pairRowSpace`、`pi1_pairRowSpace`、`pi2_pairRowSpace`、`piLam_pairRowSpace`、`conditions_via_W`、`conditions_via_W_complex_of_real`、`raw_conditions_via_W`、`pi1_eq_pi2_of_spectral` |
 | 00.03.02 | `lean/Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_02_StructureBound/Main.lean` | `pi1_eq_pi2_of_spectral`、`finrank_le_two_mul_of_pi1_eq_pi2`、`finrank_add_one_le_of_spectral`、`projections_eq_and_contained_S`、`structure_bound`、`real_structure_bound` |
 | 00.03.03 | `lean/Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_03_IntegerCompletion/Main.lean` | `exists_bounded_coordinate_change`、`bounded_change_from_ordered_completion`、`integer_completion_coordinate_change`、`scanCoordinateRows_queries`、`scanCoordinateRows_two_batches_queries`、`scanCoordinateRows_span` |
 
@@ -32,7 +32,7 @@
 
 ## 依赖
 
-- **00.03.01**：依赖 00.01.02 的 $(5a)/(5b)$ 压缩形式，以及 00.02.02 的 $W=\operatorname{row}[H\ H_A]$；Corollary 1 的声明 `pi1_eq_pi2_of_spectral` 目前在 00.03.02 的模块里，待迁移。
+- **00.03.01**：依赖 00.01.02 的 $(5a)/(5b)$ 压缩形式，以及 00.02.02 的 $W=\operatorname{row}[H\ H_A]$；Corollary 1 的声明在 `R00_03_01_RowSpaceForm/Corollary.lean`。
 - **00.03.02**：依赖 00.03.01 的投影形式、可行性与 Corollary 1。
 - **00.03.03**：依赖 00.03.02 的 $B^{-1}$ 代数规格，并使用 02.04.01 的有理基输入位长接口。
 - 本节不依赖 00.04 及之后的 Result；后续 04.02.01 用 00.03.02 的界给出谱下界。
