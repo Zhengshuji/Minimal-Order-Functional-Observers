@@ -26,4 +26,5 @@ python scripts/lean/check_import_graph.py
 
 - 组织规范：[组织规范.md](组织规范.md)
 - 依赖与覆盖审计（自动生成）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
+- 声明迁移记录（含未处理的错位）：[迁移记录.md](迁移记录.md)
 
