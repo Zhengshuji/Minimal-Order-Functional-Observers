@@ -1,6 +1,7 @@
 import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.Definitions
 import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.RealComplex
+import Q1.Tools.RealComplexRank
 
 /-! 04.02.01 的谱下界。 -/
 
@@ -443,15 +444,8 @@ theorem piLam_pairComplex_bridge (H HA : Matrix q ι ℝ) (z : ℂ) :
 
 /-- 复化不改变矩阵的秩（任意有限行/列索引）。 -/
 theorem rank_map_ofReal_general (H HA : Matrix q ι ℝ) :
-    (H.map (algebraMap ℝ ℂ)).rank = H.rank := by
-  have h2 := congrArg (fun S : Submodule ℂ (ι → ℂ) => finrank ℂ ↥S)
-    (pi1_pairComplex_bridge H HA)
-  simp only [LinearEquiv.finrank_map_eq] at h2
-  rw [pi1_pairRowSpace] at h2
-  rw [pi1_pairComplex, Q1.Tools.Complexification.finrank_complexifySubmodule,
-    pi1_pairRowSpace, ← rank_eq_finrank_rowSpace (H.map (algebraMap ℝ ℂ)),
-    ← rank_eq_finrank_rowSpace H] at h2
-  exact h2
+    (H.map (algebraMap ℝ ℂ)).rank = H.rank :=
+  Q1.Tools.RealComplexRank.rank_map_ofReal H
 
 /-- **矩阵复谱桥**：实数据在全复频率下的谱条件推出 `pairComplex` 上的投影维数条件；
 对任意有限列索引成立。 -/
