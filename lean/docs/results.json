@@ -52,6 +52,25 @@
    "audit": "conditional"
   },
   {
+   "id": "00.01.03",
+   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
+   "folder": "R00_01_03_FullColumnRank",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "exists_factor_iff_exists_factor_mul",
+    "pencil_eq_mul",
+    "pencilQ_eq",
+    "rank_mul_eq_of_mul_eq_one",
+    "rank_pencil_eq_rank_pencilQ",
+    "spectral_iff_rank_pencilQ"
+   ],
+   "missing": [],
+   "audit": "conditional"
+  },
+  {
    "id": "00.02.01",
    "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_01_AttainablePairs",
