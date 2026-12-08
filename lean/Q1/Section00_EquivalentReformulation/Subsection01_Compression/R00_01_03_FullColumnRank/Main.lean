@@ -11,19 +11,34 @@ namespace Q1.Section00_EquivalentReformulation.Subsection01_Compression.FullColu
 
 variable {K : Type*} [Field K]
 
-/-- Claim 1：`P(lam) = Q(lam) * B`。 -/
+/-- Claim 1：`(5a)` 的坐标形式。`H = X * B` 时，
+`∃ F, HA = F * H` 与 `∃ G, HA = G * B` 等价（`XL` 为 `X` 的左逆）。 -/
+theorem exists_factor_iff_exists_factor_mul {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
+    (B : Matrix (Fin ω) (Fin k) K) (H HA : Matrix (Fin q) (Fin k) K) (hH : H = X * B)
+    (XL : Matrix (Fin ω) (Fin q) K) (hXL : XL * X = 1) :
+    (∃ F : Matrix (Fin q) (Fin q) K, HA = F * H) ↔
+      (∃ G : Matrix (Fin q) (Fin ω) K, HA = G * B) := by
+  constructor
+  · rintro ⟨F, hF⟩
+    exact ⟨F * X, by rw [hF, hH, Matrix.mul_assoc]⟩
+  · rintro ⟨G, hG⟩
+    refine ⟨G * XL, ?_⟩
+    rw [hG, hH, ← Matrix.mul_assoc (G * XL) X B, Matrix.mul_assoc G XL X,
+      hXL, Matrix.mul_one]
+
+/-- Claim 2：`P(λ) = Q(λ) * B`。 -/
 theorem pencil_eq_mul {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (B : Matrix (Fin ω) (Fin k) K) (F : Matrix (Fin q) (Fin q) K) (lam : K) :
     lam • (X * B) - (F * X) * B = (lam • X - F * X) * B := by
   simp [Matrix.sub_mul, Matrix.smul_mul]
 
-/-- Claim 1：`Q(lam) = (lam I - F) * X`。 -/
+/-- Claim 2：`Q(lam) = (lam I - F) * X`。 -/
 theorem pencilQ_eq {q ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (F : Matrix (Fin q) (Fin q) K) (lam : K) :
     lam • X - F * X = (lam • (1 : Matrix (Fin q) (Fin q) K) - F) * X := by
   simp [Matrix.sub_mul, Matrix.smul_mul]
 
-/-- Claim 2：`rank (M * B) = rank M`（`B` 有右逆 `C`）。 -/
+/-- Claim 3：`rank (M * B) = rank M`（`B` 有右逆 `C`）。 -/
 theorem rank_mul_eq_of_mul_eq_one {m n p : ℕ} (M : Matrix (Fin m) (Fin n) K)
     (B : Matrix (Fin n) (Fin p) K) (C : Matrix (Fin p) (Fin n) K) (h : B * C = 1) :
     (M * B).rank = M.rank := by
@@ -32,7 +47,7 @@ theorem rank_mul_eq_of_mul_eq_one {m n p : ℕ} (M : Matrix (Fin m) (Fin n) K)
   calc M.rank = (M * B * C).rank := by rw [h1]
     _ ≤ (M * B).rank := Matrix.rank_mul_le_left (M * B) C
 
-/-- Claim 2：`rank P(lam) = rank Q(lam)`。 -/
+/-- Claim 3：`rank P(λ) = rank Q(λ)`。 -/
 theorem rank_pencil_eq_rank_pencilQ {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (B : Matrix (Fin ω) (Fin k) K) (F : Matrix (Fin q) (Fin q) K)
     (C : Matrix (Fin k) (Fin ω) K) (h : B * C = 1) (lam : K) :
@@ -40,7 +55,7 @@ theorem rank_pencil_eq_rank_pencilQ {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) 
   rw [pencil_eq_mul]
   exact rank_mul_eq_of_mul_eq_one _ B C h
 
-/-- Proposition 1：`(5b)` 对 `P` 与对 `Q` 等价。 -/
+/-- Claim 4 / Proposition 3：`(5b)` 对 `P` 与对 `Q` 等价。 -/
 theorem spectral_iff_rank_pencilQ {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (B : Matrix (Fin ω) (Fin k) K) (F : Matrix (Fin q) (Fin q) K)
     (C : Matrix (Fin k) (Fin ω) K) (h : B * C = 1) :
