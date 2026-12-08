@@ -4,7 +4,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Kernel.lean`
 
-02.02.03 Proposition 4（Gram 核的 Cauchy–Binet 形式）：
+02.02.03 Proposition 3（Gram 核的 Cauchy–Binet 形式）：
 `K(λ,μ) = ∑_{I,J} f_{I,J}(λ) f_{I,J}(μ)`。
 -/
 

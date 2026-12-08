@@ -10,6 +10,6 @@ import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_03
 /-!
 `Q1/Section02_FeasibilityCertificates/Subsection02_SpectralForms/R02_02_03_GramKernel/Main.lean`
 
-02.02.03 的入口：Proposition 4（Gram 核的 Cauchy–Binet 形式）、系数恒等式、
+02.02.03 的入口：Proposition 3（Gram 核的 Cauchy–Binet 形式）、系数恒等式、
 以及与窗口矩阵的压缩恒等式。
 -/

@@ -216,7 +216,7 @@ private theorem exists_reduced_factor {q ω : ℕ}
     simpa using hr
   exact exists_factor_of_rowSpace_le X G (htop ▸ le_top)
 
-/-- Full column rank makes Proposition 5（02.03.02） applicable to every reduced second block. -/
+/-- Full column rank makes Proposition 1（02.03.02） applicable to every reduced second block. -/
 theorem reducedGram_iff_fullSpectrum {q ω : ℕ} (X G : Matrix (Fin q) (Fin ω) ℝ)
     (hω : 1 ≤ ω) (hr : X.rank = ω) :
     reducedGram X G ↔ fullSpectrum X G ω :=
