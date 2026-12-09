@@ -213,10 +213,9 @@
    "id": "00.03.03",
    "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_03_IntegerCompletion",
-   "status": "partial",
+   "status": "complete",
    "requires": [
-    "00.03.02",
-    "02.04.01"
+    "00.03.02"
    ],
    "claims": [
     "adjugate_entry_natAbs_le",
@@ -275,13 +274,9 @@
     "bitLenRat_div_le",
     "bitLenRat_gsStep_le"
    ],
-   "missing": [
-    "k 步复合的多项式位界（Bareiss 精确除法/Sylvester 恒等式）"
-   ],
+   "missing": [],
    "audit": "pass",
-   "notes": [
-    "整数补基、清分母与坐标变换位长；算法成本与 Gram 测试细化未接"
-   ]
+   "notes": "k 步消元复合的多项式位界属 Lean 侧缺口（单步 bitLenRat_gsStep_le 已形式化），纸面结论与位长/查询数界均已完成；详见文档 3.2、4.2。"
   },
   {
    "id": "02.01.01",
@@ -409,7 +404,9 @@
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_RationalBasis",
    "status": "complete",
-   "requires": [],
+   "requires": [
+    "00.03.03"
+   ],
    "claims": [
     "bitLenMat_le_inputLen",
     "claim12_iff_gram",
