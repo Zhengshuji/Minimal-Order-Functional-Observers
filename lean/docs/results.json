@@ -430,14 +430,36 @@
    "missing": []
   },
   {
-   "id": "03.01.01",
+   "id": "02.04.02",
+   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "folder": "R02_04_02_InputCompressionBounds",
+   "status": "partial",
+   "requires": [
+    "02.04.01"
+   ],
+   "claims": [
+    "bitLenMat_mul_le_add",
+    "compressedPairMatrix_transpose_eq_vcat",
+    "exists_rational_bases_bitLen_le_sixteen",
+    "compressedPairMatrix_bitLen_le",
+    "compressedPairMatrix_annihilator_bound",
+    "input_compressedPair_annihilator_bound",
+    "hAN_le_eighteen",
+    "hh0_le_eighteen",
+    "hg0_le_twenty"
+   ],
+   "missing": [
+    "整数核基的 4nL 界、整数零化子见证及指定共同分母的统一装配。"
+   ]
+  },
+  {
+   "id": "03.01.02",
    "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
    "folder": "R03_01_01_CoefficientSize",
    "status": "partial",
    "requires": [
-    "02.02.03",
-    "02.03.01",
-    "02.04.01"
+    "02.04.02",
+    "02.02.03"
    ],
    "claims": [
     "gramEntry_bitLen_le_of_rows",
@@ -553,7 +575,7 @@
    "requires": [
     "02.04.01",
     "02.03.02",
-    "03.01.01",
+    "03.01.02",
     "02.03.01",
     "00.02.01",
     "02.01.01",
@@ -939,7 +961,7 @@
     "00.02.02",
     "00.03.02",
     "02.02.03",
-    "03.01.01",
+    "03.01.02",
     "02.03.03"
    ],
    "claims": [
@@ -1065,10 +1087,10 @@
    "id": "04.03.01",
    "branch": "Section04_MinimalOrder/Subsection03_Construction",
    "folder": "R04_03_01_Construction",
-   "status": "complete",
+   "status": "partial",
    "requires": [
-    "00.02.02",
-    "04.01.01"
+    "04.01.01",
+    "04.02.01"
    ],
    "claims": [
     "bisectStep",
@@ -1080,7 +1102,9 @@
     "boundedBinarySearch_qMin",
     "exists_lift_rows_of_basis"
    ],
-   "missing": [],
+   "missing": [
+    "既有最小阶接口与 q± 窗口的二分接入未形式化"
+   ],
    "audit": "pass"
   },
   {
@@ -1089,8 +1113,9 @@
    "folder": "R04_03_02_Construction",
    "status": "partial",
    "requires": [
-    "00.02.01",
     "00.02.02",
+    "02.04.01",
+    "03.01.02",
     "03.03.01",
     "04.03.01"
    ],
@@ -1101,7 +1126,7 @@
     "exists_matrix_generalized_inverse"
    ],
    "missing": [
-    "有理广义逆的计算与高度界、共享实代数数表示，以及采样和整体 FIND 位复杂度。"
+    "有理内逆的枢轴构造与高度、图卡末行到 Z 的桥接、精确采样与输出位长追踪。"
    ],
    "audit": "pass"
   },

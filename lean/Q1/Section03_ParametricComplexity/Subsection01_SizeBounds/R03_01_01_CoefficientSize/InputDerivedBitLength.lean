@@ -8,7 +8,7 @@ Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientS
 片段——附录 A 结论 28 中“核基、行基与零化子”的显式位长界：
 
 对元素位长 / 矩阵位长受控的输入矩阵 `M`（预期实例为 `M = [C; CA]`，
-其元素位长 `≤ 3L`，见 03.01.01 结论 28），存在
+其元素位长 `≤ 3L`，见 02.04.02 的 Proposition 2），存在
 
 * `N`：`ker M` 的一组基（`M * N = 0`，`N.rank = n - rank M`，且 `ker M` 是其列空间），
 * `R`：`row M` 的一组基（`R.rank = rank M`，`rowSpace R = rowSpace M`），
@@ -16,7 +16,7 @@ Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientS
 
 并且 `N, R, D` 的每个元素位长都 `≤ 16 n² L`。
 
-数学出处：`docs/成果/03_参数化与复杂度/03.01_规模界/03.01.01_系数规模界.md`
+数学出处：`docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.02_输入派生数据与压缩数据的位长界.md`
 结论 20(1) 与附录 A 结论 28（“其元素位长 `≤ 16n²L`”），以及
 `docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.01_...md` 结论 18。
 
