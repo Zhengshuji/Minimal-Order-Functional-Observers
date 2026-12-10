@@ -22,6 +22,21 @@ python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
 ```
 
+## 一键验证（Windows 侧）
+
+`scripts/lean/verify.py` 把「同步 → 构建 → 静态检查」固化成一条命令，不产生任何 git 提交：
+
+```bash
+python scripts/lean/verify.py                 # 同步 + lake build Q1.All + 四个静态检查
+python scripts/lean/verify.py --target Q1.Section04_MinimalOrder.Main
+python scripts/lean/verify.py --only lean/Q1/.../Beta.lean --no-static
+```
+
+流程：用 rsync 把 Windows 工作区（含未提交改动）镜像到 WSL 的 `$HOME/q1-build/lean`，
+`.lake` 仍指向共享缓存 `$HOME/q1-lake`；日志写 `.verify/build.log`，摘要写 `.verify/last.json`。
+退出码：0 通过 / 2 环境 / 3 同步 / 4 构建 / 5 静态检查。
+它只做本地验证，提交与推送到 GitHub 仍是独立步骤。
+
 ## 规范与历史
 
 - 组织规范：[组织规范.md](组织规范.md)
