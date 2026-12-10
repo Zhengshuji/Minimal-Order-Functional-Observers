@@ -123,8 +123,9 @@ cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 
 - 仓库在 WSL：`~/WorkSpace/lean4/Minimal-Order-Functional-Observers`；Windows 侧只读访问用 UNC。
   **已存在的 WSL 文件不能通过 UNC 覆盖**（会报 `GetFileSecurityW EIO`），改文件用 WSL 内 Python 脚本。
-- 分支：`personal` 跟踪 `origin/restructure/atomic-results`；推送用
-  `git push origin personal:restructure/atomic-results`，不要新建 `personal` 远端分支。
+- 分支：`master`（GitHub 默认分支，远端只保留这一个长期分支）；推送用 `git push origin master`。
+  远程地址走 HTTPS（`https://github.com/Zhengshuji/Minimal-Order-Functional-Observers.git`），
+  SSH 通道在当前网络下不可用。
 - 提交信息用中文：`<类型>：<一句话>`（类型如 命题 / 整理 / 修复 / 规范 / 迁移）。
 - 提交前跑全部检查；小步提交，不把多天工作堆成一个提交。
 - 不提交 `lean/lake-manifest.json` 的构建改动；不改他人未提交的改动。

@@ -1,12 +1,12 @@
 # AGENT.md — Lean 交接文档
 
 > 本文件面向下一个接手的 agent / 会话。目标：不靠聊天记录也能继续推进。
-> 最后更新：2026-12-05；对应分支 `restructure/atomic-results`，提交 `9ef80bf`。
+> 最后更新：2026-12-11；对应分支 `master`，提交 `d0a32b9`。
 
 ## 1. 仓库与构建
 
 - WSL 路径：`/home/zsj/WorkSpace/lean4/Minimal-Order-Functional-Observers`
-- 当前分支：`restructure/atomic-results`
+- 当前分支：`master`
 - Lean：`leanprover/lean4:v4.35.0` + Mathlib
 - 构建命令：
 
