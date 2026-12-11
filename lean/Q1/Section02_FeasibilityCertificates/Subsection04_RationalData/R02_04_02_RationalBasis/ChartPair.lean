@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartAssembly
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.ChartAssembly
 
 /-!
 # `S × S` 的基矩阵与行空间刻画

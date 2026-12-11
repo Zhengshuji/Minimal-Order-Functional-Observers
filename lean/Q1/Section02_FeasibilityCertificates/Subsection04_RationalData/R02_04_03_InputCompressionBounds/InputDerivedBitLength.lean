@@ -1,14 +1,14 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Claim15Arithmetic
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Claim15Arithmetic
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.RationalBasis
 
 /-!
-Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_InputCompressionBounds/InputDerivedBitLength.lean
+Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_03_InputCompressionBounds/InputDerivedBitLength.lean
 
 **结论 20(1)：输入派生有理数据的位长。**  本文件形式化其中一个最小可闭合的
 片段——附录 A 结论 28 中“核基、行基与零化子”的显式位长界：
 
 对元素位长 / 矩阵位长受控的输入矩阵 `M`（预期实例为 `M = [C; CA]`，
-其元素位长 `≤ 3L`，见 02.04.02 的 Proposition 2），存在
+其元素位长 `≤ 3L`，见 02.04.03 的 Proposition 2），存在
 
 * `N`：`ker M` 的一组基（`M * N = 0`，`N.rank = n - rank M`，且 `ker M` 是其列空间），
 * `R`：`row M` 的一组基（`R.rank = rank M`，`rowSpace R = rowSpace M`），
@@ -16,9 +16,9 @@ Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_InputCo
 
 并且 `N, R, D` 的每个元素位长都 `≤ 16 n² L`。
 
-数学出处：`docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.02_输入派生数据与压缩数据的位长界.md`
+数学出处：`docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.03_输入派生数据与压缩数据的位长界.md`
 结论 20(1) 与附录 A 结论 28（“其元素位长 `≤ 16n²L`”），以及
-`docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.01_...md` 结论 18。
+`docs/成果/02_可行性判定与证书/02.04_有理数据与位长/02.04.02_...md` 结论 18。
 
 证明路线：`exists_rational_bases_bounded` 已给出 `bitLenRat ≤ tauM M τ`
 （`τ = bitLenMat M`）。这里补上它所缺的**算术桥**：在 `n ≤ L`、`L ≥ 4` 下

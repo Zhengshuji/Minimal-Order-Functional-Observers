@@ -1,12 +1,12 @@
 import Mathlib
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_03_IntegerCompletion.BitLength
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.BitLenAdd
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_IntegerCompletion.BitLength
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.BitLenAdd
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.RationalBasis
 
 /-!
-`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_03_IntegerCompletion/Elimination.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_01_IntegerCompletion/Elimination.lean`
 
-00.03.03 整数补基与位长：**把精确 Gram 行列式选行测试细化为消元程序**。
+02.04.01 整数补基与位长：**把精确 Gram 行列式选行测试细化为消元程序**。
 
 `BitLength.lean` 的选行测试 `coordinateRowsIndependent` 是 `decide ((A * Aᵀ).det ≠ 0)`：
 正确，但要判定一个 `k × k` 行列式。本文件把同一个测试细化成逐行的 **Gram–Schmidt 消元**：
@@ -34,7 +34,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_
 （表中元素 = 边界子式的 Sylvester/Desnanot–Jacobi 恒等式），本条未形式化。
 -/
 
-namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.IntegerCompletion
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.IntegerCompletion
 
 open Matrix Finset
 open Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
@@ -463,4 +463,4 @@ theorem bitLenRat_gsStep_le {m : ℕ} (a0 v : Fin m → ℚ) (B : ℕ)
         Nat.add_le_add (Nat.add_le_add_left (hv j) 1) hmul
     _ = 1 + 2 * B + 2 * C := by omega
 
-end Q1.Section00_EquivalentReformulation.Subsection03_Projections.IntegerCompletion
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.IntegerCompletion

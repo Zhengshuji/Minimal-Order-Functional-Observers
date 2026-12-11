@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.BareissBase
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.BareissBase
 
 /-!
 Q1Paper/PaperI/Algorithms/Rationality/Claim15Arithmetic.lean

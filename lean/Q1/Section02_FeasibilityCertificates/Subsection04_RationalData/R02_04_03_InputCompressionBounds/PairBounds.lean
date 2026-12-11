@@ -1,12 +1,12 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.InputDerivedBitLength
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Claim15Arithmetic
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.ExpansionBounds
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.InputProducts
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.InputDerivedBitLength
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Claim15Arithmetic
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.ExpansionBounds
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.InputProducts
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.RationalBasis
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.ChartData
 
 /-!
-02.04.02 的行对矩阵：`M_pair = [N | AN]` 的共同分母表示、`h(AN) ≤ 18n²L` 与
+02.04.03 的行对矩阵：`M_pair = [N | AN]` 的共同分母表示、`h(AN) ≤ 18n²L` 与
 零化子 `D` 的 `112n⁴L` 界。窗口 Gram 部分在 03.01.02。
 -/
 

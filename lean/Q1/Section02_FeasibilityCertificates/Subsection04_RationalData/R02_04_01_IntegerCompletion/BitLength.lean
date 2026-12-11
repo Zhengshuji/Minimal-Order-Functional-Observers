@@ -2,9 +2,9 @@ import Mathlib
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.CoordinateChange
 
 /-!
-`Q1/Section00_EquivalentReformulation/Subsection03_Projections/R00_03_03_IntegerCompletion/BitLength.lean`
+`Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_01_IntegerCompletion/BitLength.lean`
 
-00.03.03 整数补基与位长：Cramer 界与有序补基：**Cramer 法则的分子/分母界**。
+02.04.01 整数补基与位长：Cramer 界与有序补基：**Cramer 法则的分子/分母界**。
 
 数学内容：对整数方阵 `B`，其伴随矩阵元素是 `(k-1)×(k-1)` 子式，故 `|adj B i j| ≤ k! M^k`；
 `B⁻¹`（作为有理矩阵）的元素分子分母分别整除 `adj B i j` 与 `det B`，从而都受 `k! M^k` 控制。
@@ -13,7 +13,7 @@ import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_S
 文件末尾把逆矩阵的高度界接到给定整数补基的坐标变换。
 -/
 
-namespace Q1.Section00_EquivalentReformulation.Subsection03_Projections.IntegerCompletion
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.IntegerCompletion
 
 open Matrix Finset
 open Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
@@ -634,4 +634,4 @@ theorem scanRationalCoordinateRows_two_batches {m : ℕ}
   · unfold scanRationalCoordinateRows
     rw [scanCoordinateRows_queries, scanCoordinateRows_queries]
 
-end Q1.Section00_EquivalentReformulation.Subsection03_Projections.IntegerCompletion
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.IntegerCompletion

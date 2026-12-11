@@ -1,9 +1,9 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Claim15Arithmetic
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Claim15Arithmetic
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.RationalBasis
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.ChartData
 
 /-!
-02.04.02 的压缩数据：`h(AN)`、`h(M_pair)`、`h(h0)`、`h(g0)` 的位长，以及有理矩阵乘法、
+02.04.03 的压缩数据：`h(AN)`、`h(M_pair)`、`h(h0)`、`h(g0)` 的位长，以及有理矩阵乘法、
 共同分母与公共分母的辅助引理。`(R0)` 的计数与位操作部分在 03.01.03。
 -/
 

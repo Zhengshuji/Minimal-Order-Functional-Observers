@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Main
 
 /-!
 03.01.04 的局部坐标邻域系数位长界：规定行/候选行分子的位长、`β_Ψ` 展开接口与三个兼容常数。

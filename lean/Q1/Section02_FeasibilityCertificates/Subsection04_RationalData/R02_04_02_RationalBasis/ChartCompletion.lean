@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartPair
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.ChartPair
 
 /-!
 # 基的补全 `E_Q`（结论 19 的最后一块）

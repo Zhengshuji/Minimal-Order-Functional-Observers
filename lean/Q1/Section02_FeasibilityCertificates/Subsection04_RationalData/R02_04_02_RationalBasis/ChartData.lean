@@ -1,9 +1,9 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.RationalBasis
 
 /-!
 # 结论 19：chart 数据的位长界
 
-本文件形式化 02.04.01 的**结论 19**（有理 chart 数据的位长界）中可独立陈述的
+本文件形式化 02.04.02 的**结论 19**（有理 chart 数据的位长界）中可独立陈述的
 位长机器：有理数有限和、矩阵乘积、行列拼接的位长增长，以及把「有界生成组」化为
 「有界有理基」。
 

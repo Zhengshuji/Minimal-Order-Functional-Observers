@@ -20,7 +20,7 @@
 | 02.03.03 零自由行精确判定 | `Subsection03_Certificates/r02_03_03_zero_free_rows.py`：`solve_exact`, `decide_r0` | 含 02.03.01 的五条等价 |
 | 02.01.01 秩一致判据 | `shared/exact_linear_algebra.py` | 精确秩/消元工具 |
 | 02.02.01–02 Bézout/窗口 | `shared/polynomial.py` | 多项式工具 |
-| 02.04.01 有理基位长 | — | 纯理论 |
+| 02.04.02 有理基位长 | — | 纯理论 |
 
 ## 03 参数化与复杂度
 
@@ -28,7 +28,7 @@
 |---|---|---|
 | 03.02.01 固定阶判定 | `Subsection02_FixedOrder/r03_02_01_fixed_order.py` | 保留 `UNKNOWN` 语义 |
 | 03.03.01 FPT 判定 | `Subsection03_Parametric/r03_03_01_fpt.py` | 保留 `UNKNOWN` 语义 |
-| 02.04.02 输入派生数据与压缩数据的位长界 | — | 纯理论 |
+| 02.04.03 输入派生数据与压缩数据的位长界 | — | 纯理论 |
 | 03.01.02–03.01.04 判定系统的规模界 | — | 纯理论 |
 | 03.03.02 ∃ℝ 归属 | — | 纯理论 |
 

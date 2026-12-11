@@ -1,4 +1,4 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Main
 
 /-!
 03.01.02 的系数位长展开接口：`β_Φ ≤ 240 q n^5 L`。

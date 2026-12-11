@@ -1,6 +1,6 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Main
 import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.RatPencilRational
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.ChartData
 
 /-!
 `Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/RatPencilInputModel.lean`
@@ -11,7 +11,7 @@ import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_
 
   `(H_A.den : ℤ) * H.num i j`、`(H.den : ℤ) * H_A.num i j`
 
-的 `bitLenInt` 界。本文件把这两条假设接到 02.04.02 的输入数据 `L₀, N, A` 上：
+的 `bitLenInt` 界。本文件把这两条假设接到 02.04.03 的输入数据 `L₀, N, A` 上：
 
   `H = L₀ * N`、`H_A = L₀ * (A * N)`。
 

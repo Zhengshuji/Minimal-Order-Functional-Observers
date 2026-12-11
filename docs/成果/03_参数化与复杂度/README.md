@@ -28,7 +28,7 @@ Section 03 给出复杂度的参数化账本。03.01 估计输入派生数据、
 | $q$ | 阶数参数 | 问题定义及分析 |
 | $\beta_\Phi$ | 固定阶系统清分母后的整系数位长 | 03.01.02 |
 | $\beta_\Psi$ | Grassmann 图卡系统清分母后的整系数位长 | 03.01.04 |
-| $\operatorname{bits}$、$\operatorname{Bits}$ | 总位长度量与最大分量位长 | 02.04.02 |
+| $\operatorname{bits}$、$\operatorname{Bits}$ | 总位长度量与最大分量位长 | 02.04.03 |
 | $n,p,r_0$ | 矩阵维数与规定行数 | 问题定义及分析 |
 | $O(\cdot)$ | 位运算复杂度上界 | 03.02.01 |
 | FPT | 以 $\ell=\operatorname{rank}(AN)$ 为参数的固定参数可解 | 03.03.01 |

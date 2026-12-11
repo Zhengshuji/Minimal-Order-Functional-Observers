@@ -210,75 +210,6 @@
    ]
   },
   {
-   "id": "00.03.03",
-   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
-   "folder": "R00_03_03_IntegerCompletion",
-   "status": "complete",
-   "requires": [
-    "00.03.02"
-   ],
-   "claims": [
-    "adjugate_entry_natAbs_le",
-    "bounded_change_from_ordered_completion",
-    "clear_completion_denominators",
-    "coordinateRowsIndependent",
-    "coordinateRowsIndependent_append_spec",
-    "coordinateRowsIndependent_spec",
-    "exists_bounded_coordinate_change",
-    "exists_ordered_completion",
-    "extend_rows_with_coordinate_vectors",
-    "integer_completion_coordinate_change",
-    "inv_entry_eq_divInt",
-    "inv_entry_num_den_le",
-    "natAbs_det_le",
-    "rational_completion_coordinate_change",
-    "rowSpace_prefix_eq_map_firstCoord",
-    "scanCoordinateRows",
-    "scanCoordinateRows_extends",
-    "scanCoordinateRows_queries",
-    "scanCoordinateRows_span",
-    "scanCoordinateRows_two_batches_queries",
-    "scanRationalCoordinateRows",
-    "scanRationalCoordinateRows_spec",
-    "scanRationalCoordinateRows_two_batches",
-    "dot",
-    "dot_add_left",
-    "dot_smul_left",
-    "dot_self_nonneg",
-    "dot_self_eq_zero",
-    "dot_self_pos",
-    "gsStep",
-    "proj",
-    "proj_apply",
-    "proj_self",
-    "proj_eq_zero_iff",
-    "linearIndependent_finSucc_iff_gs",
-    "eliminateTestFn",
-    "eliminateTestFn_spec",
-    "eliminateTest",
-    "eliminateTest_spec",
-    "eliminateTest_iff_coordinateRowsIndependent",
-    "eliminateTest_append_iff_notMem",
-    "scanEliminationCoordinateRows",
-    "scanEliminationCoordinateRows_queries",
-    "scanEliminationCoordinateRows_spec",
-    "scanEliminationCoordinateRows_extends",
-    "exists_ordered_completion_of_elimination",
-    "coordinate_change_of_elimination",
-    "bitLenRat_sum_le",
-    "bitLenRat_dot_le",
-    "bitLenRat_pivot_le",
-    "bitLenRat_inv_le",
-    "bitLenRat_neg",
-    "bitLenRat_sub",
-    "bitLenRat_div_le",
-    "bitLenRat_gsStep_le"
-   ],
-   "missing": [],
-   "audit": "pass",
-   "notes": "k 步消元复合的多项式位界属 Lean 侧缺口（单步 bitLenRat_gsStep_le 已形式化），纸面结论与位长/查询数界均已完成；详见文档 3.2、4.2。"
-  },
-  {
    "id": "02.01.01",
    "branch": "Section02_FeasibilityCertificates/Subsection01_RankConsistency",
    "folder": "R02_01_01_RankConsistency",
@@ -391,7 +322,7 @@
    "requires": [
     "02.03.01",
     "02.03.02",
-    "02.04.01"
+    "02.04.02"
    ],
    "claims": [
     "decR0_correct",
@@ -402,10 +333,79 @@
   {
    "id": "02.04.01",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
-   "folder": "R02_04_01_RationalBasis",
+   "folder": "R02_04_01_IntegerCompletion",
    "status": "complete",
    "requires": [
-    "00.03.03"
+    "00.03.02"
+   ],
+   "claims": [
+    "adjugate_entry_natAbs_le",
+    "bounded_change_from_ordered_completion",
+    "clear_completion_denominators",
+    "coordinateRowsIndependent",
+    "coordinateRowsIndependent_append_spec",
+    "coordinateRowsIndependent_spec",
+    "exists_bounded_coordinate_change",
+    "exists_ordered_completion",
+    "extend_rows_with_coordinate_vectors",
+    "integer_completion_coordinate_change",
+    "inv_entry_eq_divInt",
+    "inv_entry_num_den_le",
+    "natAbs_det_le",
+    "rational_completion_coordinate_change",
+    "rowSpace_prefix_eq_map_firstCoord",
+    "scanCoordinateRows",
+    "scanCoordinateRows_extends",
+    "scanCoordinateRows_queries",
+    "scanCoordinateRows_span",
+    "scanCoordinateRows_two_batches_queries",
+    "scanRationalCoordinateRows",
+    "scanRationalCoordinateRows_spec",
+    "scanRationalCoordinateRows_two_batches",
+    "dot",
+    "dot_add_left",
+    "dot_smul_left",
+    "dot_self_nonneg",
+    "dot_self_eq_zero",
+    "dot_self_pos",
+    "gsStep",
+    "proj",
+    "proj_apply",
+    "proj_self",
+    "proj_eq_zero_iff",
+    "linearIndependent_finSucc_iff_gs",
+    "eliminateTestFn",
+    "eliminateTestFn_spec",
+    "eliminateTest",
+    "eliminateTest_spec",
+    "eliminateTest_iff_coordinateRowsIndependent",
+    "eliminateTest_append_iff_notMem",
+    "scanEliminationCoordinateRows",
+    "scanEliminationCoordinateRows_queries",
+    "scanEliminationCoordinateRows_spec",
+    "scanEliminationCoordinateRows_extends",
+    "exists_ordered_completion_of_elimination",
+    "coordinate_change_of_elimination",
+    "bitLenRat_sum_le",
+    "bitLenRat_dot_le",
+    "bitLenRat_pivot_le",
+    "bitLenRat_inv_le",
+    "bitLenRat_neg",
+    "bitLenRat_sub",
+    "bitLenRat_div_le",
+    "bitLenRat_gsStep_le"
+   ],
+   "missing": [],
+   "audit": "pass",
+   "notes": "k 步消元复合的多项式位界属 Lean 侧缺口（单步 bitLenRat_gsStep_le 已形式化），纸面结论与位长/查询数界均已完成；详见文档 3.2、4.2。"
+  },
+  {
+   "id": "02.04.02",
+   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "folder": "R02_04_02_RationalBasis",
+   "status": "complete",
+   "requires": [
+    "02.04.01"
    ],
    "claims": [
     "bitLenMat_le_inputLen",
@@ -430,12 +430,12 @@
    "missing": []
   },
   {
-   "id": "02.04.02",
+   "id": "02.04.03",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
-   "folder": "R02_04_02_InputCompressionBounds",
+   "folder": "R02_04_03_InputCompressionBounds",
    "status": "partial",
    "requires": [
-    "02.04.01"
+    "02.04.02"
    ],
    "claims": [
     "bitLenMat_mul_le_add",
@@ -460,7 +460,7 @@
    "folder": "R03_01_02_CoefficientSize",
    "status": "partial",
    "requires": [
-    "02.04.02",
+    "02.04.03",
     "02.02.03"
    ],
    "claims": [
@@ -485,7 +485,7 @@
    "folder": "R03_01_03_R0Complexity",
    "status": "partial",
    "requires": [
-    "02.04.02",
+    "02.04.03",
     "02.03.01"
    ],
    "claims": [
@@ -506,8 +506,8 @@
    "folder": "R03_01_04_ChartBounds",
    "status": "partial",
    "requires": [
+    "02.04.03",
     "02.04.02",
-    "02.04.01",
     "02.02.03"
    ],
    "claims": [
@@ -526,7 +526,7 @@
    "folder": "R03_02_01_FixedOrder",
    "status": "partial",
    "requires": [
-    "02.04.01",
+    "02.04.02",
     "02.03.02",
     "03.01.02",
     "02.03.01",
@@ -583,6 +583,49 @@
     "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
    ],
    "audit": "pass"
+  },
+  {
+   "id": "03.03.01",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_01_Parametric",
+   "status": "partial",
+   "requires": [
+    "04.01.01",
+    "00.02.02",
+    "00.03.02",
+    "02.02.03",
+    "03.01.04",
+    "02.03.03"
+   ],
+   "claims": [
+    "ChartIndex",
+    "ChartIndex.t_le_m",
+    "ChartIndex.t_le_r",
+    "ChartIndex.t_le_two_ell",
+    "ChartIndex.rank_pos",
+    "ChartIndex.rank_le_ell"
+   ],
+   "missing": [
+    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
+   ]
+  },
+  {
+   "id": "03.03.02",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_02_Parametric",
+   "status": "partial",
+   "requires": [
+    "02.03.03",
+    "03.02.01",
+    "03.03.01"
+   ],
+   "claims": [
+    "threshold_iff_at_cap",
+    "mindec_iff_capped"
+   ],
+   "missing": [
+    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的局部坐标邻域多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
+   ]
   },
   {
    "id": "04.01.01",
@@ -650,302 +693,6 @@
    ],
    "missing": [],
    "audit": "pass"
-  },
-  {
-   "id": "05.01.01",
-   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
-   "folder": "R05_01_01_FreeRowFibre",
-   "status": "complete",
-   "requires": [],
-   "claims": [
-    "fibre_eq_coset",
-    "fibre_nonempty_iff",
-    "fibre_prod_coset",
-    "fibre_prod_nonempty_iff",
-    "matrix_rowFibre_eq_coset",
-    "matrix_rowFibre_eq_coset_leftInverse",
-    "Tker",
-    "Tker_eq_rowSpace",
-    "rowFibre_eq_coset",
-    "rowFibre_prod_eq_coset"
-   ],
-   "missing": []
-  },
-  {
-   "id": "05.01.02",
-   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
-   "folder": "R05_01_02_Criterion",
-   "status": "partial",
-   "requires": [
-    "05.01.01"
-   ],
-   "claims": [
-    "admissibleFibre",
-    "admissibleFibre_independent_of_preimage",
-    "fibreParam",
-    "fibre_criterion_independent_of_preimage",
-    "intrinsic_criterion",
-    "le_rank_map_of_isUnit_gcd_minor",
-    "rank_lt_of_gcd_pos",
-    "reachableFibre",
-    "specialized_common_factor",
-    "matrix_rowFibre_eq_fibre_prod",
-    "exists_fibre_iff_exists_param",
-    "exists_clear_denominators",
-    "exists_point_of_gcd_unit",
-    "genericMinorFamily",
-    "genericPencil",
-    "genericPencil_spec",
-    "map_det_submatrix",
-    "coeff_det_genericPencil_submatrix",
-    "natDegree_det_genericPencil_submatrix_le",
-    "leadingCoeff_det_genericPencil_submatrix",
-    "forall_exists_rank_lt_of_gcd_not_isUnit",
-    "isUnit_gcd_of_exists_good_point",
-    "exists_good_point_iff_gcd_isUnit",
-    "exists_eval_ne_zero",
-    "exists_rational_eval_ne_zero",
-    "exists_coeff_totalDegree",
-    "exists_eval_ne_zero_on_grid",
-    "exists_clear_identity",
-    "rank_of_clear_identity",
-    "exists_bounded_point_of_gcd_unit",
-    "ratSize",
-    "nat_size_add_le",
-    "nat_size_mul_le",
-    "ratSize_le_of_divInt_nat",
-    "ratSize_natCast_le",
-    "ratSize_intCast_le",
-    "ratSize_add_le",
-    "ratSize_mul_le",
-    "ratSize_sum_le",
-    "ratSize_natCast_le_of_le",
-    "ratSize_natCast_mul_le",
-    "ratSize_sum_natCast_mul_le",
-    "ratSize_affine_le",
-    "witness_entry_ratSize_le",
-    "exists_bounded_point_of_clear_identity",
-    "exists_witness_bitlength_of_clear_identity"
-   ],
-   "missing": [
-    "结论 48 见证位长的无条件版：仅剩 gcd 为单位 ⇒ 清分母恒等式的 ℚ 实例化（whnf 超时，Lean 性能阻塞）"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "05.03.01",
-   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
-   "folder": "R05_03_01_FixedRowFibre",
-   "status": "complete",
-   "requires": [
-    "05.01.01"
-   ],
-   "claims": [
-    "finrank_fixedRowDir",
-    "fixedRowFibre_eq_coset",
-    "fixedRowFibre_nonempty_iff",
-    "pairColumns_mul",
-    "fixedRowFibre_iff_realizable",
-    "matrix_fixedRowFibre_iff_realizable",
-    "fixedRowFibre_nonempty_iff_compatible",
-    "sectionOffset_mem_direction",
-    "fixedRowFibre_section_nonempty_iff"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
-   "id": "06.02.01",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
-   "folder": "R06_02_01_ColumnSelection",
-   "status": "partial",
-   "requires": [
-    "02.03.01",
-    "06.01.02"
-   ],
-   "claims": [
-    "hall_sup_of_tight",
-    "tight_inter",
-    "tight_union",
-    "rado",
-    "rado_iff",
-    "exists_coeff_at_point_iff_hall",
-    "global_independence_implies_pointwise_hall",
-    "global_of_bad_locus_polynomial",
-    "exists_greatest_tight",
-    "linearIndependent_map_mkQ",
-    "exists_avoiding_polynomials",
-    "exists_rational_avoiding_polynomials",
-    "global_independence_of_bad_cover",
-    "exists_bad_poly_of_full_column_rank",
-    "exists_poly_vanishing_on_rational_image",
-    "incidence_pivot_chart",
-    "exists_poly_vanishing_on_incidence_pivot",
-    "finite_low_rank_frequencies",
-    "exists_poly_vanishing_on_affine_incidence",
-    "exists_rational_full_rank_of_affine_incidences",
-    "exists_normalized_dependence",
-    "span_weighted_columns_eq",
-    "pivotResidual",
-    "pivotResidual_eq_zero_iff",
-    "map_pivotResidual",
-    "pivotResidualLinear",
-    "ker_pivotResidualLinear",
-    "finrank_map_pivotResidual_add"
-   ],
-   "missing": [
-    "从 pinned 截面标架构造归一化支撑关联与全部例外点，将主元商的秩公式接到严格余量和关联覆盖。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "06.02.02",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
-   "folder": "R06_02_02_PrefixCriterion",
-   "status": "partial",
-   "requires": [
-    "06.02.01"
-   ],
-   "claims": [
-    "hall_iff_prefix",
-    "hall_iff_prefix_columns",
-    "sup_eq_min",
-    "pointwiseCapacity",
-    "pointwiseCapacity_spec",
-    "pointwise_hall_iff_capacity",
-    "exists_finite_rank_profile",
-    "nowhere_zero_polynomial_section_iff",
-    "rightBlockSectionEval",
-    "exists_section_capacity_profile",
-    "rightBlockSectionReciprocal",
-    "rightBlockSectionReciprocal_eval_zero",
-    "rightBlockSection_chart_overlap",
-    "shiftSection",
-    "pinnedSectionSpace",
-    "pinnedSectionSpace_antitone",
-    "shift_mem_pinnedSectionSpace",
-    "pinnedEvaluation",
-    "pinnedEvaluation_image_antitone",
-    "pinnedSectionSpace_finite",
-    "exists_pinned_section_frame",
-    "exists_pinned_capacity_profile",
-    "exists_forall_eval_ne_zero",
-    "exists_common_witness_of_prefix_polynomials"
-   ],
-   "missing": [
-    "接入原始观测器压缩到右块多项式坐标的等价，证明紧前缀的饱和行列式确实给出次数差，并与 06.02.01 的全频率充分性合并。",
-    "Claim 1（函数域代表→全局截面）未形式化"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "06.03.01",
-   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
-   "folder": "R06_03_01_RowSlotOrder",
-   "status": "partial",
-   "requires": [
-    "06.01.02",
-    "06.02.03"
-   ],
-   "claims": [
-    "exists_map_eq_finrank_of_le",
-    "finrank_comap_eq",
-    "union_sup",
-    "slot_min_formula",
-    "slotMinimum",
-    "slotMinimum_spec",
-    "finiteSlotOpt",
-    "finiteSlotOpt_spec",
-    "ReachableDimension",
-    "reachableDimension_iff"
-   ],
-   "missing": [
-    "以 06.01.02 和 06.02.01 的几何正确性证明数值 DP 可达维数恰为原始实例实际可达的维数。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "06.02.03",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
-   "folder": "R06_02_03_Combinatorics",
-   "status": "partial",
-   "requires": [
-    "06.02.02",
-    "06.02.01"
-   ],
-   "claims": [
-    "Allowed",
-    "LegalSuffix",
-    "PrefixState",
-    "Reachable",
-    "compressedFrontier_eq",
-    "exists_dominant_compressed",
-    "image_compressedFrontier_eq",
-    "legalSuffix_of_le_last",
-    "mem_frontier",
-    "mem_nextStates",
-    "nextStates_compress",
-    "prefix_sourceDimensions",
-    "reachable_congr",
-    "reachable_of_le_last",
-    "traceback",
-    "table_readback_dimension_iff",
-    "splittingConfig_allowed_iff",
-    "tableMax_sound",
-    "tableMax_complete",
-    "tableMax_readback_dimension_iff",
-    "mem_allDimensions_iff",
-    "finrank_mul_range_mod",
-    "finrank_diagonal_range_mod",
-    "finrank_range_equiv_comp"
-   ],
-   "missing": [
-    "实例化实际几何前缀轮廓，接入原始评价矩阵的 Smith 形和最大子式 gcd，证明饱和像与无穷远截断的次数公式及其位成本。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "03.03.01",
-   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_01_Parametric",
-   "status": "partial",
-   "requires": [
-    "04.01.01",
-    "00.02.02",
-    "00.03.02",
-    "02.02.03",
-    "03.01.04",
-    "02.03.03"
-   ],
-   "claims": [
-    "ChartIndex",
-    "ChartIndex.t_le_m",
-    "ChartIndex.t_le_r",
-    "ChartIndex.t_le_two_ell",
-    "ChartIndex.rank_pos",
-    "ChartIndex.rank_le_ell"
-   ],
-   "missing": [
-    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
-   ]
-  },
-  {
-   "id": "03.03.02",
-   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_02_Parametric",
-   "status": "partial",
-   "requires": [
-    "02.03.03",
-    "03.02.01",
-    "03.03.01"
-   ],
-   "claims": [
-    "threshold_iff_at_cap",
-    "mindec_iff_capped"
-   ],
-   "missing": [
-    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的局部坐标邻域多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
-   ]
   },
   {
    "id": "04.02.01",
@@ -1067,10 +814,10 @@
    "status": "partial",
    "requires": [
     "00.02.02",
-    "02.04.01",
+    "02.04.02",
     "03.03.01",
     "04.03.01",
-    "02.04.02",
+    "02.04.03",
     "03.01.04"
    ],
    "claims": [
@@ -1081,6 +828,87 @@
    ],
    "missing": [
     "有理内逆的枢轴构造与高度、局部坐标邻域末行到 Z 的桥接、精确采样与输出位长追踪。"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "05.01.01",
+   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "folder": "R05_01_01_FreeRowFibre",
+   "status": "complete",
+   "requires": [],
+   "claims": [
+    "fibre_eq_coset",
+    "fibre_nonempty_iff",
+    "fibre_prod_coset",
+    "fibre_prod_nonempty_iff",
+    "matrix_rowFibre_eq_coset",
+    "matrix_rowFibre_eq_coset_leftInverse",
+    "Tker",
+    "Tker_eq_rowSpace",
+    "rowFibre_eq_coset",
+    "rowFibre_prod_eq_coset"
+   ],
+   "missing": []
+  },
+  {
+   "id": "05.01.02",
+   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "folder": "R05_01_02_Criterion",
+   "status": "partial",
+   "requires": [
+    "05.01.01"
+   ],
+   "claims": [
+    "admissibleFibre",
+    "admissibleFibre_independent_of_preimage",
+    "fibreParam",
+    "fibre_criterion_independent_of_preimage",
+    "intrinsic_criterion",
+    "le_rank_map_of_isUnit_gcd_minor",
+    "rank_lt_of_gcd_pos",
+    "reachableFibre",
+    "specialized_common_factor",
+    "matrix_rowFibre_eq_fibre_prod",
+    "exists_fibre_iff_exists_param",
+    "exists_clear_denominators",
+    "exists_point_of_gcd_unit",
+    "genericMinorFamily",
+    "genericPencil",
+    "genericPencil_spec",
+    "map_det_submatrix",
+    "coeff_det_genericPencil_submatrix",
+    "natDegree_det_genericPencil_submatrix_le",
+    "leadingCoeff_det_genericPencil_submatrix",
+    "forall_exists_rank_lt_of_gcd_not_isUnit",
+    "isUnit_gcd_of_exists_good_point",
+    "exists_good_point_iff_gcd_isUnit",
+    "exists_eval_ne_zero",
+    "exists_rational_eval_ne_zero",
+    "exists_coeff_totalDegree",
+    "exists_eval_ne_zero_on_grid",
+    "exists_clear_identity",
+    "rank_of_clear_identity",
+    "exists_bounded_point_of_gcd_unit",
+    "ratSize",
+    "nat_size_add_le",
+    "nat_size_mul_le",
+    "ratSize_le_of_divInt_nat",
+    "ratSize_natCast_le",
+    "ratSize_intCast_le",
+    "ratSize_add_le",
+    "ratSize_mul_le",
+    "ratSize_sum_le",
+    "ratSize_natCast_le_of_le",
+    "ratSize_natCast_mul_le",
+    "ratSize_sum_natCast_mul_le",
+    "ratSize_affine_le",
+    "witness_entry_ratSize_le",
+    "exists_bounded_point_of_clear_identity",
+    "exists_witness_bitlength_of_clear_identity"
+   ],
+   "missing": [
+    "结论 48 见证位长的无条件版：仅剩 gcd 为单位 ⇒ 清分母恒等式的 ℚ 实例化（whnf 超时，Lean 性能阻塞）"
    ],
    "audit": "pass"
   },
@@ -1136,6 +964,28 @@
    "missing": [
     "以常交维数层的子类型为 X。用系数判据描述坏集，在局部局部坐标邻域上证明其闭性并粘合；再在相容层取补，最后在每个相交的不可约分支上应用非空开集稠密性。"
    ]
+  },
+  {
+   "id": "05.03.01",
+   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "folder": "R05_03_01_FixedRowFibre",
+   "status": "complete",
+   "requires": [
+    "05.01.01"
+   ],
+   "claims": [
+    "finrank_fixedRowDir",
+    "fixedRowFibre_eq_coset",
+    "fixedRowFibre_nonempty_iff",
+    "pairColumns_mul",
+    "fixedRowFibre_iff_realizable",
+    "matrix_fixedRowFibre_iff_realizable",
+    "fixedRowFibre_nonempty_iff_compatible",
+    "sectionOffset_mem_direction",
+    "fixedRowFibre_section_nonempty_iff"
+   ],
+   "missing": [],
+   "audit": "pass"
   },
   {
    "id": "05.03.02",
@@ -1331,6 +1181,156 @@
    "missing": [
     "Claim 1（相容截面映射→丛映射）未形式化",
     "矩阵束到丛映射的桥接"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "06.02.01",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_01_ColumnSelection",
+   "status": "partial",
+   "requires": [
+    "02.03.01",
+    "06.01.02"
+   ],
+   "claims": [
+    "hall_sup_of_tight",
+    "tight_inter",
+    "tight_union",
+    "rado",
+    "rado_iff",
+    "exists_coeff_at_point_iff_hall",
+    "global_independence_implies_pointwise_hall",
+    "global_of_bad_locus_polynomial",
+    "exists_greatest_tight",
+    "linearIndependent_map_mkQ",
+    "exists_avoiding_polynomials",
+    "exists_rational_avoiding_polynomials",
+    "global_independence_of_bad_cover",
+    "exists_bad_poly_of_full_column_rank",
+    "exists_poly_vanishing_on_rational_image",
+    "incidence_pivot_chart",
+    "exists_poly_vanishing_on_incidence_pivot",
+    "finite_low_rank_frequencies",
+    "exists_poly_vanishing_on_affine_incidence",
+    "exists_rational_full_rank_of_affine_incidences",
+    "exists_normalized_dependence",
+    "span_weighted_columns_eq",
+    "pivotResidual",
+    "pivotResidual_eq_zero_iff",
+    "map_pivotResidual",
+    "pivotResidualLinear",
+    "ker_pivotResidualLinear",
+    "finrank_map_pivotResidual_add"
+   ],
+   "missing": [
+    "从 pinned 截面标架构造归一化支撑关联与全部例外点，将主元商的秩公式接到严格余量和关联覆盖。"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "06.02.02",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_02_PrefixCriterion",
+   "status": "partial",
+   "requires": [
+    "06.02.01"
+   ],
+   "claims": [
+    "hall_iff_prefix",
+    "hall_iff_prefix_columns",
+    "sup_eq_min",
+    "pointwiseCapacity",
+    "pointwiseCapacity_spec",
+    "pointwise_hall_iff_capacity",
+    "exists_finite_rank_profile",
+    "nowhere_zero_polynomial_section_iff",
+    "rightBlockSectionEval",
+    "exists_section_capacity_profile",
+    "rightBlockSectionReciprocal",
+    "rightBlockSectionReciprocal_eval_zero",
+    "rightBlockSection_chart_overlap",
+    "shiftSection",
+    "pinnedSectionSpace",
+    "pinnedSectionSpace_antitone",
+    "shift_mem_pinnedSectionSpace",
+    "pinnedEvaluation",
+    "pinnedEvaluation_image_antitone",
+    "pinnedSectionSpace_finite",
+    "exists_pinned_section_frame",
+    "exists_pinned_capacity_profile",
+    "exists_forall_eval_ne_zero",
+    "exists_common_witness_of_prefix_polynomials"
+   ],
+   "missing": [
+    "接入原始观测器压缩到右块多项式坐标的等价，证明紧前缀的饱和行列式确实给出次数差，并与 06.02.01 的全频率充分性合并。",
+    "Claim 1（函数域代表→全局截面）未形式化"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "06.02.03",
+   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "folder": "R06_02_03_Combinatorics",
+   "status": "partial",
+   "requires": [
+    "06.02.02",
+    "06.02.01"
+   ],
+   "claims": [
+    "Allowed",
+    "LegalSuffix",
+    "PrefixState",
+    "Reachable",
+    "compressedFrontier_eq",
+    "exists_dominant_compressed",
+    "image_compressedFrontier_eq",
+    "legalSuffix_of_le_last",
+    "mem_frontier",
+    "mem_nextStates",
+    "nextStates_compress",
+    "prefix_sourceDimensions",
+    "reachable_congr",
+    "reachable_of_le_last",
+    "traceback",
+    "table_readback_dimension_iff",
+    "splittingConfig_allowed_iff",
+    "tableMax_sound",
+    "tableMax_complete",
+    "tableMax_readback_dimension_iff",
+    "mem_allDimensions_iff",
+    "finrank_mul_range_mod",
+    "finrank_diagonal_range_mod",
+    "finrank_range_equiv_comp"
+   ],
+   "missing": [
+    "实例化实际几何前缀轮廓，接入原始评价矩阵的 Smith 形和最大子式 gcd，证明饱和像与无穷远截断的次数公式及其位成本。"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "06.03.01",
+   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "folder": "R06_03_01_RowSlotOrder",
+   "status": "partial",
+   "requires": [
+    "06.01.02",
+    "06.02.03"
+   ],
+   "claims": [
+    "exists_map_eq_finrank_of_le",
+    "finrank_comap_eq",
+    "union_sup",
+    "slot_min_formula",
+    "slotMinimum",
+    "slotMinimum_spec",
+    "finiteSlotOpt",
+    "finiteSlotOpt_spec",
+    "ReachableDimension",
+    "reachableDimension_iff"
+   ],
+   "missing": [
+    "以 06.01.02 和 06.02.01 的几何正确性证明数值 DP 可达维数恰为原始实例实际可达的维数。"
    ],
    "audit": "pass"
   },
