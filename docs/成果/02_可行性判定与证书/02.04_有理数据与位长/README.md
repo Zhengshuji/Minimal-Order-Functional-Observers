@@ -18,11 +18,12 @@
 | 02.04.01 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_01_IntegerCompletion/Main.lean` | `exists_bounded_coordinate_change`、`bounded_change_from_ordered_completion`、`scanCoordinateRows_queries`、`scanCoordinateRows_two_batches_queries`、`scanCoordinateRows_span` |
 | 02.04.02 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_RationalBasis/Main.lean` | `exists_rational_bases_bounded`、`exists_row_basis_bounded`、`exists_kernel_basis_bounded`、`exists_annihilator_bounded`、`exists_chart_data_bounded`、`exists_completion_bounded`、`rowSpace_ssMat` |
 | 02.04.03 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_03_InputCompressionBounds/Main.lean` | `compressedPairMatrix_bitLen_le`、`input_compressedPair_annihilator_bound` |
+| 02.04.04 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_04_ChartDataBases/Main.lean` | `exists_chart_data_bounded`、`rowSpace_ssMat`、`exists_completion_bounded`（转出自 02.04.02） |
 
 - 02.04.03 部分形式化。整数核基的显式小界与指定共同分母见纸面证明。
-- 02.04.04 的 Lean 声明复用在 02.04.02 的 `R02_04_02_RationalBasis` 模块中（见其 §3.2），尚无独立入口。
+- 02.04.04 的入口为 `R02_04_04_ChartDataBases`，声明转出自 02.04.02 的 `R02_04_02_RationalBasis`（见其 §3.2）。
 - 02.04.01 的选行、换基与单步位界已形式化；$k$ 步消元复合的总位界未形式化（见 3.2 与 4.2）。
-- 02.04.02 的存在性与位长界已形式化：Claim 2 与 Proposition 2 的 chart 数据均有对应声明。
+- 02.04.02 部分形式化：Claim 2 与 Proposition 2 已形式化；Claim 1、Claim 3、Corollary 1 见纸面证明。
 - 模块构建通过，未见 `sorry`/`admit`。
 
 - Subsection Tools：暂无

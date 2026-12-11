@@ -318,7 +318,7 @@
    "id": "02.03.03",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_03_ExactDecision",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "02.03.01",
     "02.03.02",
@@ -328,13 +328,15 @@
     "decR0_correct",
     "prop4_r0_iff_spectral"
    ],
-   "missing": []
+   "missing": [
+    "可执行的有理消元算法与位操作计数（目前只有非计算规格 `decR0`）。"
+   ]
   },
   {
    "id": "02.04.01",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_IntegerCompletion",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.03.02"
    ],
@@ -395,7 +397,9 @@
     "bitLenRat_div_le",
     "bitLenRat_gsStep_le"
    ],
-   "missing": [],
+   "missing": [
+    "$k$ 步消元复合的多项式位总界（目前只有单步 `bitLenRat_gsStep_le`）；$m!\\ge m^{m/2}$ 的一行算术估计（Remark 1）。"
+   ],
    "audit": "pass",
    "notes": "k 步消元复合的多项式位界属 Lean 侧缺口（单步 bitLenRat_gsStep_le 已形式化），纸面结论与位长/查询数界均已完成；详见文档 3.2、4.2。"
   },
@@ -403,7 +407,7 @@
    "id": "02.04.02",
    "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_02_RationalBasis",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "02.04.01"
    ],
@@ -427,7 +431,9 @@
     "bitLenMat_transpose",
     "bitLenMat_submatrix_le"
    ],
-   "missing": []
+   "missing": [
+    "Claim 1 的整数核基见证与显式位长界；Claim 3 的可算性；Corollary 1 的计算代价。"
+   ]
   },
   {
    "id": "02.04.03",
@@ -452,6 +458,25 @@
    ],
    "missing": [
     "整数核基的 4nL 界、整数零化子见证及指定共同分母的统一装配。"
+   ]
+  },
+  {
+   "id": "02.04.04",
+   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "folder": "R02_04_04_ChartDataBases",
+   "status": "partial",
+   "requires": [
+    "02.04.01",
+    "02.04.02",
+    "02.04.03"
+   ],
+   "claims": [
+    "exists_chart_data_bounded",
+    "rowSpace_ssMat",
+    "exists_completion_bounded"
+   ],
+   "missing": [
+    "Corollary 1（维数界）与 Corollary 2（构造代价）的 Lean 证明。"
    ]
   },
   {
@@ -698,7 +723,7 @@
    "id": "04.02.01",
    "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
    "folder": "R04_02_01_SpectralBounds",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.03.01",
     "00.03.02",
@@ -752,14 +777,16 @@
     "DECℂ_qMinℂ",
     "qMinℂ_le"
    ],
-   "missing": [],
+   "missing": [
+    "实频率到复谱的桥（不成立，只有条件式接口）；一般数据的下界未无条件化。"
+   ],
    "audit": "pass"
   },
   {
    "id": "04.02.02",
    "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
    "folder": "R04_02_02_SpectralBounds",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.03.02",
     "04.01.01",
@@ -780,7 +807,9 @@
     "feasible",
     "tight_graph_iff"
    ],
-   "missing": [],
+   "missing": [
+    "一般环境（$E\\supsetneq E$）下的紧性归约与 PBH 秩等价。"
+   ],
    "audit": "pass"
   },
   {
