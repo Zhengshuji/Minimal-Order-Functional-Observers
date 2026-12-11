@@ -1,5 +1,4 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.Claim15Arithmetic
-
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
 
 /-!
 Q1Paper/PaperI/Certificate/Gram/GramBitLength.lean
@@ -57,9 +56,11 @@ open scoped BigOperators
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
 
-open Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  A sum of `m` products of `b`-bit integers -/
 
@@ -138,6 +139,7 @@ theorem gramEntry_bitLen_le_of_rows_log {m ω b : ℕ} (Z : Matrix (Fin m) (Fin 
     _ = 2 * b + r + 1 := by ring
 
 /-! ## 3.  Axiom audit (stripped on promotion) -/
+
 
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

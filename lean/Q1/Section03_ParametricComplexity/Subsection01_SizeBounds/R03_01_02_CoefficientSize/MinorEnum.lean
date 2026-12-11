@@ -1,8 +1,9 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.RatPencil
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.WindowModel
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.RatPencil
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.WindowModel
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/MinorEnum.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/MinorEnum.lean`
 
 **结论 20(3) 的极大子式枚举：把 `ω`-元行列指标集遍历成 `C(q,ω)·C(k,ω)` 个下标。**
 
@@ -49,7 +50,10 @@ open Matrix
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  `ω`-元指标集与它们的枚举 -/
 
@@ -294,5 +298,6 @@ theorem intPencil_window_gramEntry_bitLen_le_47_enumerated {q k ω n L : ℕ}
           (majorMinorCoeff q k ω (intPencil H HA))) t t') ≤ 47 * n ^ 3 * L :=
   intPencil_window_gramEntry_bitLen_le_47 H HA (minorRowEmb q k ω) (minorColEmb q k ω)
     hq hk hω hn hL4 hH hHA t t'
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

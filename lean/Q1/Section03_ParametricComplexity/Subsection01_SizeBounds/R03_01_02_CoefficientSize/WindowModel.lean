@@ -1,7 +1,8 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.GramBitLength
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.GramBitLength
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/WindowModel.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/WindowModel.lean`
 
 **结论 20(3) 的输入建模（数值侧）：由极大子式的 `λ`-系数生成窗口矩阵 `Z`。**
 
@@ -38,7 +39,10 @@ open Matrix
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  窗口条目与窗口矩阵 -/
 
@@ -183,5 +187,6 @@ theorem windowZ_gramEntry_bitLen_le_47 {q k ω n L : ℕ}
       _ = 3 * (n ^ 3 * L) := by ring
   refine le_trans hb ?_
   nlinarith [hmain]
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

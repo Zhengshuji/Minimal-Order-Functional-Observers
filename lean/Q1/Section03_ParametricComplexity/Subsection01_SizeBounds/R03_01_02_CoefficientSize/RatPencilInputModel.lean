@@ -1,8 +1,9 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.RatPencilRational
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.RatPencilRational
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.ChartData
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/RatPencilInputModel.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/RatPencilInputModel.lean`
 
 **结论 20(3) 的输入建模：`H = L₀N`、`H_A = L₀AN`。**
 
@@ -45,7 +46,10 @@ open Matrix Polynomial
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  清分母条目的位长桥 -/
 
@@ -195,5 +199,6 @@ theorem ratPencil_minor_coeff_bitLenRat_le_of_leftFactor
   have hmain := ratPencil_minor_coeff_bitLenRat_le (L0 * N) (L0 * (A * N)) r c t
     hB1 hB2 hden
   simpa only [max_self] using hmain
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

@@ -4,9 +4,10 @@
 
 - **02.04.01 有理基与零化子的位长界。**
   - Claim 1：对 $M\in\mathbb Q^{m\times n}$，$\ker M$ 的基 $N$、$\operatorname{row}M$ 的基 $R_{\mathrm{row}}$、以及满足 $\ker D=\operatorname{row}M$ 的 $D$，都可在 $\operatorname{poly}(m,n,\tau_0)$ 位操作内算出，元素位长 $\le\tau_M$。
-  - Proposition 1：$N$、$\mathcal T_{\mathrm{pair}}$、$S$、$\mathcal V_{\mathrm{cand}}$、$W_0$ 的有理基，以及补基矩阵 $E_Q$，都可在 $\operatorname{poly}(\mathcal L_{\mathrm{in}})$ 位操作内算出，元素位长为 $\operatorname{poly}(\mathcal L_{\mathrm{in}})$。
+  - Proposition 1：$N$、$\mathcal T_{\mathrm{pair}}$、$S$、$\mathcal V_{\mathrm{cand}}$、$W_0$ 的有理基，以及补基矩阵 $E_Q$，都可在 $\operatorname{poly}(\mathcal L)$ 位操作内算出，元素位长为 $\operatorname{poly}(\mathcal L)$。
 
 - **02.04.02 输入派生数据与压缩数据的位长界。** 构造整数核基、压缩行对矩阵的零化子及规定行压缩数据，给出共同分母和显式位长界。
+- **02.04.03 Chart 数据基的位长与构造。** 构造 $\mathcal T_{\mathrm{pair}},S,\mathcal V_{\mathrm{cand}},W_0$ 的有理基及补基 $E_Q$，给出 $\operatorname{poly}(\mathcal L)$ 位操作的显式构造。
 
 ## 接口
 
@@ -16,7 +17,8 @@
 | 02.04.02 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_InputCompressionBounds/Main.lean` | `compressedPairMatrix_bitLen_le`、`input_compressedPair_annihilator_bound` |
 
 - 02.04.02 部分形式化。整数核基的显式小界与指定共同分母见纸面证明。
-- 02.04.01 的存在性与位长界已形式化：Claim 1 与 Proposition 1 的 chart 数据均有对应声明。
+- 02.04.03 的 Lean 声明复用在 02.04.01 的 `R02_04_01_RationalBasis` 模块中（见其 §3.2），尚无独立入口。
+- 02.04.01 的存在性与位长界已形式化：Claim 2 与 Proposition 1 的 chart 数据均有对应声明。
 - 模块构建通过，未见 `sorry`/`admit`。
 
 - Subsection Tools：暂无
@@ -25,5 +27,5 @@
 ## 依赖
 
 - **02.04.01**：不依赖其他 Result 的证明；只使用有理线性代数、Hadamard 不等式与全局定义中的 $\mathcal T_{\mathrm{pair}},S,\mathcal V_{\mathrm{cand}}$。
-- **后继**：02.04.02 用 02.04.01 的整数核基构造与零化子恒等式；03.03.01 用 $\mathcal V_{\mathrm{cand}}$ 与 $E_Q$ 作为 chart 的坐标来源。
+- **后继**：02.04.02 用 02.04.01 的整数核基构造与零化子恒等式；02.04.03 用 00.03.03 的增秩选行与 02.04.01 的基构造；03.03.01 用 $\mathcal V_{\mathrm{cand}}$ 与 $E_Q$ 作为 chart 的坐标来源。
 - 本条与 00 分支的压缩证明无关；它只处理输入矩阵的有理线性代数。

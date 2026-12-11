@@ -1,8 +1,8 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.GramBitLength
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Claim15Arithmetic
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.RationalBasis
 
 /-!
-Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/InputDerivedBitLength.lean
+Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_InputCompressionBounds/InputDerivedBitLength.lean
 
 **结论 20(1)：输入派生有理数据的位长。**  本文件形式化其中一个最小可闭合的
 片段——附录 A 结论 28 中“核基、行基与零化子”的显式位长界：
@@ -39,7 +39,9 @@ open Matrix
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
-namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 
 /-- **结论 20(1) 的算术桥（一般 `τ ≤ 3L` 形式）。**
 
@@ -155,4 +157,5 @@ theorem exists_rational_bases_bitLen_le_sixteen_of_inputLen {m n : ℕ}
   exact exists_rational_bases_bitLen_le_sixteen M
     (le_trans (bitLenMat_le_inputLen M hmn) h) hn hLn hL4
 
-end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds

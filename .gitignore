@@ -8,8 +8,11 @@ desktop.ini
 .idea/
 lean/.lake
 
-# Lean 构建验证输出（scripts/lean/verify.py）
+# Lean 构建验证输出（tools/verify.py）
 .verify/
+
+# 本地脚本管理目录（不入库）
+tools/
 
 # LaTeX build artifacts
 *.aux

@@ -1,7 +1,8 @@
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
 import Mathlib
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/MinorShape.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/MinorShape.lean`
 
 **结论 20(2)：`X,G` 的极大子式的次数与单项式计数。**
 
@@ -37,7 +38,10 @@ import Mathlib
 open Matrix MvPolynomial
 open scoped BigOperators Pointwise
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 variable {R : Type*} [CommRing R]
 
@@ -407,5 +411,6 @@ theorem varPencil_minor_mul_support_card_le {R : Type*} [CommRing R] {q ω : ℕ
     _ ≤ (ω.factorial * 2 ^ ω) ^ 2 := by
         rw [pow_two]
         exact Nat.mul_le_mul h₁ h₂
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

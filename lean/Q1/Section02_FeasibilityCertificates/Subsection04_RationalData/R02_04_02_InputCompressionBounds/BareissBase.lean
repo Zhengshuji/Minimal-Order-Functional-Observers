@@ -1,7 +1,5 @@
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_RationalBasis.BitLenAdd
 
-
-
 /-!
 Q1Paper/PaperI/Algorithms/BitComplexity/BareissBase.lean
 
@@ -47,7 +45,8 @@ open Matrix
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
-namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 
 /-! ## 1.  Minors and the Bareiss step -/
 
@@ -236,4 +235,5 @@ theorem bitLenInt_bMinor_le_size {N : ℕ} (M : Matrix (Fin N) (Fin N) ℤ) {ω 
   have h := bitLenInt_factorial_le N
   omega
 
-end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds

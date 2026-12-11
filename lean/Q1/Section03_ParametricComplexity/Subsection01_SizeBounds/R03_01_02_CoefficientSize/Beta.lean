@@ -1,3 +1,4 @@
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
 import Mathlib
 
 /-!
@@ -5,7 +6,10 @@ import Mathlib
 `β ≤ 240 q n^5 L` 与 `q,n ≤ L` 打包，供输入数据构造使用。
 -/
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-- 结论 20(4) 的输入接口：`β` 的显式多项式界及 `q,n ≤ L`。 -/
 structure BetaWitness (q n L β : ℕ) : Prop where
@@ -24,5 +28,6 @@ theorem BetaWitness.le_L_pow {q n L β : ℕ} (h : BetaWitness q n L β) :
   calc β ≤ 240 * q * n ^ 5 * L := h.bound
     _ = 240 * (q * n ^ 5 * L) := by ring
     _ ≤ 240 * L ^ 7 := Nat.mul_le_mul (le_refl 240) hmain
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

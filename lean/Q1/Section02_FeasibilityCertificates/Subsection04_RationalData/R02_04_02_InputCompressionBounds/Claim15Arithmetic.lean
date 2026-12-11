@@ -1,6 +1,4 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.BareissBase
-
-
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.BareissBase
 
 /-!
 Q1Paper/PaperI/Algorithms/Rationality/Claim15Arithmetic.lean
@@ -41,9 +39,9 @@ open scoped BigOperators
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
-namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
 
-open Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  Generic bit-length arithmetic -/
 
@@ -417,4 +415,52 @@ theorem bitLenInt_sum_products_240 {ι : Type*} (s : Finset ι) (f g : ι → �
     _ ≤ q * (240 * n ^ 5 * L) := h240
     _ = 240 * q * n ^ 5 * L := by ring
 
-end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
+/-! ## 2.  清分母的位长桥 -/
+
+/-- **清分母位长桥。** 对 `D > 0` 与 `z : ℤ`，`z / D` 的位长不超过
+`max (bitLenInt z) (D.size)`：约分只会整除分子、缩小分母，故分子不增长，
+分母由 `D` 控制。 -/
+theorem bitLenRat_div_natCast_le (z : ℤ) {D : ℕ} (hD : 0 < D) :
+    bitLenRat ((z : ℚ) / (D : ℚ)) ≤ max (bitLenInt z) D.size := by
+  set q : ℚ := (z : ℚ) / (D : ℚ) with hq
+  -- 分母整除 `D`
+  have hden_dvd : q.den ∣ D := by
+    have hzD : q = Rat.divInt z (D : ℤ) := by
+      rw [hq]
+      exact Rat.intCast_div_eq_divInt z (D : ℤ)
+    have h1 : ((q.den : ℤ)) ∣ (D : ℤ) := by
+      have h2 := Rat.den_dvd z (D : ℤ)
+      rwa [← hzD] at h2
+    exact_mod_cast h1
+  -- 分子绝对值不超过 `|z|`
+  have hnum_le : q.num.natAbs ≤ z.natAbs := by
+    have hdenle : (q.den : ℚ) ≤ (D : ℚ) := by
+      exact_mod_cast (Nat.le_of_dvd hD hden_dvd)
+    have hkey : (q.num : ℚ) = (z : ℚ) / (D : ℚ) * (q.den : ℚ) := by
+      rw [hq]
+      exact (Rat.mul_den_eq_num q).symm
+    have habs : |(q.num : ℚ)| ≤ |(z : ℚ)| := by
+      rw [hkey]
+      calc |(z : ℚ) / (D : ℚ) * (q.den : ℚ)|
+          = |(z : ℚ)| / |(D : ℚ)| * |(q.den : ℚ)| := by rw [abs_mul, abs_div]
+        _ = |(z : ℚ)| / (D : ℚ) * (q.den : ℚ) := by
+            rw [abs_of_nonneg (by positivity : (0 : ℚ) ≤ (D : ℚ)),
+              abs_of_nonneg (by positivity : (0 : ℚ) ≤ (q.den : ℚ))]
+        _ ≤ |(z : ℚ)| / (D : ℚ) * (D : ℚ) := by
+            apply mul_le_mul_of_nonneg_left hdenle
+            positivity
+        _ = |(z : ℚ)| := div_mul_cancel₀ _ (by exact_mod_cast hD.ne')
+    have hZ : ((q.num.natAbs : ℕ) : ℤ) ≤ ((z.natAbs : ℕ) : ℤ) := by
+      rw [Int.natCast_natAbs, Int.natCast_natAbs]
+      exact_mod_cast habs
+    exact_mod_cast hZ
+  refine max_le ?_ ?_
+  · calc bitLenInt q.num = q.num.natAbs.size := rfl
+      _ ≤ z.natAbs.size := Nat.size_le_size hnum_le
+      _ = bitLenInt z := rfl
+      _ ≤ max (bitLenInt z) D.size := Nat.le_max_left _ _
+  · calc q.den.size ≤ D.size := Nat.size_le_size (Nat.le_of_dvd hD hden_dvd)
+      _ ≤ max (bitLenInt z) D.size := Nat.le_max_right _ _
+
+end Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds

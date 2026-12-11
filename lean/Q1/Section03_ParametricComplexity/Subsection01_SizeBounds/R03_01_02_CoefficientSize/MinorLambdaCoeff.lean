@@ -1,7 +1,8 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.MinorShape
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.MinorShape
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/MinorLambdaCoeff.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/MinorLambdaCoeff.lean`
 
 **结论 20(3) 的输入建模（代数侧）：极大子式的 `λ`-系数。**
 
@@ -33,7 +34,10 @@ open Matrix MvPolynomial
 
 open scoped BigOperators Pointwise
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 variable {R : Type*} [CommRing R]
 
@@ -188,5 +192,6 @@ theorem varPencil_minor_lamCoeff_mul_support_card_le
     _ ≤ (ω.factorial * 2 ^ ω) * (ω.factorial * 2 ^ ω) :=
         Nat.mul_le_mul h1 h2
     _ = (ω.factorial * 2 ^ ω) ^ 2 := by ring
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

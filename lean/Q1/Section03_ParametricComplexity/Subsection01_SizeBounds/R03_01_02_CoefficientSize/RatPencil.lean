@@ -1,8 +1,9 @@
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.WindowModel
-import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_01_CoefficientSize.MinorLambdaCoeff
+import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.WindowModel
+import Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.R03_01_02_CoefficientSize.MinorLambdaCoeff
 
 /-!
-`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_01_CoefficientSize/RatPencil.lean`
+`Q1/Section03_ParametricComplexity/Subsection01_SizeBounds/R03_01_02_CoefficientSize/RatPencil.lean`
 
 **结论 20(3) 的 r=0 分支：有理矩阵束、清分母与 `22 n³L` 系数界。**
 
@@ -42,7 +43,10 @@ open Matrix Polynomial
 
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
+open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+
 namespace Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize
+
 
 /-! ## 1.  有理矩阵束与整数矩阵束 -/
 
@@ -359,5 +363,6 @@ theorem intPencil_window_gramEntry_bitLen_le_47 {q k ω n L : ℕ}
     (fun i s => ((intPencil H HA).submatrix (ri i) (ci i)).det.coeff s)
     hq hk hω hn hL4
     (fun i s => intPencil_minor_coeff_bitLen_le H HA (ri i) (ci i) s hH hHA hω hn hL4) t t'
+
 
 end Q1.Section03_ParametricComplexity.Subsection01_SizeBounds.CoefficientSize

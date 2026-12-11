@@ -446,7 +446,9 @@
     "input_compressedPair_annihilator_bound",
     "hAN_le_eighteen",
     "hh0_le_eighteen",
-    "hg0_le_twenty"
+    "hg0_le_twenty",
+    "hM_le",
+    "tauM_le_sixteen"
    ],
    "missing": [
     "整数核基的 4nL 界、整数零化子见证及指定共同分母的统一装配。"
@@ -455,7 +457,7 @@
   {
    "id": "03.01.02",
    "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
-   "folder": "R03_01_01_CoefficientSize",
+   "folder": "R03_01_02_CoefficientSize",
    "status": "partial",
    "requires": [
     "02.04.02",
@@ -465,106 +467,57 @@
     "gramEntry_bitLen_le_of_rows",
     "gramEntry_bitLen_le_of_rows_log",
     "varPencil_minor_mul_support_card_le",
-    "varPencil_minor_mul_totalDegree_le",
-    "BetaWitness",
-    "BetaWitness.le_L_pow",
-    "lamCoeff",
-    "windowZ",
     "windowZ_gramEntry_bitLen_le_47",
-    "varPencil_minor_lamCoeff_mul_totalDegree_le",
-    "ratPencil",
-    "clearedPencil",
-    "intPencil_minor_coeff_bitLen_le",
-    "ratPencil_minor_coeff_eq_cleared",
-    "intPencil_window_gramEntry_bitLen_le_47",
-    "intPencil_minor_coeff_bitLen_le_of_bounds",
-    "bitLenRat_div_natCast_le",
-    "nat_size_pow_le",
     "ratPencil_minor_coeff_eq_div",
-    "ratPencil_minor_coeff_den_dvd",
     "ratPencil_minor_coeff_bitLenRat_le",
-    "ratPencil_minor_coeff_bitLenRat_le_of_entry",
-    "MinorRows",
-    "MinorCols",
-    "minorIndex",
-    "minorRowsEquivFin",
-    "minorColsEquivFin",
-    "minorRow",
-    "minorCol",
-    "minorRowEmb",
-    "minorColEmb",
-    "minorRow_range",
-    "minorRow_strictMono",
-    "exists_minorIndex_rowEmb",
-    "existsUnique_minorIndex_rowEmb",
-    "minorEmb_pair_injective",
-    "sum_minorEmb_eq_sum_pairs",
+    "rational_fullMinorWindow_gram_bitLen_le",
+    "fixedPivotBeta_of_expansion",
     "majorMinorCoeff",
-    "majorMinorCoeff_minorIndex",
-    "windowZ_gramEntry_eq_sum_all_minors",
-    "intPencil_window_gramEntry_bitLen_le_47_enumerated",
-    "bitLenInt_den_mul_num_le",
-    "bitLenRat_mul_apply_le_of_entry",
-    "leftFactor_entry_bitLen_le",
-    "ratPencil_minor_coeff_bitLenRat_le_of_leftFactor",
-    "bitLenRat_apply_le_bitLenMat",
-    "rat_sum_den_dvd",
-    "mat_mul_den_dvd",
-    "bitLenInt_sum_uniform_le",
-    "bitLenRat_sum_div_natCast_le",
-    "mat_mul_entry_eq_sum_div",
-    "max_two_mul_add_le",
-    "bitLenRat_mul_entry_le",
-    "mat_mul_num_mul_div_le_sum",
-    "bitLenMat_mul_le",
-    "bitLenRat_mul_entry_le_add",
-    "bitLenMat_mul_le_add",
-    "bitLenInt_num_le_den_add",
-    "bitLenRat_mul_entry_le_of_den",
-    "rat_div_den_dvd_int",
-    "mat_den_submatrix_dvd",
-    "mat_den_dvd_of_entry",
-    "den_dvd_of_ratio_int",
-    "div_div_div_cancel",
-    "hAN_le_eighteen",
-    "succ_lt_two_pow",
-    "size_succ_le_of_le",
-    "tauM_poly",
-    "tauM_eighteen_le",
-    "hD_le_eighteen",
-    "hh0_le_eighteen",
-    "hg0_le_twenty",
-    "bitLenMat_submatrix_le_of_le",
-    "hG_le_twenty",
-    "bitLenInt_sum_products_240",
+    "BetaWitness"
+   ],
+   "missing": [
+    "把实际整数化的 Φ 接到整系数展开与项数预算；验证枢轴坐标限制。"
+   ]
+  },
+  {
+   "id": "03.01.03",
+   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
+   "folder": "R03_01_03_R0Complexity",
+   "status": "partial",
+   "requires": [
+    "02.04.02",
+    "02.03.01"
+   ],
+   "claims": [
     "unknown_count_le",
     "equation_count_le",
     "tau1_le",
     "Mtau1_le",
     "ops_cube",
-    "bit_ops_le",
-    "hM_le",
-    "bitLenInt_prod_le_card_mul_add_one",
-    "bitLenInt_mat_mul_entry_le",
-    "prescribed_pair_numerator_bitLen_le",
-    "candidate_pair_numerator_bitLen_le",
-    "bitLenInt_coeff_signed_product_expansion",
-    "fixedPivotBeta_of_expansion",
-    "grassmannBeta_of_expansion",
-    "explicit_chart_constants",
-    "bitLenMat_le_of_shared_rep",
-    "compressedPairMatrix",
-    "compressedPairMatrix_bitLen_le_add",
-    "compressedPairMatrix_bitLen_le",
-    "compressedPairMatrix_annihilator_bound",
-    "compressedPairMatrix_transpose_eq_vcat",
-    "input_compressedPair_annihilator_bound",
-    "rational_gram_sum_bitLen_le",
-    "fullMinorWindow",
-    "rational_fullMinorWindow_gram_bitLen_le"
+    "bit_ops_le"
    ],
    "missing": [
-    "将实际整数化的 Φ、Ψ 接到整系数展开与项数预算；验证 chart 的 Cramer 核基、选行补基以及枢轴坐标限制；附录 A 其余接口。"
+    "(R0) 的完整消元装配：中间整数与精确整除的位代价核算。"
+   ]
+  },
+  {
+   "id": "03.01.04",
+   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
+   "folder": "R03_01_04_ChartBounds",
+   "status": "partial",
+   "requires": [
+    "02.04.02",
+    "02.04.01",
+    "02.02.03"
+   ],
+   "claims": [
+    "prescribed_pair_numerator_bitLen_le",
+    "candidate_pair_numerator_bitLen_le",
+    "grassmannBeta_of_expansion",
+    "explicit_chart_constants"
+   ],
+   "missing": [
+    "验证 chart 的 Cramer 核基、选行补基与枢轴坐标限制。"
    ]
   },
   {
@@ -626,7 +579,7 @@
     "fixed_order_charts_iff"
    ],
    "missing": [
-    "02.04.01 高度账本与图卡实际系数、湮灭矩阵构造代价的接合",
+    "02.04.01 高度账本与局部坐标邻域实际系数、湮灭矩阵构造代价的接合",
     "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
    ],
    "audit": "pass"
@@ -961,7 +914,7 @@
     "00.02.02",
     "00.03.02",
     "02.02.03",
-    "03.01.02",
+    "03.01.04",
     "02.03.03"
    ],
    "claims": [
@@ -973,7 +926,7 @@
     "ChartIndex.rank_le_ell"
    ],
    "missing": [
-    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的图卡。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一图卡。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
+    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
    ]
   },
   {
@@ -991,7 +944,7 @@
     "mindec_iff_capped"
    ],
    "missing": [
-    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的图卡多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
+    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的局部坐标邻域多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
    ]
   },
   {
@@ -1115,9 +1068,10 @@
    "requires": [
     "00.02.02",
     "02.04.01",
-    "03.01.02",
     "03.03.01",
-    "04.03.01"
+    "04.03.01",
+    "02.04.02",
+    "03.01.04"
    ],
    "claims": [
     "liftRows",
@@ -1126,7 +1080,7 @@
     "exists_matrix_generalized_inverse"
    ],
    "missing": [
-    "有理内逆的枢轴构造与高度、图卡末行到 Z 的桥接、精确采样与输出位长追踪。"
+    "有理内逆的枢轴构造与高度、局部坐标邻域末行到 Z 的桥接、精确采样与输出位长追踪。"
    ],
    "audit": "pass"
   },
@@ -1180,7 +1134,7 @@
     "exists_nonzero_kernel_of_col_eq_smul"
    ],
    "missing": [
-    "以常交维数层的子类型为 X。用系数判据描述坏集，在局部图卡上证明其闭性并粘合；再在相容层取补，最后在每个相交的不可约分支上应用非空开集稠密性。"
+    "以常交维数层的子类型为 X。用系数判据描述坏集，在局部局部坐标邻域上证明其闭性并粘合；再在相容层取补，最后在每个相交的不可约分支上应用非空开集稠密性。"
    ]
   },
   {
