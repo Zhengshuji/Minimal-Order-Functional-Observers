@@ -480,186 +480,11 @@
    ]
   },
   {
-   "id": "03.01.02",
-   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
-   "folder": "R03_01_02_CoefficientSize",
-   "status": "partial",
-   "requires": [
-    "02.04.03",
-    "02.02.03"
-   ],
-   "claims": [
-    "gramEntry_bitLen_le_of_rows",
-    "gramEntry_bitLen_le_of_rows_log",
-    "varPencil_minor_mul_support_card_le",
-    "windowZ_gramEntry_bitLen_le_47",
-    "ratPencil_minor_coeff_eq_div",
-    "ratPencil_minor_coeff_bitLenRat_le",
-    "rational_fullMinorWindow_gram_bitLen_le",
-    "fixedPivotBeta_of_expansion",
-    "majorMinorCoeff",
-    "BetaWitness"
-   ],
-   "missing": [
-    "把实际整数化的 Φ 接到整系数展开与项数预算；验证枢轴坐标限制。"
-   ]
-  },
-  {
-   "id": "03.01.03",
-   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
-   "folder": "R03_01_03_R0Complexity",
-   "status": "partial",
-   "requires": [
-    "02.04.03",
-    "02.03.01"
-   ],
-   "claims": [
-    "unknown_count_le",
-    "equation_count_le",
-    "tau1_le",
-    "Mtau1_le",
-    "ops_cube",
-    "bit_ops_le"
-   ],
-   "missing": [
-    "(R0) 的完整消元装配：中间整数与精确整除的位代价核算。"
-   ]
-  },
-  {
-   "id": "03.01.04",
-   "branch": "Section03_ParametricComplexity/Subsection01_SizeBounds",
-   "folder": "R03_01_04_ChartBounds",
-   "status": "partial",
-   "requires": [
-    "02.04.03",
-    "02.04.02",
-    "02.02.03"
-   ],
-   "claims": [
-    "prescribed_pair_numerator_bitLen_le",
-    "candidate_pair_numerator_bitLen_le",
-    "grassmannBeta_of_expansion",
-    "explicit_chart_constants"
-   ],
-   "missing": [
-    "验证 chart 的 Cramer 核基、选行补基与枢轴坐标限制。"
-   ]
-  },
-  {
-   "id": "03.02.01",
-   "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
-   "folder": "R03_02_01_FixedOrder",
-   "status": "partial",
-   "requires": [
-    "02.04.02",
-    "02.03.02",
-    "03.01.02",
-    "02.03.01",
-    "00.02.01",
-    "02.01.01",
-    "02.03.03"
-   ],
-   "claims": [
-    "beta_le_L_pow",
-    "BlockVar",
-    "ChartVar",
-    "card_equationIndex",
-    "card_blockVar",
-    "card_chartVar",
-    "rank_test_iff_finite_elemSymm",
-    "chartMatrix_mulVec_eq_chartLhs",
-    "chartMatrix_entry_eq_chartLhs_single",
-    "mul_single_apply",
-    "sum_D_mul_single_left",
-    "sum_D_mul_single_right",
-    "mulVec_sum_elim",
-    "D_branch_eval",
-    "eval_pivot_entry",
-    "chartLhs_fixed_single",
-    "chartLhs_HA_single",
-    "chartLhs_D_single",
-    "sum_D_mul_single_left_real",
-    "sum_D_mul_single_right_real",
-    "chartPoly",
-    "chartPoly_eval",
-    "chartPoly_totalDegree_le_one",
-    "exists_chartPoly_rat",
-    "chart_count_le",
-    "chart_count_le_pow",
-    "exists_pivot_factorization",
-    "rank_mul_of_identity_pivot",
-    "rank_pencil_of_identity_pivot",
-    "chartRows_iff_exists_rows",
-    "exists_chart_annihilator",
-    "chart_annihilator_rat_real",
-    "exists_rat_rowPair_annihilator",
-    "fullSpectrum_pivot_iff",
-    "reducedGram_iff_fullSpectrum",
-    "exists_zero_compressed_pair_iff",
-    "exists_pivot_chart_iff",
-    "chartLhs_eq_iff",
-    "exists_chartMatrix_solution_iff",
-    "chartRankTest_iff_exists_coordinates",
-    "exists_rank_test_chart_iff",
-    "fixed_order_charts_iff"
-   ],
-   "missing": [
-    "02.04.01 高度账本与局部坐标邻域实际系数、湮灭矩阵构造代价的接合",
-    "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "03.03.01",
-   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_01_Parametric",
-   "status": "partial",
-   "requires": [
-    "04.01.01",
-    "00.02.02",
-    "00.03.02",
-    "02.02.03",
-    "03.01.04",
-    "02.03.03"
-   ],
-   "claims": [
-    "ChartIndex",
-    "ChartIndex.t_le_m",
-    "ChartIndex.t_le_r",
-    "ChartIndex.t_le_two_ell",
-    "ChartIndex.rank_pos",
-    "ChartIndex.rank_le_ell"
-   ],
-   "missing": [
-    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
-   ]
-  },
-  {
-   "id": "03.03.02",
-   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_02_Parametric",
-   "status": "partial",
-   "requires": [
-    "02.03.03",
-    "03.02.01",
-    "03.03.01"
-   ],
-   "claims": [
-    "threshold_iff_at_cap",
-    "mindec_iff_capped"
-   ],
-   "missing": [
-    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的局部坐标邻域多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
-   ]
-  },
-  {
-   "id": "04.01.01",
-   "branch": "Section04_MinimalOrder/Subsection01_MinimalOrderTheorem",
-   "folder": "R04_01_01_MinimalOrderTheorem",
+   "id": "03.01.01",
+   "branch": "Section03_ParametricComplexity/Subsection01_FeasibleOrder",
+   "folder": "R03_01_01_MinimalOrderTheorem",
    "status": "complete",
-   "requires": [
-    "00.01.02"
-   ],
+   "requires": [],
    "claims": [
     "DEC",
     "DEC_succ",
@@ -716,18 +541,220 @@
     "minFreeRows_le_two_ell_of_structure",
     "minFreeRows_le_two_ell"
    ],
-   "missing": [],
-   "audit": "pass"
+   "missing": []
   },
   {
-   "id": "04.02.01",
-   "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
-   "folder": "R04_02_01_SpectralBounds",
+   "id": "03.02.01",
+   "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
+   "folder": "R03_02_01_FixedOrder",
+   "status": "partial",
+   "requires": [
+    "02.01.01",
+    "02.03.02",
+    "03.01.01",
+    "00.02.02",
+    "00.03.02",
+    "02.02.02",
+    "02.04.02",
+    "02.03.03"
+   ],
+   "claims": [
+    "beta_le_L_pow",
+    "BlockVar",
+    "ChartVar",
+    "card_equationIndex",
+    "card_blockVar",
+    "card_chartVar",
+    "rank_test_iff_finite_elemSymm",
+    "chartMatrix_mulVec_eq_chartLhs",
+    "chartMatrix_entry_eq_chartLhs_single",
+    "mul_single_apply",
+    "sum_D_mul_single_left",
+    "sum_D_mul_single_right",
+    "mulVec_sum_elim",
+    "D_branch_eval",
+    "eval_pivot_entry",
+    "chartLhs_fixed_single",
+    "chartLhs_HA_single",
+    "chartLhs_D_single",
+    "sum_D_mul_single_left_real",
+    "sum_D_mul_single_right_real",
+    "chartPoly",
+    "chartPoly_eval",
+    "chartPoly_totalDegree_le_one",
+    "exists_chartPoly_rat",
+    "chart_count_le",
+    "chart_count_le_pow",
+    "exists_pivot_factorization",
+    "rank_mul_of_identity_pivot",
+    "rank_pencil_of_identity_pivot",
+    "chartRows_iff_exists_rows",
+    "exists_chart_annihilator",
+    "chart_annihilator_rat_real",
+    "exists_rat_rowPair_annihilator",
+    "fullSpectrum_pivot_iff",
+    "reducedGram_iff_fullSpectrum",
+    "exists_zero_compressed_pair_iff",
+    "exists_pivot_chart_iff",
+    "chartLhs_eq_iff",
+    "exists_chartMatrix_solution_iff",
+    "chartRankTest_iff_exists_coordinates",
+    "exists_rank_test_chart_iff",
+    "fixed_order_charts_iff"
+   ],
+   "missing": [
+    "02.04.01 高度账本与局部坐标邻域实际系数、湮灭矩阵构造代价的接合",
+    "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
+   ]
+  },
+  {
+   "id": "03.02.02",
+   "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
+   "folder": "R03_02_02_CoefficientSize",
+   "status": "partial",
+   "requires": [
+    "02.04.03",
+    "02.02.03",
+    "03.02.01"
+   ],
+   "claims": [
+    "gramEntry_bitLen_le_of_rows",
+    "gramEntry_bitLen_le_of_rows_log",
+    "varPencil_minor_mul_support_card_le",
+    "windowZ_gramEntry_bitLen_le_47",
+    "ratPencil_minor_coeff_eq_div",
+    "ratPencil_minor_coeff_bitLenRat_le",
+    "rational_fullMinorWindow_gram_bitLen_le",
+    "fixedPivotBeta_of_expansion",
+    "majorMinorCoeff",
+    "BetaWitness"
+   ],
+   "missing": [
+    "把实际整数化的 Φ 接到整系数展开与项数预算；验证枢轴坐标限制。"
+   ]
+  },
+  {
+   "id": "03.02.03",
+   "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
+   "folder": "R03_02_03_XPComplexity",
+   "status": "partial",
+   "requires": [
+    "03.02.01",
+    "03.02.02"
+   ],
+   "claims": [],
+   "missing": [
+    "图卡计数到算法复杂度的整体位界尚未迁入 Lean。"
+   ]
+  },
+  {
+   "id": "03.03.01",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_01_Parametric",
+   "status": "partial",
+   "requires": [
+    "00.02.02",
+    "00.03.02",
+    "02.02.03",
+    "02.03.03",
+    "03.01.01"
+   ],
+   "claims": [
+    "ChartIndex",
+    "ChartIndex.t_le_m",
+    "ChartIndex.t_le_r",
+    "ChartIndex.t_le_two_ell",
+    "ChartIndex.rank_pos",
+    "ChartIndex.rank_le_ell"
+   ],
+   "missing": [
+    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
+   ]
+  },
+  {
+   "id": "03.03.02",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_02_ChartBounds",
+   "status": "partial",
+   "requires": [
+    "02.04.03",
+    "02.04.02",
+    "03.03.01",
+    "02.02.03"
+   ],
+   "claims": [
+    "prescribed_pair_numerator_bitLen_le",
+    "candidate_pair_numerator_bitLen_le",
+    "grassmannBeta_of_expansion",
+    "explicit_chart_constants"
+   ],
+   "missing": [
+    "验证 chart 的 Cramer 核基、选行补基与枢轴坐标限制。"
+   ]
+  },
+  {
+   "id": "03.03.03",
+   "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
+   "folder": "R03_03_03_FPTComplexity",
+   "status": "partial",
+   "requires": [
+    "03.03.01",
+    "03.03.02",
+    "02.03.03"
+   ],
+   "claims": [],
+   "missing": [
+    "Claim 1 的计数与 Theorem 2 的时间界尚未形式化。"
+   ]
+  },
+  {
+   "id": "03.04.01",
+   "branch": "Section03_ParametricComplexity/Subsection04_UnifiedComplexity",
+   "folder": "R03_04_01_Existential",
+   "status": "partial",
+   "requires": [
+    "02.03.03",
+    "03.02.03",
+    "03.03.03"
+   ],
+   "claims": [
+    "threshold_iff_at_cap",
+    "mindec_iff_capped"
+   ],
+   "missing": [
+    "把 P 实例化为自由行数的 DEC，cap 取原始范围内的 Q−r₀，并单独处理 Q<r₀。将固定阶的局部坐标邻域多项式编码为存在实数公式，核对编码长度；两条判定时间界需分别给出统一算法及成本。"
+   ]
+  },
+  {
+   "id": "03.04.02",
+   "branch": "Section03_ParametricComplexity/Subsection04_UnifiedComplexity",
+   "folder": "R03_04_02_R0Complexity",
+   "status": "partial",
+   "requires": [
+    "02.04.03",
+    "02.03.01"
+   ],
+   "claims": [
+    "unknown_count_le",
+    "equation_count_le",
+    "tau1_le",
+    "Mtau1_le",
+    "ops_cube",
+    "bit_ops_le"
+   ],
+   "missing": [
+    "(R0) 的完整消元装配：中间整数与精确整除的位代价核算。"
+   ]
+  },
+  {
+   "id": "04.01.01",
+   "branch": "Section04_MinimalOrder/Subsection01_SpectralBounds",
+   "folder": "R04_01_01_SpectralBounds",
    "status": "partial",
    "requires": [
     "00.03.01",
     "00.03.02",
-    "04.01.01",
+    "03.01.01",
     "02.03.03"
    ],
    "claims": [
@@ -779,18 +806,17 @@
    ],
    "missing": [
     "实频率到复谱的桥（不成立，只有条件式接口）；一般数据的下界未无条件化。"
-   ],
-   "audit": "pass"
+   ]
   },
   {
-   "id": "04.02.02",
-   "branch": "Section04_MinimalOrder/Subsection02_SpectralBounds",
-   "folder": "R04_02_02_SpectralBounds",
+   "id": "04.01.02",
+   "branch": "Section04_MinimalOrder/Subsection01_SpectralBounds",
+   "folder": "R04_01_02_SpectralBounds",
    "status": "partial",
    "requires": [
     "00.03.02",
-    "04.01.01",
-    "04.02.01"
+    "03.01.01",
+    "04.01.01"
    ],
    "claims": [
     "graphWithInput",
@@ -809,17 +835,16 @@
    ],
    "missing": [
     "一般环境（$E\\supsetneq E$）下的紧性归约与 PBH 秩等价。"
-   ],
-   "audit": "pass"
+   ]
   },
   {
-   "id": "04.03.01",
-   "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_01_Construction",
+   "id": "04.02.01",
+   "branch": "Section04_MinimalOrder/Subsection02_Optimization",
+   "folder": "R04_02_01_Construction",
    "status": "partial",
    "requires": [
-    "04.01.01",
-    "04.02.01"
+    "03.01.01",
+    "04.01.01"
    ],
    "claims": [
     "bisectStep",
@@ -833,21 +858,20 @@
    ],
    "missing": [
     "既有最小阶接口与 q± 窗口的二分接入未形式化"
-   ],
-   "audit": "pass"
+   ]
   },
   {
-   "id": "04.03.02",
+   "id": "04.03.01",
    "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_02_Construction",
+   "folder": "R04_03_01_Construction",
    "status": "partial",
    "requires": [
     "00.02.02",
     "02.04.02",
-    "03.03.01",
-    "04.03.01",
     "02.04.03",
-    "03.01.04"
+    "03.03.02",
+    "03.03.01",
+    "04.02.01"
    ],
    "claims": [
     "liftRows",
@@ -857,8 +881,7 @@
    ],
    "missing": [
     "有理内逆的枢轴构造与高度、局部坐标邻域末行到 Z 的桥接、精确采样与输出位长追踪。"
-   ],
-   "audit": "pass"
+   ]
   },
   {
    "id": "05.01.01",

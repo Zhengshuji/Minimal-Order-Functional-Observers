@@ -2,36 +2,18 @@
 
 ## 本节成果
 
-- **02.04.01 整数补基与坐标变换位长。** 把 $S$ 的有理基按增秩扫描补成 $\mathbb Q^m$ 的基，给出清分母因子 $D$、整数补基 $T=DB$、坐标变换 $Y_T=T^{-1}$ 的元素位长界，以及扫描的查询数。
-
-- **02.04.02 有理基与零化子的位长界。**
-  - Claim 1：对 $M\in\mathbb Q^{m\times n}$，$\ker M$ 的基 $N$、$\operatorname{row}M$ 的基 $R_{\mathrm{row}}$、以及满足 $\ker D=\operatorname{row}M$ 的 $D$，都可在 $\operatorname{poly}(m,n,\tau_0)$ 位操作内算出，元素位长 $\le\tau_M$。
-  - Proposition 2：$N$、$\mathcal T_{\mathrm{pair}}$、$S$、$\mathcal V_{\mathrm{cand}}$、$W_0$ 的有理基，以及补基矩阵 $E_Q$，都可在 $\operatorname{poly}(\mathcal L)$ 位操作内算出，元素位长为 $\operatorname{poly}(\mathcal L)$。
-
-- **02.04.03 输入派生数据与压缩数据的位长界。** 构造整数核基、压缩行对矩阵的零化子及规定行压缩数据，给出共同分母和显式位长界。
-- **02.04.04 Chart 数据基的位长与构造。** 构造 $\mathcal T_{\mathrm{pair}},S,\mathcal V_{\mathrm{cand}},W_0$ 的有理基及补基 $E_Q$，给出 $\operatorname{poly}(\mathcal L)$ 位操作的显式构造。
+- **02.04.01 整数补基与坐标变换位长。** [文档](02.04.01_%E6%95%B4%E6%95%B0%E8%A1%A5%E5%9F%BA%E4%B8%8E%E5%9D%90%E6%A0%87%E5%8F%98%E6%8D%A2%E4%BD%8D%E9%95%BF.md)
+- **02.04.02 有理基与零化子的位长界。** [文档](02.04.02_%E6%9C%89%E7%90%86%E5%9F%BA%E4%B8%8E%E9%9B%B6%E5%8C%96%E5%AD%90%E7%9A%84%E4%BD%8D%E9%95%BF%E7%95%8C.md)
+- **02.04.03 输入派生数据与压缩数据的位长界。** [文档](02.04.03_%E8%BE%93%E5%85%A5%E6%B4%BE%E7%94%9F%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%8E%8B%E7%BC%A9%E6%95%B0%E6%8D%AE%E7%9A%84%E4%BD%8D%E9%95%BF%E7%95%8C.md)
+- **02.04.04 坐标卡数据基的位长与构造。** [文档](02.04.04_%E5%9D%90%E6%A0%87%E5%8D%A1%E6%95%B0%E6%8D%AE%E5%9F%BA%E7%9A%84%E4%BD%8D%E9%95%BF%E4%B8%8E%E6%9E%84%E9%80%A0.md)
 
 ## 接口
 
-| Result | Lean 模块 | 主要声明 |
-|---|---|---|
-| 02.04.01 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_01_IntegerCompletion/Main.lean` | `exists_bounded_coordinate_change`、`bounded_change_from_ordered_completion`、`scanCoordinateRows_queries`、`scanCoordinateRows_two_batches_queries`、`scanCoordinateRows_span` |
-| 02.04.02 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_02_RationalBasis/Main.lean` | `exists_rational_bases_bounded`、`exists_row_basis_bounded`、`exists_kernel_basis_bounded`、`exists_annihilator_bounded`、`exists_chart_data_bounded`、`exists_completion_bounded`、`rowSpace_ssMat` |
-| 02.04.03 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_03_InputCompressionBounds/Main.lean` | `compressedPairMatrix_bitLen_le`、`input_compressedPair_annihilator_bound` |
-| 02.04.04 | `lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/R02_04_04_ChartDataBases/Main.lean` | `exists_chart_data_bounded`、`rowSpace_ssMat`、`exists_completion_bounded`（转出自 02.04.02） |
-
-- 02.04.03 部分形式化。整数核基的显式小界与指定共同分母见纸面证明。
-- 02.04.04 的入口为 `R02_04_04_ChartDataBases`，声明转出自 02.04.02 的 `R02_04_02_RationalBasis`（见其 §3.2）。
-- 02.04.01 的选行、换基与单步位界已形式化；$k$ 步消元复合的总位界未形式化（见 3.2 与 4.2）。
-- 02.04.02 部分形式化：Claim 2 与 Proposition 2 已形式化；Claim 1、Claim 3、Corollary 1 见纸面证明。
-- 模块构建通过，未见 `sorry`/`admit`。
+- 本 Subsection 的 Lean 入口见各 Result 的 3.2；Lean 迁移待后续。
 
 - Subsection Tools：暂无
-- Lean 入口：`lean/Q1/Section02_FeasibilityCertificates/Subsection04_RationalData/Main.lean`
+- Lean 入口：`lean/Q1/Section02_*/Subsection04_*/Main.lean`
 
 ## 依赖
 
-- **02.04.01**：依赖 00.03.02 的 $B^{-1}$ 代数规格；使用有理线性代数与 Hadamard 不等式。
-- **02.04.02**：依赖 02.04.01 的整数补基与坐标变换；只使用有理线性代数与全局定义中的 $\mathcal T_{\mathrm{pair}},S,\mathcal V_{\mathrm{cand}}$。
-- **后继**：02.04.03 用 02.04.02 的整数核基构造与零化子恒等式；02.04.04 用 02.04.01 的增秩选行与 02.04.02、02.04.03 的数据位长；03.03.01 用 $\mathcal V_{\mathrm{cand}}$ 与 $E_Q$ 作为 chart 的坐标来源。
-- 02.04.01 承接 00 分支的投影结构；其余三条只处理有理数据的位长与构造。
+- 依赖与后继见各 Result 的第 5 节，以及 `docs/成果/索引.md` 的 DAG。

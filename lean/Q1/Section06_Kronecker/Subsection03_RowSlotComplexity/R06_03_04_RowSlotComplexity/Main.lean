@@ -1,7 +1,7 @@
 import Mathlib
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_02_RowSlotComplexity.Main
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_04_RowSlotComplexity.ScanSolver
-import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Main
+import Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.R03_01_01_MinimalOrderTheorem.Main
 
 /-! 06.03.04 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
 
@@ -95,7 +95,7 @@ theorem claim5_exists_rows {K : Type*} [Field K] {p r₀ q n m : ℕ}
   exact accepts_iff_has_matrix model Cy L₀ M W hA hW hY
 
 
-open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
+open Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.MinimalOrderTheorem
 
 /-- 行见证满足原始两条秩条件。 -/
 def SlotGood {K : Type*} [Field K] {p r0 r n : ℕ}

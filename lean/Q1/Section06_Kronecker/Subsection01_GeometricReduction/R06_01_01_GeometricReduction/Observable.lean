@@ -2,7 +2,7 @@ import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_Geometri
 import Q1.Section06_Kronecker.Subsection01_GeometricReduction.R06_01_01_GeometricReduction.SectionBridge
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Auxiliary
 import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Structure
-import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
+import Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.R03_01_01_MinimalOrderTheorem.Auxiliary
 
 /-! The observable row space and its compression under the row-pair map. -/
 
@@ -245,7 +245,7 @@ theorem observablePair_maximal [IsAlgClosed K] [FiniteDimensional K E] [FiniteDi
   have hsnd : v.2 ∈ pi2 (X.map (observablePair A f)) := ⟨v, hv, rfl⟩
   exact Submodule.sub_mem _ (Submodule.smul_mem _ lam hfst) (hle hsnd)
 
-open Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder
+open Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.MinimalOrderTheorem
   (rowSpace_mul_eq_map)
 
 /-- Observable row space of matrix data. -/

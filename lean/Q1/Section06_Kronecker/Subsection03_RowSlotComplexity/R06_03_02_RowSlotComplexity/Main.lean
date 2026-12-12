@@ -1,6 +1,6 @@
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.ReachableDimension
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Main
-import Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.R04_01_01_MinimalOrderTheorem.Auxiliary
+import Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.R03_01_01_MinimalOrderTheorem.Auxiliary
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Sandwich
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_02_RowSlotComplexity.PinnedLift
 import Q1.Section06_Kronecker.Subsection03_RowSlotComplexity.R06_03_01_RowSlotOrder.PinnedOrder
@@ -232,7 +232,7 @@ theorem accepts_iff_has_matrix {K : Type*} [Field K] {p r₀ r n m : ℕ}
   let Y := rowSpace Cy
   have hmap (I : Type) [Fintype I] (L : Matrix I (Fin n) K) :
       rowSpace (L * M) = (rowSpace L).map ρ :=
-    Q1.Section04_MinimalOrder.Subsection01_MinimalOrderTheorem.MinimalOrder.rowSpace_mul_eq_map L M
+    Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.MinimalOrderTheorem.rowSpace_mul_eq_map L M
   have hrange : ρ.range = rowSpace M := range_eq_rowSpace M
   have hAr : A.map ρ ≤ W := by simpa only [hmap] using hA
   have hWr : W ≤ ρ.range := hrange.symm ▸ hW

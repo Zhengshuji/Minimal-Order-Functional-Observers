@@ -29,18 +29,18 @@
 | 03.02.01 固定阶判定 | `Subsection02_FixedOrder/r03_02_01_fixed_order.py` | 保留 `UNKNOWN` 语义 |
 | 03.03.01 FPT 判定 | `Subsection03_Parametric/r03_03_01_fpt.py` | 保留 `UNKNOWN` 语义 |
 | 02.04.03 输入派生数据与压缩数据的位长界 | — | 纯理论 |
-| 03.01.02–03.01.04 判定系统的规模界 | — | 纯理论 |
-| 03.03.02 ∃ℝ 归属 | — | 纯理论 |
+| 03.02.02–03.03.02 判定系统的规模界 | — | 纯理论 |
+| 03.04.01 ∃ℝ 归属 | — | 纯理论 |
 
 ## 04 最小阶与构造
 
 | 结果 | 函数 / 模块 | 说明 |
 |---|---|---|
-| 04.01.01 最小阶定理 | —（由 06 的 DP 承担） | 可执行部分在 06.02/06.03 |
-| 04.02.01 谱下界 | `Section04_MinimalOrder/Subsection02_SpectralBounds/r04_02_01_spectral_bound.py`：`spectral_lower_bound` | 两次秩；`W0=0` 时 `valid=False` |
-| 04.02.02 紧性判据 | — | 无独立算法 |
-| 04.03.01 判定接口 | `Section06_Kronecker/main.py`：`solve_instance` | DEC→OPT 接口 |
-| 04.03.02 观测器构造 | — | 未实现 |
+| 03.01.01 最小阶定理 | —（由 06 的 DP 承担） | 可执行部分在 06.02/06.03 |
+| 04.01.01 谱下界 | `Section04_MinimalOrder/Subsection02_SpectralBounds/r04_02_01_spectral_bound.py`：`spectral_lower_bound` | 两次秩；`W0=0` 时 `valid=False` |
+| 04.01.02 紧性判据 | — | 无独立算法 |
+| 04.02.01 判定接口 | `Section06_Kronecker/main.py`：`solve_instance` | DEC→OPT 接口 |
+| 04.03.01 观测器构造 | — | 未实现 |
 
 ## 06 Kronecker 结构约化
 
