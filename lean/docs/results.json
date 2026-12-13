@@ -613,8 +613,9 @@
    "folder": "R03_02_02_CoefficientSize",
    "status": "partial",
    "requires": [
+    "02.01.01",
+    "02.02.02",
     "02.04.03",
-    "02.02.03",
     "03.02.01"
    ],
    "claims": [
@@ -654,8 +655,12 @@
    "status": "partial",
    "requires": [
     "00.02.02",
+    "00.03.01",
     "00.03.02",
+    "02.02.01",
+    "02.02.02",
     "02.02.03",
+    "02.03.02",
     "02.03.03",
     "03.01.01"
    ],
@@ -677,10 +682,13 @@
    "folder": "R03_03_02_ChartBounds",
    "status": "partial",
    "requires": [
-    "02.04.03",
+    "02.02.02",
+    "02.02.03",
     "02.04.02",
-    "03.03.01",
-    "02.02.03"
+    "02.04.03",
+    "02.04.04",
+    "03.02.02",
+    "03.03.01"
    ],
    "claims": [
     "prescribed_pair_numerator_bitLen_le",
@@ -698,9 +706,12 @@
    "folder": "R03_03_03_FPTComplexity",
    "status": "partial",
    "requires": [
+    "02.02.03",
+    "02.03.03",
+    "02.04.04",
+    "03.02.03",
     "03.03.01",
-    "03.03.02",
-    "02.03.03"
+    "03.03.02"
    ],
    "claims": [],
    "missing": [
@@ -867,11 +878,7 @@
    "status": "partial",
    "requires": [
     "00.02.02",
-    "02.04.02",
-    "02.04.03",
-    "03.03.02",
-    "03.03.01",
-    "04.02.01"
+    "02.04.03"
    ],
    "claims": [
     "liftRows",
@@ -880,7 +887,75 @@
     "exists_matrix_generalized_inverse"
    ],
    "missing": [
-    "有理内逆的枢轴构造与高度、局部坐标邻域末行到 Z 的桥接、精确采样与输出位长追踪。"
+    "有理内逆的主元构造与位长、精确采样及共享一元表示尚未形式化。"
+   ]
+  },
+  {
+   "id": "04.03.02",
+   "branch": "Section04_MinimalOrder/Subsection03_Construction",
+   "folder": "R04_03_02_RankFind",
+   "status": "partial",
+   "requires": [
+    "03.02.01",
+    "03.02.02",
+    "03.02.03",
+    "04.03.01"
+   ],
+   "claims": [],
+   "missing": [
+    "基于秩分解的构造与XP复杂度尚未形式化。"
+   ]
+  },
+  {
+   "id": "04.03.03",
+   "branch": "Section04_MinimalOrder/Subsection03_Construction",
+   "folder": "R04_03_03_ChartFind",
+   "status": "partial",
+   "requires": [
+    "03.03.01",
+    "03.03.02",
+    "03.03.03",
+    "04.03.01"
+   ],
+   "claims": [],
+   "missing": [
+    "基于Grassmann坐标卡的构造与FPT复杂度尚未形式化。"
+   ]
+  },
+  {
+   "id": "04.03.04",
+   "branch": "Section04_MinimalOrder/Subsection03_Construction",
+   "folder": "R04_03_04_UnifiedFind",
+   "status": "partial",
+   "requires": [
+    "03.04.01",
+    "02.03.03",
+    "04.03.01",
+    "04.03.02",
+    "04.03.03"
+   ],
+   "claims": [],
+   "missing": [
+    "存在实数公式的见证提取与统一构造复杂度尚未形式化。"
+   ]
+  },
+  {
+   "id": "04.04.01",
+   "branch": "Section04_MinimalOrder/Subsection04_MinimalWitness",
+   "folder": "R04_04_01_MinimalWitness",
+   "status": "partial",
+   "requires": [
+    "00.02.02",
+    "03.03.01",
+    "03.03.03",
+    "03.01.01",
+    "04.02.01",
+    "04.03.03",
+    "04.03.04"
+   ],
+   "claims": [],
+   "missing": [
+    "最小阶观测器的构造与位复杂度尚未形式化。"
    ]
   },
   {
