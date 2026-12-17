@@ -1,0 +1,6 @@
+import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_03_02_ModelRelationsAndReductions.Definitions
+import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_03_02_ModelRelationsAndReductions.Equivalence
+
+/-!
+01.03.02 的正式入口：模型包含关系、归约与等价。
+-/

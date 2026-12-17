@@ -1,0 +1,6 @@
+import Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.R01_02_03_MonotonicityAndBinarySearch.Monotonicity
+import Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.R01_02_03_MonotonicityAndBinarySearch.BinarySearch
+
+/-!
+01.02.03 的正式入口：零自由行判据、单调性、饱和性与二分搜索。
+-/

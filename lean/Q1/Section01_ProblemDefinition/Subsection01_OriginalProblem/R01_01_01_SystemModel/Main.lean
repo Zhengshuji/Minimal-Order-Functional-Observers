@@ -1,0 +1,7 @@
+import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Definitions
+import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Auxiliary
+import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Observability
+
+/-!
+01.01.01 的正式入口：系统数据、两条秩条件、可行设计、功能可观测性与全局行数上界。
+-/
