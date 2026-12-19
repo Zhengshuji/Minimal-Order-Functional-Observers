@@ -43,9 +43,23 @@
 | $(5a),(5b)$ | 条件 | 两条秩条件 | [01.01.01.2](01.01.01_系统模型与可行设计.md) | 全局 |
 | 功能可观测性 | 条件 | $\operatorname{row}L_0\subseteq\mathcal O_C$ | [01.01.01.6](01.01.01_系统模型与可行设计.md) | 全局 |
 
+## 文献综述
+
+功能观测器的文献背景主要围绕“目标是什么、阶如何计”展开。Darouach [1] 建立了固定功能目标的 Darouach 功能观测器存在性秩条件；01.01.01 中记作 $(5a)(5b)$ 的两条秩条件即其形式。Luenberger [2,3] 的状态观测器以完整状态（或利用测量后剩余的未测状态）为估计对象，测量输出直接用于降阶，完全能观时阶为 $n-p$；这与 Darouach 的固定功能目标不同。
+
+功能可观测性与存在性理论由 Fernando、Trinh 和 Jennings [4]、Jennings、Fernando 和 Trinh [5] 以及 Darouach 和 Fernando [6-8] 发展。对目标 $(A,C,L_0)$，功能可观测性可写为
+$$
+\operatorname{row}L_0\subseteq\mathcal O_C,
+\qquad
+\mathcal O_C=\operatorname{row}[C;CA;\dots;CA^{n-1}].
+$$
+在上述工作上，目标功能可观测是固定功能观测器存在的条件；若目标不功能可观测，其不可观分量不能仅靠增加辅助行恢复。Fernando 的两篇预印本 [9,10] 用功能可观测指数给出代数允许的最低阶 $q_0=\sum_j\eta_j$，并刻画达到该阶的完整扩充族；在功能可观测假设下，[10] 给出以 $q_0$ 与 $n_0-p$ 为端点的阶范围，并逐阶刻画代数条件与谱条件。两篇预印本对扩充矩阵的取法不同：[9] 取 $\mathcal L=[L;R]$ 并最小化 $\operatorname{rank}\mathcal L$，[10] 仅要求 $\operatorname{row}L\subseteq\operatorname{row}[C;\mathcal L]$、$\operatorname{rank}[C;\mathcal L]=p+q$，并以 $q$ 计阶。
+
+复杂度与位长方面，Garey 与 Johnson [11]、Papadimitriou [12] 把输入的二进制编码长度作为基本度量；对同一数值问题，二进制编码与一元编码的输入长度可以相差指数，因此精确算法的代价不能只用算术操作次数衡量。位复杂度的计算约定以及整数、有理数和多项式的位长见 von zur Gathen 与 Gerhard [13]。实代数判定方面，Renegar [14] 与 Basu、Pollack、Roy [15] 的框架以变量数、多项式数、次数和整系数位长为输入给出位复杂度界。整数乘法的位复杂度依赖于具体算法：逐位乘法为 $O(b^2)$，Karatsuba–Ofman [16] 给出 $O(b^{\log_2 3})$，Schönhage–Strassen [17] 给出 $O(b\log b\log\log b)$；这些差异说明复杂度估计不能默认某一种乘法实现。
+
 ## 参考文献
 
-> 以下按 01.01.01、01.01.02 正文中首次出现顺序列出，采用 GB/T 7714 格式，共 17 条。
+> 以下按本 Subsection 文献综述与正文中首次出现顺序列出，采用 GB/T 7714 格式，共 17 条。
 
 [1] DAROUACH M. Existence and design of functional observers for linear systems[J]. IEEE Transactions on Automatic Control, 2000, 45(5): 940-943. DOI:10.1109/9.855556.
 

@@ -1,5 +1,6 @@
 import Q1.Tools.Complexification
 import Q1.Section06_Kronecker.Main
+import Q1.Section02_EquivalentReformulation.Main
 import Q1.Section00_EquivalentReformulation.Main
 import Q1.Section01_ProblemDefinition.Main
 import Q1.Section04_MinimalOrder.Main
