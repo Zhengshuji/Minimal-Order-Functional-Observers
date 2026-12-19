@@ -30,4 +30,6 @@
 
 - 压缩矩阵束谱条件的 gcd 判据见 Fernando, [arXiv:2609.33615v1](https://arxiv.org/abs/2609.33615)。
 - 精确半代数采样见 S. Basu, R. Pollack, M.-F. Roy, “On computing a set of points meeting every cell defined by a family of polynomials on a variety”, *J. Complexity* 13 (1997), 28–37；并见同作者 *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer, 2006, Algorithm 13.2。
+- Renegar 型实代数判定见 J. Renegar, “On the computational complexity and geometry of the first-order theory of the reals”, *Journal of Symbolic Computation* 13 (1992), 255–352。
+- 网格插值见 Curticapean, *The simple, little and slow things count*, Theorem 1.38。
 - Cauchy–Binet、子式与行列式估计属于标准线性代数，参考 R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2013。
