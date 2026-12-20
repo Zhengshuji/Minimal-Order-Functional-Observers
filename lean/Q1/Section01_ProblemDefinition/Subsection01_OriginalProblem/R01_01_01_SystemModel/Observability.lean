@@ -1,5 +1,5 @@
 import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Auxiliary
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Main
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
 
 /-!
 `Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Observability.lean`
@@ -10,8 +10,8 @@ import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_San
 namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
 
 variable {K : Type*} [Field K]
 

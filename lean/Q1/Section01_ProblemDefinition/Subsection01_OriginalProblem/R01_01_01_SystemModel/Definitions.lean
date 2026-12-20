@@ -1,6 +1,6 @@
 import Mathlib
-import Q1.Tools.RowSpace
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Definitions
+import Q1.Tools.LinearAlgebra.RowSpace
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Definitions
 
 /-!
 `Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Definitions.lean`
@@ -12,7 +12,7 @@ import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_C
 namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 
 /-- 原问题的数据：$A,C,L_0$ 为实矩阵，固定行块有 $r_0$ 行。 -/
 structure SystemData (n p r0 : ℕ) where

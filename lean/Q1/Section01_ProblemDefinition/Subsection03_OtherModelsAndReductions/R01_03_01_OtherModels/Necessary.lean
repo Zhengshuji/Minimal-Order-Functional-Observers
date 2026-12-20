@@ -9,7 +9,7 @@ import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_
 namespace Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.OtherModels
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 
 /-- 三层行堆叠的秩不超过前两层与第三层的秩之和。 -/

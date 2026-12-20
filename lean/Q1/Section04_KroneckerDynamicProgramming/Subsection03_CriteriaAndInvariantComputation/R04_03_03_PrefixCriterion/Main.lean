@@ -1,0 +1,5 @@
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_03_PrefixCriterion.PinnedPrefix
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_03_PrefixCriterion.PinnedPrefixColumns
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_03_PrefixCriterion.CommonWitness
+
+/-! 04.03.03：前缀容量条件与共同非零点接口（由旧 06.02.02 的相应部分迁入）。 -/

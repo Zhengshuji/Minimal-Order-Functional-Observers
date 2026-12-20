@@ -1,0 +1,6 @@
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_04_SaturationDegree.PolynomialRankProfile
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_04_SaturationDegree.PinnedSectionsFrame
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_04_SaturationDegree.PinnedCapacityProfile
+import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.R04_03_04_SaturationDegree.QuotientRank
+
+/-! 04.03.04：求值图、秩轮廓与商环秩接口（由旧 06.02.02、06.02.03 的相应部分迁入）。 -/

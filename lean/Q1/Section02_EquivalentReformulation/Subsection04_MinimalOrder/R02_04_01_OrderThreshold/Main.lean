@@ -1,29 +1,29 @@
-import Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.R03_01_01_MinimalOrderTheorem.Main
-import Q1.Tools.RowSpace
+import Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.Main
+import Q1.Tools.LinearAlgebra.RowSpace
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_01_QuotientFreeRows.Main
 import Q1.Section02_EquivalentReformulation.Subsection01_Equivalence.R02_01_02_SubspaceRepresentation.Main
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_03_MaxFeasibleSpace.Main
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.Main
 
 /-! 02.04.01：最小阶阈值与结构上界的 Section 02 接口。
 
-证明层复用旧 Section03 的 `DEC`（参数为自由行数）和最小自由行数。
+证明层使用 Section02 工具层中的 `DEC`（参数为自由行数）和最小自由行数。
 -/
 
 namespace Q1.Section02_EquivalentReformulation.Subsection04_MinimalOrder.OrderThreshold
 
-open Matrix Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Matrix Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.MaxFeasibleSpace
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
 
 variable {K : Type*} [Field K]
 
-/-- 自由行数为 `r` 的判定（复用旧 Section03 的接口）。 -/
+/-- 自由行数为 `r` 的判定（使用 Section02 工具层的接口）。 -/
 abbrev freeDEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     (A : Matrix (Fin n) (Fin n) K) (L0 : Matrix (Fin r0) (Fin n) K) (r : ℕ) : Prop :=
-  Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.DEC C A L0 r
+  Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.DEC C A L0 r
 
 /-- 总行数为 `q` 的判定；与原问题的 `DEC(q)` 对齐。 -/
 def totalDEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
@@ -36,7 +36,7 @@ noncomputable def tMin {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
   classical
   exact
     if h : ∃ r, freeDEC C A L0 r then
-      (Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.minFreeRows
+      (Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.minFreeRows
         C A L0 h : WithTop ℕ)
     else ⊤
 
@@ -51,14 +51,14 @@ theorem tMin_le_iff_freeDEC {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     constructor
     · intro hr
       exact_mod_cast
-        (Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.minFreeRows_le
+        (Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.minFreeRows_le
           C A L0 h hr)
     · intro hle
-      have hle' : Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.minFreeRows
+      have hle' : Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.minFreeRows
           C A L0 h ≤ r := by exact_mod_cast hle
-      exact Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.DEC_of_le
+      exact Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.DEC_of_le
         C A L0 hle'
-        (Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.DEC_minFreeRows
+        (Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.DEC_minFreeRows
           C A L0 h)
   · rw [dif_neg h]
     constructor
@@ -91,7 +91,7 @@ theorem tMin_le_two_ell {p r0 n k : ℕ} (C : Matrix (Fin p) (Fin n) K)
   unfold tMin
   rw [dif_pos h]
   exact_mod_cast
-    (Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.minFreeRows_le_two_ell
+    (Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.minFreeRows_le_two_ell
       C A L0 N hN h)
 
 /-- 02.04.01.3：`q₀ = r₀ + 2ℓ` 处的饱和性。 -/
@@ -142,7 +142,7 @@ noncomputable def targetRelativeDim {p r0 n k : ℕ}
   classical
   exact
     if _h : ∃ r, freeDEC C A L0 r then
-      (Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.relativeDim
+      (Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.relativeDim
         (Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.MaxFeasibleSpace.maxFeasiblePairSpace A C N)
         (fixedRowPairSpace L0 N A) : WithTop ℕ)
     else ⊤
@@ -153,7 +153,7 @@ noncomputable def targetRelativeDimNat {p r0 n k : ℕ}
     (C : Matrix (Fin p) (Fin n) K) (A : Matrix (Fin n) (Fin n) K)
     (L0 : Matrix (Fin r0) (Fin n) K) (N : Matrix (Fin n) (Fin k) K)
     (h : ∃ r, freeDEC C A L0 r) : ℕ :=
-  Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.relativeDim
+  Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.relativeDim
     (maxFeasiblePairSpace A C N) (fixedRowPairSpace L0 N A)
 
 /-- 存在可行解时，`WithTop` 版本与自然数版本一致。 -/
@@ -237,7 +237,7 @@ theorem DEC_saturation_slot_targetDim {p r0 n k : ℕ} [IsAlgClosed K]
   · intro _
     refine ⟨by omega, ?_⟩
     have hle : targetRelativeDimNat C A L0 N h ≤ q - r0 := by omega
-    exact Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.DEC_of_le
+    exact Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.DEC_of_le
       C A L0 hle hdec
   · intro _
     have hsub : (r0 + targetRelativeDimNat C A L0 N h) - r0 = targetRelativeDimNat C A L0 N h := by omega

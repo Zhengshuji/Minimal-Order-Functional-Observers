@@ -1,6 +1,6 @@
 import Q1.Section02_EquivalentReformulation.Tools.Observable
 import Q1.Section02_EquivalentReformulation.Tools.PairBridge
-import Q1.Tools.RowSpace
+import Q1.Tools.LinearAlgebra.RowSpace
 
 /-! 02.03.03：最大可行空间与全局存在性的 Section 02 接口。
 
@@ -10,8 +10,8 @@ import Q1.Tools.RowSpace
 namespace Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.MaxFeasibleSpace
 
 open Module Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
 open Q1.Section02_EquivalentReformulation.Tools.Observable
 
 variable {K : Type*} [Field K]
@@ -104,7 +104,7 @@ theorem observableFilter_two_eq_rowSpace {p n : ℕ}
     observableFilter A C 2 = rowSpace (Matrix.fromRows (C * A) C) := by
   rw [observableFilter, observableStage]
   simp [observableStage, rowSpace_fromRows,
-    Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.rowSpace_mul_eq_map,
+    Q1.Section02_EquivalentReformulation.Tools.MinimalOrder.rowSpace_mul_eq_map,
     sup_comm]
 
 /-- 02.03.03.2：`ker ρ ⊆ O₂`。 -/
@@ -134,12 +134,12 @@ theorem maxFeasiblePairSpace_le_targetPairSpace {p n k : ℕ}
     (A : Matrix (Fin n) (Fin n) K) (C : Matrix (Fin p) (Fin n) K)
     (N : Matrix (Fin n) (Fin k) K) :
     maxFeasiblePairSpace A C N ≤
-      Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm.pairRowSpace N (A * N) := by
+      Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.pairRowSpace N (A * N) := by
   let ρ := observablePair (Matrix.vecMulLinear A) (Matrix.vecMulLinear N)
   have hrow : rowSpace (1 : Matrix (Fin n) (Fin n) K) = ⊤ := by
-    rw [Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowSpace_eq_range_transpose_mulVecLin,
+    rw [Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowSpace_eq_range_transpose_mulVecLin,
       Matrix.transpose_one, Matrix.mulVecLin_one, LinearMap.range_id]
-  have htop : Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm.pairRowSpace N (A * N) =
+  have htop : Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.pairRowSpace N (A * N) =
       (⊤ : Submodule K (Fin n → K)).map ρ := by
     rw [← hrow]
     simpa [ρ, one_mul] using (pairRowSpace_eq_observablePair_map (K := K)

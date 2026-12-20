@@ -1,5 +1,5 @@
 import Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.R01_02_02_ProblemDecomposition.Definitions
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Main
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
 
 /-!
 `Q1/Section01_ProblemDefinition/Subsection02_RowSlotProblems/R01_02_02_ProblemDecomposition/Equivalence.lean`
@@ -12,8 +12,8 @@ namespace Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.ProblemDec
 
 open Matrix
 open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
 
 /-- 规定行满秩时，任意可行设计的总行数不小于 `r₀`。 -/
 theorem rank_ge_of_validRows {n p r0 : ℕ} (D : SystemData n p r0)

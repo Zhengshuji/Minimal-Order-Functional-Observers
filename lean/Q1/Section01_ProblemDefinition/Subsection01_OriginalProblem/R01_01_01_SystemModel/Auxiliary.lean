@@ -1,5 +1,5 @@
 import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Definitions
-import Q1.Tools.RowSpace
+import Q1.Tools.LinearAlgebra.RowSpace
 
 /-!
 `Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Auxiliary.lean`
@@ -10,7 +10,7 @@ import Q1.Tools.RowSpace
 namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 
 variable {K : Type*} [Field K]
 

@@ -1,7 +1,7 @@
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_01_RankIdentity.Main
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.Main
-import Q1.Tools.RowSpace
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.RankIdentity.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.Main
+import Q1.Tools.LinearAlgebra.RowSpace
 import Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 
 /-! 02.01.01：压缩判据（含秩恒等式）的 Section 02 接口。 -/
@@ -9,7 +9,7 @@ import Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 namespace Q1.Section02_EquivalentReformulation.Subsection01_Equivalence.CompressionCriterion
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 
 variable {K : Type*} [Field K]
@@ -20,7 +20,7 @@ theorem rank_fromRows_eq_rank_add_rank_mul {m n p r : Type*}
     (P : Matrix m n K) (M : Matrix p n K) (N : Matrix n r K)
     (hN : N.mulVecLin.range = P.mulVecLin.ker) :
     (Matrix.fromRows P M).rank = P.rank + (M * N).rank :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.RankIdentity.rank_fromRows_eq_rank_add_rank_mul
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.RankIdentity.rank_fromRows_eq_rank_add_rank_mul
     P M N hN
 
 /-- 02.01.01.4：`(5a)` 的行空间形式。 -/
@@ -28,13 +28,13 @@ theorem rawAlgebraic_iff_rowSpace {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k]
     (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
     (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker) :
-    Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawAlgebraic
+    Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawAlgebraic
         C CA L LA ↔
-      Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace
+      Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rowSpace
         (LA * N) ≤
-      Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace
+      Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rowSpace
         (L * N) :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawAlgebraic_iff_rowSpace
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawAlgebraic_iff_rowSpace
     C CA L LA N hN
 
 /-- 02.01.01.5：`(5a)` 的矩阵因子化形式。 -/
@@ -42,27 +42,27 @@ theorem algFactor_iff_rowSpace {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k] [DecidableEq q]
     (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
     (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker) :
-    Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawAlgebraic
+    Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawAlgebraic
         C CA L LA ↔
       ∃ F : Matrix q q K, LA * N = F * (L * N) := by
   constructor
   · intro h
-    exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.claim2_factor
+    exact Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.claim2_factor
       C CA L LA N hN h
   · rintro ⟨F, hF⟩
     apply (rawAlgebraic_iff_rowSpace C CA L LA N hN).mpr
     rw [hF]
-    exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace_mul_le F (L * N)
+    exact Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rowSpace_mul_le F (L * N)
 
 /-- 02.01.01.6：`(5b)` 的逐点秩形式。 -/
 theorem rawSpectral_iff_pointwiseRank {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k]
     (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
     (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker) :
-    Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawSpectral
+    Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawSpectral
         C CA L LA ↔
       ∀ lam : K, (lam • (L * N) - LA * N).rank = (L * N).rank :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawSpectral_iff_compressed
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawSpectral_iff_compressed
     C CA L LA N hN
 
 /-- 02.01.01.7：`(5b)` 蕴涵 `rank H_A = rank H`。 -/
@@ -70,16 +70,16 @@ theorem rank_HA_eq_rank_H {p q n k : Type*}
     [Fintype p] [Fintype q] [Fintype n] [Fintype k]
     (C CA : Matrix p n K) (L LA : Matrix q n K) (N : Matrix n k K)
     (hN : N.mulVecLin.range = (Matrix.fromRows CA C).mulVecLin.ker)
-    (h : Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rawSpectral
+    (h : Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rawSpectral
       C CA L LA) :
     (LA * N).rank = (L * N).rank :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rank_HA_eq_rank_H_of_rawSpectral
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rank_HA_eq_rank_H_of_rawSpectral
     C CA L LA N hN h
 
 /-- 02.01.01.8：行对矩阵 `M_pair`。列指标采用等价的 `k ⊕ k` 表示。 -/
 abbrev pairMatrix {n k : Type*} [Fintype n] [Fintype k]
     (N : Matrix n k K) (A : Matrix n n K) : Matrix n (k ⊕ k) K :=
-  Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A
+  Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A
 
 
 /-- 02.01.01.3：压缩数据与矩阵束。 -/
@@ -159,7 +159,7 @@ theorem kernelBasisN_injective {p n : ℕ} (C : Matrix (Fin p) (Fin n) K)
 /-- 02.01.01.9：行对矩阵与块列矩阵 `[N  AN]` 的同一性。 -/
 theorem rowPairMatrix_eq_fromCols {n k : Type*} [Fintype n] [Fintype k]
     (N : Matrix n k K) (A : Matrix n n K) :
-    Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+    Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
       Matrix.fromCols N (A * N) := by
   ext i j
   cases j <;> rfl
@@ -175,24 +175,24 @@ theorem liftFreeRows_spec {r n k : ℕ}
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
     (Hf HAf : Matrix (Fin r) (Fin k) K)
     (Md : Matrix (Fin k ⊕ Fin k) (Fin n) K)
-    (hMd : Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A *
-        Md * Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
-      Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
+    (hMd : Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A *
+        Md * Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+      Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
     (hpair : rowSpace (Matrix.fromCols Hf HAf) ≤
-      rowSpace (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)) :
+      rowSpace (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)) :
     let R := liftFreeRows Hf HAf Md
     R * N = Hf ∧ R * A * N = HAf := by
   classical
   let Z : Matrix (Fin r) (Fin k ⊕ Fin k) K := Matrix.fromCols Hf HAf
   have hZ : ∀ i, Z i ∈ rowSpace
-      (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) :=
+      (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) :=
     fun i => hpair (Submodule.subset_span ⟨i, rfl⟩)
   have hlift : (Z * Md) *
-      Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A = Z :=
+      Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A = Z :=
     Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse.matrix_lift_with_generalized_inverse
-      (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) Md Z hMd hZ
+      (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) Md Z hMd hZ
   let R : Matrix (Fin r) (Fin n) K := Z * Md
-  have hrow : Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+  have hrow : Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
       Matrix.fromCols N (A * N) := rowPairMatrix_eq_fromCols N A
   have hlift' : Matrix.fromCols (R * N) (R * (A * N)) = Matrix.fromCols Hf HAf := by
     have h := hlift
@@ -214,24 +214,24 @@ theorem lift_compressed_data_iff {r n k : ℕ}
     (Hf HAf : Matrix (Fin r) (Fin k) K) :
     (∃ R : Matrix (Fin r) (Fin n) K, R * N = Hf ∧ R * A * N = HAf) ↔
       rowSpace (Matrix.fromCols Hf HAf) ≤
-        rowSpace (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) := by
+        rowSpace (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A) := by
   classical
   constructor
   · rintro ⟨R, hRN, hRAN⟩
-    have hrow : Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+    have hrow : Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
         Matrix.fromCols N (A * N) := rowPairMatrix_eq_fromCols N A
     have hRAN' : R * (A * N) = HAf := by
       simpa [Matrix.mul_assoc] using hRAN
     have hZ : R *
-        Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+        Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
         Matrix.fromCols Hf HAf := by
       rw [hrow, Matrix.mul_fromCols, hRN, hRAN']
     rw [← hZ]
-    exact Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion.rowSpace_mul_le
-      R (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
+    exact Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.rowSpace_mul_le
+      R (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
   · intro hpair
     obtain ⟨Md, hMd⟩ := exists_matrix_generalized_inverse
-      (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
+      (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
     exact ⟨liftFreeRows Hf HAf Md, liftFreeRows_spec N A Hf HAf Md hMd hpair⟩
 
 /-- 02.01.01.9：由底部块恢复 `L = [L_0; R]` 的完整压缩等式。 -/
@@ -240,11 +240,11 @@ theorem lift_compressed_data {r0 r n k : ℕ}
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
     (Hf HAf : Matrix (Fin r) (Fin k) K)
     (Md : Matrix (Fin k ⊕ Fin k) (Fin n) K)
-    (hMd : Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A *
-        Md * Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
-      Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
+    (hMd : Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A *
+        Md * Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A =
+      Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)
     (hpair : rowSpace (Matrix.fromCols Hf HAf) ≤
-      rowSpace (Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)) :
+      rowSpace (Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.rowPairMatrix N A)) :
     let R := liftFreeRows Hf HAf Md
     (Matrix.fromRows L0 R) * N = Matrix.fromRows (L0 * N) Hf ∧
       (Matrix.fromRows L0 R) * A * N = Matrix.fromRows (L0 * A * N) HAf := by

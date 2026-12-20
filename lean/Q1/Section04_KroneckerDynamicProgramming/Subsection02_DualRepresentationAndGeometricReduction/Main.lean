@@ -1,0 +1,4 @@
+import Q1.Section04_KroneckerDynamicProgramming.Subsection02_DualRepresentationAndGeometricReduction.R04_02_01_LineBundlesAndDuality.Main
+import Q1.Section04_KroneckerDynamicProgramming.Subsection02_DualRepresentationAndGeometricReduction.R04_02_02_OriginalFeasibilityDual.Main
+
+/-! Subsection 04.02：对偶表示与几何约化中已迁入的抽象接口。 -/

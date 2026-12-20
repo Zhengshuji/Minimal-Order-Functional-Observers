@@ -1,9 +1,9 @@
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_03_FullColumnRank.Main
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.FullColumnRank.Main
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.Main
 import Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 import Q1.Section02_EquivalentReformulation.Tools.PivotFactorization
-import Q1.Tools.RowSpace
+import Q1.Tools.LinearAlgebra.RowSpace
 
 /-!
 # 02.02.01 全列秩矩阵束压缩
@@ -28,8 +28,8 @@ Section 02 接口：把压缩矩阵束 `P(λ) = λ H - H_A` 经秩分解 `H = X 
 namespace Q1.Section02_EquivalentReformulation.Subsection02_MatrixCompression.FullColumnRank
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs
 open Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 
 variable {K : Type*} [Field K]
@@ -126,13 +126,13 @@ theorem exists_fullColumnRankReduction {q k : ℕ} (H : Matrix (Fin q) (Fin k) K
 /-! ## 02.02.01.2 `(5a)` 的坐标形式 -/
 
 /-- 02.02.01.2：`H = X * B` 时，`(5a)` 的 `F`-形式与 `G`-形式等价。
-这是旧 `R00_01_03_FullColumnRank` 对应声明的 Section 02 薄封装。 -/
+这是 `Q1.Tools.LinearAlgebra.Subsection01_Compression.FullColumnRank` 对应声明的 Section 02 薄封装。 -/
 theorem exists_factor_iff_exists_factor_mul {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (B : Matrix (Fin ω) (Fin k) K) (H HA : Matrix (Fin q) (Fin k) K) (hH : H = X * B)
     (XL : Matrix (Fin ω) (Fin q) K) (hXL : XL * X = 1) :
     (∃ F : Matrix (Fin q) (Fin q) K, HA = F * H) ↔
       (∃ G : Matrix (Fin q) (Fin ω) K, HA = G * B) :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.FullColumnRank.exists_factor_iff_exists_factor_mul
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.FullColumnRank.exists_factor_iff_exists_factor_mul
     X B H HA hH XL hXL
 
 /-! ## 02.02.01.3 压缩恒等式与秩的保持 -/
@@ -170,13 +170,13 @@ theorem rank_pencil_eq_rank_pencilQ {q k : Type*} [Fintype q] [Fintype k] {ω : 
 /-! ## 02.02.01.4 `(5b)` 的坐标形式 -/
 
 /-- 02.02.01.4：`(5b)` 对 `P` 与对 `Q` 等价。
-这是旧 `R00_01_03_FullColumnRank` 对应声明的 Section 02 薄封装（`G = F * X`）。 -/
+这是 `Q1.Tools.LinearAlgebra.Subsection01_Compression.FullColumnRank` 对应声明的 Section 02 薄封装（`G = F * X`）。 -/
 theorem spectral_iff_rank_pencilQ {q k ω : ℕ} (X : Matrix (Fin q) (Fin ω) K)
     (B : Matrix (Fin ω) (Fin k) K) (F : Matrix (Fin q) (Fin q) K)
     (C : Matrix (Fin k) (Fin ω) K) (h : B * C = 1) :
     (∀ lam : K, (lam • (X * B) - (F * X) * B).rank = ω) ↔
       (∀ lam : K, (lam • X - F * X).rank = ω) :=
-  Q1.Section00_EquivalentReformulation.Subsection01_Compression.FullColumnRank.spectral_iff_rank_pencilQ
+  Q1.Tools.LinearAlgebra.Subsection01_Compression.FullColumnRank.spectral_iff_rank_pencilQ
     X B F C h
 
 /-- 02.02.01.4：`G`-形式，允许任意满足 `H_A = G * B` 的 `G`。 -/

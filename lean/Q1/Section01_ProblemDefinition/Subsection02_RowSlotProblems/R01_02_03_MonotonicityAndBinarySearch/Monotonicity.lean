@@ -9,7 +9,7 @@ import Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.R01_02_02_Pro
 namespace Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.MonotonicityAndBinarySearch
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 open Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.ProblemDecomposition
 

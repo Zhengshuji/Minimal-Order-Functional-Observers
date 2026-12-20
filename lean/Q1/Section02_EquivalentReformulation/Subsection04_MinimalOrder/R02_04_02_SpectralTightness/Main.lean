@@ -1,15 +1,15 @@
 import Q1.Section02_EquivalentReformulation.Tools.SpectralLowerBound
 import Q1.Section02_EquivalentReformulation.Tools.GraphExpansion
 import Q1.Section02_EquivalentReformulation.Tools.GraphTightness
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.Main
 
 /-! 02.04.02：谱下界与紧性的 Section 02 接口（当前只迁移谱下界与图扩张定义）。 -/
 
 namespace Q1.Section02_EquivalentReformulation.Subsection04_MinimalOrder.SpectralTightness
 
 open Module Matrix
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound
 open Q1.Tools
 open Q1.Tools.Complexification
 open Q1.Section02_EquivalentReformulation.Tools.GraphExpansion
@@ -119,14 +119,14 @@ theorem tight_iff_projection_dim {W0 T : Submodule ℝ (E × E)}
         apply le_bot_iff.mp
         exact hsub.trans (le_of_eq hWbot)
       exact hne hW0bot
-    have hb := Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.real_structure_bound
+    have hb := Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound.real_structure_bound
       hle hωpos hspec
     have hωeq : Module.finrank ℝ ↥(pi1 W) =
         Module.finrank ℝ ↥(pi1 W0 ⊔ pi2 W0) := by
       have hEledim := Submodule.finrank_mono hEleq
       omega
     have hpi1eq : pi1 W = pi1 W0 ⊔ pi2 W0 :=
-      Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm.eq_of_le_of_finrank_eq
+      Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.eq_of_le_of_finrank_eq
         hEleq hωeq.symm
     have hspec0 := hspec 0
     rw [piLam_zero] at hspec0

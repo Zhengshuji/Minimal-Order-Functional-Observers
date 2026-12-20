@@ -2,15 +2,15 @@ import Q1.Section02_EquivalentReformulation.Subsection01_Equivalence.R02_01_02_S
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_01_QuotientFreeRows.Main
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_03_MaxFeasibleSpace.Main
 import Q1.Section02_EquivalentReformulation.Tools.Observable
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
 
 /-! 02.05.02：系统结构数据的 Section 02 接口。 -/
 
 namespace Q1.Section02_EquivalentReformulation.Subsection05_RationalComplexity.SystemData
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.MaxFeasibleSpace
 open Q1.Section02_EquivalentReformulation.Tools.Observable

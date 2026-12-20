@@ -1,12 +1,12 @@
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.Main
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Projection
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.CoordinateChange
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs.Main
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound.Projection
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound.CoordinateChange
 import Q1.Section02_EquivalentReformulation.Subsection02_MatrixCompression.R02_02_01_FullColumnRank.Main
 import Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 import Q1.Section02_EquivalentReformulation.Tools.PivotFactorization
-import Q1.Tools.BasisExtraction
-import Q1.Tools.RowSpace
+import Q1.Tools.LinearAlgebra.BasisExtraction
+import Q1.Tools.LinearAlgebra.RowSpace
 
 /-!
 # 02.02.02 目标空间坐标化压缩
@@ -33,9 +33,9 @@ Section 02 接口：在压缩数据 `(H, H_A)` 上取目标行空间 `S = row (A
 namespace Q1.Section02_EquivalentReformulation.Subsection02_MatrixCompression.TargetCoordinates
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound
 open Q1.Section02_EquivalentReformulation.Tools.GeneralizedInverse
 open Q1.Section02_EquivalentReformulation.Subsection02_MatrixCompression.FullColumnRank
 
@@ -52,7 +52,7 @@ def targetRowSpace {n k : Type*} [Fintype n] [Fintype k]
 
 /-- 02.02.02.2：若 `(H, H_A) = (L N, L A N)` 满足 `(5a)(5b)`，则
 `row H_A = row H`，且两者都落在目标行空间 `S = row (A N)` 中。
-这是旧 `R00_03_02_StructureBound` 对应声明的 Section 02 薄封装。 -/
+这是 `Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound` 对应声明的 Section 02 薄封装。 -/
 theorem rows_eq_and_subset_targetSpace {q n k : Type*}
     [Fintype q] [Fintype n] [Fintype k] [DecidableEq n]
     (L : Matrix q n K) (A : Matrix n n K) (N : Matrix n k K)
@@ -75,7 +75,7 @@ theorem exists_target_row_basis {n k : ℕ}
   have hspan : Module.finrank K (Submodule.span K (Set.range M.row)) = M.rank :=
     (Matrix.rank_eq_finrank_span_row M).symm
   obtain ⟨ρ, hρ, hLI⟩ :=
-    Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.ZeroFreeRows.exists_injective_linearIndependent
+    Q1.Tools.LinearAlgebra.ZeroFreeRows.exists_injective_linearIndependent
       (K := K) (v := M.row) hspan
   let B_S : Matrix (Fin M.rank) (Fin k) K := M.submatrix ρ id
   have hrow : B_S.row = M.row ∘ ρ := by

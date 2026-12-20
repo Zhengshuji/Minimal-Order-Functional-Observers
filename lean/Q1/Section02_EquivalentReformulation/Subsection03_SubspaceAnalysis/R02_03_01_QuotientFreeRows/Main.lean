@@ -1,7 +1,7 @@
-import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_02_Sandwich.Main
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_01_RowSpaceForm.Main
-import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Main
-import Q1.Tools.RealComplexRank
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.Main
+import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
+import Q1.Tools.LinearAlgebra.RealComplexRank
 import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Main
 import Q1.Section02_EquivalentReformulation.Subsection01_Equivalence.R02_01_02_SubspaceRepresentation.Main
 import Q1.Section02_EquivalentReformulation.Tools.PairBridge
@@ -28,9 +28,9 @@ import Q1.Section02_EquivalentReformulation.Tools.PairBridge
 namespace Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 
 open Module LinearMap Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
 open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 open Q1.Section02_EquivalentReformulation.Tools.PairBridge
 
@@ -184,7 +184,7 @@ theorem sandwich {r0 r n k : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     Module.finrank K ↥(compressedPairSpace (Matrix.fromRows L0 R) N A) ≤
       Module.finrank K ↥(fixedRowPairSpace L0 N A) + r := by
   classical
-  have hs := Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.sandwich
+  have hs := Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.sandwich
     (K := K) L0 R (rowPairMatrix N A)
   refine ⟨?_, ?_, ?_⟩
   · rw [← map_split_fixedRowPairSpace (K := K) L0 N A,
@@ -247,7 +247,7 @@ theorem sandwich_converse {r0 r n k : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
       exact (LinearEquiv.finrank_map_eq e _).symm
     omega
   obtain ⟨R, hR⟩ :=
-    Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.Sandwich.sandwich_converse
+    Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.sandwich_converse
       (K := K) L0 (rowPairMatrix N A) W' hW0' hWT' hdim'
   refine ⟨R, ?_⟩
   have h := congrArg (fun S => S.map e.toLinearMap) hR
@@ -282,7 +282,7 @@ private theorem range_complexify_mulVecLin_eq_ker_complexify {p n k : ℕ}
     exact hmap
   have hdim_range : Module.finrank ℂ ↥((N.map (algebraMap ℝ ℂ)).mulVecLin.range) = N.rank := by
     rw [Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols (N.map (algebraMap ℝ ℂ)),
-      Q1.Tools.RealComplexRank.rank_map_ofReal]
+      Q1.Tools.LinearAlgebra.RealComplexRank.rank_map_ofReal]
   have hdim_ker : Module.finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.ker) = N.rank := by
     have hrn := LinearMap.finrank_range_add_finrank_ker (P.map (algebraMap ℝ ℂ)).mulVecLin
     have hrange : Module.finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.range)
@@ -290,7 +290,7 @@ private theorem range_complexify_mulVecLin_eq_ker_complexify {p n k : ℕ}
       rw [Matrix.range_mulVecLin, ← Matrix.rank_eq_finrank_span_cols (P.map (algebraMap ℝ ℂ))]
     have hfn : Module.finrank ℂ (Fin n → ℂ) = n := by simp
     have hrank : (P.map (algebraMap ℝ ℂ)).rank = P.rank :=
-      Q1.Tools.RealComplexRank.rank_map_ofReal P
+      Q1.Tools.LinearAlgebra.RealComplexRank.rank_map_ofReal P
     rw [hrange, hfn] at hrn
     have hkerC : Module.finrank ℂ ↥((P.map (algebraMap ℝ ℂ)).mulVecLin.ker) = n - P.rank := by
       omega
@@ -377,7 +377,7 @@ private theorem validRows_iff_projection_conditions {n p r0 k : ℕ}
       (L.map (algebraMap ℝ ℂ)) ((L.map (algebraMap ℝ ℂ)) * Ac)
       (N.map (algebraMap ℝ ℂ)) hNc
     rw [hraw, hLAmap, hH, hHA]
-  have hc := Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm.conditions_via_W_complex_of_real
+  have hc := Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.conditions_via_W_complex_of_real
     H HA
   rw [ValidRows]
   constructor

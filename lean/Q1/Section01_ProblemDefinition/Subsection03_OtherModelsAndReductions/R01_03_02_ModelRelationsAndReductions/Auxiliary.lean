@@ -9,12 +9,12 @@ import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_
 namespace Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.ModelRelationsAndReductions
 
 open Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
 
 /-- 把两个 `Fin` 行块按自然顺序堆叠为 `Fin (m + k)` 行矩阵。 -/
-def rowStack {m k n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ)
-    (N : Matrix (Fin k) (Fin n) ℝ) : Matrix (Fin (m + k)) (Fin n) ℝ :=
+def rowStack {R : Type*} {m k n : ℕ} (M : Matrix (Fin m) (Fin n) R)
+    (N : Matrix (Fin k) (Fin n) R) : Matrix (Fin (m + k)) (Fin n) R :=
   (Matrix.fromRows M N).reindex finSumFinEquiv (Equiv.refl (Fin n))
 
 /-- 行置换不改变行空间。 -/

@@ -1,5 +1,5 @@
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_01_QuotientFreeRows.Main
-import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_StructureBound.Main
+import Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound.Main
 
 /-!
 02.03.02（结构约束与维数界）的 Section 02 接口。
@@ -17,8 +17,8 @@ import Q1.Section00_EquivalentReformulation.Subsection03_Projections.R00_03_02_S
 namespace Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.StructureBounds
 
 open Module LinearMap Matrix
-open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section00_EquivalentReformulation.Subsection03_Projections.RowSpaceForm
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 
 variable {K : Type*} [Field K]
@@ -32,7 +32,7 @@ theorem finrank_bounds [IsAlgClosed K] {r0 n k : ℕ}
     (hω : 0 < Module.finrank K ↥(pi1 W)) :
     Module.finrank K ↥(pi1 W) + 1 ≤ Module.finrank K ↥W ∧
       Module.finrank K ↥W ≤ 2 * Module.finrank K ↥(pi1 W) :=
-  Q1.Section00_EquivalentReformulation.Subsection03_Projections.StructureBound.structure_bound
+  Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound.structure_bound
     (F := Fin k → K) hW.2.2.1 hω hW.2.2.2
 
 /-- [Claim 3.2] 若 `W` 可行，则 `π₁(W) = π₂(W) = U ⊆ S = row(A*N)`。 -/

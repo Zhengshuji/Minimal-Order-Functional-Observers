@@ -3,7 +3,7 @@
  "results": [
   {
    "id": "00.01.01",
-   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection01_Compression",
    "folder": "R00_01_01_RankIdentity",
    "status": "complete",
    "requires": [],
@@ -26,7 +26,7 @@
   },
   {
    "id": "00.01.02",
-   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection01_Compression",
    "folder": "R00_01_02_CompressionCriterion",
    "status": "complete",
    "requires": [
@@ -81,7 +81,7 @@
   },
   {
    "id": "00.01.03",
-   "branch": "Section00_EquivalentReformulation/Subsection01_Compression",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection01_Compression",
    "folder": "R00_01_03_FullColumnRank",
    "status": "complete",
    "requires": [
@@ -100,7 +100,7 @@
   },
   {
    "id": "00.02.01",
-   "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_01_AttainablePairs",
    "status": "complete",
    "requires": [
@@ -140,7 +140,7 @@
   },
   {
    "id": "00.02.02",
-   "branch": "Section00_EquivalentReformulation/Subsection02_Subspaces",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection02_Subspaces",
    "folder": "R00_02_02_Sandwich",
    "status": "complete",
    "requires": [
@@ -163,7 +163,7 @@
   },
   {
    "id": "00.03.01",
-   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_01_RowSpaceForm",
    "status": "complete",
    "requires": [
@@ -208,7 +208,7 @@
   },
   {
    "id": "00.03.02",
-   "branch": "Section00_EquivalentReformulation/Subsection03_Projections",
+   "branch": "archieve/Section00_EquivalentReformulation/Subsection03_Projections",
    "folder": "R00_03_02_StructureBound",
    "status": "complete",
    "requires": [
@@ -591,7 +591,7 @@
   },
   {
    "id": "L02.03.01",
-   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
+   "branch": "archieve/Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_01_ZeroFreeRows",
    "status": "complete",
    "requires": [
@@ -671,7 +671,7 @@
   },
   {
    "id": "L02.03.03",
-   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
+   "branch": "archieve/Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_03_ExactDecision",
    "status": "partial",
    "requires": [
@@ -704,7 +704,7 @@
   },
   {
    "id": "L02.04.01",
-   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "branch": "archieve/Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_01_IntegerCompletion",
    "status": "partial",
    "requires": [
@@ -775,7 +775,7 @@
   },
   {
    "id": "L02.04.02",
-   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "branch": "archieve/Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_02_RationalBasis",
    "status": "partial",
    "requires": [
@@ -1341,7 +1341,7 @@
   },
   {
    "id": "L02.04.04",
-   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
+   "branch": "archieve/Section02_FeasibilityCertificates/Subsection04_RationalData",
    "folder": "R02_04_04_ChartDataBases",
    "status": "partial",
    "requires": [
@@ -1759,8 +1759,8 @@
    "audit": "pass"
   },
   {
-   "id": "04.01.01",
-   "branch": "Section04_MinimalOrder/Subsection01_SpectralBounds",
+   "id": "L04.01.01",
+   "branch": "archieve/Section04_MinimalOrder/Subsection01_SpectralBounds",
    "folder": "R04_01_01_SpectralBounds",
    "status": "partial",
    "requires": [
@@ -1818,14 +1818,14 @@
    "audit": "pass"
   },
   {
-   "id": "04.01.02",
-   "branch": "Section04_MinimalOrder/Subsection01_SpectralBounds",
+   "id": "L04.01.02",
+   "branch": "archieve/Section04_MinimalOrder/Subsection01_SpectralBounds",
    "folder": "R04_01_02_SpectralBounds",
    "status": "partial",
    "requires": [
     "00.03.02",
     "L03.01.01",
-    "04.01.01"
+    "L04.01.01"
    ],
    "claims": [
     "mem_pairComplex_graph",
@@ -1848,13 +1848,13 @@
    "audit": "pass"
   },
   {
-   "id": "04.02.01",
-   "branch": "Section04_MinimalOrder/Subsection02_Optimization",
+   "id": "L04.02.01",
+   "branch": "archieve/Section04_MinimalOrder/Subsection02_Optimization",
    "folder": "R04_02_01_Construction",
    "status": "partial",
    "requires": [
     "L03.01.01",
-    "04.01.01"
+    "L04.01.01"
    ],
    "claims": [
     "bisectStep",
@@ -1877,7 +1877,7 @@
   },
   {
    "id": "05.01.01",
-   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_01_FreeRowFibre",
    "status": "complete",
    "requires": [],
@@ -1902,7 +1902,7 @@
   },
   {
    "id": "05.01.02",
-   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_02_Criterion",
    "status": "partial",
    "requires": [
@@ -1994,7 +1994,7 @@
   },
   {
    "id": "05.01.03",
-   "branch": "Section05_FibreGeometry/Subsection01_FibreStructure",
+   "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_03_OneSidedTest",
    "status": "partial",
    "requires": [
@@ -2012,7 +2012,7 @@
   },
   {
    "id": "05.02.01",
-   "branch": "Section05_FibreGeometry/Subsection02_BadSets",
+   "branch": "archieve/Section05_FibreGeometry/Subsection02_BadSets",
    "folder": "R05_02_01_BadSetAlgebra",
    "status": "partial",
    "requires": [
@@ -2029,7 +2029,7 @@
   },
   {
    "id": "05.02.02",
-   "branch": "Section05_FibreGeometry/Subsection02_BadSets",
+   "branch": "archieve/Section05_FibreGeometry/Subsection02_BadSets",
    "folder": "R05_02_02_StratifiedClosure",
    "status": "partial",
    "requires": [
@@ -2050,7 +2050,7 @@
   },
   {
    "id": "05.03.01",
-   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_01_FixedRowFibre",
    "status": "complete",
    "requires": [
@@ -2083,7 +2083,7 @@
   },
   {
    "id": "05.03.02",
-   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_02_FixedRows",
    "status": "partial",
    "requires": [
@@ -2102,7 +2102,7 @@
   },
   {
    "id": "05.03.03",
-   "branch": "Section05_FibreGeometry/Subsection03_FixedRows",
+   "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_03_Examples",
    "status": "partial",
    "requires": [
@@ -2120,7 +2120,7 @@
   },
   {
    "id": "06.01.01",
-   "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
+   "branch": "archieve/Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_01_GeometricReduction",
    "status": "partial",
    "requires": [
@@ -2128,7 +2128,7 @@
     "00.03.01",
     "00.02.01",
     "00.03.02",
-    "04.01.01"
+    "L04.01.01"
    ],
    "claims": [
     "chainRank",
@@ -2243,7 +2243,7 @@
   },
   {
    "id": "06.01.02",
-   "branch": "Section06_Kronecker/Subsection01_GeometricReduction",
+   "branch": "archieve/Section06_Kronecker/Subsection01_GeometricReduction",
    "folder": "R06_01_02_GeometricReduction",
    "status": "partial",
    "requires": [
@@ -2272,7 +2272,7 @@
   },
   {
    "id": "06.02.01",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "branch": "archieve/Section06_Kronecker/Subsection02_Combinatorics",
    "folder": "R06_02_01_ColumnSelection",
    "status": "partial",
    "requires": [
@@ -2328,7 +2328,7 @@
   },
   {
    "id": "06.02.02",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "branch": "archieve/Section06_Kronecker/Subsection02_Combinatorics",
    "folder": "R06_02_02_PrefixCriterion",
    "status": "partial",
    "requires": [
@@ -2369,7 +2369,7 @@
   },
   {
    "id": "06.02.03",
-   "branch": "Section06_Kronecker/Subsection02_Combinatorics",
+   "branch": "archieve/Section06_Kronecker/Subsection02_Combinatorics",
    "folder": "R06_02_03_Combinatorics",
    "status": "partial",
    "requires": [
@@ -2453,7 +2453,7 @@
   },
   {
    "id": "06.03.01",
-   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "branch": "archieve/Section06_Kronecker/Subsection03_RowSlotComplexity",
    "folder": "R06_03_01_RowSlotOrder",
    "status": "partial",
    "requires": [
@@ -2504,13 +2504,13 @@
   },
   {
    "id": "06.03.02",
-   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "branch": "archieve/Section06_Kronecker/Subsection03_RowSlotComplexity",
    "folder": "R06_03_02_RowSlotComplexity",
    "status": "partial",
    "requires": [
     "06.03.01",
     "00.02.02",
-    "04.01.01"
+    "L04.01.01"
    ],
    "claims": [
     "acceptsDimension",
@@ -2537,7 +2537,7 @@
   },
   {
    "id": "06.03.03",
-   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "branch": "archieve/Section06_Kronecker/Subsection03_RowSlotComplexity",
    "folder": "R06_03_03_RowSlotComplexity",
    "status": "partial",
    "requires": [
@@ -2559,7 +2559,7 @@
   },
   {
    "id": "06.03.04",
-   "branch": "Section06_Kronecker/Subsection03_RowSlotComplexity",
+   "branch": "archieve/Section06_Kronecker/Subsection03_RowSlotComplexity",
    "folder": "R06_03_04_RowSlotComplexity",
    "status": "partial",
    "requires": [
@@ -2610,9 +2610,7 @@
    "folder": "R02_01_01_CompressionCriterion",
    "status": "complete",
    "requires": [
-    "00.01.01",
-    "00.01.02",
-    "00.02.01"
+    "01.01.01"
    ],
    "claims": [
     "rank_fromRows_eq_rank_add_rank_mul",
@@ -2641,9 +2639,8 @@
    "folder": "R02_01_02_SubspaceRepresentation",
    "status": "complete",
    "requires": [
-    "00.01.02",
-    "00.02.01",
-    "00.03.01"
+    "01.01.01",
+    "02.01.01"
    ],
    "claims": [
     "pairRowMap",
@@ -2670,9 +2667,7 @@
    "folder": "R02_02_01_FullColumnRank",
    "status": "complete",
    "requires": [
-    "00.01.02",
-    "00.01.03",
-    "00.02.01"
+    "02.01.01"
    ],
    "claims": [
     "FullColumnRankReduction",
@@ -2701,9 +2696,7 @@
    "folder": "R02_02_02_TargetCoordinates",
    "status": "complete",
    "requires": [
-    "00.01.02",
-    "00.02.01",
-    "00.03.02",
+    "02.01.01",
     "02.02.01"
    ],
    "claims": [
@@ -2725,10 +2718,8 @@
    "folder": "R02_03_01_QuotientFreeRows",
    "status": "complete",
    "requires": [
-    "00.01.02",
-    "00.02.02",
-    "00.03.01",
     "01.01.01",
+    "01.02.02",
     "02.01.02"
    ],
    "claims": [
@@ -2760,7 +2751,9 @@
    "folder": "R02_03_02_StructureBounds",
    "status": "complete",
    "requires": [
-    "00.03.02",
+    "02.01.01",
+    "02.01.02",
+    "02.02.02",
     "02.03.01"
    ],
    "claims": [
@@ -2777,9 +2770,10 @@
    "folder": "R02_03_03_MaxFeasibleSpace",
    "status": "complete",
    "requires": [
-    "00.03.01",
-    "00.03.02",
-    "L03.01.01"
+    "01.01.01",
+    "02.01.01",
+    "02.01.02",
+    "02.03.01"
    ],
    "claims": [
     "observableFilter",
@@ -2804,12 +2798,14 @@
    "folder": "R02_04_01_OrderThreshold",
    "status": "complete",
    "requires": [
-    "00.01.02",
-    "00.03.01",
+    "01.01.01",
+    "01.02.02",
+    "01.02.03",
     "02.01.02",
+    "02.02.02",
     "02.03.01",
-    "02.03.03",
-    "L03.01.01"
+    "02.03.02",
+    "02.03.03"
    ],
    "claims": [
     "freeDEC",
@@ -2834,8 +2830,11 @@
    "folder": "R02_04_02_SpectralTightness",
    "status": "partial",
    "requires": [
-    "00.03.01",
-    "00.03.02"
+    "01.01.01",
+    "02.01.01",
+    "02.01.02",
+    "02.03.01",
+    "02.03.02"
    ],
    "claims": [
     "fixedPairSpace",
@@ -2891,7 +2890,8 @@
    "missing": [
     "Bareiss 精确消元",
     "逐工具位长与代价",
-    "统一多项式界"
+    "统一多项式界",
+    "02.05.01.1 规范工具接口"
    ],
    "audit": "pass"
   },
@@ -2938,6 +2938,394 @@
    "missing": [
     "包含检验与商空间基",
     "子空间路径的恢复"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.01.01",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection01_KroneckerDecomposition",
+   "folder": "R04_01_01_KroneckerDecomposition",
+   "status": "partial",
+   "requires": [
+    "02.01.01",
+    "02.01.02",
+    "02.03.01",
+    "02.03.03"
+   ],
+   "claims": [
+    "chainRank",
+    "chainIncrement",
+    "chainRank_cons",
+    "chainRank_mono",
+    "min_sub_pred",
+    "chainIncrement_eq_count",
+    "filter_length_split",
+    "blockCount",
+    "blockCount_eq_increment_diff",
+    "sum_min_filter_card",
+    "blockCount_map_add_two",
+    "kernel_le_of_preimage",
+    "outputInjection_mul_annihilator",
+    "outputInjection_annihilator_iff",
+    "comap_map_observable",
+    "finrank_map_observable",
+    "chainIncrement_difference",
+    "range_rowPair",
+    "outputRowSpace_le_ker_rowPair",
+    "observableSpace",
+    "generator_le_observable",
+    "observable_invariant",
+    "observable_shift_sup",
+    "observablePair",
+    "pi1_observablePair",
+    "pi2_observablePair",
+    "piLam_observablePair",
+    "observablePair_feasible",
+    "ker_rowCompression_eq_rowSpace",
+    "eq_bot_of_all_shift_images",
+    "le_of_all_compressed_shift_images",
+    "observablePair_maximal",
+    "matrixObservable",
+    "matrixObservable_contains_compression_kernel",
+    "matrixObservablePairs",
+    "matrixObservablePairs_feasible",
+    "pairRowSpace_eq_observablePair_map",
+    "le_matrixObservablePairs_of_spectral",
+    "observableStage",
+    "observableStage_mono",
+    "observableStage_le",
+    "observableSpace_le_of_invariant",
+    "observableStage_eq_of_stable",
+    "observableStage_finrank_eq",
+    "observablePair_ker_le",
+    "matrixObservablePairs_preimage",
+    "observableStage_eq_iSup",
+    "vecMulLinear_pow",
+    "matrixObservable_eq_finite_rowSpan",
+    "matrixObservablePairs_finrank_add_ker",
+    "prescribedPair_le_matrixObservablePairs",
+    "observablePair_rightKernelLimit",
+    "matrixObservable_finrank_le",
+    "matrixObservablePairs_finrank_le",
+    "chainK",
+    "mem_chainK",
+    "snocLM",
+    "consLM",
+    "top",
+    "top_apply",
+    "snoc_mem",
+    "cons_mem",
+    "top_snoc",
+    "top_cons",
+    "eq_snoc_of_top_eq_zero",
+    "appendZero",
+    "prependZero",
+    "previousTop",
+    "topToQuot",
+    "topToQuot_surjective",
+    "ker_topToQuot",
+    "quotientTop",
+    "quot_equiv",
+    "quot_equiv_mk",
+    "zero_equiv",
+    "reachable",
+    "map_pow_zero",
+    "range_le_reachable",
+    "reachable_invariant",
+    "reachable_le_of_invariant",
+    "exists_range_ne_top_of_reachable_ne_top",
+    "reachableIter",
+    "reachableIter_succ",
+    "reachableIter_le_reachable",
+    "map_pow_range_le_iter",
+    "reachable_le_iSup_iter",
+    "reachable_eq_iSup_iter",
+    "rightKernelChain",
+    "rightKernelChain_succ_props",
+    "rightKernelChain_mono",
+    "rightKernelChain_eq_of_stable",
+    "rightKernelChain_map_succ",
+    "rightKernelChain_map_le",
+    "rightKernelLimit",
+    "rightKernelChain_le_limit",
+    "rightKernelLimit_eq_of_stable",
+    "modelChain",
+    "mem_modelChain",
+    "modelChain_mono",
+    "modelChain_zero",
+    "modelChain_eq_top",
+    "modelChain_ne_bot",
+    "modelChain_eq_bot_iff",
+    "modelA",
+    "modelB",
+    "modelA_apply",
+    "modelB_apply",
+    "shiftUp",
+    "shiftUp_apply_lt",
+    "shiftUp_apply_ge",
+    "shiftUp_apply_castSucc",
+    "eq_succ_of_ne_zero",
+    "shiftUp_mem_modelChain",
+    "modelChain_succ",
+    "rightKernelChain_model",
+    "extendFn",
+    "extend",
+    "extend_apply_of_lt",
+    "extend_apply_of_ge",
+    "extend_mem",
+    "extend_injective",
+    "modelChain_le_range",
+    "finrank_modelChain_of_le",
+    "finrank_modelChain",
+    "sumChain",
+    "mem_sumChain",
+    "sumChainEquiv",
+    "finrank_sumChain",
+    "sum_sub_sum_eq_sum_sub",
+    "min_sub_min_pred",
+    "sum_min_sub",
+    "sumChain_increment",
+    "card_filter_eq_sub",
+    "sumChain_blockCount",
+    "codA",
+    "codA_surjective",
+    "secA",
+    "secA_spec",
+    "A_secA",
+    "kernelPart",
+    "kernelPart_mem",
+    "C",
+    "D",
+    "B_eq_D_add_C",
+    "map_A_chain_succ",
+    "rightKernelChain_one",
+    "ker_le_rightKernelChain",
+    "imD",
+    "CU",
+    "map_B_chain_eq",
+    "range_smul_sub_le",
+    "map_subtype_injective",
+    "reachable_eq_top_of_forall_range",
+    "map_ker_eq_bot",
+    "map_subtype_map_codA",
+    "map_A_chain_eq_iter",
+    "map_A_rightKernelLimit",
+    "rightKernelLimit_eq_top_of_forall_range"
+   ],
+   "missing": [
+    "一般矩阵束到右块直和的几何等价未完全形式化",
+    "右块投影与 kappa 汇总接口未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.02.01",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection02_DualRepresentationAndGeometricReduction",
+   "folder": "R04_02_01_LineBundlesAndDuality",
+   "status": "partial",
+   "requires": [
+    "01.01.01",
+    "02.01.01",
+    "02.01.02",
+    "02.03.03",
+    "04.01.01"
+   ],
+   "claims": [
+    "sectionDimension",
+    "sectionDimension_cons",
+    "finrank_section_quotient",
+    "sections_multiplication_descends",
+    "quotient_multiplication_injective",
+    "dual_section_projection_eq",
+    "dual_section_pencil_eq",
+    "sectionDimension_eq_sum_add_length"
+   ],
+   "missing": [
+    "线丛、上同调与右块基的具体桥接未迁移",
+    "对偶截面识别与乘子表示主定理未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.02.02",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection02_DualRepresentationAndGeometricReduction",
+   "folder": "R04_02_02_OriginalFeasibilityDual",
+   "status": "partial",
+   "requires": [
+    "01.01.01",
+    "02.01.02",
+    "02.03.03",
+    "04.02.01"
+   ],
+   "claims": [
+    "finrank_dualAnnihilator",
+    "le_dualAnnihilator_iff",
+    "dim_dualAnnihilator_section",
+    "range_dualMap_eq_dualAnnihilator_ker",
+    "finrank_range_dualMap_eq"
+   ],
+   "missing": [
+    "增广投影与特定空间零化子接口未迁移",
+    "原始可行性条件的对偶表示主定理未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.03.01",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection03_CriteriaAndInvariantComputation",
+   "folder": "R04_03_01_AllowedSections",
+   "status": "partial",
+   "requires": [
+    "02.05.01",
+    "04.01.02",
+    "04.02.01",
+    "04.02.02",
+    "04.02.03"
+   ],
+   "claims": [
+    "shiftSection",
+    "shiftSection_apply",
+    "pinnedSectionSpace",
+    "pinnedSectionSpace_antitone",
+    "shift_mem_pinnedSectionSpace",
+    "pinnedEvaluation",
+    "pinnedEvaluation_image_antitone",
+    "pinnedSectionSpace_finite"
+   ],
+   "missing": [
+    "齐次截面、线丛与 W0 零化子的桥接未迁移",
+    "允许截面的有理构造与位界未迁移",
+    "允许列主判据未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.03.02",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection03_CriteriaAndInvariantComputation",
+   "folder": "R04_03_02_SelectionCriterion",
+   "status": "partial",
+   "requires": [
+    "04.02.01",
+    "04.02.02",
+    "04.02.03",
+    "04.03.01"
+   ],
+   "claims": [
+    "linearIndependent_map_mkQ",
+    "exists_avoiding_polynomials",
+    "exists_rational_avoiding_polynomials",
+    "global_independence_of_bad_cover",
+    "exists_bad_poly_of_full_column_rank",
+    "exists_poly_vanishing_on_rational_image",
+    "incidence_pivot_chart",
+    "exists_poly_vanishing_on_incidence_pivot",
+    "exists_perm_of_pivot",
+    "exists_poly_vanishing_on_affine_incidence",
+    "exists_rational_full_rank_of_affine_incidences",
+    "exists_normalized_dependence",
+    "span_weighted_columns_eq",
+    "pivotResidual",
+    "pivotResidual_eq_zero_iff",
+    "map_pivotResidual",
+    "pivotResidualLinear",
+    "ker_pivotResidualLinear",
+    "finrank_map_pivotResidual_add",
+    "S",
+    "Hall",
+    "MaxTight",
+    "union_sup",
+    "finrank_comap_subtype_of_le",
+    "finrank_map_mkQ_sup_add",
+    "strict_of_maximal",
+    "strict_surplus_card",
+    "strict_surplus_quotient",
+    "hall_of_independent",
+    "strict_of_not_tight",
+    "exists_nonzero",
+    "hall_quotient_of_no_tight",
+    "linearIndependent_option_of_quotient",
+    "linearIndependent_sum_of_quotient",
+    "finrank_map_mkQ_add",
+    "hall_quotient_of_tight",
+    "optionEquiv",
+    "optionEquiv_apply_none",
+    "optionEquiv_apply_some",
+    "map_finset_sup",
+    "rado",
+    "rado_iff",
+    "exists_coeff_at_point_iff_hall",
+    "exists_greatest_tight",
+    "global_independence_implies_pointwise_hall",
+    "global_of_bad_locus_polynomial",
+    "tight_union",
+    "tight_inter",
+    "hall_sup_of_tight"
+   ],
+   "missing": [
+    "点值空间 V_e(x) 的实例化桥接未迁移",
+    "最大紧集代表替换与最大紧集延拓未迁移",
+    "固定分裂型选列主判据未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.03.03",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection03_CriteriaAndInvariantComputation",
+   "folder": "R04_03_03_PrefixCriterion",
+   "status": "partial",
+   "requires": [
+    "04.02.01",
+    "04.02.03",
+    "04.03.01",
+    "04.03.02"
+   ],
+   "claims": [
+    "exists_eval_ne_zero_of_ne_zero",
+    "exists_forall_eval_ne_zero",
+    "exists_common_witness_of_prefix_polynomials",
+    "sup_eq_min",
+    "hall_iff_prefix",
+    "hall_iff_prefix_columns",
+    "pointwiseCapacity",
+    "pointwiseCapacity_spec",
+    "pointwise_hall_iff_capacity"
+   ],
+   "missing": [
+    "单点独立到一般点独立未形式化",
+    "像层、饱和子丛与行列式判据未迁移",
+    "前缀判据主命题未迁移"
+   ],
+   "audit": "pass"
+  },
+  {
+   "id": "04.03.04",
+   "branch": "Section04_KroneckerDynamicProgramming/Subsection03_CriteriaAndInvariantComputation",
+   "folder": "R04_03_04_SaturationDegree",
+   "status": "partial",
+   "requires": [
+    "02.05.01",
+    "04.01.02",
+    "04.02.01",
+    "04.03.01",
+    "04.03.03"
+   ],
+   "claims": [
+    "exists_pinned_capacity_profile",
+    "exists_pinned_section_frame",
+    "exists_finite_rank_profile",
+    "nowhere_zero_polynomial_section_iff",
+    "rightBlockSectionEval",
+    "rightBlockSectionReciprocal",
+    "rightBlockSectionReciprocal_eval_zero",
+    "rightBlockSection_chart_overlap",
+    "exists_section_capacity_profile",
+    "finrank_mul_range_mod",
+    "finrank_diagonal_range_mod",
+    "finrank_range_equiv_comp"
+   ],
+   "missing": [
+    "线丛、饱和子丛与 Smith 标准形未迁移",
+    "挠层长度与饱和化次数主公式未迁移"
    ],
    "audit": "pass"
   }
