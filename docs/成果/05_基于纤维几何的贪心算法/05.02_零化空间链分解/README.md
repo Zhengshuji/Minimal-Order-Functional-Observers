@@ -4,7 +4,7 @@
 
 ## 文档
 
-- **[05.02.01 空间谱条件的零化空间链分解](05.02.01_空间谱条件的零化空间链分解.md)。** 定义环境空间 $\mathcal R$、对偶算子 $\mathcal A$、方向空间的对偶 $\mathcal K$、允许首向量空间 $\mathfrak B_d$ 与两项独立性检验；给出入口检验 $Q_0\subseteq\mathcal R$、对偶条件、链基和 $\omega_*$ 的链表示。
+- **[05.02.01 空间谱条件的零化空间链分解](05.02.01_空间谱条件的零化空间链分解.md)。** 定义环境空间 $\mathcal R$、对偶算子 $\mathcal A$、方向空间的对偶 $\mathcal K$、允许首向量空间 $\mathfrak B_d$ 与两项独立性检验；给出入口检验 $Q_0\subseteq\mathcal R$（并与 $W_0\subseteq W_{\max}$ 建立等价接口）、对偶条件、链基和 $\omega_*$ 的链表示。
 
 ## 定义表
 
@@ -17,7 +17,7 @@
 | $\mathcal K$ | 对偶方向空间 | $\{x\in\mathcal X:x(T_{\ker})=0\}$ | [05.02.01.1](05.02.01_空间谱条件的零化空间链分解.md) | Section 05 |
 | $\Lambda$、$\Gamma_\alpha$ | 对偶子空间 | $\Lambda=U^\perp$，$\Gamma_\alpha=(\alpha I-\mathcal A)\mathcal K$ | [05.02.01.4](05.02.01_空间谱条件的零化空间链分解.md) | Section 05 |
 | $\mathfrak B_d$ | 允许链首空间 | $\{v\in\mathcal X:\mathcal A^iv\in Q_0^\perp\ (i<d),\ \mathcal A^iv\in\mathcal K\ (i<d-1)\}$ | [05.02.01.4](05.02.01_空间谱条件的零化空间链分解.md) | Section 05 |
-| 两项独立性检验 | 条件 | 有限谱点检验与链尾检验 | [05.02.01.5](05.02.01_空间谱条件的零化空间链分解.md) | Section 05 |
+| 两项独立性检验 | 条件 | 全有限谱点检验与链尾检验 | [05.02.01.5](05.02.01_空间谱条件的零化空间链分解.md) | Section 05 |
 
 ## 文献综述
 
