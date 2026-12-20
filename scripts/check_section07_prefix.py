@@ -1,4 +1,4 @@
-"""Exact regression for 03.06.01. Run with Python 3 and SymPy."""
+"""Exact regression for 03.06.01 and 03.06.02. Run with Python 3 and SymPy."""
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from sympy import Matrix, QQ, Symbol, diag, eye, zeros
