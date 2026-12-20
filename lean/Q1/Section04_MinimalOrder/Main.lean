@@ -1,3 +1,2 @@
 import Q1.Section04_MinimalOrder.Subsection01_SpectralBounds.Main
 import Q1.Section04_MinimalOrder.Subsection02_Optimization.Main
-import Q1.Section04_MinimalOrder.Subsection03_Construction.Main

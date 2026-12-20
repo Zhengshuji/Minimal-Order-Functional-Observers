@@ -1,4 +1,4 @@
-"""Exact regression for 07.03. Run with Python 3 and SymPy."""
+"""Exact regression for 03.06.01. Run with Python 3 and SymPy."""
 from collections import Counter
 from itertools import combinations_with_replacement, product
 from sympy import Matrix, QQ, Symbol, diag, eye, zeros
@@ -47,6 +47,17 @@ def block(T, B, D, v):
                for t in range(1, v + 1))
 
 
+def block_single(T, B, D, v):
+    """Corollary 3.14: compute R(0) once and test R(0) subset W(t)."""
+    def intersection(t):
+        W = T.subs(x, t).row_join(B)
+        return D * kernel(W.row_join(-D))[W.cols:, :]
+    R0 = intersection(0)
+    return all(T.subs(x, t).row_join(B).row_join(R0).rank()
+               == T.subs(x, t).row_join(B).rank()
+               for t in range(1, v + 1))
+
+
 def check(A, C, L, counts):
     n = A.rows
     M = C.col_join(L)
@@ -82,6 +93,8 @@ def check(A, C, L, counts):
             for b in tight:
                 prev = spaces[a-1] if a else zeros(n, 0)
                 tests.append(block(T, prev, spaces[b-1], v))
+                assert block_single(T, prev, spaces[b-1], v) == tests[-1]
+                counts["single"] += 1
                 a = b
             result = direct(T, spaces, v)
             assert result == all(tests), (A, C, L, ks, tests)
@@ -127,6 +140,6 @@ if __name__ == "__main__":
         counts["systems"] += 1
         check(*system, counts)
     for key in ["pass", "fail", "multiple_blocks", "wide_block", "unobservable",
-                "constant", "last_only"]:
+                "constant", "last_only", "single"]:
         assert counts[key] > 0, key
     print(dict(counts))

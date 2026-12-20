@@ -1,0 +1,12 @@
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.GramSystem
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.SpectralMinor
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.Complexify
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.Claim11_Window
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.Claim11_MinorsGram
+
+/-!
+`Q1/Section02_FeasibilityCertificates/Subsection03_Certificates/R02_03_02_GramCertificate/Main.lean`
+
+02.03.02 的入口：Gram 方程等价（`gram_certificate`）、窗口/Bézout 复合、
+矩阵束的极大子式与复化等价。
+-/

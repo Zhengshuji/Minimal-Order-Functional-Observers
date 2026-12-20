@@ -590,222 +590,13 @@
    "audit": "pass"
   },
   {
-   "id": "L02.01.01",
-   "branch": "Section02_FeasibilityCertificates/Subsection01_RankConsistency",
-   "folder": "R02_01_01_RankConsistency",
-   "status": "complete",
-   "requires": [
-    "00.01.01"
-   ],
-   "claims": [
-    "colMatrix",
-    "augment",
-    "colMatrix_mul_transpose",
-    "augment_mul_transpose",
-    "augment_mulVec",
-    "colMatrix_mulVec",
-    "augment_mulVecLin",
-    "rank_augment_eq_iff",
-    "exists_solution_iff_mem_range",
-    "exists_mulVec_eq_iff_rank_gram",
-    "gramBlock_eq_gram_submatrix",
-    "gramBlock_eq_of_gram_eq",
-    "elemSymm_eq_of_gram_eq",
-    "exists_rank_disjunct",
-    "rank_eq_of_elemSymm_pattern",
-    "rank_eq_of_elemSymm_eq",
-    "rank_eq_of_gram_eq",
-    "exists_rank_disjunct_of_elemSymm_eq",
-    "exists_rank_disjunct_pair",
-    "elemSymmGen",
-    "gram_submatrix_equivFin",
-    "rank_submatrix_equivFin",
-    "elemSymmGen_eq_elemSymm",
-    "elemSymmGen_pos_iff_rank_ge",
-    "elemSymmGen_eq_zero_iff_rank_lt",
-    "withCol",
-    "withCol_eq_augment",
-    "withCol_rank_eq_augment",
-    "withCol_mul_transpose",
-    "withCol_submatrix_inl",
-    "rank_le_rank_withCol",
-    "claim8_disjunction",
-    "rowBlock",
-    "gramBlock",
-    "elemSymm",
-    "det_mul_transpose_self_eq_sum_sq",
-    "gramBlock_eq_sum_sq",
-    "gramBlock_nonneg",
-    "gramBlock_ne_zero_of_det_ne_zero",
-    "exists_det_ne_zero_of_gramBlock_ne_zero",
-    "gramBlock_ne_zero_iff",
-    "le_rank_of_gramBlock_ne_zero",
-    "sum_pos_iff_exists_pos",
-    "elemSymm_nonneg",
-    "elemSymm_pos_iff",
-    "elemSymm_pos_iff_exists_det",
-    "det_submatrix_injective_eq_signed",
-    "exists_gramBlock_ne_zero_of_le_rank",
-    "elemSymm_pos_iff_rank_ge",
-    "elemSymm_eq_zero_iff_rank_lt",
-    "gramBlockOf",
-    "gramBlockOf_of_card",
-    "powersetCardEquiv",
-    "elemSymm_eq_sum_powersetCard",
-    "elemSymm_pos_iff_rank_ge_finset",
-    "rank_consistency",
-    "det_submatrix_perm",
-    "imageFin",
-    "imageEquiv",
-    "permOfInjective",
-    "rowEmb_permOfInjective",
-    "embOfFinset",
-    "imageFinset",
-    "imageFinset_card",
-    "imageEquivFinset",
-    "permOfImage",
-    "embOfFinset_permOfImage",
-    "det_submatrix_comp",
-    "maximalMinor_injective_eq_signed_image",
-    "rowEmb_imageFin",
-    "colEmb_imageFin",
-    "maximalMinor_injective_eq_signed_subset",
-    "maximalMinor_injective_coeff_eq",
-    "maximalMinor_injective_coeff_eq_subset"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
-   "id": "L02.02.01",
-   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
-   "folder": "R02_02_01_BezoutBound",
-   "status": "complete",
-   "requires": [
-    "00.01.02"
-   ],
-   "claims": [
-    "exists_ne_zero_linearCombination",
-    "exists_ne_zero_with_finite_roots",
-    "isCoprime_of_no_common_root",
-    "exists_bezout_deg_lt",
-    "evalComb",
-    "evalComb_ne_zero",
-    "natDegree_sum_C_mul_le",
-    "exists_bezout_family",
-    "complexify",
-    "isCoprime_of_no_common_complex_root",
-    "exists_bezout_of_no_common_complex_root",
-    "combC",
-    "reComb",
-    "imComb",
-    "exists_bezout_family_real",
-    "exists_apply_ne_zero",
-    "exists_forall_apply_ne_zero"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
-   "id": "L02.02.02",
-   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
-   "folder": "R02_02_02_WindowMatrix",
-   "status": "complete",
-   "requires": [
-    "L02.02.01"
-   ],
-   "claims": [
-    "windowMatrix",
-    "windowMatrix_apply",
-    "windowMatrix_row",
-    "natDegree_X_pow_mul_le",
-    "rowSpace_windowMatrix_eq_span_shift",
-    "windowSet",
-    "windowSubmodule",
-    "toFn_sum_mem_rowSpace",
-    "exists_vecMul_windowMatrix",
-    "row_mem_windowSet",
-    "rowSpace_windowMatrix_eq_windowSet",
-    "mem_rowSpace_iff_exists_window",
-    "toFn_injective_of_natDegree_lt",
-    "toFn_injOn_degree_lt_two_mul"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
-   "id": "L02.02.03",
-   "branch": "Section02_FeasibilityCertificates/Subsection02_SpectralForms",
-   "folder": "R02_02_03_GramKernel",
-   "status": "complete",
-   "requires": [
-    "L02.02.02"
-   ],
-   "claims": [
-    "maximalMinor",
-    "eval_maximalMinor",
-    "rowEmb",
-    "colEmb",
-    "selectedCols",
-    "selectedCols_apply",
-    "plucker",
-    "plucker_apply",
-    "_root_",
-    "sum_plucker_mul_plucker",
-    "plucker_map",
-    "plucker_row_eq_det_submatrix",
-    "plucker_row_map",
-    "det_mul_transpose_eq_sum_plucker",
-    "det_mul_eq_sum_plucker",
-    "det_mul_transpose_eq_sum_det_submatrix",
-    "det_mul_eq_sum_det_submatrix",
-    "card_powersetCard_univ",
-    "card_powersetCard_le_two_pow",
-    "pencil",
-    "pencil_map_eval",
-    "natDegree_det_le",
-    "pencil_natDegree_le",
-    "natDegree_maximalMinor_le",
-    "eval_eq_sum_fin_coeff",
-    "minorCoeff",
-    "coeffGram",
-    "gramKernelEval_eq_coeff_sum",
-    "gramKernelEval_pencil_eq_coeff_sum",
-    "windowMinorFamily",
-    "windowGram_entry",
-    "compressedGram",
-    "windowGram_eq_compressed",
-    "gramKernelEval",
-    "gramKernelEval_eq_double_sum",
-    "gramKernelEval_eq_zero_of_lt",
-    "gramKernelEval_self_eq_sum_sq",
-    "gramKernelEval_self_eq_zero_iff",
-    "eval_map_conj",
-    "maximalMinor_map",
-    "gramKernelEval_complex",
-    "det_transpose_mul_mul",
-    "det_mul_transpose_eq_sum_det_sq",
-    "colEmb_univ",
-    "gramKernelEval_self",
-    "selectedCols_mul_map_C",
-    "selectedCols_mul_map_C_eval",
-    "det_gram_factor",
-    "gramKernel_factor",
-    "pairMatrix",
-    "tail_columns_zero"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
    "id": "L02.03.01",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_01_ZeroFreeRows",
    "status": "complete",
    "requires": [
     "00.01.02",
-    "L02.02.01",
-    "L02.02.02"
+    "03.01.02"
    ],
    "claims": [
     "coeffM",
@@ -879,68 +670,17 @@
    "audit": "pass"
   },
   {
-   "id": "L02.03.02",
-   "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
-   "folder": "R02_03_02_GramCertificate",
-   "status": "complete",
-   "requires": [
-    "L02.02.01",
-    "L02.02.02",
-    "L02.03.01"
-   ],
-   "claims": [
-    "maximalMinor_map",
-    "natDegree_det_le",
-    "pencil_natDegree_le",
-    "natDegree_maximalMinor_le",
-    "spectral_real_iff_minors",
-    "minorIndex",
-    "minorFamily",
-    "claim11_iff_gram",
-    "windowOne",
-    "windowOne_eq_toFn",
-    "exists_bezout_iff_mem_rowSpace_window",
-    "mem_rowSpace_window_of_no_common_complex_root",
-    "no_common_complex_root_of_mem_rowSpace_window",
-    "mem_rowSpace_window_iff_no_common_complex_root",
-    "map_submatrix_ofReal",
-    "det_map_ofReal",
-    "rank_map_ofReal_le",
-    "rank_le_map_ofReal",
-    "rank_map_ofReal",
-    "rowSpace_eq_range_transpose",
-    "range_transpose_mul_self",
-    "mem_range_transpose_iff_exists_gram",
-    "gram_certificate",
-    "pencil",
-    "pencil_map_eval",
-    "spectral_iff_minors"
-   ],
-   "missing": [],
-   "audit": "pass"
-  },
-  {
    "id": "L02.03.03",
    "branch": "Section02_FeasibilityCertificates/Subsection03_Certificates",
    "folder": "R02_03_03_ExactDecision",
    "status": "partial",
    "requires": [
     "L02.03.01",
-    "L02.03.02",
-    "L02.04.02"
+    "03.01.03",
+    "L02.04.02",
+    "03.01.02"
    ],
    "claims": [
-    "coeff_sum_C_mul_X_pow_mul",
-    "truncSysMatrix",
-    "truncSysRhs",
-    "coeffFamily",
-    "natDegree_sum_C_mul_X_pow_le",
-    "coeffFamily_deg",
-    "exists_rat_bounded_bezout_of_real_bounded_bezout_arb",
-    "exists_rat_bounded_bezout_of_real_bounded_bezout",
-    "map_map_ratReal_realComplex",
-    "exists_rat_bounded_bezout_of_no_common_root_arb",
-    "exists_rat_bounded_bezout_of_no_common_root",
     "pencil_eq_paperI_pencil",
     "claim16_iii_implies_iv_of_gcd_isConst",
     "claim16_ii_implies_iv_rat",
@@ -955,22 +695,7 @@
     "rank_le_map_ratComplex",
     "rank_map_ratComplex",
     "prop4_compressed",
-    "decR0_iff_compressedSpectral",
-    "map_submatrix_ratReal",
-    "det_map_ratReal",
-    "rank_map_ratReal_le",
-    "rank_le_map_ratReal",
-    "rank_map_ratReal",
-    "rank_map_ratReal_arb",
-    "exists_rat_solution_of_exists_real_solution_arb",
-    "exists_rat_solution_of_exists_real_solution",
-    "exists_mulVec_rat_solution_of_exists_mulVec_real_solution",
-    "rank_le_rank_fromRows_right",
-    "vecMul_transpose_eq_mulVec",
-    "exists_mulVec_eq_iff_mem_rowSpace",
-    "exists_mulVec_eq_iff_rank_fromRows",
-    "rank_fromRows_eq_rank_iff_mem",
-    "not_exists_mulVec_iff_rank_lt"
+    "decR0_iff_compressedSpectral"
    ],
    "missing": [
     "可执行的有理消元算法与位操作计数（目前只有非计算规格 `decR0`）。"
@@ -1201,9 +926,316 @@
    "audit": "pass"
   },
   {
-   "id": "L02.04.03",
-   "branch": "Section02_FeasibilityCertificates/Subsection04_RationalData",
-   "folder": "R02_04_03_InputCompressionBounds",
+   "id": "03.01.01",
+   "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
+   "folder": "R03_01_01_MatrixPencilRank",
+   "status": "complete",
+   "requires": [
+    "03.01.02"
+   ],
+   "claims": [
+    "pointRank",
+    "minor",
+    "minRank",
+    "rank_eval_le_normalRank",
+    "exists_rank_eval_eq_normalRank",
+    "normalRank_eq_zero_iff",
+    "exists_pointRank_eq_minRank",
+    "natDegree_det_le_one",
+    "exists_int_point_rank_eq_normalRank",
+    "minorFamily",
+    "IsCommonRoot",
+    "pointRank_eq_normalRank_iff_exists_minor_eval_ne_zero",
+    "fullRank_iff_minorGcd_eq_one",
+    "rankDrop_iff_isCommonRoot",
+    "minRank_le_pointRank",
+    "minRank_eq_normalRank_iff_no_commonRoot",
+    "exists_commonRoot_pointRank_eq_minRank",
+    "minRank_eq_commonRoot_min",
+    "rootRankSet",
+    "minRank_via_roots_of_minor"
+   ],
+   "missing": [],
+   "audit": "pass"
+  },
+  {
+   "id": "03.01.02",
+   "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
+   "folder": "R03_01_02_BezoutWindow",
+   "status": "complete",
+   "requires": [
+    "00.01.02"
+   ],
+   "claims": [
+    "exists_ne_zero_linearCombination",
+    "exists_ne_zero_with_finite_roots",
+    "isCoprime_of_no_common_root",
+    "exists_bezout_deg_lt",
+    "evalComb",
+    "evalComb_ne_zero",
+    "natDegree_sum_C_mul_le",
+    "exists_bezout_family",
+    "complexify",
+    "isCoprime_of_no_common_complex_root",
+    "exists_bezout_of_no_common_complex_root",
+    "combC",
+    "reComb",
+    "imComb",
+    "exists_bezout_family_real",
+    "exists_apply_ne_zero",
+    "exists_forall_apply_ne_zero",
+    "windowMatrix",
+    "windowMatrix_apply",
+    "windowMatrix_row",
+    "natDegree_X_pow_mul_le",
+    "rowSpace_windowMatrix_eq_span_shift",
+    "windowSet",
+    "windowSubmodule",
+    "toFn_sum_mem_rowSpace",
+    "exists_vecMul_windowMatrix",
+    "row_mem_windowSet",
+    "rowSpace_windowMatrix_eq_windowSet",
+    "mem_rowSpace_iff_exists_window",
+    "toFn_injective_of_natDegree_lt",
+    "toFn_injOn_degree_lt_two_mul",
+    "coeff_sum_C_mul_X_pow_mul",
+    "truncSysMatrix",
+    "truncSysRhs",
+    "coeffFamily",
+    "natDegree_sum_C_mul_X_pow_le",
+    "coeffFamily_deg",
+    "exists_rat_bounded_bezout_of_real_bounded_bezout_arb",
+    "exists_rat_bounded_bezout_of_real_bounded_bezout",
+    "map_map_ratReal_realComplex",
+    "exists_rat_bounded_bezout_of_no_common_root_arb",
+    "exists_rat_bounded_bezout_of_no_common_root",
+    "map_submatrix_ratReal",
+    "det_map_ratReal",
+    "rank_map_ratReal_le",
+    "rank_le_map_ratReal",
+    "rank_map_ratReal",
+    "rank_map_ratReal_arb",
+    "exists_rat_solution_of_exists_real_solution_arb",
+    "exists_rat_solution_of_exists_real_solution",
+    "exists_mulVec_rat_solution_of_exists_mulVec_real_solution",
+    "rank_le_rank_fromRows_right",
+    "vecMul_transpose_eq_mulVec",
+    "exists_mulVec_eq_iff_mem_rowSpace",
+    "exists_mulVec_eq_iff_rank_fromRows",
+    "rank_fromRows_eq_rank_iff_mem",
+    "not_exists_mulVec_iff_rank_lt",
+    "PolynomialFamily",
+    "NoCommonRoot",
+    "gcd_eq_one_iff_no_common_root",
+    "rowSpace_iff_exists_transpose_mul",
+    "bezout_iff_no_common_root",
+    "gcd_one_iff_bezout",
+    "bezout_iff_mem_rowSpace_window",
+    "exists_bezout_family_rat",
+    "bezout_iff_rowSpace_iff_solvable"
+   ],
+   "missing": [],
+   "audit": "pass"
+  },
+  {
+   "id": "03.01.03",
+   "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
+   "folder": "R03_01_03_RankGram",
+   "status": "complete",
+   "requires": [
+    "00.01.01",
+    "03.01.02",
+    "03.01.04"
+   ],
+   "claims": [
+    "colMatrix",
+    "augment",
+    "colMatrix_mul_transpose",
+    "augment_mul_transpose",
+    "augment_mulVec",
+    "colMatrix_mulVec",
+    "augment_mulVecLin",
+    "rank_augment_eq_iff",
+    "exists_solution_iff_mem_range",
+    "exists_mulVec_eq_iff_rank_gram",
+    "gramBlock_eq_gram_submatrix",
+    "gramBlock_eq_of_gram_eq",
+    "elemSymm_eq_of_gram_eq",
+    "exists_rank_disjunct",
+    "rank_eq_of_elemSymm_pattern",
+    "rank_eq_of_elemSymm_eq",
+    "rank_eq_of_gram_eq",
+    "exists_rank_disjunct_of_elemSymm_eq",
+    "exists_rank_disjunct_pair",
+    "elemSymmGen",
+    "gram_submatrix_equivFin",
+    "rank_submatrix_equivFin",
+    "elemSymmGen_eq_elemSymm",
+    "elemSymmGen_pos_iff_rank_ge",
+    "elemSymmGen_eq_zero_iff_rank_lt",
+    "withCol",
+    "withCol_eq_augment",
+    "withCol_rank_eq_augment",
+    "withCol_mul_transpose",
+    "withCol_submatrix_inl",
+    "rank_le_rank_withCol",
+    "claim8_disjunction",
+    "rowBlock",
+    "gramBlock",
+    "elemSymm",
+    "det_mul_transpose_self_eq_sum_sq",
+    "gramBlock_eq_sum_sq",
+    "gramBlock_nonneg",
+    "gramBlock_ne_zero_of_det_ne_zero",
+    "exists_det_ne_zero_of_gramBlock_ne_zero",
+    "gramBlock_ne_zero_iff",
+    "le_rank_of_gramBlock_ne_zero",
+    "sum_pos_iff_exists_pos",
+    "elemSymm_nonneg",
+    "elemSymm_pos_iff",
+    "elemSymm_pos_iff_exists_det",
+    "det_submatrix_injective_eq_signed",
+    "exists_gramBlock_ne_zero_of_le_rank",
+    "elemSymm_pos_iff_rank_ge",
+    "elemSymm_eq_zero_iff_rank_lt",
+    "gramBlockOf",
+    "gramBlockOf_of_card",
+    "powersetCardEquiv",
+    "elemSymm_eq_sum_powersetCard",
+    "elemSymm_pos_iff_rank_ge_finset",
+    "rank_consistency",
+    "det_submatrix_perm",
+    "imageFin",
+    "imageEquiv",
+    "permOfInjective",
+    "rowEmb_permOfInjective",
+    "embOfFinset",
+    "imageFinset",
+    "imageFinset_card",
+    "imageEquivFinset",
+    "permOfImage",
+    "embOfFinset_permOfImage",
+    "det_submatrix_comp",
+    "maximalMinor_injective_eq_signed_image",
+    "rowEmb_imageFin",
+    "colEmb_imageFin",
+    "maximalMinor_injective_eq_signed_subset",
+    "maximalMinor_injective_coeff_eq",
+    "maximalMinor_injective_coeff_eq_subset",
+    "maximalMinor_map",
+    "natDegree_det_le",
+    "pencil_natDegree_le",
+    "natDegree_maximalMinor_le",
+    "spectral_real_iff_minors",
+    "minorIndex",
+    "minorFamily",
+    "claim11_iff_gram",
+    "windowOne",
+    "windowOne_eq_toFn",
+    "exists_bezout_iff_mem_rowSpace_window",
+    "mem_rowSpace_window_of_no_common_complex_root",
+    "no_common_complex_root_of_mem_rowSpace_window",
+    "mem_rowSpace_window_iff_no_common_complex_root",
+    "map_submatrix_ofReal",
+    "det_map_ofReal",
+    "rank_map_ofReal_le",
+    "rank_le_map_ofReal",
+    "rank_map_ofReal",
+    "rowSpace_eq_range_transpose",
+    "range_transpose_mul_self",
+    "mem_range_transpose_iff_exists_gram",
+    "gram_certificate",
+    "pencil",
+    "pencil_map_eval",
+    "spectral_iff_minors",
+    "rank_mul_transpose",
+    "rankTestPoly",
+    "elemSymmGen_eq_elemSymm_fin",
+    "rank_consistency_symmetric",
+    "rank_test_iff_finite_elemSymm",
+    "GramCertificateData",
+    "coeffNorm",
+    "coeffNorm_det_submatrix_le"
+   ],
+   "missing": [],
+   "audit": "pass"
+  },
+  {
+   "id": "03.01.04",
+   "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
+   "folder": "R03_01_04_CauchyBinet",
+   "status": "complete",
+   "requires": [
+    "03.01.02"
+   ],
+   "claims": [
+    "GramKernel",
+    "gramKernelEval_eq_column_sum",
+    "gramKernelEval_eq_double_sum",
+    "windowGram",
+    "windowGram_entry",
+    "gramKernel_factor",
+    "gramKernel_joint_factor",
+    "windowGram_factor",
+    "singleColumn_CauchyBinet",
+    "gramKernel_eq_det_coeff",
+    "minorSquareSum_rankThreshold",
+    "maximalMinor",
+    "eval_maximalMinor",
+    "rowEmb",
+    "colEmb",
+    "selectedCols",
+    "selectedCols_apply",
+    "plucker",
+    "plucker_apply",
+    "_root_",
+    "sum_plucker_mul_plucker",
+    "plucker_map",
+    "plucker_row_eq_det_submatrix",
+    "plucker_row_map",
+    "det_mul_transpose_eq_sum_plucker",
+    "det_mul_eq_sum_plucker",
+    "det_mul_transpose_eq_sum_det_submatrix",
+    "det_mul_eq_sum_det_submatrix",
+    "card_powersetCard_univ",
+    "card_powersetCard_le_two_pow",
+    "pencil",
+    "pencil_map_eval",
+    "natDegree_det_le",
+    "pencil_natDegree_le",
+    "natDegree_maximalMinor_le",
+    "eval_eq_sum_fin_coeff",
+    "minorCoeff",
+    "coeffGram",
+    "gramKernelEval_eq_coeff_sum",
+    "gramKernelEval_pencil_eq_coeff_sum",
+    "windowMinorFamily",
+    "compressedGram",
+    "windowGram_eq_compressed",
+    "gramKernelEval",
+    "gramKernelEval_eq_zero_of_lt",
+    "gramKernelEval_self_eq_sum_sq",
+    "gramKernelEval_self_eq_zero_iff",
+    "eval_map_conj",
+    "maximalMinor_map",
+    "gramKernelEval_complex",
+    "det_transpose_mul_mul",
+    "det_mul_transpose_eq_sum_det_sq",
+    "colEmb_univ",
+    "gramKernelEval_self",
+    "selectedCols_mul_map_C",
+    "selectedCols_mul_map_C_eval",
+    "det_gram_factor",
+    "pairMatrix",
+    "tail_columns_zero"
+   ],
+   "missing": [],
+   "audit": "pass"
+  },
+  {
+   "id": "03.01.07",
+   "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
+   "folder": "R03_01_07_InputCompressionBounds",
    "status": "partial",
    "requires": [
     "L02.04.02"
@@ -1303,7 +1335,7 @@
     "input_compressedPair_annihilator_bound"
    ],
    "missing": [
-    "整数核基的 4nL 界、整数零化子见证及指定共同分母的统一装配。"
+    "整数核基的 3n 界、整数零化子的 3n(n+1) 界、输入派生数据与压缩块的 (3n+2)/(3n+4) 显式界、整数行基的 2L 界，以及共同分母的统一装配。"
    ],
    "audit": "pass"
   },
@@ -1315,7 +1347,7 @@
    "requires": [
     "L02.04.01",
     "L02.04.02",
-    "L02.04.03"
+    "03.01.07"
    ],
    "claims": [],
    "missing": [
@@ -1324,8 +1356,8 @@
    "audit": "pass"
   },
   {
-   "id": "03.01.01",
-   "branch": "Section03_ParametricComplexity/Subsection01_FeasibleOrder",
+   "id": "L03.01.01",
+   "branch": "Section03_ParametricComplexity/Subsection00_FeasibleOrderLegacy",
    "folder": "R03_01_01_MinimalOrderTheorem",
    "status": "complete",
    "requires": [],
@@ -1401,37 +1433,15 @@
    "folder": "R03_02_01_FixedOrder",
    "status": "partial",
    "requires": [
-    "L02.01.01",
-    "L02.03.02",
-    "03.01.01",
+    "03.01.03",
+    "L03.01.01",
     "00.02.02",
     "00.03.02",
-    "L02.02.02",
+    "03.01.02",
     "L02.04.02",
     "L02.03.03"
    ],
    "claims": [
-    "chart_count_le",
-    "chart_count_le_pow",
-    "exp_compose",
-    "beta_le_L_pow",
-    "chartMatrix_entry_eq_chartLhs_single",
-    "mul_single_apply",
-    "sum_D_mul_single_left",
-    "sum_D_mul_single_right",
-    "mulVec_sum_elim",
-    "D_branch_eval",
-    "eval_pivot_entry",
-    "chartLhs_fixed_single",
-    "chartLhs_HA_single",
-    "sum_D_mul_single_left_real",
-    "sum_D_mul_single_right_real",
-    "chartLhs_D_single",
-    "BlockVar",
-    "ChartVar",
-    "card_equationIndex",
-    "card_blockVar",
-    "card_chartVar",
     "EquationIndex",
     "chartLhs",
     "chartRhs",
@@ -1444,10 +1454,6 @@
     "chartRankTest_iff_exists_coordinates",
     "exists_rank_test_chart_iff",
     "fixed_order_charts_iff",
-    "chartPoly",
-    "chartPoly_eval",
-    "chartPoly_totalDegree_le_one",
-    "exists_chartPoly_rat",
     "assembledRows",
     "chartRows",
     "chartRows_iff_exists_rows",
@@ -1463,24 +1469,22 @@
     "exists_pivot_chart_iff",
     "exists_pivot_factorization",
     "rank_mul_of_identity_pivot",
-    "rank_pencil_of_identity_pivot",
-    "rank_test_iff_finite_elemSymm"
+    "rank_pencil_of_identity_pivot"
    ],
    "missing": [
-    "02.04.01 高度账本与局部坐标邻域实际系数、湮灭矩阵构造代价的接合",
-    "证明联合增广秩测试的多项式展开及系统大小，组合判定后端的位复杂度"
+    "固定 J 分支的整体等价性桥接（抽象固定阶量词尚未覆盖固定 J）。"
    ],
    "audit": "pass"
   },
   {
-   "id": "03.02.02",
+   "id": "03.02.03",
    "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
-   "folder": "R03_02_02_CoefficientSize",
+   "folder": "R03_02_03_CoefficientSize",
    "status": "partial",
    "requires": [
-    "L02.01.01",
-    "L02.02.02",
-    "L02.04.03",
+    "03.01.03",
+    "03.01.02",
+    "03.01.07",
     "03.02.01"
    ],
    "claims": [
@@ -1601,56 +1605,86 @@
    "audit": "pass"
   },
   {
-   "id": "03.02.03",
+   "id": "03.02.04",
    "branch": "Section03_ParametricComplexity/Subsection02_FixedOrder",
-   "folder": "R03_02_03_XPComplexity",
+   "folder": "R03_02_04_XPComplexity",
    "status": "partial",
    "requires": [
     "03.02.01",
-    "03.02.02"
+    "03.02.03"
    ],
-   "claims": [],
+   "claims": [
+    "chart_count_le",
+    "chart_count_le_pow",
+    "exp_compose",
+    "beta_le_L_pow",
+    "chartMatrix_entry_eq_chartLhs_single",
+    "mul_single_apply",
+    "sum_D_mul_single_left",
+    "sum_D_mul_single_right",
+    "mulVec_sum_elim",
+    "D_branch_eval",
+    "eval_pivot_entry",
+    "chartLhs_fixed_single",
+    "chartLhs_HA_single",
+    "sum_D_mul_single_left_real",
+    "sum_D_mul_single_right_real",
+    "chartLhs_D_single",
+    "BlockVar",
+    "ChartVar",
+    "card_equationIndex",
+    "card_blockVar",
+    "card_chartVar",
+    "chartPoly",
+    "chartPoly_eval",
+    "chartPoly_totalDegree_le_one",
+    "exists_chartPoly_rat"
+   ],
    "missing": [
-    "图卡计数到算法复杂度的整体位界尚未迁入 Lean。"
+    "整体位复杂度与 XP 上界尚未形式化；图卡计数、变量数与标量多项式个数已迁入。"
    ],
    "audit": "pass"
   },
   {
    "id": "03.03.01",
    "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_01_Parametric",
+   "folder": "R03_03_01_GrassmannCharts",
    "status": "partial",
    "requires": [
     "00.02.02",
     "00.03.01",
     "00.03.02",
-    "L02.02.01",
-    "L02.02.02",
-    "L02.02.03",
-    "L02.03.02",
+    "03.01.02",
+    "03.01.04",
+    "03.01.03",
     "L02.03.03",
-    "03.01.01"
+    "L03.01.01"
    ],
    "claims": [
-    "ChartIndex"
+    "ChartIndex",
+    "ChartIndex.t_le_m",
+    "ChartIndex.t_le_r",
+    "ChartIndex.t_le_two_ell",
+    "ChartIndex.rank_pos",
+    "ChartIndex.rank_le_ell"
    ],
    "missing": [
-    "先在补基坐标上枚举枢轴集，逐个构造带单位子阵的局部坐标邻域。证明任一可行子空间有非零枢轴子式，再将两项秩条件与 Gram 证书接到同一局部坐标邻域。零自由行与零秩需在枚举前处理，最后对分支数与每支位代价分别计数。"
+    "候选空间与低维约化、坐标块与矩阵束、压缩块坐标分解，以及坐标卡表示与实现的主等价尚未形式化。"
    ],
    "audit": "pass"
   },
   {
-   "id": "03.03.02",
+   "id": "03.03.04",
    "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_02_ChartBounds",
+   "folder": "R03_03_04_ChartBounds",
    "status": "partial",
    "requires": [
-    "L02.02.02",
-    "L02.02.03",
+    "03.01.02",
+    "03.01.04",
     "L02.04.02",
-    "L02.04.03",
+    "03.01.07",
     "L02.04.04",
-    "03.02.02",
+    "03.02.03",
     "03.03.01"
    ],
    "claims": [
@@ -1665,21 +1699,21 @@
    "audit": "pass"
   },
   {
-   "id": "03.03.03",
+   "id": "03.03.05",
    "branch": "Section03_ParametricComplexity/Subsection03_Parametric",
-   "folder": "R03_03_03_FPTComplexity",
+   "folder": "R03_03_05_FPTComplexity",
    "status": "partial",
    "requires": [
-    "L02.02.03",
+    "03.01.04",
     "L02.03.03",
     "L02.04.04",
-    "03.02.03",
+    "03.02.04",
     "03.03.01",
-    "03.03.02"
+    "03.03.04"
    ],
    "claims": [],
    "missing": [
-    "Claim 1 的计数与 Theorem 2 的时间界尚未形式化。"
+    "分支计数、变量数、标量多项式个数、最大总次数与 FPT 时间界尚未形式化；当前仅有 03.03.01 的 ChartIndex 范围界。"
    ],
    "audit": "pass"
   },
@@ -1690,8 +1724,8 @@
    "status": "partial",
    "requires": [
     "L02.03.03",
-    "03.02.03",
-    "03.03.03"
+    "03.02.04",
+    "03.03.05"
    ],
    "claims": [
     "threshold_iff_at_cap",
@@ -1708,7 +1742,7 @@
    "folder": "R03_04_02_R0Complexity",
    "status": "partial",
    "requires": [
-    "L02.04.03",
+    "03.01.07",
     "L02.03.01"
    ],
    "claims": [
@@ -1732,7 +1766,7 @@
    "requires": [
     "00.03.01",
     "00.03.02",
-    "03.01.01",
+    "L03.01.01",
     "L02.03.03"
    ],
    "claims": [
@@ -1790,7 +1824,7 @@
    "status": "partial",
    "requires": [
     "00.03.02",
-    "03.01.01",
+    "L03.01.01",
     "04.01.01"
    ],
    "claims": [
@@ -1819,7 +1853,7 @@
    "folder": "R04_02_01_Construction",
    "status": "partial",
    "requires": [
-    "03.01.01",
+    "L03.01.01",
     "04.01.01"
    ],
    "claims": [
@@ -1838,99 +1872,6 @@
    ],
    "missing": [
     "既有最小阶接口与 q± 窗口的二分接入未形式化"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "04.03.01",
-   "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_01_Construction",
-   "status": "partial",
-   "requires": [
-    "00.02.02",
-    "L02.04.03"
-   ],
-   "claims": [
-    "liftRows",
-    "liftRows_spec",
-    "exists_matrix_lift",
-    "matrix_lift_with_generalized_inverse",
-    "exists_matrix_generalized_inverse"
-   ],
-   "missing": [
-    "有理内逆的主元构造与位长、精确采样及共享一元表示尚未形式化。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "04.03.02",
-   "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_02_RankFind",
-   "status": "partial",
-   "requires": [
-    "03.02.01",
-    "03.02.02",
-    "03.02.03",
-    "04.03.01"
-   ],
-   "claims": [],
-   "missing": [
-    "基于秩分解的构造与XP复杂度尚未形式化。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "04.03.03",
-   "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_03_ChartFind",
-   "status": "partial",
-   "requires": [
-    "03.03.01",
-    "03.03.02",
-    "03.03.03",
-    "04.03.01"
-   ],
-   "claims": [],
-   "missing": [
-    "基于Grassmann坐标卡的构造与FPT复杂度尚未形式化。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "04.03.04",
-   "branch": "Section04_MinimalOrder/Subsection03_Construction",
-   "folder": "R04_03_04_UnifiedFind",
-   "status": "partial",
-   "requires": [
-    "03.04.01",
-    "L02.03.03",
-    "04.03.01",
-    "04.03.02",
-    "04.03.03"
-   ],
-   "claims": [],
-   "missing": [
-    "存在实数公式的见证提取与统一构造复杂度尚未形式化。"
-   ],
-   "audit": "pass"
-  },
-  {
-   "id": "04.04.01",
-   "branch": "Section04_MinimalOrder/Subsection04_MinimalWitness",
-   "folder": "R04_04_01_MinimalWitness",
-   "status": "partial",
-   "requires": [
-    "00.02.02",
-    "03.03.01",
-    "03.03.03",
-    "03.01.01",
-    "04.02.01",
-    "04.03.03",
-    "04.03.04"
-   ],
-   "claims": [],
-   "missing": [
-    "最小阶观测器的构造与位复杂度尚未形式化。"
    ],
    "audit": "pass"
   },
@@ -2838,7 +2779,7 @@
    "requires": [
     "00.03.01",
     "00.03.02",
-    "03.01.01"
+    "L03.01.01"
    ],
    "claims": [
     "observableFilter",
@@ -2868,7 +2809,7 @@
     "02.01.02",
     "02.03.01",
     "02.03.03",
-    "03.01.01"
+    "L03.01.01"
    ],
    "claims": [
     "freeDEC",
@@ -2969,12 +2910,14 @@
     "02.05.01"
    ],
    "claims": [
-    "SystemStructuralData"
+    "SystemStructuralData",
+    "w0_subset_wmax_iff"
    ],
    "missing": [
     "观测矩阵幂的位长",
     "系统结构数据的逐项界",
-    "统一预处理界"
+    "统一预处理界",
+    "02.05.02.5 W0 的检验的位操作界"
    ],
    "audit": "pass"
   },

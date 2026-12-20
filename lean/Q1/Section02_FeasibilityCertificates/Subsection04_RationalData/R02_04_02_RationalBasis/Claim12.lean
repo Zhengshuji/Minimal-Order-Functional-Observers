@@ -1,5 +1,5 @@
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_MinorsGram
-import Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.R02_02_02_WindowMatrix.Main
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.Claim11_MinorsGram
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_02_BezoutWindow.WindowMain
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 
@@ -19,7 +19,7 @@ The proof is the instantiation of Claim 11 (`claim11_iff_gram`) at
 -/
 
 
-open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.BezoutWindow.WindowMatrix Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.RankGram.GramCertificate
 
 namespace Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 

@@ -1,5 +1,5 @@
 import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.PivotChart
-import Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.R02_01_01_RankConsistency.Main
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.RankConsistencyMain
 
 /-! The pivot, fixed-row, and free-row equations form one linear system in the
 entries of the same coordinate matrix. -/
@@ -142,8 +142,8 @@ theorem exists_chartMatrix_solution_iff {r₀ r q n k ω : ℕ} {d : Type*}
     rw [h]
     exact (chartLhs_eq_iff e j L₀ N A X G D B).mpr hB
 
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency
-open Q1.Section02_FeasibilityCertificates.Subsection01_RankConsistency.RankConsistency.Claim8SumSquares
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.RankGram.RankConsistency
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.RankGram.RankConsistency.Claim8SumSquares
 
 /-- The augmented-rank criterion works for the chart's structured index types
 after enumerating their finite row and column sets. -/

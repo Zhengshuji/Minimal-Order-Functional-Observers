@@ -104,7 +104,7 @@ theorem observableFilter_two_eq_rowSpace {p n : ℕ}
     observableFilter A C 2 = rowSpace (Matrix.fromRows (C * A) C) := by
   rw [observableFilter, observableStage]
   simp [observableStage, rowSpace_fromRows,
-    Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.MinimalOrderTheorem.rowSpace_mul_eq_map,
+    Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem.rowSpace_mul_eq_map,
     sup_comm]
 
 /-- 02.03.03.2：`ker ρ ⊆ O₂`。 -/

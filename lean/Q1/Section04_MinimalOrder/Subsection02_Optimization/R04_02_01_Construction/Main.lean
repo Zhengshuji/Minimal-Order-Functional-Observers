@@ -1,4 +1,4 @@
-import Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.R03_01_01_MinimalOrderTheorem.Main
+import Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.R03_01_01_MinimalOrderTheorem.Main
 import Q1.Tools.RowSpace
 import Mathlib
 
@@ -142,7 +142,7 @@ theorem boundedBinarySearch_calls_le_of_cap (accept : ℕ → Bool) {lo hi ℓ :
   exact h₁.trans (Nat.succ_le_succ (Nat.clog_mono_right 2 (by omega)))
 
 
-open Q1.Section03_ParametricComplexity.Subsection01_FeasibleOrder.MinimalOrderTheorem
+open Q1.Section03_ParametricComplexity.Subsection00_FeasibleOrderLegacy.MinimalOrderTheorem
 
 /-- 把 `DEC` 窗口接入二分搜索：在 `qMin ≤ n` 时返回 `qMin`。 -/
 theorem boundedBinarySearch_qMin {p r0 n : ℕ}

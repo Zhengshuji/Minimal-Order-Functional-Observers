@@ -1,8 +1,8 @@
 import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.PivotFactorization
 import Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.R00_02_01_AttainablePairs.MatrixBridge
 import Q1.Section00_EquivalentReformulation.Subsection01_Compression.R00_01_02_CompressionCriterion.Algebraic
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_02_GramCertificate.Claim11_MinorsGram
-import Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.R02_03_03_ExactDecision.RatDescent
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_03_RankGram.Claim11_MinorsGram
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_02_BezoutWindow.RationalDescent
 
 /-! Fixed-order charts with prescribed rows and a full complex-frequency test. -/
 
@@ -11,9 +11,10 @@ namespace Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotChart
 open Matrix
 open Q1.Section00_EquivalentReformulation.Subsection02_Subspaces.AttainablePairs
 open Q1.Section00_EquivalentReformulation.Subsection01_Compression.CompressionCriterion
-open Q1.Section02_FeasibilityCertificates.Subsection03_Certificates.GramCertificate
-open Q1.Section02_FeasibilityCertificates.Subsection02_SpectralForms.WindowMatrix
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.RankGram.GramCertificate
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.BezoutWindow.WindowMatrix
 open Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.PivotFactorization
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.BezoutWindow
 
 /-- Numbered rows obtained by putting the specified rows before the free rows. -/
 def assembledRows {K : Type*} {r₀ r q n : ℕ} (e : Fin r₀ ⊕ Fin r ≃ Fin q)

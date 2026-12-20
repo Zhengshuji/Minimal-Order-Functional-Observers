@@ -1,7 +1,7 @@
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_04_ChartDataBases.Main
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_01_IntegerCompletion.Main
 import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_02_RationalBasis.Main
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_07_InputCompressionBounds.Main
 
 /-!
 `Q1.Section02_FeasibilityCertificates.Subsection04_RationalData` 的入口。

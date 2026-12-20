@@ -19,11 +19,10 @@
 ## 内部依赖
 
 - 03.04.01 汇总 03.02.01、03.02.04、03.03.05、03.04.04、03.04.05 的判定与零自由行接口。
-- 03.04.02 使用 03.04.01 的公式、03.01.05 的采样接口，以及 03.02.02、03.03.03 的构造上界。
+- 03.04.02 使用 03.04.01 的公式、03.01.05 的采样接口，以及 03.02.05、03.03.06 的构造复杂度上界。
 - 03.04.04 使用 03.01.01 的极大子式、03.01.02 的 Bézout 判据与 02.01.01 的压缩语言。
 - 03.04.05 使用 03.04.04 的 $(R0)$ 系统与 02.05.01 的 Hadamard/Bareiss 工具。
 
 ## 外部文献
 
-- J. Renegar, “On the computational complexity and geometry of the first-order theory of the reals”, *Journal of Symbolic Computation* 13 (1992), 255–352。
-- 有理消元、行列式与位复杂度工具见 02.05.01 的文献综述（Bareiss、Hadamard、Horn–Johnson、Schrijver、Storjohann）。
+实代数判定、整数网格插值与位复杂度的完整文献综述见 [Section 03 README](../README.md) 第 5 节；本 README 不重复展开。

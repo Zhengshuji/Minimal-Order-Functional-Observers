@@ -1,11 +1,11 @@
-import Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.R02_04_03_InputCompressionBounds.Main
+import Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.R03_01_07_InputCompressionBounds.Main
 
 /-!
 03.01.03 的 `(R0)` 规模与位操作计数：未知量/方程数、`τ₁ ≤ 61n³L`、
 中间量 `126n⁶L`、`127008 n²¹ L²`。
 -/
 
-open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.InputCompressionBounds
+open Q1.Section03_ParametricComplexity.Subsection01_GeneralTools.InputCompressionBounds
 open Q1.Section02_FeasibilityCertificates.Subsection04_RationalData.RationalBasis
 
 namespace Q1.Section03_ParametricComplexity.Subsection04_UnifiedComplexity.R0Complexity
