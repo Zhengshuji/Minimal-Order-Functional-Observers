@@ -172,4 +172,63 @@ theorem bitsMatrix_submatrix_le {m n m' n' : ℕ}
     _ = ∑ i ∈ Finset.univ.image r, ∑ j : Fin n, bitsRat (M i j) := hrows
     _ ≤ ∑ i : Fin m, ∑ j : Fin n, bitsRat (M i j) := hrowsub
 
+/-- 矩阵单项的最大分量位长不超过矩阵的最大分量位长。 -/
+theorem BitsRat_entry_le_BitsMatrix {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℚ)
+    (i : Fin m) (j : Fin n) : BitsRat (M i j) ≤ BitsMatrix M := by
+  unfold BitsMatrix
+  exact le_trans (Finset.le_sup (f := fun j : Fin n => BitsRat (M i j))
+      (Finset.mem_univ j))
+    (Finset.le_sup (f := fun i : Fin m =>
+      Finset.univ.sup (fun j : Fin n => BitsRat (M i j))) (Finset.mem_univ i))
+
+/-- 子矩阵的最大分量位长不超过原矩阵。 -/
+theorem BitsMatrix_submatrix_le {m n m' n' : ℕ}
+    (M : Matrix (Fin m) (Fin n) ℚ) (r : Fin m' → Fin m) (c : Fin n' → Fin n) :
+    BitsMatrix (M.submatrix r c) ≤ BitsMatrix M := by
+  classical
+  unfold BitsMatrix
+  refine Finset.sup_le ?_
+  intro i _
+  refine Finset.sup_le ?_
+  intro j _
+  simpa [Matrix.submatrix_apply, BitsMatrix] using
+    BitsRat_entry_le_BitsMatrix M (r i) (c j)
+
+/-- 行重排不改变最大分量位长。 -/
+theorem BitsMatrix_reindex {m m' n : ℕ} (e : Fin m ≃ Fin m')
+    (M : Matrix (Fin m) (Fin n) ℚ) :
+    BitsMatrix (M.reindex e (Equiv.refl (Fin n))) = BitsMatrix M := by
+  have h1 : M.reindex e (Equiv.refl (Fin n)) = M.submatrix e.symm id := by
+    ext i j
+    simp [Matrix.reindex_apply, Matrix.submatrix]
+  apply le_antisymm
+  · rw [h1]
+    exact BitsMatrix_submatrix_le M e.symm id
+  · have h := BitsMatrix_submatrix_le
+      (M.reindex e (Equiv.refl (Fin n))) e id
+    have hEq : (M.reindex e (Equiv.refl (Fin n))).submatrix e id = M := by
+      ext i j
+      simp [Matrix.reindex_apply, Matrix.submatrix]
+    rw [hEq] at h
+    exact h
+
+/-- 行堆叠的最大分量位长不超过两块中的较大者。 -/
+theorem BitsMatrix_fromRows_fin_le {m p n : ℕ}
+    (A : Matrix (Fin m) (Fin n) ℚ) (B : Matrix (Fin p) (Fin n) ℚ) :
+    BitsMatrix ((Matrix.reindex finSumFinEquiv (Equiv.refl (Fin n)))
+        (Matrix.fromRows A B)) ≤
+      max (BitsMatrix A) (BitsMatrix B) := by
+  classical
+  unfold BitsMatrix
+  refine Finset.sup_le ?_
+  intro i _
+  refine Finset.sup_le ?_
+  intro j _
+  rw [Matrix.reindex_apply, Matrix.submatrix_apply]
+  rcases h : finSumFinEquiv.symm i with a | b
+  · change BitsRat (A a j) ≤ max (BitsMatrix A) (BitsMatrix B)
+    exact le_trans (BitsRat_entry_le_BitsMatrix A a j) (le_max_left _ _)
+  · change BitsRat (B b j) ≤ max (BitsMatrix A) (BitsMatrix B)
+    exact le_trans (BitsRat_entry_le_BitsMatrix B b j) (le_max_right _ _)
+
 end Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.InputEncoding

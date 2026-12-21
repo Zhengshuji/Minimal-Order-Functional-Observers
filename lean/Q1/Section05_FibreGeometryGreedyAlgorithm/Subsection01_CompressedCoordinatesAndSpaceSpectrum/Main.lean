@@ -1,0 +1,5 @@
+﻿import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection01_CompressedCoordinatesAndSpaceSpectrum.R05_01_01_SliceDirectionRowPair.Main
+import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection01_CompressedCoordinatesAndSpaceSpectrum.R05_01_02_SpaceSpectrumMinProjection.Main
+
+/-! 05 的 Subsection01_CompressedCoordinatesAndSpaceSpectrum 入口。 -/
+

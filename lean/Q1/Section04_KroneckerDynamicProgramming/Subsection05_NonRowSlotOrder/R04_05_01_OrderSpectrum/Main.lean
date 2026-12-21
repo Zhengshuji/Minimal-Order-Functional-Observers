@@ -1,0 +1,6 @@
+import Q1.Section04_KroneckerDynamicProgramming.Subsection05_NonRowSlotOrder.R04_05_01_OrderSpectrum.OrderConventions
+import Q1.Section04_KroneckerDynamicProgramming.Subsection05_NonRowSlotOrder.R04_05_01_OrderSpectrum.PinnedLift
+import Q1.Section04_KroneckerDynamicProgramming.Subsection05_NonRowSlotOrder.R04_05_01_OrderSpectrum.Spectrum
+import Q1.Section04_KroneckerDynamicProgramming.Subsection05_NonRowSlotOrder.R04_05_01_OrderSpectrum.SpectrumAccept
+
+/-! 04.05.01：非行槽阶数约定与阶谱接口的入口（由旧 06.03.02 迁入）。 -/

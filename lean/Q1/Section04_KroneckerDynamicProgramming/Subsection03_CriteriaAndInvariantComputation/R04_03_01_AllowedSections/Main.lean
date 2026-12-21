@@ -109,6 +109,12 @@ theorem pinnedEvaluation_image_antitone (a : Fin rows → ℕ)
       by_cases he : e ≤ a i <;>
         simp [pinnedEvaluation, hi, he, hz]
 
+/-- The evaluated allowed-section spaces as a family over the projective line. -/
+noncomputable def allowedSectionFamily {F : Type} [Field F] {rows : ℕ}
+    (a : Fin rows → ℕ) (P : Submodule F (Fin rows → Polynomial F)) :
+    Option F → ℕ → Submodule F (Fin rows → F) :=
+  fun x e => (pinnedSectionSpace a P e).map (pinnedEvaluation a e x)
+
 /-- The finite coefficient tuple up to the ambient degree bounds is a
 faithful encoding of every allowed polynomial column. -/
 theorem pinnedSectionSpace_finite (a : Fin rows → ℕ)

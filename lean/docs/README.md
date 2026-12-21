@@ -4,7 +4,8 @@ Lean 工程在 `lean/`，按 Section / Subsection / Result 组织，与 `docs/�
 
 ## 入口
 
-- 全库入口：`Q1.All`（汇总 Tools 与 Section00–06 的 `Main`）
+- 当前入口：`Q1.All`（汇总 `Q1.Tools.LinearAlgebra`、Section01、Section02、Section04 的 `Main`）
+- 旧 Section00、旧 Section02 证书、旧 Section04、Section05、Section06 的 Lean 已归档到 `lean/Q1/archieve/`，不参与当前 `Q1.All`
 - 各 Section 入口：`lean/Q1/SectionXX_*/Main.lean`
 - 各 Subsection 入口：`lean/Q1/SectionXX_*/SubsectionYY_*/Main.lean`
 - Result 入口：`RXX_YY_ZZ_*/Main.lean`
@@ -28,7 +29,7 @@ python scripts/lean/check_import_graph.py
 
 ```bash
 python scripts/lean/verify.py                 # 同步 + lake build Q1.All + 四个静态检查
-python scripts/lean/verify.py --target Q1.Section04_MinimalOrder.Main
+python scripts/lean/verify.py --target Q1.Section02_EquivalentReformulation.Main
 python scripts/lean/verify.py --only lean/Q1/.../Beta.lean --no-static
 ```
 

@@ -86,4 +86,50 @@ theorem finrank_range_equiv_comp {K U V U' V' : Type*} [Field K]
     (LinearMap.range_eq_top.mpr input.surjective)]
   exact output.finrank_map_eq f.range
 
+/-- Rank of a diagonal local Smith form modulo `X^N`. -/
+theorem finrank_diagonal_X_pow_range_mod {K : Type*} [Field K] {g N : ℕ}
+    (ν : Fin g → ℕ) (hν : ∀ i, ν i ≤ N) :
+    Module.finrank K
+      (LinearMap.piMap (fun i : Fin g =>
+        LinearMap.mulLeft K
+          (AdjoinRoot.mk ((Polynomial.X : Polynomial K) ^ N)
+            ((Polynomial.X : Polynomial K) ^ (ν i))))).range =
+      g * N - ∑ i : Fin g, ν i := by
+  classical
+  let d : Polynomial K := Polynomial.X ^ N
+  let s : Fin g → Polynomial K := fun i => Polynomial.X ^ (ν i)
+  have hd : d ≠ 0 := pow_ne_zero N Polynomial.X_ne_zero
+  have hs : ∀ i, s i ∣ d := fun i => pow_dvd_pow Polynomial.X (hν i)
+  have h := finrank_diagonal_range_mod (K := K) (d := d) hd s hs
+  have hprod : (∏ i : Fin g, s i).natDegree = ∑ i : Fin g, ν i := by
+    rw [Polynomial.natDegree_prod]
+    · simp [s]
+    · intro i _
+      exact pow_ne_zero _ Polynomial.X_ne_zero
+  simpa [d, s, hprod, Fintype.card_fin] using h
+
+/-- Claim 3.10 in the diagonal local Smith model: for vanishing orders `ν i`
+bounded by `D₀`, truncating at `N = g D₀ + 1` gives
+`v = g N - rank`. -/
+theorem infinityTruncation_diagonal {K : Type*} [Field K] {g D0 : ℕ}
+    (ν : Fin g → ℕ) (hD : ∀ i, ν i ≤ D0) :
+    Module.finrank K
+      (LinearMap.piMap (fun i : Fin g =>
+        LinearMap.mulLeft K
+          (AdjoinRoot.mk ((Polynomial.X : Polynomial K) ^ (g * D0 + 1))
+            ((Polynomial.X : Polynomial K) ^ (ν i))))).range =
+      g * (g * D0 + 1) - ∑ i : Fin g, ν i := by
+  classical
+  have hν : ∀ i, ν i ≤ g * D0 + 1 := by
+    intro i
+    by_cases hg : g = 0
+    · subst g
+      exact Fin.elim0 i
+    · have hgpos : 0 < g := Nat.pos_of_ne_zero hg
+      have hg1 : 1 ≤ g := Nat.succ_le_of_lt hgpos
+      have hD0le : D0 ≤ g * D0 := by
+        simpa using Nat.mul_le_mul_right D0 hg1
+      exact Nat.le_trans (hD i) (Nat.le_trans hD0le (Nat.le_succ (g * D0)))
+  simpa using finrank_diagonal_X_pow_range_mod (K := K) (g := g) (N := g * D0 + 1) ν hν
+
 end Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.SaturationDegree

@@ -6,6 +6,8 @@ import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposit
 import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.R04_01_01_KroneckerDecomposition.Reachable
 import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.R04_01_01_KroneckerDecomposition.SectionBridge
 import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.R04_01_01_KroneckerDecomposition.RightBlockModel
+import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.R04_01_01_KroneckerDecomposition.RightBlockProjection
+import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.R04_01_01_KroneckerDecomposition.BlockSummary
 
 /-! 06.01.01 的证明起点。剩余步骤见同目录 TODO_LEAN.md。 -/
 
@@ -152,5 +154,18 @@ theorem outputRowSpace_le_ker_rowPair {K : Type*} [Field K] {p n k : ℕ}
   rcases j with j | j
   · exact congrFun (congrFun hN i) j
   · exact congrFun (congrFun hAN i) j
+
+/-- The common kernel dimension `κ` of a row-pair map. -/
+noncomputable def kappa {K E F : Type*} [Field K] [AddCommGroup E] [Module K E]
+    [AddCommGroup F] [Module K F] (ρ : E →ₗ[K] F) : ℕ :=
+  finrank K ρ.ker
+
+/-- In finite dimension, `κ` is the source dimension minus the image dimension. -/
+theorem kappa_eq_finrank_sub {K E F : Type*} [Field K] [AddCommGroup E] [Module K E]
+    [AddCommGroup F] [Module K F] [FiniteDimensional K E] (ρ : E →ₗ[K] F) :
+    kappa ρ = finrank K E - finrank K ρ.range := by
+  unfold kappa
+  have h := LinearMap.finrank_range_add_finrank_ker ρ
+  omega
 
 end Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.KroneckerDecomposition
