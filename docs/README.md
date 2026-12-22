@@ -1,5 +1,9 @@
 # 成果文档体系
 
+[项目维护入口](../management/README.md) · [工作准则](../management/Guide.md) · [当前实施计划](../management/Plan.md)
+
+以下为旧版资料，章节数量和执行规则只作历史参考。
+
 本目录以 **Section / Subsection / Result** 树整理「最小阶功能观测器」的 45 篇原子成果：
 每个 Result 是一个可独立引用、可独立审计的数学结论，配有纸面证明与（部分）Lean 形式化。
 

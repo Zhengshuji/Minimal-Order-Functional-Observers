@@ -48,19 +48,25 @@ Lean 4.35.0 在全新临时工程中依次通过规格、证明与审计三个�
 
 目前保留旧路径的 import 转发文件，仓库中的直接调用者改用领域命名空间。只保留 import 路径不等于保留旧全限定名称，外部代码需更新 open 和显式前缀。旧 results.json、Section01 语义复核和试点记录用于历史对照。基础库仍复用 Tools 中的线性代数与机器理论，独立构建不要求迁完所有公共数学库。
 
-## 重现与导出
+## 仓库内验证
 
-在仓库根运行。前两条重新生成，第三条只检查同步性。
+在仓库根运行。仅在映射有变动时运行前两条重新生成。其余命令用于静态检查与架构测试。
 
 ~~~sh
 python scripts/blueprint.py
 python scripts/lean/foundations.py
 python scripts/lean/check_section01_layout.py
 python scripts/lean/test_foundations.py
-python scripts/lean/export_foundations.py ./Section01-export
+python scripts/lean/foundations.py --specs-only
 ~~~
 
-导出目录须尚不存在。导出文件来自审计入口的本地 import 闭包，默认 Lake 目标是审计模块。源码更改后重新导出，不在副本上维护第二套证明。
+日常在仓库的 lean 目录运行。只做命题形式化时，第一条即可。后两条用于证明和审计。
+
+~~~sh
+lake build Q1.Foundations.Statements
+lake build Q1.Foundations.Main
+lake build Q1.Audit.Foundations
+~~~
 
 在已配置 Lean 的 Linux 或 WSL 中，从仓库根运行完整检查。
 
@@ -70,9 +76,4 @@ python3 scripts/lean/check_section01_layout.py --build
 
 工具只共享外部 Lake packages，临时目录没有仓库的 Q1 编译缓存。先构建规格，再构建实现，最后将每个定理赋给独立 Prop，逐项检查公理报告是否齐全。只允许 propext、Classical.choice、Quot.sound 的子集。若希望单独核查数学含义，仍需对照正文与独立声明。通过类型检查只能说明实现满足已写下的规格。
 
-## 下一批的准入条件
-
-1. 先取 02.01.01 验证跨章复用。把公共行块的秩恒等式留在线性代数层，把两条压缩等价式留在观测器层。新增目标前先比对已有 RowSpace 与 RealComplexRank 的声明类型。
-2. 维护两个方向的映射。对一个规格有多种实现的情况，保留稳定数学 ID，用独立适配定理组合已有证明。补齐通用节点的 Mathlib 来源与人工依赖，避免将文件 import 图称作证明依赖图。
-3. 旧的全仓文档检查器依赖早期模板和目录规则。按章节切换到可识别稳定锚点、规格入口和纯定义条目的检查，再替换旧 CI。未经整仓核对，不删除其他章节的门禁。
-4. 历史路径的转发文件不属于新工程。后续迁移以新模块的依赖、规格和独立验收为准，无需为维持旧目录形状增加代码。
+后续批次与退出条件见[实施计划](Plan.md)。

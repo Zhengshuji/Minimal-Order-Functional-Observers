@@ -1,10 +1,15 @@
 # Minimal-Order Functional Observers
 
+[项目维护入口](management/README.md) · [工作准则](management/Guide.md) · [当前实施计划](management/Plan.md)
+
+
 ## 新理论库
 
 [Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
 
 规格入口为 [Q1.Foundations.Statements](lean/Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](lean/Q1/Foundations/Main.lean)。后面的旧成果树仅供迁移时参考。
+
+## 历史结构（不再执行）
 
 本仓库整理**最小阶功能观测器**的数学成果：45 篇 Result 按 **Section / Subsection / Result** 树组织，
 编号 `XX.YY.ZZ` = Section / Subsection / Result。
