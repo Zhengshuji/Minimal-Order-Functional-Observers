@@ -12,7 +12,7 @@ lean/.lake
 .verify/
 
 # 本地脚本管理目录（不入库）
-tools/
+/tools/
 
 # LaTeX build artifacts
 *.aux
