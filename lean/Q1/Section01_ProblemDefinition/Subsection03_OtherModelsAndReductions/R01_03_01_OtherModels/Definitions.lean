@@ -2,9 +2,20 @@ import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_Sys
 import Q1.Section01_ProblemDefinition.Subsection02_RowSlotProblems.R01_02_01_RowSlotModel.Main
 
 /-!
-`Q1/Section01_ProblemDefinition/Subsection03_OtherModelsAndReductions/R01_03_01_OtherModels/Definitions.lean`
+## 数学记号对照
 
-01.03.01 的模型定义层：零自由行、全自由、行满秩、输出独立模型及其可行集。
+| 纸面 | Lean | 说明 |
+|---|---|---|
+| $\mu\in\{\mathrm{slot},\mathrm{full},\mathrm{io}\}$ | `Mod` | `slot`,`full`,`io` |
+| $\mathcal F_q^{\mu}$ | `ModelFIND μ D q` | 带 $r_0\le q$ 条件的自由行块集合 |
+| 模型可行约束 | `ModelValid μ D r R` | 以自由行数 $r$ 参数化 |
+| $\mathcal F_q^{\mu}\ne\varnothing$ | `ModelFeasible μ D q` |  |
+| $q=r_0+r$ | `FeasibleModel μ D r` / `ModelValid` | 自由行数 $r$ 的版本 |
+| 全自由模型 | `fullFreeData A C` | $r_0=0$、$L_0=0$ |
+| $R\in\mathcal F_q^{\mathrm{full}}$ | `ModelValid .full D r R` |  |
+| $R\in\mathcal F_q^{\mathrm{io}}$ | `ModelValid .io D r R` |  |
+
+约定：模型定义以自由行数 $r$ 为参数；总行数 $q=r_0+r$ 只在 `ModelFIND`/`ModelFeasible` 中显式出现。
 -/
 
 namespace Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.OtherModels
@@ -54,5 +65,25 @@ def ModelFeasible {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) (q : ℕ) : 
 def ModelFIND {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) (q : ℕ) :
     Set (Matrix (Fin (q - r0)) (Fin n) ℝ) :=
   {R | r0 ≤ q ∧ ModelValid μ D (q - r0) R}
+
+end Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.OtherModels
+
+namespace Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.OtherModels
+
+open Matrix
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+
+/-- 全自由模型的数据：`r₀ = 0`、`L₀ = 0`。 -/
+def fullFreeData {n p : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (C : Matrix (Fin p) (Fin n) ℝ) : SystemData n p 0 where
+  A := A
+  C := C
+  L0 := 0
+
+/-- 全自由模型的数据别名。 -/
+abbrev FullFreeModel {n p : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (C : Matrix (Fin p) (Fin n) ℝ) : SystemData n p 0 :=
+  fullFreeData A C
 
 end Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.OtherModels

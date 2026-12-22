@@ -1152,7 +1152,7 @@
    "id": "03.01.03",
    "branch": "Section03_ParametricComplexity/Subsection01_GeneralTools",
    "folder": "R03_01_03_RankGram",
-   "status": "complete",
+   "status": "partial",
    "requires": [
     "00.01.01",
     "03.01.02",
@@ -1268,7 +1268,10 @@
     "coeffNorm",
     "coeffNorm_det_submatrix_le"
    ],
-   "missing": [],
+   "missing": [
+    "Proposition 3.5 的一般实矩阵束情形：claim11_iff_gram 与 spectral_real_iff_minors 只覆盖满足 H.rank = ω 且存在 F 使 H_A = F H 的铅笔（02.02.01 压缩情形），正文 Proposition 3.5 尚未列出这两个假设；一般情形的形式化或陈述修订未完成。",
+    "GramCertificateData 只打包 H0、H1、ω、1≤ω 与正规秩等式，尚未与 minorFamily、windowMatrix、windowOne 建立绑定，3.4–3.5 的数据—证书接口未闭合。"
+   ],
    "audit": "pass"
   },
   {
@@ -1987,7 +1990,7 @@
    "audit": "pass"
   },
   {
-   "id": "05.01.01",
+   "id": "L05.01.01",
    "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_01_FreeRowFibre",
    "status": "complete",
@@ -2012,12 +2015,12 @@
    "audit": "pass"
   },
   {
-   "id": "05.01.02",
+   "id": "L05.01.02",
    "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_02_Criterion",
    "status": "partial",
    "requires": [
-    "05.01.01"
+    "L05.01.01"
    ],
    "claims": [
     "minor",
@@ -2104,12 +2107,12 @@
    "audit": "pass"
   },
   {
-   "id": "05.01.03",
+   "id": "L05.01.03",
    "branch": "archieve/Section05_FibreGeometry/Subsection01_FibreStructure",
    "folder": "R05_01_03_OneSidedTest",
    "status": "partial",
    "requires": [
-    "05.01.02"
+    "L05.01.02"
    ],
    "claims": [
     "accept_sound",
@@ -2122,13 +2125,13 @@
    "audit": "pass"
   },
   {
-   "id": "05.02.01",
+   "id": "L05.02.01",
    "branch": "archieve/Section05_FibreGeometry/Subsection02_BadSets",
    "folder": "R05_02_01_BadSetAlgebra",
    "status": "partial",
    "requires": [
-    "05.01.01",
-    "05.01.02"
+    "L05.01.01",
+    "L05.01.02"
    ],
    "claims": [
     "uniform_implies_pointwise"
@@ -2139,13 +2142,13 @@
    "audit": "pass"
   },
   {
-   "id": "05.02.02",
+   "id": "L05.02.02",
    "branch": "archieve/Section05_FibreGeometry/Subsection02_BadSets",
    "folder": "R05_02_02_StratifiedClosure",
    "status": "partial",
    "requires": [
-    "05.01.01",
-    "05.02.01"
+    "L05.01.01",
+    "L05.02.01"
    ],
    "claims": [
     "no_feasible_iff_subset",
@@ -2160,12 +2163,12 @@
    "audit": "pass"
   },
   {
-   "id": "05.03.01",
+   "id": "L05.03.01",
    "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_01_FixedRowFibre",
    "status": "complete",
    "requires": [
-    "05.01.01"
+    "L05.01.01"
    ],
    "claims": [
     "fixedP0red",
@@ -2193,13 +2196,13 @@
    "audit": "pass"
   },
   {
-   "id": "05.03.02",
+   "id": "L05.03.02",
    "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_02_FixedRows",
    "status": "partial",
    "requires": [
-    "05.02.01",
-    "05.03.01"
+    "L05.02.01",
+    "L05.03.01"
    ],
    "claims": [
     "fixedIncidence",
@@ -2212,14 +2215,14 @@
    "audit": "pass"
   },
   {
-   "id": "05.03.03",
+   "id": "L05.03.03",
    "branch": "archieve/Section05_FibreGeometry/Subsection03_FixedRows",
    "folder": "R05_03_03_Examples",
    "status": "partial",
    "requires": [
-    "05.01.01",
-    "05.02.01",
-    "05.02.02"
+    "L05.01.01",
+    "L05.02.01",
+    "L05.02.02"
    ],
    "claims": [
     "example25_no_common_root"
@@ -3952,6 +3955,154 @@
     "不可行性定理已以 hDims（DP 维数集=实际可达维数）为前提形式化，hDims 与原始实例桥仍未证明。"
    ],
    "audit": "pass"
+  },
+  {
+   "id": "05.01.01",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection01_CompressedCoordinatesAndSpaceSpectrum",
+   "folder": "R05_01_01_SliceDirectionRowPair",
+   "status": "partial",
+   "requires": [],
+   "claims": [
+    "rowFibre_eq_coset",
+    "matrix_rowFibre_eq_coset_leftInverse",
+    "Tker_eq_rowSpace"
+   ],
+   "missing": [
+    "行对空间与切片表示的对接、逐命题核对"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.01.02",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection01_CompressedCoordinatesAndSpaceSpectrum",
+   "folder": "R05_01_02_SpaceSpectrumMinProjection",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "空间谱条件与最小投影维数：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.02.01",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection02_AnnihilatorChainDecomposition",
+   "folder": "R05_02_01_EnvironmentAndEntryTest",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "环境空间与入口检验：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.02.02",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection02_AnnihilatorChainDecomposition",
+   "folder": "R05_02_02_DualSpaceAndDualConditions",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "对偶空间与对偶条件：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.02.03",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection02_AnnihilatorChainDecomposition",
+   "folder": "R05_02_03_ChainFamiliesAndMinProjection",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "链族、两项检验与最小投影维数：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.03.01",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection03_GreedyAlgorithm",
+   "folder": "R05_03_01_CapacityConditions",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "容量条件与判定：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.03.02",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection03_GreedyAlgorithm",
+   "folder": "R05_03_02_SlackAnalysis",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "基于余量的分析：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.03.03",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection03_GreedyAlgorithm",
+   "folder": "R05_03_03_LongestFeasibleChainGreedy",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "最长可行链的贪心选择：选择规则、较长前缀交换性质、前缀不变量、终止性、逐项支配/最优性、返回空间性质与链长序列唯一性均未陈述或证明；所需前驱 05.03.01–02 的容量/延拓定义与定理也尚未迁移。"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.04.01",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection04_MinFreeRowsAndRowConstruction",
+   "folder": "R05_04_01_MinFreeRowsCriticalLayer",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "固定空间的最少自由行数与临界层：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.04.02",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection04_MinFreeRowsAndRowConstruction",
+   "folder": "R05_04_02_RowByRowSlotConstruction",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "逐行构造行槽解：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.05.01",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection05_ComplexityAnalysis",
+   "folder": "R05_05_01_RankTestAndGreedyBits",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "全谱秩检验与贪心选择的位复杂度：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
+  },
+  {
+   "id": "05.05.02",
+   "branch": "Section05_FibreGeometryGreedyAlgorithm/Subsection05_ComplexityAnalysis",
+   "folder": "R05_05_02_RowConstructionAndSlotBits",
+   "status": "partial",
+   "requires": [],
+   "claims": [],
+   "missing": [
+    "逐行构造与行槽问题的位复杂度：仅入口，待补声明、证明和实际依赖"
+   ],
+   "audit": "pending"
   }
  ]
 }

@@ -2,9 +2,14 @@
 
 Lean 工程在 `lean/`，按 Section / Subsection / Result 组织，与 `docs/成果/` 一一对应。
 
+## 如何开始
+
+- 新增或核对成果先读 [组织规范](组织规范.md) §8–§9。正文有疑义看 §10，外部文献、其他研究和开放问题看 §11，验收与冻结看 §12–§13。
+- 批量迁移先做 [实施计划](Lean计划.md) §0 的四篇试点。逐项检查器仍在规划中，当前盘点只提供静态证据。
+
 ## 入口
 
-- 当前入口：`Q1.All`（汇总 `Q1.Tools.LinearAlgebra`、Section01、Section02、Section04 的 `Main`）
+- 当前入口：`Q1.All`（汇总 `Q1.Tools.LinearAlgebra`、Section01、Section02、Section04、Section05 的 `Main`）
 - 旧 Section00、旧 Section02 证书、旧 Section04、Section05、Section06 的 Lean 已归档到 `lean/Q1/archieve/`，不参与当前 `Q1.All`
 - 各 Section 入口：`lean/Q1/SectionXX_*/Main.lean`
 - 各 Subsection 入口：`lean/Q1/SectionXX_*/SubsectionYY_*/Main.lean`
@@ -13,7 +18,7 @@ Lean 工程在 `lean/`，按 Section / Subsection / Result 组织，与 `docs/�
 ## 构建与检查
 
 ```bash
-cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
+(cd lean && lake build Q1.All)
 
 python scripts/check_docs.py
 python scripts/lean/check_dependency_closure.py
@@ -21,26 +26,19 @@ python scripts/lean/check_mapping.py
 python scripts/lean/check_no_placeholders.py
 python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
+python scripts/lean/check_section01_layout.py
 ```
 
-## 一键验证（Windows 侧）
+## 当前进度
 
-`scripts/lean/verify.py` 把「同步 → 构建 → 静态检查」固化成一条命令，不产生任何 git 提交：
+从 [执行计划](Lean计划.md) 和 [逐篇盘点](Lean盘点.md) 开始。仓库根目录运行 `python scripts/lean/inventory.py` 检查变化。Section03 另行在 lean 目录运行 `lake build Q1.Section03_ParametricComplexity.Main`。依赖报告包含历史记录，不能直接用作当前完成率。
 
-```bash
-python scripts/lean/verify.py                 # 同步 + lake build Q1.All + 四个静态检查
-python scripts/lean/verify.py --target Q1.Section02_EquivalentReformulation.Main
-python scripts/lean/verify.py --only lean/Q1/.../Beta.lean --no-static
-```
-
-流程：用 rsync 把 Windows 工作区（含未提交改动）镜像到 WSL 的 `$HOME/q1-build/lean`，
-`.lake` 仍指向共享缓存 `$HOME/q1-lake`；日志写 `.verify/build.log`，摘要写 `.verify/last.json`。
-退出码：0 通过 / 2 环境 / 3 同步 / 4 构建 / 5 静态检查。
-它只做本地验证，提交与推送到 GitHub 仍是独立步骤。
+Section 01 已按 §9.1 的分层框架重构（Main / Definitions / Statements / Proofs / Internal），见 [Section01 重构记录](Section01重构记录.md) 与 `python scripts/lean/check_section01_layout.py`；其他 Section 迁移时沿用同一框架。 逐条语义复核状态见 [Section01 语义复核](Section01语义复核.md)。
 
 ## 规范与历史
 
 - 组织规范：[组织规范.md](组织规范.md)
+- 试点复核记录：[试点复核记录.md](试点复核记录.md)
 - 依赖与覆盖审计（自动生成）：[DEPENDENCY_AUDIT.md](DEPENDENCY_AUDIT.md)
 - 声明迁移记录（含未处理的错位）：[迁移记录.md](迁移记录.md)
 

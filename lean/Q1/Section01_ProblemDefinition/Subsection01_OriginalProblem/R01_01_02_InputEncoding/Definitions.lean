@@ -1,10 +1,17 @@
 import Mathlib
 
 /-!
-`Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_02_InputEncoding/Definitions.lean`
+## 数学记号对照
 
-01.01.02 的位长接口：整数、有理数、矩阵、多组矩阵、共同分母表示与多项式的
-`bits` 与 `Bits`，以及有理输入的两个尺度和基本整数运算成本接口。
+| 纸面 | Lean | 说明 |
+|---|---|---|
+| $\operatorname{bits}$ | `bitsInt`, `bitsRat`, `bitsMatrix`, `bitsMatrixInt`, `bitsFamily`, `bitsCommonDen`, `bitsPoly`, `bitsPolyInt` | 按数据类型分别定义 |
+| $\operatorname{Bits}$ | `BitsInt`, `BitsRat`, `BitsMatrix`, `BitsMatrixInt`, `BitsFamily`, `BitsCommonDen`, `BitsPoly`, `BitsPolyInt` | 按数据类型分别定义 |
+| $\mathcal L=\operatorname{bits}(A;C;L_0)$ | `inputBits A C L0` | 有理输入总位长 |
+| $\mathcal L_{\mathrm{in}}=\operatorname{Bits}(A;C;L_0)$ | `inputMaxBits A C L0` | 有理输入最大分量位长 |
+| $\operatorname{Add},\operatorname{Sub},\operatorname{Mul},\operatorname{Div}$ | `costAdd`, `costSub`, `costMul`, `costDiv` | Lean 取具体尺度 `a+b`, `a+b`, `a*b`, `a*b`；它们是接口的一种选取，不是可替换参数的通用模型 |
+
+约定：`bitsInt` 用 `Nat.size` 实现 $\lceil\log_2(|z|+1)\rceil$；`bitsCommonDen`/`BitsCommonDen` 对任意整数 $d$ 定义，不强制 $d>0$。八类 `Bits≤bits` 中单个引理各自处理一类，`maxBits_le_sumBits` 只合取其中四类。
 -/
 
 namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.InputEncoding

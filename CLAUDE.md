@@ -69,13 +69,16 @@ lean/Q1/
 │       ├── Tools/
 │       └── RXX_YY_ZZ_名称/  # Result 文件夹
 │           ├── Main.lean    # 正式接口入口
-│           ├── Definitions.lean
-│           └── ...
+│           ├── Definitions.lean # 对象、变量、编码与定义
+│           ├── Statements.lean  # 正文命题的独立类型
+│           ├── Proofs/          # 正文证明与类型核对
+│           └── Internal/        # 局部辅助引理与适配
 ```
 
 - Section 与 Subsection 同构，只区别下级节点类型；
 - `Main.lean` 只做汇总与接口暴露，不重复定义/证明；外部默认通过 Result 的 `Main` 使用成果；
-- 不建空文件、纯 import 文件、无意义包装；
+- 按需建层，纯定义 Result 可只含 Definitions 与 Main。允许正式汇总入口只含 import，禁止空占位和无意义包装；
+- 执行 [Lean 组织规范](lean/docs/组织规范.md) §9–§13。先审定义与独立陈述，再按依赖并行证明。发现差异当批登记，禁止为了通过构建而改弱正文或验收目标。分工见 [实施计划](lean/docs/Lean计划.md) §0.4；
 - 一个数学结论只有一个权威定义；
 - namespace 与目录一致：`Q1.SectionXX_….SubsectionYY_….ResultName`；
 - 公共工具按最低公共祖先放置；Tools 不得 import 具体 Result，不得循环 import。
@@ -106,6 +109,7 @@ python scripts/lean/check_mapping.py
 python scripts/lean/check_no_placeholders.py
 python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
+python scripts/lean/check_section01_layout.py
 python scripts/lean/check_import_graph.py --self-test
 ```
 

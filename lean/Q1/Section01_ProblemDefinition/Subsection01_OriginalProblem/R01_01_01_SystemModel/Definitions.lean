@@ -1,12 +1,26 @@
 import Mathlib
 import Q1.Tools.LinearAlgebra.RowSpace
 import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Definitions
+import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
 
 /-!
-`Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Definitions.lean`
+## 数学记号对照
 
-01.01.01 的定义层：系统数据、两条秩条件、可行设计、行数区间、阶与阶谱、功能可观测性。
-秩条件按新文档约定：数据为实矩阵，秩在复化矩阵上按复谱条件计算。
+| 纸面 | Lean | 说明 |
+|---|---|---|
+| $(A,C,L_0)$ | `D : SystemData n p r0` | 字段 `D.A`、`D.C`、`D.L0` |
+| $r_0$ | `r0` | 固定行数，类型 `ℕ` |
+| $L=[L_0;R]$ | `Matrix.fromRows D.L0 R` | 行指标为 `Fin r0 ⊕ Fin r` |
+| $\mathcal F_q$ | `Feasible D q` / `FeasibleFree D (q-r0)` | 命题版/存在自由行块版 |
+| $\mathcal Q_{\mathrm{feas}}$ | `feasibleRowCounts D` | 可行自然数行数集合 |
+| $q_{\min}$ | `qMin D : WithTop ℕ` | `⊤` 对应 $+\infty$ |
+| $\operatorname{ord}$ | `ord` | 定义为 `L.rank` |
+| $(5a),(5b)$ | `rankConditionA`, `rankConditionB` | 按 §3.2 在复化矩阵上计算 |
+| $\Sigma$ | `orderSpectrum D` | 阶谱 |
+| $\mathcal O_C$ | `observableRowSpace D.A D.C` | 可观测行空间 |
+| $n_0$ | `observableDim D.A D.C` | 可观测行空间维数 |
+
+约定：$q<r_0$ 时自然数减法给出 $q-r_0=0$；是否存在自由行块还由 `ValidRowBlock`/`Feasible` 中的 $r_0\le q$ 条件控制。
 -/
 
 namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
@@ -113,5 +127,38 @@ noncomputable def observableDim {K : Type*} [Field K] {n p : ℕ}
 /-- 功能可观测：固定行块的行空间包含于可观测行空间。 -/
 def functionalObservable {n p r0 : ℕ} (D : SystemData n p r0) : Prop :=
   rowSpace D.L0 ≤ observableRowSpace D.A D.C
+
+end Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+
+namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+
+open Matrix
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+variable {K : Type*} [Field K]
+
+/-- 实向量逐项复化是 `ℂ`-标量与实线性组合相容的映射；这里只使用逐项映射。 -/
+def complexifyVec {n : ℕ} (v : Fin n → ℝ) : Fin n → ℂ :=
+  fun j => (v j : ℂ)
+
+/-- 存在可行行数时的第一个可行行数。 -/
+noncomputable def firstFeasible {n p r0 : ℕ} (D : SystemData n p r0)
+    (h : ∃ q, Feasible D q) : ℕ := by
+  classical
+  exact Nat.find h
+
+end Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+
+namespace Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+
+open Matrix
+open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
+variable {K : Type*} [Field K]
+
+/-- 第 `i` 个可观测滤过：由 `C, CA, …, CA^{i-1}` 的行张成。 -/
+def obsStage {n p : ℕ} (A : Matrix (Fin n) (Fin n) K)
+    (C : Matrix (Fin p) (Fin n) K) : ℕ → Submodule K (Fin n → K)
+  | 0 => ⊥
+  | i + 1 => rowSpace C ⊔ (obsStage A C i).map (Matrix.vecMulLinear A)
 
 end Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel

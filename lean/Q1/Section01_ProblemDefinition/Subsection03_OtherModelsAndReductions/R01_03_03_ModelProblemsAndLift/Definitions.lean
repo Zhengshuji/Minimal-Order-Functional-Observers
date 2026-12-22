@@ -2,9 +2,23 @@ import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_
 import Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.R01_03_02_ModelRelationsAndReductions.Main
 
 /-!
-`Q1/Section01_ProblemDefinition/Subsection03_OtherModelsAndReductions/R01_03_03_ModelProblemsAndLift/Definitions.lean`
+## 数学记号对照
 
-01.03.03 的定义层：模型上标的前端/后端、固定行数问题、优化/构造与原问题。
+| 纸面 | Lean | 说明 |
+|---|---|---|
+| $\mu\in\mathsf{Mod}$ | `Mod` |  |
+| $\Phi_\mu(A,C,L_0)$ | `frontEnd μ D` | `.1` 为新的 $r_0'$，`.2` 为变换后的 `SystemData` |
+| $\Psi_\mu$ | `backEnd μ` / `backEndQ` | 行数回退与自由行重排 |
+| $\delta_\mu$ | `delta μ p` | $\mu=\mathrm{io}$ 时为 $p$，其余为 0 |
+| $\mathrm{DEC}^\mu(q)$ | `DEC_mu μ D q` | 模型原生判定 |
+| $\mathrm{FIND}^\mu(q)$ | `FIND_mu_fixed μ D q` | 固定行数构造解集 |
+| $\mathrm{MINDEC}^\mu$ | `MINDEC_mu μ D : WithTop ℕ` |  |
+| $\mathrm{OPT}^\mu$ | `OPT_mu μ D : WithTop ℕ` |  |
+| $\mathrm{FIND}_{\min}^{\mu}$ | `FIND_min_mu μ D q R` | 最优解关系 |
+| $\mathrm{MINFIND}^{\mu}$ | `MINFIND_mu μ D : Prop` | 仅表示存在最优解；不是返回 $(q,R)$ 的构造规格 |
+| $q_{\min}$ | `qMin` | 后继 Result 01.02.02 的最小行数 |
+
+约定：`frontEnd .io D` 使用 `stackData D`（把 $C$ 并入固定行块）；`MINFIND_mu` 是存在性版本。部分前端公式的 Lean 假设比正文列出的条件更宽（例如 slot 分支不假设 $\operatorname{rank}L_0=r_0$），各 Statement 的注释中有说明。
 -/
 
 namespace Q1.Section01_ProblemDefinition.Subsection03_OtherModelsAndReductions.ModelProblemsAndLift
@@ -71,7 +85,7 @@ def FIND_min_mu {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) (q : ℕ)
   r0 ≤ q ∧ ModelValid μ D (q - r0) R ∧
     ord (Matrix.fromRows D.L0 R) = OPT_mu μ D
 
-/-- 模型上标原问题 `MINFIND^μ` 有解。 -/
+/-- 模型上标原问题 `MINFIND^μ` 的**存在性**版本；不是返回 $(q,R)$ 的构造问题规格。 -/
 def MINFIND_mu {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) : Prop :=
   ∃ q R, FIND_min_mu μ D q R
 
