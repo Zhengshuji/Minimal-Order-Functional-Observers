@@ -12,7 +12,7 @@ open Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound
 open Q1.Tools
 open Q1.Tools.Complexification
 open Q1.Section02_EquivalentReformulation.Tools.GraphExpansion
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+open Q1.Observer.Model
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 section RealProjectionTightness
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]

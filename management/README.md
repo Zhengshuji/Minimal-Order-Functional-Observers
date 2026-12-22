@@ -1,5 +1,7 @@
 # 可行扩充试点与迁移计划
 
+> Section 01 已采用[独立领域模块与分阶段验收规范](Foundations.md)。下文的目录镜像、试点状态和手工记录仅供历史参考。
+
 从[数学规格](../blueprint/Observer/ObservableExtension.md)进入，或按[阅读指南](../generated/observable-extension.md)直接看源码。基线为 rebuild 的 bf86f12。122d089 单独恢复 Windows 上被忽略的 Lean 文件，便于把源码补录和数学改动分开审阅。
 
 ## 先看效果

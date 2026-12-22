@@ -8,7 +8,7 @@ open Module LinearMap Matrix
 open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs
 open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+open Q1.Observer.Model
 open Q1.Section02_EquivalentReformulation.Tools.PairBridge
 variable {K : Type*} [Field K]
 

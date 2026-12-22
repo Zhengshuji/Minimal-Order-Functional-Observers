@@ -1,5 +1,7 @@
 # Lean 工程说明
 
+> Section 01 已采用[独立领域模块与分阶段验收规范](../../management/Foundations.md)。下文的目录镜像、试点状态和手工记录仅供历史参考。
+
 Lean 工程在 `lean/`，按 Section / Subsection / Result 组织，与 `docs/成果/` 一一对应。
 
 ## 如何开始

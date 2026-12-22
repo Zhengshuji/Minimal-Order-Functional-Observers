@@ -5,7 +5,7 @@ import Q1.Section02_EquivalentReformulation.Subsection05_RationalComplexity.R02_
 namespace Q1.Section02_EquivalentReformulation.Subsection05_RationalComplexity.RationalTools
 
 open Matrix
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.InputEncoding
+open Q1.Complexity.InputEncoding
 open Q1.Section02_EquivalentReformulation.Tools.RationalBitLen
 open scoped BigOperators
 lemma BitsRat_mul_le (q1 q2 : ℚ) : BitsRat (q1 * q2) ≤ BitsRat q1 + BitsRat q2 := by

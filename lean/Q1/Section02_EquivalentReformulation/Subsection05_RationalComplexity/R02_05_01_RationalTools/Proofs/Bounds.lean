@@ -6,7 +6,7 @@ import Q1.Section02_EquivalentReformulation.Subsection05_RationalComplexity.R02_
 namespace Q1.Section02_EquivalentReformulation.Subsection05_RationalComplexity.RationalTools
 
 open Matrix
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.InputEncoding
+open Q1.Complexity.InputEncoding
 open Q1.Section02_EquivalentReformulation.Tools.RationalBitLen
 open scoped BigOperators
 /-- 02.05.01.2 的第一项：有理矩阵的 `bits` 与 `Bits` 换算。 -/

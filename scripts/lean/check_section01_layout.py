@@ -1,105 +1,53 @@
-"""Check Section 01 source layout. Use --build for actual compilation."""
-from pathlib import Path
+"""Check the domain-based Section 01 migration. Run --build from Linux/WSL."""
 import argparse
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
-root = Path(__file__).resolve().parents[2]
-lean = root / "lean"
-section = lean / "Q1/Section01_ProblemDefinition"
-target = "Q1.Section01_ProblemDefinition.Main"
+from foundations import ROOT, LEAN, AUDIT, closure
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--build", action="store_true")
 args = parser.parse_args()
-errors = []
+for script in ("scripts/blueprint.py", "scripts/lean/foundations.py"):
+    subprocess.run([sys.executable, ROOT / script, "--check"], check=True)
 
+targets = ["Q1.Foundations.Statements", "Q1.Foundations.Main", "Q1.Audit.Foundations"]
+sources = closure(targets[-1])
+names = set(re.findall(r"^#print axioms (\S+)", AUDIT.read_text(encoding="utf8"), re.M))
+print(f"Isolated source set: {len(sources)} files, {len(names)} audit targets.")
+if not args.build:
+    sys.exit(0)
 
-def module(p):
-    return ".".join(p.relative_to(lean).with_suffix("").parts)
-
-
-files = {module(p): p.read_text(encoding="utf-8-sig") for p in section.rglob("*.lean")}
-imports = {k: re.findall(r"^import (\S+)", v, re.M) for k, v in files.items()}
-seen = set()
-
-
-def walk(k, stack=()):
-    if k in stack:
-        errors.append("cycle: " + k)
-        return
-    if k in seen:
-        return
-    seen.add(k)
-    if k not in files:
-        errors.append("missing module: " + k)
-        return
-    for dep in imports[k]:
-        if dep.startswith("Q1.Section01_"):
-            walk(dep, stack + (k,))
-
-
-walk(target)
-errors.extend("not reachable: " + k for k in sorted(files.keys() - seen))
-results = sorted(section.glob("Subsection*/R01_*"))
-docs = sorted((root / "docs/成果").glob("01_*/*/01.??.??_*.md"))
-if not docs or sorted(p.name[1:9].replace("_", ".") for p in results) != [p.name[:8] for p in docs]:
-    errors.append("result and document lists disagree")
-total = 0
-for d in results:
-    prefix = module(d) + "."
-    goals, proofs, checks = [], [], []
-    for k, s in files.items():
-        if not k.startswith(prefix):
-            continue
-        part = k[len(prefix):]
-        role = part.split(".")[0]
-        if role not in {"Statements", "Definitions", "Internal", "Main", "Proofs"}:
-            errors.append("unclassified module: " + k)
-        for dep in imports[k]:
-            if dep.startswith(prefix):
-                layer = dep[len(prefix):].split(".")[0]
-                if role == "Definitions" or (role == "Statements" and layer != "Definitions"):
-                    errors.append("wrong layer: " + k + " -> " + dep)
-            elif ".R01_" in dep and not dep.endswith(".Main"):
-                errors.append("nonpublic import: " + dep)
-        decl = re.findall(r"^(?:theorem|lemma) (\w+)", s, re.M)
-        if role in {"Main", "Definitions", "Statements"} and decl:
-            errors.append("misplaced proof: " + k)
-        if role == "Statements":
-            goals.extend(re.findall(r"^abbrev (\w+)_statement : Prop :=", s, re.M))
-            statement_lines = s.splitlines()
-            for i, line in enumerate(statement_lines):
-                m = re.match(r"^abbrev (\w+)_statement : Prop :=", line)
-                if m and (i == 0 or statement_lines[i - 1].strip() != "-/"):
-                    errors.append("statement without doc comment: " + k + "." + m.group(1))
-        if role == "Proofs":
-            proofs.extend(decl)
-            checks.extend(re.findall(r"^example : (\w+)_statement := @\1$", s, re.M))
-    if sorted(goals) != sorted(proofs) or sorted(goals) != sorted(checks):
-        errors.append("statement/proof mismatch: " + d.name)
-    if not goals and not d.name.startswith("R01_02_01_"):
-        errors.append("no statements: " + d.name)
-    total += len(goals)
-for p in (lean / "Q1").rglob("*.lean"):
-    if section in p.parents or "archieve" in p.parts:
-        continue
-    for dep in re.findall(r"^import (Q1\.Section01_\S+)", p.read_text(encoding="utf-8-sig"), re.M):
-        if dep not in files:
-            errors.append(f"{p}: stale import {dep}")
-if errors:
-    raise SystemExit("\n".join(errors))
-print(f"Static layout OK: {len(results)} results, {len(files)} modules, {total} theorem pairs.", flush=True)
-if args.build:
-    verify = root / "scripts/lean/verify.py"
-    if verify.exists():
-        cmd = [sys.executable, str(verify), "--target", target]
-        cwd = root
-    elif shutil.which("lake"):
-        cmd = ["lake", "build", target]
-        cwd = lean
+with tempfile.TemporaryDirectory(prefix="observer-foundations-") as tmp:
+    out = Path(tmp)
+    for file in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+        shutil.copy2(LEAN / file, out / file)
+    packages = LEAN / ".lake/packages"
+    if packages.exists():
+        (out / ".lake").mkdir()
+        (out / ".lake/packages").symlink_to(packages.resolve(), target_is_directory=True)
     else:
-        raise SystemExit("Compilation unavailable: no scripts/lean/verify.py or lake")
-    print(cmd, flush=True)
-    raise SystemExit(subprocess.run(cmd, cwd=cwd).returncode)
+        subprocess.run(["lake", "exe", "cache", "get"], cwd=out, check=True)
+    for path, _ in sources.values():
+        dest = out / path.relative_to(LEAN)
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy2(path, dest)
+    for target in targets:
+        subprocess.run(["lake", "build", target], cwd=out, check=True)
+    run = subprocess.run(["lake", "env", "lean", AUDIT.relative_to(LEAN)],
+                         cwd=out, text=True, encoding="utf8", stdout=subprocess.PIPE, check=True)
+    print(run.stdout)
+    reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", run.stdout)
+    verified = set(re.findall(r"'([^']+)' does not depend on any axioms", run.stdout))
+    for name, raw in reports:
+        extra = set(re.split(r",\s*", raw.strip())) - {"propext", "Classical.choice", "Quot.sound"}
+        if extra:
+            sys.exit(f"{name}: unexpected axioms {extra}")
+        verified.add(name)
+    if not names or names != verified:
+        sys.exit(f"audit discrepancy: {names ^ verified}")
+    print(f"Verified {len(names)} goals in a fresh project.")

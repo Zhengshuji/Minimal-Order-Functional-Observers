@@ -2,7 +2,7 @@ import Q1.Section02_EquivalentReformulation.Tools.SpectralLowerBound
 import Q1.Section02_EquivalentReformulation.Tools.GraphExpansion
 import Q1.Section02_EquivalentReformulation.Tools.GraphTightness
 import Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.Main
-import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Main
+import Q1.Observer.Model.Main
 import Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.R02_03_01_QuotientFreeRows.Main
 
 /-! R02_04_02_SpectralTightness 的定义层。 -/
@@ -15,7 +15,7 @@ open Q1.Tools.LinearAlgebra.Subsection03_Projections.StructureBound
 open Q1.Tools
 open Q1.Tools.Complexification
 open Q1.Section02_EquivalentReformulation.Tools.GraphExpansion
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+open Q1.Observer.Model
 open Q1.Section02_EquivalentReformulation.Subsection03_SubspaceAnalysis.QuotientFreeRows
 variable {K : Type*} [Field K]
 

@@ -1,5 +1,7 @@
 # Section 01 语义复核登记（2026-12-22）
 
+> Section 01 已采用[独立领域模块与分阶段验收规范](../../management/Foundations.md)。下文的目录镜像、试点状态和手工记录仅供历史参考。
+
 > 本表区分四层：独立陈述（`Statements.lean` 中是否有 `_statement`）、证明（`Proofs/` 中是否有对应定理与 `example`）、编译（本轮 `lake build Q1.Section01_ProblemDefinition.Main`）、语义复核（本轮逐条对照成果文档 §3 后的人工结论）。`results.json` 的 Result 级状态不因本表自动改变；这里的“覆盖范围”记录本轮看到的约定与缺口。
 
 | Result | 独立陈述 | 证明 | 编译 | 语义复核（本轮） | 覆盖范围 | 说明 |

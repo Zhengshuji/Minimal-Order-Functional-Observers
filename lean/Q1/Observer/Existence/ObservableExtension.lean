@@ -1,4 +1,4 @@
-import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Internal.Observability
+import Q1.Observer.Model.Internal.Observability
 
 /-!
 # 从功能可观测性得到可行扩充
@@ -8,7 +8,7 @@ import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_Sys
 -/
 namespace Q1.Observer.Existence
 
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+open Q1.Observer.Model
 
 open Matrix
 open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion

@@ -6,15 +6,15 @@
 
 | 责任 | 源码 |
 |---|---|
-| 定义 · 固定行包含 | [functionalObservable](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Definitions.lean#L128) |
-| 定义 · 代数条件 | [rankConditionA](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Definitions.lean#L42) |
-| 定义 · 全频率条件 | [rankConditionB](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Definitions.lean#L49) |
+| 定义 · 固定行包含 | [functionalObservable](../lean/Q1/Observer/Model/Definitions.lean#L113) |
+| 定义 · 代数条件 | [rankConditionA](../lean/Q1/Observer/Model/Definitions.lean#L42) |
+| 定义 · 全频率条件 | [rankConditionB](../lean/Q1/Observer/Model/Definitions.lean#L49) |
 | 支撑 · 夹逼判据取单位阵 | [sandwich_criterion](../lean/Q1/Tools/LinearAlgebra/Subsection02_Subspaces/Sandwich/Main.lean#L30) |
-| 支撑 · 复化保持行空间等式 | [rowSpace_complexify_eq_of_rowSpace_eq](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Internal/Feasibility.lean#L49) |
-| 支撑 · 复化与可观测矩阵可交换 | [complexify_observabilityRows](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Internal/Feasibility.lean#L33) |
-| 支撑 · 可观测空间不变性 | [observableRowSpace_invariant](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Internal/Observability.lean#L122) |
-| 支撑 · 矩阵束行空间 | [rowSpace_pencil_sup_eq_observable](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Internal/Observability.lean#L143) |
-| 支撑 · 复域秩条件 | [rankConditions_of_observable](../lean/Q1/Section01_ProblemDefinition/Subsection01_OriginalProblem/R01_01_01_SystemModel/Internal/Observability.lean#L210) |
+| 支撑 · 复化保持行空间等式 | [rowSpace_complexify_eq_of_rowSpace_eq](../lean/Q1/Observer/Model/Internal/Feasibility.lean#L49) |
+| 支撑 · 复化与可观测矩阵可交换 | [complexify_observabilityRows](../lean/Q1/Observer/Model/Internal/Feasibility.lean#L33) |
+| 支撑 · 可观测空间不变性 | [observableRowSpace_invariant](../lean/Q1/ControlTheory/Observability/Invariance.lean#L124) |
+| 支撑 · 矩阵束行空间 | [rowSpace_pencil_sup_eq_observable](../lean/Q1/Observer/Model/Internal/Observability.lean#L23) |
+| 支撑 · 复域秩条件 | [rankConditions_of_observable](../lean/Q1/Observer/Model/Internal/Observability.lean#L90) |
 | 核心 · 指定行数和空间的见证 | [exists_validRowBlock_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L20) |
 | 推论 · 自由行数 | [exists_feasibleFree_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L75) |
 | 推论 · 总行数 | [exists_feasible_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L84) |

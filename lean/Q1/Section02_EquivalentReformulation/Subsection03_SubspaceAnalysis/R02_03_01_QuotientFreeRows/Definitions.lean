@@ -2,7 +2,7 @@ import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
 import Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm.Main
 import Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Main
 import Q1.Tools.LinearAlgebra.RealComplexRank
-import Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.R01_01_01_SystemModel.Main
+import Q1.Observer.Model.Main
 import Q1.Section02_EquivalentReformulation.Subsection01_Equivalence.R02_01_02_SubspaceRepresentation.Main
 import Q1.Section02_EquivalentReformulation.Tools.PairBridge
 
@@ -14,7 +14,7 @@ open Module LinearMap Matrix
 open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
 open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.AttainablePairs
 open Q1.Tools.LinearAlgebra.Subsection03_Projections.RowSpaceForm
-open Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel
+open Q1.Observer.Model
 open Q1.Section02_EquivalentReformulation.Tools.PairBridge
 variable {K : Type*} [Field K]
 
@@ -70,7 +70,7 @@ noncomputable def minFreeRows {n p r0 : ℕ} (D : SystemData n p r0) : WithTop �
 /-- 可行子空间（由实自由行块实现）的最小相对维数；无可行设计时为 `⊤`。 -/
 noncomputable def minRelativeDim {n p r0 k : ℕ} (D : SystemData n p r0)
     (N : Matrix (Fin n) (Fin k) ℝ) : WithTop ℕ :=
-  Q1.Section01_ProblemDefinition.Subsection01_OriginalProblem.SystemModel.minOfNatSet
+  Q1.Observer.Model.minOfNatSet
     { t : ℕ | ∃ (r : ℕ) (R : Matrix (Fin r) (Fin n) ℝ),
         ValidRows D r R ∧
           relativeDimension (K := ℝ)
