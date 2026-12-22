@@ -27,6 +27,7 @@ python scripts/lean/check_no_placeholders.py
 python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
 python scripts/lean/check_section01_layout.py
+python scripts/lean/check_section02_layout.py
 ```
 
 ## 当前进度
@@ -34,6 +35,8 @@ python scripts/lean/check_section01_layout.py
 从 [执行计划](Lean计划.md) 和 [逐篇盘点](Lean盘点.md) 开始。仓库根目录运行 `python scripts/lean/inventory.py` 检查变化。Section03 另行在 lean 目录运行 `lake build Q1.Section03_ParametricComplexity.Main`。依赖报告包含历史记录，不能直接用作当前完成率。
 
 Section 01 已按 §9.1 的分层框架重构（Main / Definitions / Statements / Proofs / Internal），见 [Section01 重构记录](Section01重构记录.md) 与 `python scripts/lean/check_section01_layout.py`；其他 Section 迁移时沿用同一框架。 逐条语义复核状态见 [Section01 语义复核](Section01语义复核.md)。
+
+Section 02 的 12 个已有 Lean 目录已完成初步五层拆分（77 个模块、50 对独立命题/证明），见 [Section02 迁移记录](Section02迁移记录.md) 与 `python scripts/lean/check_section02_layout.py`。结构迁移已完成；02.04.02 的显式秩判据与实空间谱上下界、`qMin` 下界已补写，02.05.03、02.05.05 仍无 Lean 目录，其余文档接口与逐条语义复核待后续进行。
 
 ## 规范与历史
 

@@ -6,7 +6,7 @@
 
 ### 0.0 当前文件分层框架（2026-12-22 起）
 
-从 2026-12-22 起，迁移或重构 Result 按以下结构组织；Section 01 已按此重构，作为首个参考实现。旧的单文件布局只保留给尚未迁移的 Result。
+从 2026-12-22 起，迁移或重构 Result 按以下结构组织；Section 01 已按此重构，作为首个完整参考实现；Section 02 的 12 个已有 Lean 目录已完成初步结构迁移，02.04.02 的 P0 补写已落地（见 [Section02 迁移记录](Section02迁移记录.md)）。旧的单文件布局只保留给尚未迁移的 Result。
 
 ```text
 RXX_YY_ZZ_名称/
@@ -23,9 +23,9 @@ RXX_YY_ZZ_名称/
 - `Internal/` 可以依赖 `Definitions`、`Statements` 和同一 Result 的 `Proofs`（保留真实依赖），但不得被 `Statements` 反向依赖。
 - 跨 Result 的 import 只通过对方的 `Main.lean`；`Main.lean` 不新增数学定义、命题或证明。
 - 每个 Result 的工作顺序是：先写全 `Definitions` 与 `Statements`，单独构建并审阅命题目标，再写 `Proofs` 与 `Internal`；不得先用抽象假设或条件版收尾。定义（含编码、变量与类型）应在证明形式化之前固定。
-- 检查脚本：`python scripts/lean/check_section01_layout.py` 检查 Section01 的模块角色、命题—证明配对和跨层 import。Section01 当前报告 8 个 Result、60 个模块、48 个 theorem/proof 配对。
+- 检查脚本：`python scripts/lean/check_section01_layout.py` 检查 Section 01 的模块角色、命题—证明配对和跨层 import。Section01 当前报告 8 个 Result、60 个模块、48 个 theorem/proof 配对。`python scripts/lean/check_section02_layout.py` 对 Section 02 做同类检查，当前报告 12 个 Result、77 个模块、50 个 theorem/proof 配对。
 
-[Section01 重构记录](Section01重构记录.md) 给出本轮落地情况；[Section01 语义复核](Section01语义复核.md) 区分独立陈述、证明、编译、语义复核与覆盖范围，并记录本轮发现的约定差异。原 §0.1–§0.3 的四篇试点记录保留；其中 01.02.01、01.03.02 的 §5 已按本框架更新，03.01.03、05.03.03 的试点内容仍待迁移到新框架。
+[Section01 重构记录](Section01重构记录.md) 给出本轮落地情况；[Section01 语义复核](Section01语义复核.md) 区分独立陈述、证明、编译、语义复核与覆盖范围，并记录本轮发现的约定差异。[Section02 迁移记录](Section02迁移记录.md) 记录 Section 02 的初步结构迁移、保留的声明与原文档接口缺口。原 §0.1–§0.3 的四篇试点记录保留；其中 01.02.01、01.03.02 的 §5 已按本框架更新，03.01.03、05.03.03 的试点内容仍待迁移到新框架。
 
 ### 0.1 四篇试点
 
@@ -80,14 +80,14 @@ RXX_YY_ZZ_名称/
 |章|正文|登记完整|部分（含空入口）|无对应 Lean 源文件目录|All 可达|
 |---|---:|---:|---:|---:|---:|
 |01|8|6|2|0|8|
-|02|14|8|4|2|12|
+|02|14|9|3|2|12|
 |03|24|3|10|11|0|
 |04|20|0|15|5|15|
 |05|16|0|12|4|12|
 |06|27|0|0|27|0|
-|合计|109|17|43|49|47|
+|合计|109|18|42|49|47|
 
-登记总表含归档和旧版，93 条中的 28 条 complete 不能作为当前分子。Section05 的旧记录前缀为 L，新记录的空 requires 仅表示尚无登记的实现依赖。旧 Section06 的编号仍在归档中，新建时须同步迁移旧 ID 及其引用。无目录仍可能在别处有可复用证明。空入口、仅导入 Mathlib、零占位符扫描通过均不计为证明。2026-12-22 试点复核已重新构建 T1–T3 目标模块与 Section01 主入口；Section03/05 集成构建受既有缺失文件与 BOM 阻塞，证据见 [试点复核记录](试点复核记录.md)。本轮未新增冻结项。
+登记总表含归档和旧版，93 条中的 29 条 complete 不能作为当前分子。Section05 的旧记录前缀为 L，新记录的空 requires 仅表示尚无登记的实现依赖。旧 Section06 的编号仍在归档中，新建时须同步迁移旧 ID 及其引用。无目录仍可能在别处有可复用证明。空入口、仅导入 Mathlib、零占位符扫描通过均不计为证明。2026-12-22 试点复核已重新构建 T1–T3 目标模块与 Section01 主入口；Section03/05 集成构建受既有缺失文件与 BOM 阻塞，证据见 [试点复核记录](试点复核记录.md)。本轮未新增冻结项。
 
 ### 1.1 逐命题验收
 
@@ -172,6 +172,7 @@ python scripts/lean/check_import_graph.py
 python scripts/lean/check_no_placeholders.py
 python scripts/lean/check_mapping.py
 python scripts/lean/check_section01_layout.py
+python scripts/lean/check_section02_layout.py
 cd lean
 lake build Q1.All Q1.Section03_ParametricComplexity.Main
 ~~~

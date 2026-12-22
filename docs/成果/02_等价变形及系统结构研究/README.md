@@ -4,6 +4,8 @@ Section 02 是各条算法路线共同使用的公共结构理论。02.01 先完
 
 本目录是新版 Section 02。部分旧结构资料仍在旧目录中；公共判定工具已迁入 Section 03，位长与坐标卡内容在后续整理中统一收敛。各 Subsection README 汇总本小节的文献综述与参考文献；Result 的 §2.3 只写与本文直接相关的研究与文档关系。
 
+Lean 侧 12 个已有 Result 已按五层框架完成初步结构拆分（Main / Definitions / Statements / Proofs / Internal），见 [Section02 迁移记录](../../../lean/docs/Section02迁移记录.md) 与 `scripts/lean/check_section02_layout.py`。02.04.02 的显式秩判据与 `qMin` 谱下界已补写；02.05.03、02.05.05 目前仍无 Lean 源目录，其余接口与逐条语义复核待后续进行。
+
 多数情况下：
 
 - 02.01 的两条路径各自完整，02.02、02.03 是各自路径的进一步分析；
@@ -89,5 +91,5 @@ Section 02 是各条算法路线共同使用的公共结构理论。02.01 先完
 
 ## Lean 迁移状态
 
-新版 Section 02 的 Lean 接口层位于 `lean/Q1/Section02_EquivalentReformulation/`，按各 Result 的 §5 表登记；其中 02.01–02.03 的核心接口、02.04 的阈值/谱下界部分以及 02.05.01 的位长换算已迁移，未完成条目保留为“部分迁移”或“未迁移”。旧 `Section02_FeasibilityCertificates` 的证书类 Lean 结果仍保留，其在 `lean/docs/results.json` 中的编号已加 `L` 前缀（如 `L02.04.01`）以示区隔；全局 `docs/成果/索引.md` 的同步留待统一迁移。
+新版 Section 02 的 Lean 接口层位于 `lean/Q1/Section02_EquivalentReformulation/`，按各 Result 的 §5 表登记；其中 02.01–02.03 的核心接口、02.04 的阈值与谱下界/紧性接口以及 02.05.01 的位长换算已迁移，未完成条目保留为“部分迁移”或“未迁移”。旧 `Section02_FeasibilityCertificates` 的证书类 Lean 结果仍保留，其在 `lean/docs/results.json` 中的编号已加 `L` 前缀（如 `L02.04.01`）以示区隔；全局 `docs/成果/索引.md` 的同步留待统一迁移。
 

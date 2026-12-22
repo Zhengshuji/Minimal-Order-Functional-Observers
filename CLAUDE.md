@@ -110,6 +110,7 @@ python scripts/lean/check_no_placeholders.py
 python scripts/check_structure.py
 python scripts/lean/check_import_graph.py
 python scripts/lean/check_section01_layout.py
+python scripts/lean/check_section02_layout.py
 python scripts/lean/check_import_graph.py --self-test
 ```
 

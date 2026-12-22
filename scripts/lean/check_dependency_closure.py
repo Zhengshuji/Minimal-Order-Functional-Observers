@@ -60,7 +60,9 @@ def check(root: Path, results, quiet=False):
         if not branch_dir.is_dir():
             continue
         for d in branch_dir.rglob("R[0-9][0-9]_*"):
-            if d.is_dir() and FOLDER_RE.match(d.name) and any(d.glob("*.lean")):
+            if "preview" in d.relative_to(root / "lean/Q1").parts:
+                continue
+            if d.is_dir() and FOLDER_RE.match(d.name) and any(d.rglob("*.lean")):
                 disk.add((d.parent.relative_to(root / "lean/Q1").as_posix(), d.name))
     reg = {(r["branch"], r["folder"]) for r in results.values()}
     for b, f in sorted(reg - disk):
@@ -97,7 +99,7 @@ def check(root: Path, results, quiet=False):
         if not d.exists():
             continue
         imported = set()
-        for f in d.glob("*.lean"):
+        for f in d.rglob("*.lean"):
             for mod in IMPORT_RE.findall(f.read_text(encoding="utf-8")):
                 imported.add(mod)
         for other in results.values():
@@ -116,7 +118,7 @@ def check(root: Path, results, quiet=False):
         d = folder_of(root, r)
         if not d.exists():
             continue
-        text = "\n".join(p.read_text(encoding="utf-8") for p in d.glob("*.lean"))
+        text = "\n".join(p.read_text(encoding="utf-8") for p in d.rglob("*.lean"))
         for c in r.get("claims", []):
             if c not in text:
                 errors.append(f"R6: {r['id']} claims {c}, but it does not occur in {r['folder']}")
