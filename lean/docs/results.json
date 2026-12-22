@@ -3251,23 +3251,6 @@
    "audit": "pass"
   },
   {
-   "id": "04.01.02",
-   "branch": "Section04_KroneckerDynamicProgramming/Subsection01_KroneckerDecomposition",
-   "folder": "R04_01_02_RationalExtraction",
-   "status": "partial",
-   "requires": [
-    "01.01.02",
-    "02.05.01",
-    "02.05.02",
-    "04.01.01"
-   ],
-   "claims": [
-    "dimensionIdentity",
-    "truncatedMultiplicity",
-    "chainMultiplicity"
-   ]
-  },
-  {
    "id": "04.02.01",
    "branch": "Section04_KroneckerDynamicProgramming/Subsection02_DualRepresentationAndGeometricReduction",
    "folder": "R04_02_01_LineBundlesAndDuality",
