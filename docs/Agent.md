@@ -1,5 +1,7 @@
 # 成果文档写作规范（Agent）
 
+> [01.01.01 可行扩充试点](../management/README.md) 采用[领域模块与蓝图规范](../management/Guide.md)。试点范围内取消目录镜像和手工状态表要求，其余内容沿用原规则。
+
 本文件约束 `docs/成果/` 下的 Result 与 README 文档。当前成果树按 Section → Subsection → Result 组织；每篇 Result 自含定义、陈述、证明与边界。所有新写或改写的文档按本规范执行。
 
 ## 0. 总则
