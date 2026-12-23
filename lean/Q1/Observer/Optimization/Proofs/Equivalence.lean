@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Model.Main
 import Q1.Observer.RowSlots.Main
 import Q1.Observer.Optimization.Internal.Equivalence
@@ -6,10 +7,14 @@ namespace Q1.Observer.Optimization
 
 open Matrix
 open Q1.Observer.Model
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
+open Q1.LinearAlgebra.RowCore
 
 /-- Claim 01.02.02.7：`rank L₀ = r₀` 时，最小可行行数等于最小可行观测器阶。 -/
+@[blueprint "slot.optimum"
+  (title := /-- 01.02.02 §3.7 最小阶与最小行数 -/)
+  (statement := /-- 若 $L_0$ 满行秩，则 $\mathrm{OPT}=\mathrm{MINDEC}$，包括无解情形。 -/)
+  (proof := /-- 任意可行设计可保留固定块并压至其阶，反向用阶不超过行数。两个集合同时为空。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem OPT_eq_MINDEC {n p r0 : ℕ} (D : SystemData n p r0)
     (hrank0 : D.L0.rank = r0) :
     OPT D = MINDEC D := by
@@ -70,6 +75,11 @@ theorem OPT_eq_MINDEC {n p r0 : ℕ} (D : SystemData n p r0)
 example : OPT_eq_MINDEC_statement := @OPT_eq_MINDEC
 
 /-- Claim 01.02.02.8（有限情形）：最小可行阶处任意可行自由行块都达到该阶并给出 `MINFIND` 解。 -/
+@[blueprint "slot.finite"
+  (title := /-- 01.02.02 §3.8 有限最优值 -/)
+  (statement := /-- 若固定块满行秩且 $\mathrm{OPT}=q<\infty$，则每个 $q$ 行可行设计均最优，并且存在最优设计。 -/)
+  (proof := /-- 最小可行行数为 $q$ 且可达。任意见证的阶介于最优值与行数之间。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem OPT_FIND_correct {n p r0 : ℕ} (D : SystemData n p r0)
     (hrank0 : D.L0.rank = r0) (q : ℕ) (hopt : OPT D = (q : WithTop ℕ)) :
     (∀ R : Matrix (Fin (q - r0)) (Fin n) ℝ,
@@ -128,6 +138,11 @@ theorem OPT_FIND_correct {n p r0 : ℕ} (D : SystemData n p r0)
 example : OPT_FIND_correct_statement := @OPT_FIND_correct
 
 /-- Claim 01.02.02.8（无可行情形）。 -/
+@[blueprint "slot.infinite"
+  (title := /-- 01.02.02 §3.8 无穷最优值 -/)
+  (statement := /-- 若固定块满行秩且 $\mathrm{OPT}=+\infty$，则不存在任何有效的 $(q,R)$。 -/)
+  (proof := /-- 若有见证，其有限阶给出最优值的有限上界，矛盾。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem OPT_FIND_correct_top {n p r0 : ℕ} (D : SystemData n p r0)
     (_hrank0 : D.L0.rank = r0) (hopt : OPT D = ⊤) :
     ¬ ∃ q R, ValidRowBlock D q R := by

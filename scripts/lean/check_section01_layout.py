@@ -1,5 +1,6 @@
 """Check a theory group's blueprint, statement closure and isolated build."""
 import argparse
+import architect
 import re
 import shutil
 import subprocess
@@ -7,14 +8,16 @@ import sys
 import tempfile
 from pathlib import Path
 
-from foundations import ROOT, LEAN, closure, group
+from foundations import ROOT, LEAN, closure, group, save
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--build", action="store_true")
 parser.add_argument("--group", default="foundations")
+parser.add_argument("--write-graph", action="store_true", help="refresh the inferred graph after audit")
 args = parser.parse_args()
+if args.write_graph and not args.build:
+    parser.error("--write-graph requires --build")
 
-subprocess.run([sys.executable, ROOT / "scripts/blueprint.py", "--check"], check=True)
 subprocess.run([sys.executable, ROOT / "scripts/lean/foundations.py",
                 "--group", args.group, "--check"], check=True)
 
@@ -22,6 +25,8 @@ g = group(args.group)
 audit_module = ".".join(g.audit.relative_to(LEAN).with_suffix("").parts)
 targets = [g.spec, g.impl, audit_module]
 sources = closure(audit_module)
+if g.architect:
+    architect.check_boundary(sources)
 names = set(re.findall(r"^#print axioms (\S+)", g.audit.read_text(encoding="utf8"), re.M))
 print(f"{g.name}: isolated source set {len(sources)} files, {len(names)} audit targets.")
 if not args.build:
@@ -37,11 +42,13 @@ with tempfile.TemporaryDirectory(prefix=f"observer-{g.name}-") as tmp:
         (out / ".lake/packages").symlink_to(packages.resolve(), target_is_directory=True)
     else:
         subprocess.run(["lake", "exe", "cache", "get"], cwd=out, check=True)
-    for path, _ in sources.values():
-        dest = out / path.relative_to(LEAN)
-        dest.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copy2(path, dest)
+    # Stage sources as well as builds, so a specification cannot see proof files.
     for target in targets:
+        for path, _ in closure(target).values():
+            dest = out / path.relative_to(LEAN)
+            if not dest.exists():
+                dest.parent.mkdir(exist_ok=True, parents=True)
+                shutil.copy2(path, dest)
         subprocess.run(["lake", "build", target], cwd=out, check=True)
     run = subprocess.run(["lake", "env", "lean", g.audit.relative_to(LEAN)],
                          cwd=out, text=True, encoding="utf8", stdout=subprocess.PIPE, check=True)
@@ -56,3 +63,5 @@ with tempfile.TemporaryDirectory(prefix=f"observer-{g.name}-") as tmp:
     if not names or names != verified:
         sys.exit(f"audit discrepancy: {names ^ verified}")
     print(f"Verified {len(names)} goals in a fresh project.")
+    if g.architect:
+        architect.export(g, sources, out, save, check=not args.write_graph)

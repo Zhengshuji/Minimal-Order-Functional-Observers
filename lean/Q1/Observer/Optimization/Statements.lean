@@ -4,7 +4,7 @@ namespace Q1.Observer.Optimization
 
 open Matrix
 open Q1.Observer.Model
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 
 /--
 01.02.02.7 规定行模型的最小可行行数等于最小观测器阶。
@@ -42,5 +42,14 @@ abbrev OPT_FIND_correct_top_statement : Prop :=
   ∀ {n p r0 : ℕ} (D : SystemData n p r0)
     (_hrank0 : D.L0.rank = r0) (hopt : OPT D = ⊤),
     ¬ ∃ q R, ValidRowBlock D q R
+
+/-- R3. 保留全部固定行，按秩增量从原自由行中选取互异行。 -/
+abbrev select_validRows_statement : Prop :=
+  ∀ {n p r0 r : ℕ} (D : SystemData n p r0) (R : Matrix (Fin r) (Fin n) ℝ),
+    ValidRows D r R →
+    let d := (Matrix.fromRows D.L0 R).rank - D.L0.rank
+    ∃ e : Fin d ↪ Fin r,
+      rowSpace (Matrix.fromRows D.L0 (R.submatrix e id)) = rowSpace (Matrix.fromRows D.L0 R) ∧
+      ValidRows D d (R.submatrix e id)
 
 end Q1.Observer.Optimization

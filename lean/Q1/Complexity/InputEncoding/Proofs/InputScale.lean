@@ -1,3 +1,4 @@
+import Architect
 import Q1.Complexity.InputEncoding.Internal.Bounds
 import Q1.Complexity.InputEncoding.Proofs.Bounds
 
@@ -6,6 +7,11 @@ namespace Q1.Complexity.InputEncoding
 open Polynomial
 
 /-- Claim 01.01.02.5：有理输入尺度的基本比较。 -/
+@[blueprint "bits.scale"
+  (title := /-- 01.01.02 §3.5 输入尺度 -/)
+  (statement := /-- 对有理输入，若 $n\ge1$，则 $n\le n^2\le\mathcal L$ 且 $B\le\mathcal L\le2(n^2+pn+r_0n)B$。 -/)
+  (proof := /-- 每个正分母至少一位，系统矩阵贡献平方项。每个元素的分子与分母各至多贡献最大位长，按元素数求和。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem inputScaleBounds {n p r0 : ℕ} (hn : 1 ≤ n)
     (A : Matrix (Fin n) (Fin n) ℚ) (C : Matrix (Fin p) (Fin n) ℚ)
     (L0 : Matrix (Fin r0) (Fin n) ℚ) :

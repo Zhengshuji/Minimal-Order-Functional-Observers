@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Model.Main
 import Q1.Observer.RowSlots.Main
 import Q1.Observer.Variants.Internal.Necessary
@@ -5,10 +6,15 @@ import Q1.Observer.Variants.Internal.Necessary
 namespace Q1.Observer.Variants
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 
 /-- Claim 01.03.01.5：行满秩模型的必要条件。 -/
+@[blueprint "variants.full"
+  (title := /-- 01.03.01 §3.5 满行秩必要条件 -/)
+  (statement := /-- 满秩模型可行蕴含 $\operatorname{rank}L_0=r_0$ 且 $q\le n$。 -/)
+  (proof := /-- 自由块至多贡献 $q-r_0$ 维，整体秩又不超过列数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem rowFullRank_necessary {n p r0 : ℕ} (D : SystemData n p r0) {r : ℕ}
     {R : Matrix (Fin r) (Fin n) ℝ} (h : ModelValid .full D r R) :
     D.L0.rank = r0 ∧ r0 + r ≤ n := by
@@ -30,6 +36,11 @@ theorem rowFullRank_necessary {n p r0 : ℕ} (D : SystemData n p r0) {r : ℕ}
 example : rowFullRank_necessary_statement := @rowFullRank_necessary
 
 /-- Claim 01.03.01.7：输出独立模型的必要条件。 -/
+@[blueprint "variants.io"
+  (title := /-- 01.03.01 §3.7 输出独立必要条件 -/)
+  (statement := /-- 输出独立可行蕴含 $\operatorname{rank}L_0=r_0$、$\operatorname{rank}[C;L_0]=\operatorname{rank}C+r_0$、$q\le n-\operatorname{rank}C$ 且 $\operatorname{rank}L=q$。 -/)
+  (proof := /-- 比较堆叠秩与分块秩之和，再用自由块的行数和环境维数作上界。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem outputIndependent_necessary {n p r0 : ℕ} (D : SystemData n p r0) {r : ℕ}
     {R : Matrix (Fin r) (Fin n) ℝ} (h : ModelValid .io D r R) :
     D.L0.rank = r0 ∧
@@ -72,6 +83,11 @@ theorem outputIndependent_necessary {n p r0 : ℕ} (D : SystemData n p r0) {r : 
 example : outputIndependent_necessary_statement := @outputIndependent_necessary
 
 /-- Claim 01.03.01.8：`C` 行满秩时输出独立模型的加强必要条件。 -/
+@[blueprint "variants.independent"
+  (title := /-- 01.03.01 §3.8 输出满秩时的加强条件 -/)
+  (statement := /-- 若 $C$ 满行秩且输出独立设计可行，则 $L_0,L$ 均满行秩，$\operatorname{rank}[C;L_0]=p+r_0$，$q\le n-p$，且固定行与输出行空间交为零。 -/)
+  (proof := /-- 代入输出秩，按子空间和与交的维数公式得交空间维数为零。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem outputIndependent_necessary_of_rankC {n p r0 : ℕ} (D : SystemData n p r0) {r : ℕ}
     {R : Matrix (Fin r) (Fin n) ℝ} (hC : D.C.rank = p)
     (h : ModelValid .io D r R) :

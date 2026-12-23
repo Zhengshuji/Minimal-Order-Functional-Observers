@@ -1,5 +1,9 @@
 # 项目维护入口
 
+[Section 02 全节蓝图](../blueprint/Section02.md) · [Lean 实施批次与验收](Section02.md)
+
+[蓝图编写与分工](Blueprint.md) · [下一组规格草案](../blueprint/FullColumn.md) · [Section 02 正文覆盖检查](../scripts/lean/check_section02_blueprint.py)
+
 项目处于既有理论的规范化与形式化阶段。新增工作以仓库内的 `lean/Q1/` 为准。旧章节源码只提供定义、证明和反例线索。遇到冲突时，先记录数学差异，再决定是否复用。无须为沿用旧路径建立新兼容层。
 
 ## 从哪里开始

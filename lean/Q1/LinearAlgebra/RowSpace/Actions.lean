@@ -1,9 +1,9 @@
-import Q1.Tools.LinearAlgebra.RowSpace
+import Q1.LinearAlgebra.RowCore.Basic
 
 /-! 行空间的右作用、补零与矩阵束。此处没有可行性假设。 -/
 namespace Q1.LinearAlgebra.RowSpace
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 variable {K : Type*} [Field K]
 
 /-- 零矩阵的行空间是 `⊥`。 -/

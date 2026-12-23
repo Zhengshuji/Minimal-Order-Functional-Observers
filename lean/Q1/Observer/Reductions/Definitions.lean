@@ -1,9 +1,10 @@
+import Architect
 import Mathlib
 import Q1.Observer.Model.Definitions
 import Q1.Complexity.InputEncoding.Definitions
 import Q1.Observer.Optimization.Definitions
 import Q1.Observer.Variants.Definitions
-import Q1.Tools.Complexity.PolynomialTime
+import Q1.Complexity.Machine.Definitions
 
 /-!
 `Q1/Observer/Reductions/Definitions.lean`
@@ -38,11 +39,15 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 /-- 模型族之间的语义归约。 -/
+@[blueprint "def.ModelReduction"
+  (title := /-- 01.03.02 §3.2 解归约 -/)
+  (statement := /-- 实例映射保持可接受解集非空的充要性，恢复映射把每个目标可接受解送回源可接受解。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 structure ModelReduction {Iμ Iν : Type*} (Cμ : Iμ → Type*) (Cν : Iν → Type*)
     (Aμ : ∀ I, Set (Cμ I)) (Aν : ∀ J, Set (Cν J)) where
   toInst : Iμ → Iν
@@ -102,10 +107,18 @@ abbrev Candidate {n p r0 : ℕ} (D : SystemData n p r0) : Type :=
   Σ r : ℕ, Matrix (Fin r) (Fin n) ℝ
 
 /-- 模型 `μ` 在实例 `D` 上的最小可行自由行数。 -/
+@[blueprint "def.FreeMin"
+  (title := /-- 01.03.02 §3.2 最小自由行数 -/)
+  (statement := /-- 对模型可行自由行数取带顶最小值，空集取顶。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 noncomputable def FreeMin {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) : WithTop ℕ :=
   minOfNatSet {r : ℕ | FeasibleModel μ D r}
 
 /-- `R` 是模型 `μ` 的最小自由行数处的一个可接受设计。 -/
+@[blueprint "def.Accept"
+  (title := /-- 01.03.02 §3.2 可接受解 -/)
+  (statement := /-- 自由块在模型 $\mu$ 下有效，且其行数达到最小自由行数。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def Accept {n p r0 : ℕ} (μ : Mod) (D : SystemData n p r0) (r : ℕ)
     (R : Matrix (Fin r) (Fin n) ℝ) : Prop :=
   ModelValid μ D r R ∧ FreeMin μ D = (r : WithTop ℕ)
@@ -182,6 +195,10 @@ abbrev RatCandidate (n : ℕ) : Type :=
   Σ r : ℕ, Matrix (Fin r) (Fin n) ℚ
 
 /-- 有理系统数据在模型 `μ` 下的可接受性（通过逐项嵌入实数）。 -/
+@[blueprint "def.ratAccept"
+  (title := /-- 01.03.02 §3.2 有理候选 -/)
+  (statement := /-- 将有理实例和有理自由块嵌入实数后检查可接受性。最小值仍在实模型中计算。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def ratAccept {n p r0 : ℕ} (μ : Mod) (D : RatSystemData n p r0)
     (x : RatCandidate n) : Prop :=
   Accept μ D.toReal x.1 (x.2.map (fun q : ℚ => (q : ℝ)))
@@ -351,6 +368,11 @@ def decodeRatCandidate (n : ℕ) (l : List Γ') : RatCandidate n × List Γ' :=
   (⟨r, q.1⟩, q.2)
 
 /-- 带多项式时间证书的模型归约。 -/
+@[blueprint "def.PolyModelReduction"
+  (uses := [ModelReduction])
+  (title := /-- 01.03.02 §3.2 多项式归约 -/)
+  (statement := /-- 为实例变换和打包后的解恢复提供指定编码上的多项式时间机器证书，并满足解归约条件。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 structure PolyModelReduction {Iμ Iν : Type} (Cμ : Iμ → Type) (Cν : Iν → Type)
     (Aμ : ∀ I, Set (Cμ I)) (Aν : ∀ J, Set (Cν J))
     (encIμ : Iμ → List Γ') (encIν : Iν → List Γ')

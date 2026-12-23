@@ -4,7 +4,7 @@ import Q1.Observer.Optimization.Main
 import Q1.Observer.Variants.Main
 import Q1.Observer.Reductions.Definitions
 import Q1.Observer.Reductions.Internal.Stack
-import Q1.Tools.Complexity.PolynomialTime
+import Q1.Complexity.Machine.Identity
 
 /-! 01.03.02 的位长与规模引理：有理实例映射下的总位长、最大分量位长与多项式规模。 -/
 
@@ -15,8 +15,8 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 

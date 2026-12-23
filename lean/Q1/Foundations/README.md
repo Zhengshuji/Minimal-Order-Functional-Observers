@@ -1,5 +1,7 @@
 # 读懂基础理论库
 
+[LeanArchitect 节点与证明](../../../generated/foundations.md) · [两类依赖](../../../generated/foundations.graph.md) · [验收与导出](../../../management/Foundations.md)
+
 需要判断一个命题是否忠实于数学问题时，先从 [Statements](Statements.lean) 出发。需要复用已经证明的结果时，从 [Main](Main.lean) 查找领域入口。需要复核某个输出类型是否和原规格一致时，查看[逐项目标审计](../Audit/Foundations.lean)。
 
 ## 按后续问题选最小依赖
@@ -7,6 +9,7 @@
 | 后续问题 | 首选入口 | 已经可以使用的内容 |
 |---|---|---|
 | 压缩前后比较行空间 | [行空间作用](../LinearAlgebra/RowSpace/Actions.lean) | 右乘、补零、矩阵束的像与同余 |
+| 保留固定行、删除冗余自由行 | [任意域选行](../LinearAlgebra/RowSpace/Selection.lean) · [可行性转移](../Observer/Optimization/Selection.lean) | 选取原自由行的互异下标，数量等于秩增量 |
 | 研究可观测部分 | [定义](../ControlTheory/Observability/Definitions.lean) · [不变性](../ControlTheory/Observability/Invariance.lean) | 任意域上的滤过与稳定性 |
 | 在新判据中引用原问题 | [模型定义](../Observer/Model/Definitions.lean) | 固定行、自由行、两条秩条件、可行性 |
 | 给定判定器后求最小可行行数 | [搜索规格](../Algorithm/BinarySearch/Statements.lean) · [整数窗口](Interfaces.lean) | 自然数二分与整数窗口的区别 |

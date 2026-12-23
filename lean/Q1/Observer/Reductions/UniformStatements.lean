@@ -1,7 +1,7 @@
 import Q1.Observer.Reductions.Definitions
 
 namespace Q1.Observer.Reductions
-open Q1.Tools.Complexity Computability
+open Q1.Complexity.Machine Computability
 
 /-- 维度置于输入中。归约证书在整个依赖和上只选取一次。 -/
 abbrev Dimensions := ℕ × ℕ × ℕ

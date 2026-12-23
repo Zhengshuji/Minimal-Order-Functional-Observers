@@ -1,9 +1,10 @@
+import Architect
 import Q1.Observer.Model.Proofs.ComplexRank
 
 namespace Q1.Observer.Model
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 variable {K : Type*} [Field K]
 
 /-- 复化与行堆叠相容。 -/
@@ -83,6 +84,11 @@ theorem rowSpace_complexify_eq_of_rowSpace_eq {m m' : Type*} [Fintype m] [Fintyp
       ⟨fun j => (u j : ℂ), rfl⟩
 
 /-- 两条秩条件在实行空间相同的两个行块之间等价。 -/
+@[blueprint "observer.replace"
+  (title := /-- 01.01.01 §3.2 行空间替换 -/)
+  (statement := /-- 固定实矩阵 $A,C$，若 $\operatorname{row} L=\operatorname{row} L'$，则两条秩条件的合取对两块等价，行数可以不同。 -/)
+  (proof := /-- 复化保持行空间相等。右乘 $A$ 及 $\lambda I-A$ 的像分别相等，加上相同行空间 $\operatorname{row}[CA;C]$ 后比较维数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem rankConditions_congr_of_rowSpace_eq {p n : ℕ} {qType qType' : Type*}
     [Fintype qType] [Fintype qType']
     (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)

@@ -1,9 +1,9 @@
 # 02.01.01 压缩判据蓝图
 
-[正文 02.01.01](../docs/成果/02_等价变形及系统结构研究/02.01_原问题的等价变形/02.01.01_压缩判据（含秩恒等式）.md) · [声明与源码](../generated/compression.md) · [实施计划](../management/Plan.md)
+[正文 02.01.01](../docs/成果/02_等价变形及系统结构研究/02.01_原问题的等价变形/02.01.01_压缩判据（含秩恒等式）.md) · [声明与源码](../generated/compression.md) · [全节推导](Section02.md)
 
 本页是 02.01.01 的数学规格与 Lean 声明对照。正文的压缩数据按 $\mathbb C$ 陈述；
-§3.1 的秩恒等式在一般域上单独给出。各行首列是稳定 ID，依赖用逗号分隔并排在使用者之前。
+§3.1 的秩恒等式在一般域上单独给出。
 定义入口不计为证明目标。该组通过 `Q1.Compression.Statements` 与 `Q1.Compression.Main`
 独立构建，不导入旧章节目录。
 
@@ -22,7 +22,7 @@
 稳定 ID `compression.data` 对应 §3.2–3.3 的核空间基、两块压缩数据与矩阵束，
 以及 §3.8 的行对矩阵。定义入口：
 
-定义入口 Q1.LinearAlgebra.Compression.Definitions
+[定义及声明绑定](Compression.index.md)
 
 `CompressionData` 记录 `H, H_A, ω` 与 `ω = rank H`；`compressionOf` 由 `L, A, N`
 给出 `H = L N`、`H_A = L A N`；`pencil` 是 $P(\lambda)=\lambda H-H_A$；
@@ -34,15 +34,25 @@
 $(5a)$、$(5b)$ 的原始与压缩形式定义沿用共享库
 `Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion.Definitions`。
 
-## 目标
+## 如何从原始秩式得到压缩判据
 
-- @compression.stack Q1.LinearAlgebra.Compression.rank_fromRows_eq_rank_add_rank_mul - §3.1 一般域秩恒等式 $\operatorname{rank}[P;M]=\operatorname{rank}P+\operatorname{rank}(MN_P)$
-- @compression.algebraic Q1.LinearAlgebra.Compression.rawAlgebraic_iff_rowSpace compression.stack §3.4 $(5a)$ 的行空间形式
-- @compression.factor Q1.LinearAlgebra.Compression.rawAlgebraic_iff_exists_factor compression.algebraic §3.5 同一方阵的因子化形式
-- @compression.spectral Q1.LinearAlgebra.Compression.rawSpectral_iff_pointwiseRank compression.stack §3.6 $(5b)$ 的逐点秩形式
-- @compression.zero Q1.LinearAlgebra.Compression.rank_HA_eq_rank_H_of_rawSpectral compression.spectral §3.7 取零频率得秩相等
-- @compression.lift Q1.LinearAlgebra.Compression.lift_iff_rowSpace_pair - §3.8–3.9 固定行相容时的自由行提升
-- @compression.inverse Q1.LinearAlgebra.Compression.generalizedInverse_lift - §3.9 任一内逆给出的恢复公式
+先固定 $C,D\in\mathbb C^{p\times n}$、$L,T\in\mathbb C^{q\times n}$，令 $P=[D;C]$，取 $N\in\mathbb C^{n\times k}$ 满足 $\operatorname{im}N=\ker P$。记 $H=LN,\ H_A=TN$。下列判据中 $(5a),(5b)$ 分别指用 $D,T$ 替代原式中 $CA,LA$ 的条件。代入 $D=CA,T=LA$ 得正文。提升部分需要恢复这个乘法关系。
+
+| 节点 | 要证明的数学结论 | 关键一步 |
+|---|---|---|
+| compression.stack | 对任意域及任意同行宽的 $P,M$，若 $\operatorname{im}N=\ker P$，则 $\operatorname{rank}[P;M]=\operatorname{rank}P+\operatorname{rank}(MN)$ | 限制 $M$ 到 $\ker P$，其核是两核的交，像是 $\operatorname{im}(MN)$。此处不要求核基独立 |
+| compression.algebraic | $(5a)\iff\operatorname{row}H_A\subseteq\operatorname{row}H$ | 分别对 $[T;L]$ 和 $L$ 消去公共块 $P$，剩下堆叠前后秩不变 |
+| compression.factor | $(5a)\iff\exists F\in\mathbb C^{q\times q},\ H_A=FH$ | 将逐行线性组合的系数堆成同一个 $F$，反向由乘积的行空间包含得到 |
+| compression.spectral | $(5b)\iff\forall\lambda\in\mathbb C,\ \operatorname{rank}(\lambda H-H_A)=\operatorname{rank}H$ | 固定频率后对 $\lambda L-T$ 和 $L$ 用 stack。无需先假设 (5a) |
+| compression.zero | $(5b)\Rightarrow\operatorname{rank}H_A=\operatorname{rank}H$ | 取零频率并消去负号 |
+
+## 从压缩数据返回同一自由行块
+
+固定 $A,N,L_0$ 和两个具有相同行数的自由块 $H_f,H_{A,f}$，记 $B=[N,AN]$、$Y=[H_f,H_{A,f}]$。固定部分已经取成 $L_0N,L_0AN$。
+
+**compression.lift** 要求 $\exists R,\ RN=H_f\ \land\ RAN=H_{A,f}$ 当且仅当 $\operatorname{row}Y\subseteq\operatorname{row}B$。两式合并为 $RB=Y$ 后逐行因子化。分别找到两个不同的 $R$ 不能交付此结论。
+
+**compression.inverse** 对任意给定的 $G$，若 $BGB=B$ 且有上述行包含，则 $(YG)B=Y$。写 $Y=XB$ 后由结合律即可验证。它与 lift 共享行空间因子化事实，不需要先调用 lift。复数解不能直接作为原实数设计的见证。
 
 ## 底域与量词
 
@@ -68,8 +78,7 @@ $(5a)$、$(5b)$ 的原始与压缩形式定义沿用共享库
 ## 语义警示与未决项
 
 - §4.1 使用配对 $xy$，不能不加说明地换成带共轭的内积；证明用零化子包含和维数处理。
-- $Y=0$ 时对所有 $G$ 都有 $YG=0$，内逆不同不保证输出不同。若要证明有实例能产生两个
-  不同提升，需要给出同一输入、两个内逆和输出不等的证据。
+- $Y=0$ 时对所有 $G$ 都有 $YG=0$，内逆不同不保证输出不同。[全节 H](Section02.md) 给出同一输入的两个不同提升，待写独立规格。
 - 复矩阵提升只给出复解。回到 Section 01 的实矩阵设计，必须补实性条件或证明实解恢复；
   本组不作为已证结论。
 - §3.10 的稳定 ID `compression.distinct` 尚未接入验收。需要分开处理保持秩判据、

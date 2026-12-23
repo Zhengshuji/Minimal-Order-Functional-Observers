@@ -1,40 +1,35 @@
-# 可行扩充的 Lean 阅读指南
+# 01.01.01 §3.7 · 可观测扩充
 
-[数学规格](../blueprint/Observer/ObservableExtension.md) · [公理检查入口](../lean/Q1/Audit/ObservableExtension.lean)
+[完整阅读页](foundations.md) · [依赖](foundations.graph.md) · [审计](../lean/Q1/Audit/Foundations.lean)
 
-先读核心见证，再沿依赖回查。表格按构建思路排列。链接只证明找到了源码，验收见[试点记录](../management/README.md)。
+## [指定空间的同一见证](foundations.md#observer.extension)
 
-| 责任 | 源码 |
-|---|---|
-| 定义 · 固定行包含 | [functionalObservable](../lean/Q1/Observer/Model/Definitions.lean#L113) |
-| 定义 · 代数条件 | [rankConditionA](../lean/Q1/Observer/Model/Definitions.lean#L42) |
-| 定义 · 全频率条件 | [rankConditionB](../lean/Q1/Observer/Model/Definitions.lean#L49) |
-| 支撑 · 夹逼判据取单位阵 | [sandwich_criterion](../lean/Q1/Tools/LinearAlgebra/Subsection02_Subspaces/Sandwich/Main.lean#L30) |
-| 支撑 · 复化保持行空间等式 | [rowSpace_complexify_eq_of_rowSpace_eq](../lean/Q1/Observer/Model/Internal/Feasibility.lean#L49) |
-| 支撑 · 复化与可观测矩阵可交换 | [complexify_observabilityRows](../lean/Q1/Observer/Model/Internal/Feasibility.lean#L33) |
-| 支撑 · 可观测空间不变性 | [observableRowSpace_invariant](../lean/Q1/ControlTheory/Observability/Invariance.lean#L124) |
-| 支撑 · 矩阵束行空间 | [rowSpace_pencil_sup_eq_observable](../lean/Q1/Observer/Model/Internal/Observability.lean#L23) |
-| 支撑 · 复域秩条件 | [rankConditions_of_observable](../lean/Q1/Observer/Model/Internal/Observability.lean#L90) |
-| 核心 · 指定行数和空间的见证 | [exists_validRowBlock_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L20) |
-| 推论 · 自由行数 | [exists_feasibleFree_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L75) |
-| 推论 · 总行数 | [exists_feasible_of_functionalObservable](../lean/Q1/Observer/Existence/ObservableExtension.lean#L84) |
-| 推论 · 满行秩 | [feasible_of_full_row_rank](../lean/Q1/Observer/Existence/ObservableExtension.lean#L98) |
+[Q1.Observer.Model.exists_validRowBlock_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L12)
 
-## 数学依赖
+若 $n\ge1$ 且 $\operatorname{row}L_0\subseteq\mathcal O_C$，存在同一实自由块 $R$，恰有 $n_0-\operatorname{rank}L_0$ 行，使 $[L_0;R]$ 张成 $\mathcal O_C$ 且同时满足两条秩条件。
 
-~~~mermaid
-flowchart TD
-    control_invariant["支撑 · 可观测空间不变性"] --> observer_pencil["支撑 · 矩阵束行空间"]
-    control_invariant["支撑 · 可观测空间不变性"] --> observer_sufficient["支撑 · 复域秩条件"]
-    observer_pencil["支撑 · 矩阵束行空间"] --> observer_sufficient["支撑 · 复域秩条件"]
-    control_functional["定义 · 固定行包含"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    observer_algebraic["定义 · 代数条件"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    observer_spectral["定义 · 全频率条件"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    algebra_extension["支撑 · 夹逼判据取单位阵"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    algebra_complexRows["支撑 · 复化保持行空间等式"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    control_complexRows["支撑 · 复化与可观测矩阵可交换"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    observer_sufficient["支撑 · 复域秩条件"] --> observer_extension["核心 · 指定行数和空间的见证"]
-    observer_extension["核心 · 指定行数和空间的见证"] --> observer_free["推论 · 自由行数"]
-    observer_free["推论 · 自由行数"] --> observer_total["推论 · 总行数"]
-    observer_total["推论 · 总行数"] --> observer_full["推论 · 满行秩"]
-~~~
+在实域补齐缺少的基方向。复化后的空间 $V$ 对右乘 $A$ 封闭，故代数条件成立。对每个频率令 $N=V(\lambda I-A)+\operatorname{row}[CA;C]\subseteq V$。由 $uA=\lambda u-u(\lambda I-A)$ 知 $NA\subseteq N$。因 $N$ 包含输出行，得 $V\subseteq N$，故谱条件也成立。
+
+## [自由行数](foundations.md#observer.free)
+
+[Q1.Observer.Model.exists_feasibleFree_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L29)
+
+若 $n\ge1$ 且功能可观测，则 $n_0-\operatorname{rank}L_0$ 个自由行可行。
+
+取可观测空间扩充见证，保留两条秩等式。
+
+## [满行秩特例](foundations.md#observer.full)
+
+[Q1.Foundations.fullRankExtension](../lean/Q1/Foundations/Bridges.lean#L50)
+
+若 $n\ge1$、功能可观测且固定块满行秩，则 $n_0$ 行可行。
+
+代入 $\operatorname{rank}L_0=r_0$ 并化简总行数。
+
+## [总行数](foundations.md#observer.total)
+
+[Q1.Observer.Model.exists_feasible_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L43)
+
+若 $n\ge1$ 且功能可观测，则总行数 $r_0+n_0-\operatorname{rank}L_0$ 可行。
+
+由子空间包含知固定块秩不超过 $n_0$，消去自然数截断后使用自由行见证。

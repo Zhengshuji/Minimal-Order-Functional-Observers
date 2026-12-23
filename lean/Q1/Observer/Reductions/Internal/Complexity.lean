@@ -4,7 +4,7 @@ import Q1.Observer.Optimization.Main
 import Q1.Observer.Variants.Main
 import Q1.Observer.Reductions.Definitions
 import Q1.Observer.Reductions.Internal.InstanceEncoding
-import Q1.Tools.Complexity.PolynomialTime
+import Q1.Complexity.Machine.Identity
 
 /-! 01.03.02 的复杂度辅助定义：带语义归约与 TM2 证书的 `PolyModelReduction` 实例；目标定理见 Proofs/Complexity。 -/
 
@@ -15,8 +15,8 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 

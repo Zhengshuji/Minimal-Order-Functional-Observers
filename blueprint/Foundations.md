@@ -1,138 +1,105 @@
-# Section 01 数学蓝图
+# Section 01 · 从固定行约束到最优设计
 
-[逐条阅读命题和证明](../generated/foundations.md) · [独立验收与后续计划](../management/Foundations.md)
+[原始问题与八篇正文](../docs/成果/01_问题定义及问题基本性质/README.md) · [责任索引](Foundations.index.md) · [LeanArchitect 依赖](../generated/foundations.graph.md) · [逐项阅读 Lean](../generated/foundations.md)
 
-每行依次给出稳定 ID、Lean 全名、关键前置结论 ID 和正文位置。短横线表示未单列跨节点依赖。独立命题后缀为 _statement。正文编号只用于阅读定位。定义入口不计为已证明命题。下列依赖说明记录关键数学步骤，实际 import 闭包另由脚本检查。
+全节要回答三个问题。固定行能否扩充？最少行数能否代表最小阶？加入独立性约束后，能否复用同一套判定与构造方法？以下按解决这些问题所需的数学事实组织。编号标识证明责任，一项可由多条定理组合，也可与其他责任共用一个引理。
+
+## 从成果回查
+
+按数学问题阅读可直接进入下节。回查时，先看正文的假设和输出，再沿责任编号检查推导，最后在 Lean 导航中分别打开定义、命题和证明。表中数字是正文第 3 节的小节尾号。末列统计绑定目标，含证明中的支撑引理。
+
+| 成果 | 数学责任 | 定义 | 命题与算法 | Lean 导航 |
+|---|---|---|---|---|
+| [01.01.01 系统模型与可行设计](../docs/成果/01_问题定义及问题基本性质/01.01_原问题的描述/01.01.01_系统模型与可行设计.md) | F1、E1–E3、R4 | 1、2、3、4、5、6 | 7、8 | [11 项](../generated/foundations.md#result-01-01-01) |
+| [01.01.02 输入编码与位长约定](../docs/成果/01_问题定义及问题基本性质/01.01_原问题的描述/01.01.02_输入编码与位长约定.md) | C1–C2 | 1、2、3、6 | 4、5 | [10 项](../generated/foundations.md#result-01-01-02) |
+| [01.02.01 规定行模型](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.01_规定行模型.md) | F2、R2–R3 | 1、2 | — | [仅定义](../generated/foundations.md#result-01-02-01) |
+| [01.02.02 判定优化与构造问题](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.02_判定优化与构造问题.md) | R3–R4 | 1、2、3、4、5、6 | 7、8 | [5 项](../generated/foundations.md#result-01-02-02) |
+| [01.02.03 行槽可行行数的单调性与二分优化](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.03_行槽可行行数的单调性与二分优化.md) | R2、R5 | — | 1、2、3、4、5 | [8 项](../generated/foundations.md#result-01-02-03) |
+| [01.03.01 其他目标模型](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.01_其他目标模型.md) | F2、M1 | 1、2、4、6、9 | 3、5、7、8 | [5 项](../generated/foundations.md#result-01-03-01) |
+| [01.03.02 模型关系与规约](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.02_模型关系与规约.md) | M1–M3、C2 | 2 | 1、3、4、5 | [13 项](../generated/foundations.md#result-01-03-02) |
+| [01.03.03 模型问题的上标与前后端](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.03_模型问题的上标与前后端.md) | M4、R4 | 1、2、3、4 | 5、6 | [11 项](../generated/foundations.md#result-01-03-03) |
+
+**怎样判断覆盖。** 01.02.01 只交付定义，验收时核对固定行的位置与自由行数。01.01.01 §3.7 还要追到 §4.7 的滤过稳定性，核对 E3 的扩充见证和行数。01.03.02 同时涉及解的转换与计算代价，验证 M2–M3 后还须单独核对 C2 的证书假设。
+
+**复核边界。** 在仓库根目录运行 `python scripts/lean/foundations.py --group foundations --check` 检查表、正文编号、绑定及生成文件。原编号下改动量词、域、边界或输出时，须人工比对正文与命题，并复查使用该结论的责任。证明是否通过以对应版本的 [Lean 审计](../lean/Q1/Audit/Foundations.lean)构建和公理输出为准。尚需确认的独立规格见文末。
+
+## 共同输入和出口
 
 <a id="result-01-01-01"></a>
+<a id="result-01-02-01"></a>
 
-### 01.01.01 系统与可行性
+给定实矩阵 $A,C,L_0$，尺寸依次为 $n\times n,p\times n,r_0\times n$。取 $r\ge0$，$q=r_0+r$，$L=[L_0;R]$，$R$ 有 $r$ 行。记 $D=[CA;C]$，$V=\operatorname{row}L$，$B=V+\operatorname{row}D$。下文在谱条件中取复张成空间。
 
-[正文](../docs/成果/01_问题定义及问题基本性质/01.01_原问题的描述/01.01.01_系统模型与可行设计.md) · 定义输入为实矩阵，谱频率取遍复数。见证须同时满足行空间和两条秩条件。先补行再复化，详见[可行扩充蓝图](Observer/ObservableExtension.md)。阶数结论对任意矩阵成立。
+**F1 · 可行性的统一接口。** 普通行槽模型只检查
+$$
+  VA\subseteq B,\qquad
+  \forall\lambda\in\mathbb C,\quad
+  \dim\bigl(V(\lambda I-A)+\operatorname{row}D\bigr)=\dim B .
+$$
+两式分别由堆叠不增秩和逐频率秩相等得到。行向量右乘的像由生成行的像张成。实矩阵复化不改变非零子式，且保持乘法。要分别核对这两个事实，不能仅凭乘法相容断定秩保持。
 
-定义入口 Q1.Observer.Model.Definitions
+**F2 · 三种约束共享同一见证。** slot 使用 F1；full 再要求 $\operatorname{rank}L=q$；io 再要求 $\operatorname{rank}[C;L]=\operatorname{rank}C+q$，后者已蕴含满行秩。定义 $F_\mu(q)$ 为满足对应条件的所有实自由块。$q<r_0$ 时集合为空。允许的行槽集合只限制搜索范围，不能证明该集合内存在见证。
 
-- @observer.algebraicLift Q1.Observer.Model.rankConditionA_iff_complex - §3.2 代数条件换域
-- @observer.spectralLift Q1.Observer.Model.rankConditionB_iff_complex - §3.2 谱条件换域
-- @control.stable Q1.ControlTheory.Observability.obsStage_stable - §4.7 滤过稳定
-- @control.invariant Q1.ControlTheory.Observability.observableRowSpace_invariant control.stable §4.7 右作用不变性
-- @observer.extension Q1.Observer.Model.exists_validRowBlock_of_functionalObservable control.invariant §3.7 指定空间的同一见证
-- @observer.free Q1.Observer.Model.exists_feasibleFree_of_functionalObservable observer.extension §3.7 自由行数
-- @observer.total Q1.Observer.Model.exists_feasible_of_functionalObservable observer.free §3.7 总行数
-- @order.bound Q1.Observer.Model.ord_le_rowCount - §3.8 阶的上界
-- @order.equality Q1.Observer.Model.ord_eq_rowCount_iff - §3.8 等号条件
-- @observer.full Q1.Foundations.fullRankExtension observer.total §3.7 满行秩特例
+对每种模型分别求 $m_\mu=\min\{q:F_\mu(q)\ne\varnothing\}$ 和 $o_\mu=\min\{\operatorname{rank}L:R\in F_\mu(q),\ q\ge r_0\}$，空集最小值为 $\top$。输出要求在有限分支给出同一对 $(q,R)$ 并核实行数、可行性和阶，在无解分支排除所有 $q,R$。判定的量词为 $\exists R\,\forall\lambda$，不允许随频率换矩阵。
+
+## 先建立两种改变行数的操作
+
+<a id="result-01-02-02"></a>
+<a id="result-01-02-03"></a>
+
+**R1 · 行空间替换。** 固定 $A,C$，若两个实行块具有相同行空间，则 F1 在两者之间双向传递。理由是右乘 $A$ 与每一个 $\lambda I-A$ 的像都相等。两块的行数可以不同，实际替换时还须保证前 $r_0$ 行原样保留。这是后面三处共同使用的事实。
+
+| 操作 | 输入和输出 | 隐藏的证明责任 |
+|---|---|---|
+| R2 向上补零 | 对任意 slot 见证和任意 $q'\ge q$，在自由行尾补 $q'-q$ 个零行 | 保持固定行、行空间和阶，故仍满足 F1。增加行数通常破坏 full 和 io |
+| R3 向下取基 | 设 $s=\operatorname{rank}L_0,d=\operatorname{rank}L$。从自由行保留 $d-s$ 行，连同全部固定行得到 $r_0+d-s$ 行 | 先在固定行中取独立组，再从自由行扩成 $V$ 的基，最后保留所有固定行。由 R1 保持可行。只有 $s=r_0$ 才得到恰好 $d$ 行 |
+
+**R3 的 Lean 证明。** 令 $U=\operatorname{row}L_0$。自由行在商空间中的像张成 $V/U$，维数为 $d-s$。从这些像中取基，沿下标取回原自由行，再加回 $U$ 即恢复 $V$。当 $d=s$ 时选空族。这里的[通用选行定理](../lean/Q1/LinearAlgebra/RowSpace/Selection.lean)返回单射，保证下标互异，未要求按原顺序排列。[可行性证明](../lean/Q1/Observer/Optimization/Selection.lean)再应用 R1。这样可以直接检查选中的是原行。
+
+**R4 · 最小值与输出。** 总有 $\operatorname{rank}L\le q$，取等恰为满行秩。若 $s=r_0$，由 R3 将任一可行设计压至其阶，得 $m_{\rm slot}\le o_{\rm slot}$；反向用阶不超过行数。无解时两集合同时为空。有限时，任取 $R\in F_{\rm slot}(m_{\rm slot})$，其阶夹在两个相等的最小值之间，故它也最优。若固定行相关，不能直接沿用此等式。例如两个相同的非零固定行已经可行时，行数为二而阶为一。
+
+**R5 · 搜索契约。** R2 与自然数良序推出非空可行行数集合为从 $m_{\rm slot}$ 开始的上射线。给定正确的布尔判定器和整数窗口 $a\ge r_0,b$，先检查 $b<a$，再检查右端点。二分保持右端可行且已排除左端之前的窗口内候选。每次候选长度至多变为原长度的一半向上取整，非空窗口调用次数至多 $1+\lceil\log_2(b-a+1)\rceil$。空窗口零次。窗口最优等于全局最优还需窗口覆盖最优点。测试 $[0,-1]$，不能先把负上界转成自然数。
+
+## 怎样获得第一个见证
+
+**E1 · 右乘封闭。** 对 $n\ge1$，令 $O_i=\sum_{j<i}\operatorname{row}(CA^j)$。递推 $O_{i+1}=\operatorname{row}C+O_iA$ 表明一旦相邻项相等，之后都稳定。若到第 $n$ 步仍严格增长，则已满维。故 $O=O_n$ 满足 $OA\subseteq O$。这部分只需一般域。
+
+**E2 · 指定行空间足以同时验证两条件。** 若 $V=O$，第一条件由 E1 成立。固定任意复频率，令 $N_\lambda=V(\lambda I-A)+\operatorname{row}D$。由 E1 有 $N_\lambda\subseteq V$。对 $u\in N_\lambda$，$uA=\lambda u-u(\lambda I-A)\in N_\lambda$。它包含 $C$ 的所有行，故也包含 $O$。必须先得包含，才能在这一步使用 $u\in V$。
+
+**E3 · 扩充。** 若 $\operatorname{row}L_0\le O$，在实域补齐 $\dim O-s$ 个独立方向，再复化同一个见证应用 E2。得到 $m_{\rm slot}\le r_0+\dim O-s$。满行秩时可取 $\dim O$ 行。这里只给上界，不推出最优性或必要性。[逐步证明与支撑引理](Observer/ObservableExtension.md)
+
+## 把附加约束送回普通行槽
+
+<a id="result-01-03-01"></a>
+<a id="result-01-03-02"></a>
+<a id="result-01-03-03"></a>
+
+**M1 · 先筛必要条件。** full 可行要求 $s=r_0,q\le n$。io 可行进一步要求 $\operatorname{rank}[C;L_0]=\operatorname{rank}C+r_0$ 且 $q\le n-\operatorname{rank}C$，由秩次可加与加入自由行至多增加 $r$ 维推出。若 $C$ 满行秩，固定行空间与输出行空间交为零。零自由行只测试 $L_0$，全自由模型允许空固定块和空自由块，最小行数为零。
+
+**M2 · 保持自由行的变换。** 若 $\operatorname{rank}C=p$，将固定块改为 $[L_0;C]$，原 io 设计与变换后的 full 设计共用 $R$。代数条件中新增的 $C,CA$ 已由 $D$ 吸收；谱条件中新增的 $\lambda C-CA$ 也落在其行空间内。堆叠秩等于 $p+q$ 恰为变换后的满行秩。逆向只在指定堆叠像上删除插入的行，不能对任意 full 实例直接删除。
+
+**M3 · 何时可以去掉满秩要求？** 固定块满行秩时，full 见证必为 slot 见证。反向只对最小行数处的 slot 见证使用 R4，此时每个见证都满行秩。两者最优自由块集合相同，任意行数的可行集合未必相同。将这一事实与 M2 组合，需要变换后的固定块也满行秩。
+
+**M4 · 最优值和解恢复。** 在 $s=r_0$ 下，三个模型各自有 $o_\mu=m_\mu$，full、io 由可行设计满秩直接得到。统一前端公式另假设 $\operatorname{rank}C=p,\operatorname{rank}[C;L_0]=p+r_0$。令 $\delta_{\rm io}=p$，其余为零。由 M2–M3 得前端 slot 最小行数与最小阶分别为 $m_\mu+\delta_\mu,o_\mu+\delta_\mu$。无解保持顶，有限时回退总行数并保留自由块。slot 的恒等变换不需要输出独立。这些条件要按分支核对。
+
+## 计算代价是一组额外责任
 
 <a id="result-01-01-02"></a>
 
-### 01.01.02 输入位长
+**C1 · 输入尺度。** 对有理 $A,C,L_0$，分量按既约分子和正分母编码。最大分量不超过总和，分别应用于整数、有理数、两类矩阵、有限族、公共分母表示及两类多项式。若总位长为 $\mathcal L$，最大分量位长为 $B$，则 $n\ge1$ 时
+$$n\le n^2\le\mathcal L,\qquad B\le\mathcal L\le 2(n^2+pn+r_0n)B.$$
+下界用每个分母至少一位，上界按每个元素两个分量求和。空族最大值约定为零。成本函数是参数，具体运算上界另证。
 
-[正文](../docs/成果/01_问题定义及问题基本性质/01.01_原问题的描述/01.01.02_输入编码与位长约定.md) · 按整数、有理数、矩阵、族、公共分母与多项式的编码分别证明最大分量受总位长控制，再汇总输入尺度。CostModel 只给运算成本参数，选定实现后还需独立证明其成本界。
+**C2 · 统一归约。** 每个方向先验证可接受集非空等价和解映射，再在有理实例族上给机器证书。维度属于输入，先固定机器和时间多项式再量化实例。M2 双向对应复制或删除编码首块，M3 双向为恒等，复合方向重用这两类操作。解恢复使用恒等机器还需核对打包编码及自由块尺寸一致。六个方向均要求覆盖各自全部允许维度。这里不提供任意实输入上的可执行求解器。
 
-定义入口 Q1.Complexity.InputEncoding.Definitions
+## 向理论库分派
 
-- @bits.integer Q1.Complexity.InputEncoding.BitsInt_le_bitsInt - §3.4 整数
-- @bits.rational Q1.Complexity.InputEncoding.BitsRat_le_bitsRat - §3.4 有理数
-- @bits.matrix Q1.Complexity.InputEncoding.BitsMatrix_le_bitsMatrix - §3.4 有理矩阵
-- @bits.intMatrix Q1.Complexity.InputEncoding.BitsMatrixInt_le_bitsMatrixInt - §3.4 整数矩阵
-- @bits.family Q1.Complexity.InputEncoding.BitsFamily_le_bitsFamily - §3.4 有限族
-- @bits.denominator Q1.Complexity.InputEncoding.BitsCommonDen_le_bitsCommonDen - §3.4 公共分母
-- @bits.polynomial Q1.Complexity.InputEncoding.BitsPoly_le_bitsPoly - §3.4 有理多项式
-- @bits.intPolynomial Q1.Complexity.InputEncoding.BitsPolyInt_le_bitsPolyInt - §3.4 整系数多项式
-- @bits.summary Q1.Complexity.InputEncoding.maxBits_le_sumBits - §3.4 四类汇总
-- @bits.scale Q1.Complexity.InputEncoding.inputScaleBounds - §3.5 输入尺度
+| 交付的数学能力 | 需要的声明 | 证明前置 | 建议复用方 |
+|---|---|---|---|
+| 行像、补行、取基和复化 | 有限维行空间与右作用 | 线性像、基扩充、秩保持 | R1–R3、E3、后续压缩与商空间 |
+| 可观测滤过 | $A,C$ 与有限维数 | E1 的稳定性 | E2、最大空间分析 |
+| 优化与构造 | F1–F2、带顶最小值、输出关系 | R1–R4、M1–M4 | 最小阶、其他模型 |
+| 窗口搜索 | 单调布尔谓词、整数边界 | 通用二分，再接 R2 | 任何具有同样单调性的判定器 |
+| 编码归约 | 有理编码、实例族、可接受解 | C1、M2–M3、字串机器 | 有理恢复与复杂度分析 |
 
-<a id="result-01-02-01"></a>
-
-### 01.02.01 规定行与行槽
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.01_规定行模型.md) · 纯定义。RowSlotModel 的 R 具有 q−r₀ 行，valid 包含 r₀≤q；RowSlotFamily 的 shape 允许闭区间或上射线。允许考察的行数与存在设计的行数分别管理。
-
-定义入口 Q1.Observer.RowSlots.Definitions
-
-
-<a id="result-01-02-02"></a>
-
-### 01.02.02 判定、优化与构造
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.02_判定优化与构造问题.md) · 假设固定行满秩。证明最小行数等于最小阶需要将任意设计压至其秩，并且保留固定行。有限分支返回总行数与对应矩阵，无解分支排除所有可行块。输出关系不承诺可计算的实数选择器。
-
-定义入口 Q1.Observer.Optimization.Definitions
-
-- @slot.optimum Q1.Observer.Optimization.OPT_eq_MINDEC - §3.7 最小阶与最小行数
-- @slot.finite Q1.Observer.Optimization.OPT_FIND_correct slot.optimum §3.8 有限最优值
-- @slot.infinite Q1.Observer.Optimization.OPT_FIND_correct_top slot.optimum §3.8 无穷最优值
-- @slot.answer Q1.Foundations.slotAnswer slot.finite,slot.infinite §3.8 规定行输出规格
-
-<a id="result-01-02-03"></a>
-
-### 01.02.03 单调性与窗口二分
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.02_规定行模型与基础问题/01.02.03_行槽可行行数的单调性与二分优化.md) · 零行填充给出单调性，取独立行给出饱和性。二分依赖正确的 DEC 和向上封闭性。整数下界至少为 r₀；反向窗口应在取自然数前判空。搜索只保证窗口内最优。
-
-定义入口 Q1.Algorithm.BinarySearch.Definitions
-
-- @search.zero Q1.Algorithm.BinarySearch.DEC_zeroFree - §3.1 无自由行
-- @search.successor Q1.Algorithm.BinarySearch.DEC_succ - §3.2 增加一行
-- @search.saturation Q1.Algorithm.BinarySearch.DEC_saturation - §3.3 饱和性
-- @search.ray Q1.Algorithm.BinarySearch.slot_feasibleSet_eq_upperRay search.successor §3.4 上射线
-- @search.minimum Q1.Algorithm.BinarySearch.slot_feasibleSet_eq_upperRay_qMin - §3.4 上射线起点
-- @search.bisection Q1.Algorithm.BinarySearch.boundedBinarySearch_spec - §3.5 一般二分与调用界
-- @search.oracle Q1.Algorithm.BinarySearch.binarySearchMINDEC_spec search.bisection,search.successor §3.5 规定行判定器
-- @search.integer Q1.Foundations.integerSearch_correct search.oracle §3.5 整数窗口与调用界
-
-<a id="result-01-03-01"></a>
-
-### 01.03.01 目标模型
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.01_其他目标模型.md) · 全自由模型用空矩阵见证，再用自然数最小元得到零最优值。行满秩和输出独立的必要条件从堆叠矩阵的秩界推出，不把必要条件用作充分条件。
-
-定义入口 Q1.Observer.Variants.Definitions
-
-- @variants.empty Q1.Observer.Variants.fullFree_rankZero - §3.3 零行可行
-- @variants.full Q1.Observer.Variants.rowFullRank_necessary - §3.5 满行秩必要条件
-- @variants.io Q1.Observer.Variants.outputIndependent_necessary - §3.7 输出独立必要条件
-- @variants.independent Q1.Observer.Variants.outputIndependent_necessary_of_rankC - §3.8 输出满秩时的加强条件
-- @variants.zero Q1.Foundations.freeMinimum variants.empty §3.3 全自由最小值
-
-<a id="result-01-03-02"></a>
-
-### 01.03.02 模型归约与统一性
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.02_模型关系与规约.md) · 先在实数层检查可接受集非空等价和解映射，再在有理层给出 TM2 证书。固定维度的逐族结论不能推出统一性。将维度放进依赖和后，复制或删除首块的机器不读维度参数，候选解保持不变。full 与 slot 之间使用恒等机器。
-
-定义入口 Q1.Observer.Reductions.Definitions
-
-- @reduction.inclusion Q1.Observer.Reductions.feasibleSet_inclusion - §3.1 可行集包含
-- @reduction.stack Q1.Observer.Reductions.io_equiv_full - §3.3 输出独立与堆叠满秩
-- @reduction.slot Q1.Observer.Reductions.full_equiv_slot - §3.4 满秩与规定行
-- @reduction.compose Q1.Observer.Reductions.onlySlotNeeded - §3.5 仅需规定行
-- @rational.stack Q1.Observer.Reductions.rat_io_equiv_full_poly - §3.3 有理输出独立双向
-- @rational.slot Q1.Observer.Reductions.rat_full_equiv_slot_poly - §3.4 有理满秩双向
-- @rational.compose Q1.Observer.Reductions.rat_onlySlotNeeded_poly - §3.5 有理规定行双向
-- @uniform.stack Q1.Observer.Reductions.uniformIoToFullStack - §3.3 统一维度·IoToFullStack
-- @uniform.unstack Q1.Observer.Reductions.uniformFullStackToIO - §3.3 统一维度·FullStackToIO
-- @uniform.relax Q1.Observer.Reductions.uniformFullToSlot - §3.4 统一维度·FullToSlot
-- @uniform.restore Q1.Observer.Reductions.uniformSlotToFull - §3.4 统一维度·SlotToFull
-- @uniform.compose Q1.Observer.Reductions.uniformOnlySlotToStack - §3.5 统一维度·OnlySlotToStack
-- @uniform.inverse Q1.Observer.Reductions.uniformSlotStackToOnly - §3.5 统一维度·SlotStackToOnly
-
-<a id="result-01-03-03"></a>
-
-### 01.03.03 前后端与模型提升
-
-[正文](../docs/成果/01_问题定义及问题基本性质/01.03_其他目标模型与归约/01.03.03_模型问题的上标与前后端.md) · 分别核对 slot、full、io 的偏移量及无穷分支。最优阶等式和输出提升以固定行满秩为前提；较弱前提下已证的前端等式可以特化到正文实例。
-
-定义入口 Q1.Observer.Lifting.Definitions
-
-- @lift.optimum Q1.Observer.Lifting.OPT_mu_eq_MINDEC_mu - §3.5 模型最优阶
-- @lift.minimum Q1.Observer.Lifting.MINDEC_mu_frontEnd - §3.5 原生最小行数
-- @lift.slot Q1.Observer.Lifting.MINDEC_mu_frontEnd_slot - §3.5 规定行前端
-- @lift.full Q1.Observer.Lifting.MINDEC_mu_frontEnd_full - §3.5 满秩前端
-- @lift.io Q1.Observer.Lifting.MINDEC_mu_frontEnd_io - §3.5 独立前端
-- @lift.front Q1.Observer.Lifting.OPT_mu_frontEnd lift.minimum,lift.optimum §3.5 最优阶前端
-- @lift.optSlot Q1.Observer.Lifting.OPT_mu_frontEnd_slot - §3.5 规定行最优阶
-- @lift.optFull Q1.Observer.Lifting.OPT_mu_frontEnd_full - §3.5 满秩最优阶
-- @lift.optIO Q1.Observer.Lifting.OPT_mu_frontEnd_io - §3.5 独立最优阶
-- @lift.correct Q1.Observer.Lifting.OPT_FIND_mu_correct - §3.6 模型构造提升
-- @lift.answer Q1.Foundations.modelAnswer lift.correct §3.6 模型输出规格
+以上是数学任务分解。完整陈述、支撑步骤和反例并不逐行对应公开定理。73 个定义节点另作语义复核。已有 63 组类型检查只涵盖[LeanArchitect 阅读页](../generated/foundations.md)中的目标。后续若需要独立引用 实复秩桥接或具体成本界，应先核查已有证明覆盖范围，缺少时另立规格。

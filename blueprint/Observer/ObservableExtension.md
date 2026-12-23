@@ -8,27 +8,18 @@
 
 ## 如何检查证明
 
-1. **补行**。夹逼判据取 $M=I$、$W=\mathcal O_C$。下包含来自功能可观测性，上包含来自单位矩阵行空间为全空间。维数单调性排除自然数减法截断。这里用到判据的逆向。
+1. **补行**。把可观测矩阵堆在固定块下方。功能可观测性保证堆叠后的行空间恰为可观测空间。在模去固定行空间的商空间中选基，按互异下标取原行。
 2. **换域**。先把两个实矩阵的行空间等式转到复域，再交换复化与可观测矩阵构造。仅有秩相等无法推出行空间相等。
 3. **验证秩**。递增空间稳定给出不变性。对每个频率，矩阵束行空间加上 $CA,C$ 的行空间后恢复整个可观测空间，故两个秩条件成立。
 4. **削弱结论**。忘掉行空间等式得到自由行数可行性，再换算为总行数。满行秩时消去 $r_0$。仅有总行数结论无法反推主规格。
 
 ## 边界
 
-$r=0$ 时允许空矩阵。固定行相关时仍保留全部原行。这里不验证最优性、可执行算法或位复杂度。下表列出需人工理解的直接证明责任，基础库内部推导由 Lean 检查。各行首列是稳定 ID，依赖用空格分隔，按先决条件在前排列。
+$r=0$ 时允许空矩阵。固定行相关时仍保留全部原行。这里不验证最优性、可执行算法或位复杂度。
 
-| ID | 责任 | Lean 声明 | 依赖 |
-|---|---|---|---|
-| control.functional | 定义 · 固定行包含 | functionalObservable | |
-| observer.algebraic | 定义 · 代数条件 | rankConditionA | |
-| observer.spectral | 定义 · 全频率条件 | rankConditionB | |
-| algebra.extension | 支撑 · 夹逼判据取单位阵 | sandwich_criterion | |
-| algebra.complexRows | 支撑 · 复化保持行空间等式 | rowSpace_complexify_eq_of_rowSpace_eq | |
-| control.complexRows | 支撑 · 复化与可观测矩阵可交换 | complexify_observabilityRows | |
-| control.invariant | 支撑 · 可观测空间不变性 | observableRowSpace_invariant | |
-| observer.pencil | 支撑 · 矩阵束行空间 | rowSpace_pencil_sup_eq_observable | control.invariant |
-| observer.sufficient | 支撑 · 复域秩条件 | rankConditions_of_observable | control.invariant observer.pencil |
-| observer.extension | 核心 · 指定行数和空间的见证 | exists_validRowBlock_of_functionalObservable | control.functional observer.algebraic observer.spectral algebra.extension algebra.complexRows control.complexRows observer.sufficient |
-| observer.free | 推论 · 自由行数 | exists_feasibleFree_of_functionalObservable | observer.extension |
-| observer.total | 推论 · 总行数 | exists_feasible_of_functionalObservable | observer.free |
-| observer.full | 推论 · 满行秩 | feasible_of_full_row_rank | observer.total |
+## 支撑引理
+
+- [选行](../../lean/Q1/LinearAlgebra/RowSpace/Selection.lean)的 select_rows 在任意域上给出互异下标。
+- [实复桥接](../../lean/Q1/Observer/Model/Internal/Feasibility.lean)中，rowSpace_complexify_eq_of_rowSpace_eq 传递行空间等式，complexify_observabilityRows 交换复化与可观测矩阵构造。
+- [频率条件](../../lean/Q1/Observer/Model/Internal/Observability.lean)中，rowSpace_pencil_sup_eq_observable 逐频率证明行空间相等，rankConditions_of_observable 合并两条秩条件。
+- [存在性证明](../../lean/Q1/Observer/Existence/ObservableExtension.lean)按见证、自由行数、总行数、满秩特例逐步推导。公开结论分别引用内部证明，LeanArchitect 因而可能给它们列出相同的前置节点。上述推导顺序用于阅读，实际依赖见[依赖页](../../generated/foundations.graph.md)。

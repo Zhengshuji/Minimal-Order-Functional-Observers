@@ -3,7 +3,7 @@ import Q1.Algorithm.BinarySearch.Definitions
 namespace Q1.Algorithm.BinarySearch
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 open Q1.Observer.Optimization
 

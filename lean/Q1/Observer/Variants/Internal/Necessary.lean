@@ -5,7 +5,7 @@ import Q1.Observer.Variants.Statements
 namespace Q1.Observer.Variants
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 
 /-- 三层行堆叠的秩不超过前两层与第三层的秩之和。 -/

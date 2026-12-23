@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Optimization.Definitions
 
 /-!
@@ -19,7 +20,7 @@ import Q1.Observer.Optimization.Definitions
 namespace Q1.Algorithm.BinarySearch
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 open Q1.Observer.Optimization
 
@@ -59,10 +60,18 @@ def boundedSearch (accept : ℕ → Bool) (fuel lo hi : ℕ) : Option ℕ × ℕ
   else (none, 1)
 
 /-- 燃料取区间长度的对数。 -/
+@[blueprint "def.boundedBinarySearch"
+  (title := /-- 01.02.03 §3.5 有界二分 -/)
+  (statement := /-- 空窗直接失败，否则先测试右端点，再用 $\lceil\log_2(b-a+1)\rceil$ 步预算二分，同时记录判定次数。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def boundedBinarySearch (accept : ℕ → Bool) (lo hi : ℕ) : Option ℕ × ℕ :=
   boundedSearch accept (Nat.clog 2 (hi - lo + 1)) lo hi
 
 /-- 对 `DEC` oracle 的窗口最小可行行数二分。 -/
+@[blueprint "def.binarySearchMINDEC"
+  (title := /-- 01.02.03 §3.5 行数搜索 -/)
+  (statement := /-- 以判定器为输入，返回窗口二分的可选行数与调用次数。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def binarySearchMINDEC (accept : ℕ → Bool) (lo hi : ℕ) : Option ℕ × ℕ :=
   boundedBinarySearch accept lo hi
 

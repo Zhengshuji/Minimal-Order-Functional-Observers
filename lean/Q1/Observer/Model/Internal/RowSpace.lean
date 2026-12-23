@@ -1,11 +1,10 @@
 import Q1.LinearAlgebra.RowSpace.Actions
-import Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich.Main
 import Q1.Observer.Model.Statements
 
 namespace Q1.Observer.Model
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 variable {K : Type*} [Field K]
 
 export Q1.LinearAlgebra.RowSpace (rowSpace_zero

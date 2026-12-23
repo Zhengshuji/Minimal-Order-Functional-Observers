@@ -1,10 +1,11 @@
+import Architect
 import Q1.ControlTheory.Observability.Definitions
 import Q1.LinearAlgebra.RowSpace.Actions
 
 /-! 单调滤过在第 n 步稳定，从而得到右乘 A 的不变性。 -/
 namespace Q1.ControlTheory.Observability
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 variable {K : Type*} [Field K]
 
 open Q1.LinearAlgebra.RowSpace
@@ -39,6 +40,11 @@ theorem obsStage_stable_of_eq {n p : ℕ} (A : Matrix (Fin n) (Fin n) K)
         _ = obsStage A C (j + 1 + 1) := rfl
 
 /-- 环境维数为 `n` 时，第 `n` 步后的滤过已经稳定。 -/
+@[blueprint "control.stable"
+  (title := /-- 01.01.01 §4.7 滤过稳定 -/)
+  (statement := /-- 任意域上 $V_n=V_{n+1}$。 -/)
+  (proof := /-- 滤过递增，连续两层相等时由递推永远稳定，否则前 $n$ 次严格增长已达到环境维数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem obsStage_stable {n p : ℕ} (A : Matrix (Fin n) (Fin n) K)
     (C : Matrix (Fin p) (Fin n) K) :
     obsStage A C n = obsStage A C (n + 1) := by
@@ -121,6 +127,11 @@ theorem observableRowSpace_eq_obsStage {n p : ℕ} (A : Matrix (Fin n) (Fin n) K
     observableRowSpace A C = obsStage A C n := by
   rw [observableRowSpace_eq_iSup, obsStage_eq_iSup]
 
+@[blueprint "control.invariant"
+  (title := /-- 01.01.01 §4.7 右作用不变性 -/)
+  (statement := /-- 任意域上 $\mathcal O_C A\subseteq\mathcal O_C$。 -/)
+  (proof := /-- 把前 $n$ 个幂次的行张成空间识别为 $V_n$，右乘的像包含于 $V_{n+1}=V_n$。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem observableRowSpace_invariant {n p : ℕ} (A : Matrix (Fin n) (Fin n) K)
     (C : Matrix (Fin p) (Fin n) K) :
     (observableRowSpace A C).map (Matrix.vecMulLinear A) ≤ observableRowSpace A C := by

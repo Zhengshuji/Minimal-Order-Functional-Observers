@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Model.Main
 import Q1.Complexity.InputEncoding.Main
 import Q1.Observer.Optimization.Main
@@ -14,12 +15,17 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 
 /-- Claim 01.03.02.1：模型包含关系。 -/
+@[blueprint "reduction.inclusion"
+  (title := /-- 01.03.02 §3.1 可行集包含 -/)
+  (statement := /-- 每个总行数下，输出独立解集包含于满秩解集，后者包含于普通解集。 -/)
+  (proof := /-- 堆叠秩达到输出秩与总行数之和迫使设计满行秩，再忘去附加秩条件。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem feasibleSet_inclusion {n p r0 : ℕ} (D : SystemData n p r0) (q : ℕ) :
     ModelFIND .io D q ⊆ ModelFIND .full D q ∧
       ModelFIND .full D q ⊆ ModelFIND .slot D q := by
@@ -62,6 +68,11 @@ theorem feasibleSet_inclusion {n p r0 : ℕ} (D : SystemData n p r0) (q : ℕ) :
 example : feasibleSet_inclusion_statement := @feasibleSet_inclusion
 
 /-- Claim 01.03.02.3：输出独立模型与扩充行满秩模型的等价。 -/
+@[blueprint "reduction.stack"
+  (title := /-- 01.03.02 §3.3 输出独立与堆叠满秩 -/)
+  (statement := /-- 在$\operatorname{rank}C=p$ 下，输出独立实例与固定块扩为 $[L_0;C]$ 的满秩像实例之间存在双向可接受解归约。 -/)
+  (proof := /-- 新增输出行及其右乘像被 $[CA;C]$ 吸收，扩充满秩恰等价于输出独立。逆向只对堆叠像删行，两个方向保留自由块及其最小行数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem io_equiv_full {n p r0 : ℕ} :
     ModelEquiv
       (fun I : IOInstances n p r0 => Candidate I.val)
@@ -112,6 +123,11 @@ theorem io_equiv_full {n p r0 : ℕ} :
 example : io_equiv_full_statement := @io_equiv_full
 
 /-- Claim 01.03.02.4：行满秩模型与规定行模型的等价。 -/
+@[blueprint "reduction.slot"
+  (title := /-- 01.03.02 §3.4 满秩与规定行 -/)
+  (statement := /-- 在$\operatorname{rank}L_0=r_0$ 下，满秩实例与同数据的普通实例之间存在双向可接受解归约。 -/)
+  (proof := /-- 忘去满秩条件保留有效性。反向在最小行数处，若秩不足则可选行压缩，矛盾，两个方向保留自由块及其最小行数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem full_equiv_slot {n p r0 : ℕ} :
     ModelEquiv
       (fun I : FullInstances n p r0 => Candidate I.val)
@@ -134,6 +150,11 @@ theorem full_equiv_slot {n p r0 : ℕ} :
 example : full_equiv_slot_statement := @full_equiv_slot
 
 /-- Claim 01.03.02.5：仅需考虑固定行块为 `[L₀;C]` 的规定行模型。 -/
+@[blueprint "reduction.compose"
+  (title := /-- 01.03.02 §3.5 仅需规定行 -/)
+  (statement := /-- 在$\operatorname{rank}C=p,\ \operatorname{rank}L_0=r_0,\ \operatorname{rank}[C;L_0]=p+r_0$ 下，输出独立实例与固定块扩为 $[L_0;C]$ 的普通像实例之间存在双向可接受解归约。 -/)
+  (proof := /-- 先堆叠输出，联合秩假设确保新固定块满行秩，再在最小行数处消去满秩约束，两个方向保留自由块及其最小行数。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem onlySlotNeeded {n p r0 : ℕ} :
     ModelEquiv
       (fun I : OnlySlotInstances n p r0 => Candidate I.val)

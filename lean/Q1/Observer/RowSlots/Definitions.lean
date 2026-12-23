@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Model.Definitions
 
 /-!
@@ -25,11 +26,21 @@ open Matrix
 open Q1.Observer.Model
 
 /-- 规定行模型的一个可行设计：自由行块与两条秩条件。 -/
+@[blueprint "def.RowSlotModel"
+  (uses := [ValidRowBlock])
+  (title := /-- 01.02.01 §3.1 规定行模型 -/)
+  (statement := /-- 在给定 $q$ 下记录自由块与其有效性证明。即使自然数减法截断，$q<r_0$ 时该类型也为空。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 structure RowSlotModel {n p r0 : ℕ} (D : SystemData n p r0) (q : ℕ) where
   R : Matrix (Fin (q - r0)) (Fin n) ℝ
   valid : ValidRowBlock D q R
 
 /-- 行槽模型族：参数集 `Q` 是一个行数区间或全体非负行数。 -/
+@[blueprint "def.RowSlotFamily"
+  (uses := [BoundedWindow])
+  (title := /-- 01.02.01 §3.2 行槽族 -/)
+  (statement := /-- 允许集 $Q$ 为有界窗口或 $[r_0,\infty)\cap\mathbb N$。允许考察的行数无需可行。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 structure RowSlotFamily {n p r0 : ℕ} (D : SystemData n p r0) where
   Q : Set ℕ
   shape : (∃ W : BoundedWindow r0, Q = Set.Icc W.lo W.hi) ∨ Q = Set.Ici r0

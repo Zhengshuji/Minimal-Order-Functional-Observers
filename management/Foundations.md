@@ -2,15 +2,35 @@
 
 [Lean 模块导读](../lean/Q1/Foundations/README.md) · [通用控制理论规格](../lean/Q1/ControlTheory/Observability/Statements.lean)
 
-先读[八个主题的数学蓝图](../blueprint/Foundations.md)，再用[命题与证明对照表](../generated/foundations.md)定位源码。只关心代码时，可分别从[规格](../lean/Q1/Foundations/Statements.lean)、[实现](../lean/Q1/Foundations/Main.lean)、[审计](../lean/Q1/Audit/Foundations.lean)进入。
+先读[全节数学蓝图](../blueprint/Foundations.md)，再用[命题与证明对照表](../generated/foundations.md)定位源码。只关心代码时，可分别从[规格](../lean/Q1/Foundations/Statements.lean)、[实现](../lean/Q1/Foundations/Main.lean)、[审计](../lean/Q1/Audit/Foundations.lean)进入。
 
-## 本轮验收
+## 当前构建边界
+
+Lean、Mathlib 和 LeanArchitect 锁定为 v4.35.0。默认目标为 Q1.Foundations.Main。Lake 库只枚举新理论模块与 Section 01 审计。隔离验收从三个入口逐步复制源码，规格阶段只放入 23 个规格模块，全部阶段共 78 个文件。不需要原项目的编译产物、转发模块、Q1.Tools、旧章节或归档。
+
+[行空间基础](../lean/Q1/LinearAlgebra/RowCore/Definitions.lean)与[复杂度接口](../lean/Q1/Complexity/Machine/Definitions.lean)分开定义和证明。可观测扩充直接在固定行空间的商空间中从可观测矩阵选行。选行同时服务于已有见证的压缩，两处均保留全部固定行。
+
+## 蓝图与原文
+
+八篇成果的第 3 节按原文编号定位。每个公开定义或定理在声明处写 LeanArchitect 注解，稳定标签与 Lean 全名分开。标题中的文章号和段号指向原成果，陈述保留量词、底域和边界，定理另写证明思路。定义没有证明完成状态。当前有 73 个定义节点和 63 个定理节点。标签会成为 LaTeX 文件名，因此即使忽略大小写也必须唯一。例如整数总位长用 def.bitsInt，最大位长用 def.maxBitsInt。[逐项阅读](../generated/foundations.md) · [推断依赖](../generated/foundations.graph.md)
+
+实际例子见[行槽结构](../lean/Q1/Observer/RowSlots/Definitions.lean)与[整数窗口证明](../lean/Q1/Foundations/Bridges.lean)。结构字段涉及的数学依赖可以用 uses 补入，其余由 LeanArchitect 解析。proofUses 只在需要补充数学引用时使用。无讨论编号时省略 discussion，已验收节点不设 notReady。原生 JSON 记录标注配置，实际依赖由 Node.inferUses 分别计算。公开定理还要赋给独立 Prop 并核对传递公理。
+
+## 数学责任
+
+本轮保留原有 61 个目标，追加两个独立规格。R1 将已证明的行空间替换纳入类型与公理审计。R3 用[任意域上的选行定理](../lean/Q1/LinearAlgebra/RowSpace/Selection.lean)和[实系统的可行性转移](../lean/Q1/Observer/Optimization/Selection.lean)取代原来借助夹逼判据构造任意替代行的证明。下游的最小阶等价与模型归约继续使用满秩特例，接口保持不变。
+
+核对 R3 时检查三个条件。下标是单射，长度是总秩减固定块秩，原固定块全部保留。固定行相关时，这个结论不能推出总行数等于阶。具体选行是存在性证明，不提供可执行算法。
+
+**切换 LeanArchitect 前的记录。** 在 5651040 基础上加入 observer.replace 与 slot.select 后，Lean 4.35.0 全新临时工程通过规格、实现与审计。规格闭包 23 个模块，隔离源集 80 个文件，63 个目标逐项通过类型与公理核对。仍有 linter 警告。8 项脚本测试通过。
+
+## 历史验收 a66a917
 
 Lean 4.35.0 在全新临时工程中依次通过规格、证明与审计三个目标。入口闭包共 77 个 Lean 源文件，独立规格占 23 个模块，61 个公开目标的类型与公理核对通过。无旧章节目录参与。另有 4 项框架测试通过，覆盖反向依赖、规格夹带证明、仅有命题的草稿及两层导入分离。仍有 linter 警告。该记录只对应本轮快照，变更后按下方命令重验。
 
-## 这次迁移如何划界
+## 原有 61 个目标如何划界
 
-八篇文章保留原阅读顺序。一篇可以包含多个结论，一个主题可在蓝图里分多行，纯定义文章 01.02.01 不计证明数量。原有 48 个公开目标加上以下 13 个补充目标，组成当前验收集合。辅助引理由主定理传递依赖检查，未把每条局部引理都列为独立成果。
+八篇文章保留原阅读顺序。一篇可以包含多个结论，一个主题可在蓝图里分多行，纯定义文章 01.02.01 不计证明数量。原有 48 个公开目标加上以下 13 个补充目标，组成当时的验收集合。辅助引理由主定理传递依赖检查，未把每条局部引理都列为独立成果。
 
 | 文档 | 新目标 | 如何复核 |
 |---|---|---|
@@ -27,53 +47,37 @@ Lean 4.35.0 在全新临时工程中依次通过规格、证明与审计三个�
 
 [行空间右作用](../lean/Q1/LinearAlgebra/RowSpace/Actions.lean)只用通用矩阵理论。[可观测空间](../lean/Q1/ControlTheory/Observability/Definitions.lean)只接收任意域上的 A 和 C。[滤过与不变性](../lean/Q1/ControlTheory/Observability/Invariance.lean)再引入右作用。实矩阵系统、固定行和两条秩条件在 Observer 层组合。今后需要不变性的证明可直接导入控制理论，无需导入整个观测器模型。
 
-通用层不得反向导入 Observer、Algorithm 或 Foundations，线性代数层不得依赖控制理论。规格层仅引入 Definitions、Statements、Interfaces 和已复用的公共库。实现层不能导入 Audit。公共库仍包含旧 Tools 的若干文件，迁出时按数学对象逐项替换。
+通用层不得反向导入 Observer、Algorithm 或 Foundations，线性代数层不得依赖控制理论。规格层仅引入 Definitions、Statements、Interfaces 和已复用的公共库。实现层不能导入 Audit。本组拒绝旧路径和占位证明。
 
-### 接入下一组成果
+## 接入下一组成果
 
-1. 先写一条可独立复核的数学规格。蓝图格式为 `- @稳定ID Lean全名 前置ID或短横线 §定位 说明`。关键前置 ID 用逗号分隔，依赖排在使用者之前。多个 Result 可以引用同一 ID，声明只登记一次。
-2. 将 `abbrev 名称_statement : Prop := ...` 放进领域 Statements。加入规格聚合入口并运行 `python scripts/lean/foundations.py --specs-only` 和 `lake build Q1.Foundations.Statements`。这一阶段不读取证明模块，也不要求先有同名定理。
-3. 冻结假设与输出后另写定理。若用到更一般的结果，增加一个同名适配定理给出特化过程。证明文件接入实现入口。类型审计由脚本生成，禁止直接修改生成文件。
-4. 新的独立成果组应另建聚合入口与蓝图，按需求导入已有主题。把组的蓝图、规格入口、实现入口、审计路径和生成页登记到 `scripts/lean/foundations.py` 的 `GROUP_CONFIGS`，再运行 `python scripts/lean/foundations.py --group <组名>`。跨组依赖只能引用已登记蓝图中的稳定节点 ID；旧章节目录的 import 由闭包检查拒绝。
+1. 先确定数学责任和独立 Prop，登记组入口并在 lakefile.toml 中加入所需模块。给 GROUP_CONFIGS 的新组设置 `"architect": True`。规格阶段允许尚未实现证明。
+2. 在公开声明上写 `@[blueprint "稳定标签" ...]`。项目的快速导航约定一个领域命名空间、独立一行开始的注解、形如 `02.01.01 §3.1 标题` 的 title 和显式 statement。定理同时提供 proof 及同命名空间的同名 _statement 规格。模块内部技术引理无需全部成为节点。
+3. 运行生成命令，检查源码定位和独立规格。新增章节可以复用导出器、类型配对、隔离构建和图检查。原文段落的组织与复核规则单独维护。尚未迁移的组仍使用自己的索引。
+4. 对照原文与 Lean 再复核一次。自动检查能验证段号存在、类型匹配、引用完整性与公理集合，无法判断自然语言和形式命题是否语义等价。
 
-## 哪些文件应当修改
-
-| 变更 | 修改位置 | 必查事项 |
-|---|---|---|
-| 章节调整 | docs 及蓝图定位 | 稳定 ID 不变，领域模块不随章节移动 |
-| 定理改变 | 先改独立声明和蓝图，再改证明 | 逐项比较对象、底域、量词、维度、前提和输出 |
-| 只换证明 | Proofs 或 Internal | 保持原规格，重跑类型和公理检查 |
-| 隐含数学事实 | 先在蓝图说明用途，再选领域 | 记录使用的外部定理和实例化条件，不能以文献引文代替 Lean 证明 |
-| 成本、构造或模型扩展 | 独立接口 | 分开登记存在性、输出关系、可执行性、运行界 |
-
-目前保留旧路径的 import 转发文件，仓库中的直接调用者改用领域命名空间。只保留 import 路径不等于保留旧全限定名称，外部代码需更新 open 和显式前缀。旧 results.json、Section01 语义复核和试点记录用于历史对照。基础库仍复用 Tools 中的线性代数与机器理论，独立构建不要求迁完所有公共数学库。
-
-## 仓库内验证
-
-在仓库根运行。仅在映射有变动时运行前两条重新生成。其余命令用于静态检查与架构测试。`foundations.py` 默认处理全部已登记组；`--group <组名>` 只处理一个组，`--specs-only` 只检查规格闭包。
+## 在仓库根目录验收
 
 ~~~sh
-python scripts/blueprint.py
-python scripts/lean/foundations.py
-python scripts/lean/check_section01_layout.py
-python scripts/lean/test_foundations.py
-python scripts/lean/foundations.py --specs-only
+python3 scripts/lean/foundations.py --group foundations --specs-only
+python3 scripts/lean/foundations.py --group foundations --check
+python3 scripts/lean/test_foundations.py ArchitectChecks
+python3 scripts/lean/check_section01_layout.py --group foundations --build
 ~~~
 
-日常在仓库的 lean 目录运行。只做命题形式化时，第一条即可。后两条用于证明和审计。
+修改注解或声明后，去掉第二条命令的 --check 更新阅读页和审计。证明依赖变化时，在最后一条命令加 --write-graph 更新依赖页，复核差异后按原命令重验。公理白名单为 propext、Classical.choice、Quot.sound。隔离构建目录会自动清理。
+
+## 保留本地导出文件
+
+在 lean 目录中运行以下命令。第一行只构建规格，第二行构建实现。第三行调用 LeanArchitect 的原生导出函数，在一个环境中处理全部导入模块，避免多进程重复加载 Mathlib。
 
 ~~~sh
 lake build Q1.Foundations.Statements
-lake build Q1.Foundations.Main
-lake build Q1.Audit.Foundations
+lake build
+lake env lean --run ../scripts/lean/ExportBlueprint.lean Q1.Foundations.Main
 ~~~
 
-在已配置 Lean 的 Linux 或 WSL 中，从仓库根运行完整检查。
+文件写入 `.lake/build/blueprint/`。library 目录含模块索引，module 目录含原生 JSON、LaTeX 和节点片段，Q1.Foundations.Main.graph.json 另含推断出的两类依赖。LaTeX 是供蓝图工程引用的片段，中文排版需相应的字体和宏包。也可用标准 Lake 目标 `lake build Q1:blueprintJson` 与 `lake build Q1:blueprint` 分别导出整个库。
 
-~~~sh
-python3 scripts/lean/check_section01_layout.py --build
-~~~
 
-工具只共享外部 Lake packages，临时目录没有仓库的 Q1 编译缓存。先构建规格，再构建实现，最后将每个定理赋给独立 Prop，逐项检查公理报告是否齐全。只允许 propext、Classical.choice、Quot.sound 的子集。若希望单独核查数学含义，仍需对照正文与独立声明。通过类型检查只能说明实现满足已写下的规格。
-
-后续批次与退出条件见[实施计划](Plan.md)。
+导出后在仓库根目录执行 `python3 scripts/blueprint.py --native --check`，核对原生 JSON、LaTeX 片段、节点标签和生成的依赖页。这个命令读取上次构建的结果。完整的隔离验收会重新编译并重新导出。专题阅读页由同一生成器按成果编号和段号筛选，无需再维护单独的依赖表。

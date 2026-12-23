@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Optimization.Main
 import Q1.Algorithm.BinarySearch.Internal.BinarySearch
 import Q1.Algorithm.BinarySearch.Proofs.Monotonicity
@@ -7,6 +8,11 @@ namespace Q1.Algorithm.BinarySearch
 open Q1.Observer.Model
 open Q1.Observer.Optimization
 
+@[blueprint "search.bisection"
+  (title := /-- 01.02.03 §3.5 一般二分与调用界 -/)
+  (statement := /-- 对单调布尔谓词与自然数窗口 $[a,b]$，二分无结果当且仅当窗内无真值，否则返回首个真值位置，调用次数至多 $1+\lceil\log_2(\max(b-a,0)+1)\rceil$。 -/)
+  (proof := /-- 空窗直接结束，右端为假时由单调性排除整窗。否则保留含首个真值的半区，每步区间长度至多为原长一半向上取整。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem boundedBinarySearch_spec (accept : ℕ → Bool) (lo hi : ℕ)
     (hmono : ∀ {x y}, x ≤ y → accept x = true → accept y = true) :
     ((boundedBinarySearch accept lo hi).1 = none ↔
@@ -24,6 +30,11 @@ theorem boundedBinarySearch_spec (accept : ℕ → Bool) (lo hi : ℕ)
 example : boundedBinarySearch_spec_statement := @boundedBinarySearch_spec
 
 /-- Claim 01.02.03.5：窗口二分返回窗口内最小可行行数或失败，并给出调用次数界。 -/
+@[blueprint "search.oracle"
+  (title := /-- 01.02.03 §3.5 规定行判定器 -/)
+  (statement := /-- 若 $r_0\le a$ 且判定器恰判定可行性，则自然数窗口 $[a,b]$ 内返回最小可行行数，无解恰返回空，调用次数至多 $1+\lceil\log_2(\max(b-a,0)+1)\rceil$。 -/)
+  (proof := /-- 可行性蕴含行数下界，补零给出单调性。代入一般二分规格。 -/)
+  (hasProof := true) (latexEnv := "theorem")]
 theorem binarySearchMINDEC_spec {n p r0 : ℕ} (D : SystemData n p r0)
     (accept : ℕ → Bool) {lo hi : ℕ} (hlo : r0 ≤ lo)
     (haccept : ∀ q, accept q = true ↔ DEC D q) :

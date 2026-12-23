@@ -3,7 +3,7 @@ import Q1.Observer.Model.Definitions
 namespace Q1.Observer.Model
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 
 /--
 01.01.01.2 代数条件 $(5a)$ 的复化等价形式。
@@ -35,12 +35,22 @@ abbrev rankConditionB_iff_complex_statement : Prop :=
       rawSpectral (complexify C) (complexify C * complexify A)
         (complexify L) (complexify L * complexify A)
 
+/-- R1. 更换行生成族同时保持两条秩条件。 -/
+abbrev rankConditions_congr_of_rowSpace_eq_statement : Prop :=
+  ∀ {p n : ℕ} {qType qType' : Type*}
+    [Fintype qType] [Fintype qType']
+    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    {L : Matrix qType (Fin n) ℝ} {L' : Matrix qType' (Fin n) ℝ}
+    (hL : rowSpace L = rowSpace L'),
+    (rankConditionA C A L ∧ rankConditionB C A L) ↔
+      (rankConditionA C A L' ∧ rankConditionB C A L')
+
 end Q1.Observer.Model
 
 namespace Q1.Observer.Model
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 
 /--
 01.01.01.7 功能可观测性给出满足两条秩条件的行块扩充。

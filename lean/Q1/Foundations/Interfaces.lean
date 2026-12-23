@@ -1,3 +1,4 @@
+import Architect
 import Q1.Observer.Lifting.Definitions
 import Q1.Algorithm.BinarySearch.Definitions
 
@@ -6,6 +7,10 @@ open Q1.Observer.Model Q1.Observer.Variants Q1.Observer.Optimization
 open Q1.Observer.Lifting Q1.Algorithm.BinarySearch
 
 /-- 先排除空区间。直接截断负上界会把空区间变成 [0,0]。 -/
+@[blueprint "def.integerSearch"
+  (title := /-- 01.02.03 §3.5 整数窗口 -/)
+  (statement := /-- 先排除 $b<a$，否则把两个整数端点截断至自然数后搜索。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def integerSearch (accept : ℕ → Bool) (a b : ℤ) : Option ℕ × ℕ :=
   if b < a then (none, 0) else binarySearchMINDEC accept a.toNat b.toNat
 
@@ -29,6 +34,10 @@ abbrev fullRankExtension_statement : Prop :=
 /-- some 保存总行数和相应维度的实矩阵，none 表示无解。 -/
 abbrev Answer (n r0 : ℕ) := Option (Σ q : ℕ, Matrix (Fin (q - r0)) (Fin n) ℝ)
 
+@[blueprint "def.CorrectAnswer"
+  (title := /-- 01.03.03 §3.4 输出关系 -/)
+  (statement := /-- 失败要求最优值为顶且处处无解，成功要求返回有效的 $(q,R)$ 且最优值为 $q$。 -/)
+  (hasProof := false) (latexEnv := "definition")]
 def CorrectAnswer {n r0 : ℕ} (opt : WithTop ℕ)
     (valid : ∀ q : ℕ, Matrix (Fin (q - r0)) (Fin n) ℝ → Prop) : Answer n r0 → Prop
   | none => opt = ⊤ ∧ ∀ q R, ¬ valid q R

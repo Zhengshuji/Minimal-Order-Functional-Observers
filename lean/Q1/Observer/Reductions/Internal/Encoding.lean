@@ -5,7 +5,7 @@ import Q1.Observer.Variants.Main
 import Q1.Observer.Reductions.Definitions
 import Q1.Observer.Reductions.Internal.BitLength
 import Mathlib
-import Q1.Tools.Complexity.PrefixBlock
+import Q1.Complexity.Machine.PrefixBlock
 
 /-! 01.03.02 的编码引理：字段/矩阵编码的长度与解码往返、实例编码单射。 -/
 
@@ -16,8 +16,8 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 

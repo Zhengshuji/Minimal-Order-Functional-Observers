@@ -5,7 +5,7 @@ import Q1.Observer.Variants.Statements
 namespace Q1.Observer.Variants
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 
 /-- 零行矩阵满足两条秩条件。 -/

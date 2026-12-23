@@ -4,8 +4,7 @@ import Q1.Observer.Model.Internal.Feasibility
 namespace Q1.Observer.Model
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
+open Q1.LinearAlgebra.RowCore
 variable {K : Type*} [Field K]
 
 export Q1.ControlTheory.Observability (obsStage_mono

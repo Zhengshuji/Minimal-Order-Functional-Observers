@@ -1,9 +1,17 @@
 # Lean 实施计划
 
+[Section 02 全节蓝图](../blueprint/Section02.md) · [Lean 实施批次与验收](Section02.md)
+
+02.02.01 已有[规格草案](../blueprint/FullColumn.md)。先复核正反向的输入和 §3.5 的解释，按[分工规则](Blueprint.md)分批交付。
+
 ## 当前基线
 
+Section 01 已切换至 [LeanArchitect](Foundations.md)。默认构建和 Lean CI 聚焦该组，原先跨章节的构建结果仅代表各自提交。Section 02 尚需将行空间与压缩条件的旧命名空间迁至新基础库，再接入相同的图与隔离检查。
+
+### 历史基线
+
 - a66a917 已验收 Section 01 的 8 篇文章、61 组公开命题与证明。独立规格闭包 23 个模块，审计闭包 77 个源文件。这里的数字只描述该提交。[边界与复现](Foundations.md)
-- 本轮（工作区未提交）按新框架验收 Section 02 的 02.01.01 与 02.01.02：
+- 提交 5651040按新框架验收 Section 02 的 02.01.01 与 02.01.02：
   - 02.01.01 验收 7 个公开目标（一般域秩恒等式、两条判据、因子化、秩相等、提升、内逆恢复公式）。规格入口 `Q1.Compression.Statements` 关闭于 5 个规格模块，隔离源集 25 个文件；7 个目标的类型与公理逐项通过，公理只含 `propext`、`Classical.choice`、`Quot.sound`。§3.10 的 `compression.distinct` 仍待澄清，独立于这 7 个目标。
   - 02.01.02 验收 4 个公开目标（两条投影形式、关键等式、含 `π_∞` 的等价形式）。规格入口 `Q1.Projections.Statements` 关闭于 9 个规格模块，隔离源集 30 个文件；4 个目标的类型与公理逐项通过。两篇的验收命令为 `python3 scripts/lean/check_section01_layout.py --group compression --build` 与 `--group projections --build`。
   - 检查脚本已按组配置（Foundations、Compression、Projections），允许引用已登记的跨组节点；框架测试 7 项通过，见 [test_foundations.py](../scripts/lean/test_foundations.py)。Section 01 的 61 组映射与生成文件不变。
@@ -20,7 +28,7 @@
 | D　02.01.02 与公共层 | 部分完成 | 02.01.02 的 4 个目标与投影定义已完成并独立验收；两套 RowSpace、RealComplexRank、MinorRank 的类型与调用者比对待做 |
 | E　扩展与自动检查 | 待做 | 新入口和蓝图检查作为独立任务接入 CI，逐项核对旧检查覆盖后再替换 |
 
-下一步按 `02.02.01、02.02.02、02.03–02.05` 迁移 Section 02 的剩余文章；先完成 D 的公共层比对，再决定各篇是复用还是新写公共接口。每篇只承诺其蓝图登记的稳定节点。
+下一步按[实施批次](Section02.md)推进。先核对公共层接口，再分开处理坐标恢复与商空间实现。有理工具可独立开展。按数学责任验收，按正文编号回查。
 
 ## 后续理论路线
 

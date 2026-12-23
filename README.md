@@ -5,6 +5,8 @@
 
 ## 新理论库
 
+Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foundations.graph.md) · [隔离验收和蓝图导出](management/Foundations.md)。默认 Lake 构建范围为 Section 01。后续章节的链接供迁移时查阅。
+
 [Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
 
 规格入口为 [Q1.Foundations.Statements](lean/Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](lean/Q1/Foundations/Main.lean)。

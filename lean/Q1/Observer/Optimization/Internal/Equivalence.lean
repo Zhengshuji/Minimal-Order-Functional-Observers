@@ -1,3 +1,4 @@
+import Q1.Observer.Optimization.Selection
 import Q1.Observer.Model.Main
 import Q1.Observer.RowSlots.Main
 import Q1.Observer.Optimization.Statements
@@ -6,8 +7,7 @@ namespace Q1.Observer.Optimization
 
 open Matrix
 open Q1.Observer.Model
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.LinearAlgebra.Subsection02_Subspaces.Sandwich
+open Q1.LinearAlgebra.RowCore
 
 /-- 规定行满秩时，任意可行设计的总行数不小于 `r₀`。 -/
 theorem rank_ge_of_validRows {n p r0 : ℕ} (D : SystemData n p r0)
@@ -35,44 +35,11 @@ theorem exists_validRows_of_rank {n p r0 : ℕ} (D : SystemData n p r0)
     ∃ R' : Matrix (Fin ((Matrix.fromRows D.L0 R).rank - r0)) (Fin n) ℝ,
       ValidRows D ((Matrix.fromRows D.L0 R).rank - r0) R' ∧
         (Matrix.fromRows D.L0 R').rank = (Matrix.fromRows D.L0 R).rank := by
-  classical
-  let L := Matrix.fromRows D.L0 R
-  let W := rowSpace L
-  let r' := L.rank - r0
-  have hW0 : rowSpace (D.L0 * (1 : Matrix (Fin n) (Fin n) ℝ)) ≤ W := by
-    rw [Matrix.mul_one]
-    dsimp [W, L]
-    rw [rowSpace_fromRows]
-    exact le_sup_left
-  have hWT : W ≤ rowSpace (1 : Matrix (Fin n) (Fin n) ℝ) := by
-    rw [rowSpace_one_eq_top]
-    exact le_top
-  have hWdim : Module.finrank ℝ ↥W = L.rank := by
-    dsimp [W]
-    rw [rank_eq_finrank_rowSpace]
-  have hL0dim : Module.finrank ℝ ↥(rowSpace (D.L0 * (1 : Matrix (Fin n) (Fin n) ℝ))) = r0 := by
-    rw [Matrix.mul_one, ← rank_eq_finrank_rowSpace, hrank0]
-  have hge : r0 ≤ L.rank := by
-    simpa [L] using rank_ge_of_validRows D hrank0 hR
-  have hdim : Module.finrank ℝ ↥W ≤
-      Module.finrank ℝ ↥(rowSpace (D.L0 * (1 : Matrix (Fin n) (Fin n) ℝ))) + r' := by
-    rw [hWdim, hL0dim]
-    dsimp [r']
-    omega
-  obtain ⟨R', hR'⟩ := (sandwich_criterion D.L0 (1 : Matrix (Fin n) (Fin n) ℝ)).2 W hW0 hWT hdim
-  have hrowW : rowSpace (Matrix.fromRows D.L0 R') = W := by
-    simpa [Matrix.mul_one] using hR'
-  have hrow : rowSpace (Matrix.fromRows D.L0 R') = rowSpace L := by
-    simpa [W] using hrowW
-  have hcondL : rankConditionA D.C D.A L ∧ rankConditionB D.C D.A L := by
-    simpa [ValidRows, L] using hR
-  have hcondL' : rankConditionA D.C D.A (Matrix.fromRows D.L0 R') ∧
-      rankConditionB D.C D.A (Matrix.fromRows D.L0 R') :=
-    (rankConditions_congr_of_rowSpace_eq D.C D.A hrow.symm).mp hcondL
-  have hvalid : ValidRows D (L.rank - r0) R' := by
-    simpa [ValidRows] using hcondL'
-  have hrank' : (Matrix.fromRows D.L0 R').rank = L.rank := by
-    rw [rank_eq_finrank_rowSpace, rank_eq_finrank_rowSpace, hrow]
-  exact ⟨R', hvalid, by simpa [L] using hrank'⟩
+  have h := select_validRows D R hR
+  rw [hrank0] at h
+  obtain ⟨e, he, hv⟩ := h
+  refine ⟨R.submatrix e id, hv, ?_⟩
+  rw [rank_eq_finrank_rowSpace, he]
+  exact (rank_eq_finrank_rowSpace _).symm
 
 end Q1.Observer.Optimization

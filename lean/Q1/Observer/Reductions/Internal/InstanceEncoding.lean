@@ -5,7 +5,7 @@ import Q1.Observer.Variants.Main
 import Q1.Observer.Reductions.Definitions
 import Q1.Observer.Reductions.Internal.Encoding
 import Q1.Observer.Reductions.Internal.RationalModel
-import Q1.Tools.Complexity.PrefixMachine
+import Q1.Complexity.Machine.PrefixMachine
 
 /-! 01.03.02 的机器证书与编码单射/运行界：实例映射的 TM2 证书与打包编码单射。 -/
 
@@ -16,8 +16,8 @@ open Q1.Observer.Model
 open Q1.Complexity.InputEncoding
 open Q1.Observer.Variants
 open Q1.Observer.Optimization
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
-open Q1.Tools.Complexity
+open Q1.LinearAlgebra.RowCore
+open Q1.Complexity.Machine
 open Computability
 
 

@@ -14,17 +14,10 @@ jobs:
         with:
           lake-package-directory: lean
           auto-config: false
-          build: true
-      - name: Build every formal target
-        working-directory: lean
-        run: lake build Q1.Section00_EquivalentReformulation.Main Q1.Section04_MinimalOrder.Main Q1.Section02_FeasibilityCertificates.Main Q1.Section03_ParametricComplexity.Main Q1.Section05_FibreGeometry.Main Q1.Section06_Kronecker.Main Q1.All
-      - name: Dependency closure
+          build: false
+      - name: Verify Section 01 in isolation
+        env:
+          LEAN_NUM_THREADS: 3
         run: |
-          python scripts/lean/check_dependency_closure.py
-          python scripts/lean/check_dependency_closure.py --self-test
-      - name: Mapping check
-        run: python scripts/lean/check_mapping.py
-      - name: Import policy
-        run: python scripts/lean/check_import_graph.py
-      - name: Placeholder policy
-        run: python scripts/lean/check_no_placeholders.py
+          python3 scripts/lean/test_foundations.py ArchitectChecks
+          python3 scripts/lean/check_section01_layout.py --group foundations --build

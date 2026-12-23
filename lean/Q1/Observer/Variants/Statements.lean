@@ -3,7 +3,7 @@ import Q1.Observer.Variants.Definitions
 namespace Q1.Observer.Variants
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 
 /--
@@ -23,7 +23,7 @@ end Q1.Observer.Variants
 namespace Q1.Observer.Variants
 
 open Matrix
-open Q1.Tools.LinearAlgebra.Subsection01_Compression.CompressionCriterion
+open Q1.LinearAlgebra.RowCore
 open Q1.Observer.Model
 
 /--
