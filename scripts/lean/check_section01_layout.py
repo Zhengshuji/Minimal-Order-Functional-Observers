@@ -1,4 +1,4 @@
-"""Check the domain-based Section 01 migration. Run --build from Linux/WSL."""
+"""Check a theory group's blueprint, statement closure and isolated build."""
 import argparse
 import re
 import shutil
@@ -7,22 +7,27 @@ import sys
 import tempfile
 from pathlib import Path
 
-from foundations import ROOT, LEAN, AUDIT, closure
+from foundations import ROOT, LEAN, closure, group
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--build", action="store_true")
+parser.add_argument("--group", default="foundations")
 args = parser.parse_args()
-for script in ("scripts/blueprint.py", "scripts/lean/foundations.py"):
-    subprocess.run([sys.executable, ROOT / script, "--check"], check=True)
 
-targets = ["Q1.Foundations.Statements", "Q1.Foundations.Main", "Q1.Audit.Foundations"]
-sources = closure(targets[-1])
-names = set(re.findall(r"^#print axioms (\S+)", AUDIT.read_text(encoding="utf8"), re.M))
-print(f"Isolated source set: {len(sources)} files, {len(names)} audit targets.")
+subprocess.run([sys.executable, ROOT / "scripts/blueprint.py", "--check"], check=True)
+subprocess.run([sys.executable, ROOT / "scripts/lean/foundations.py",
+                "--group", args.group, "--check"], check=True)
+
+g = group(args.group)
+audit_module = ".".join(g.audit.relative_to(LEAN).with_suffix("").parts)
+targets = [g.spec, g.impl, audit_module]
+sources = closure(audit_module)
+names = set(re.findall(r"^#print axioms (\S+)", g.audit.read_text(encoding="utf8"), re.M))
+print(f"{g.name}: isolated source set {len(sources)} files, {len(names)} audit targets.")
 if not args.build:
     sys.exit(0)
 
-with tempfile.TemporaryDirectory(prefix="observer-foundations-") as tmp:
+with tempfile.TemporaryDirectory(prefix=f"observer-{g.name}-") as tmp:
     out = Path(tmp)
     for file in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
         shutil.copy2(LEAN / file, out / file)
@@ -38,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix="observer-foundations-") as tmp:
         shutil.copy2(path, dest)
     for target in targets:
         subprocess.run(["lake", "build", target], cwd=out, check=True)
-    run = subprocess.run(["lake", "env", "lean", AUDIT.relative_to(LEAN)],
+    run = subprocess.run(["lake", "env", "lean", g.audit.relative_to(LEAN)],
                          cwd=out, text=True, encoding="utf8", stdout=subprocess.PIPE, check=True)
     print(run.stdout)
     reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", run.stdout)

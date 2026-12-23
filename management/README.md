@@ -9,7 +9,7 @@
 | 接手一次任务 | [实施计划和当前批次](Plan.md) → [操作与行为准则](Guide.md) |
 | 核对一条结论 | [数学蓝图](../blueprint/Foundations.md) → [命题和证明对照](../generated/foundations.md) → 正文 |
 | 扩展 Lean | [领域模块导读](../lean/Q1/Foundations/README.md) → [依赖规则与验收命令](Foundations.md) |
-| 处理第一个新主题 | [02.01.01 工作单](../blueprint/Compression.md) |
+| 处理新主题 | [02.01.01 压缩判据蓝图](../blueprint/Compression.md) → [02.01.02 投影条件蓝图](../blueprint/Projections.md) |
 
 ## 维护责任
 

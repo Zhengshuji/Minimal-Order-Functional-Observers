@@ -7,7 +7,12 @@
 
 [Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
 
-规格入口为 [Q1.Foundations.Statements](lean/Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](lean/Q1/Foundations/Main.lean)。后面的旧成果树仅供迁移时参考。
+规格入口为 [Q1.Foundations.Statements](lean/Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](lean/Q1/Foundations/Main.lean)。
+
+- 02.01.01 压缩判据：[蓝图](blueprint/Compression.md) · [阅读指南](generated/compression.md) · [规格入口](lean/Q1/Compression/Statements.lean) · [证明入口](lean/Q1/Compression/Main.lean)
+- 02.01.02 子空间表示与投影条件：[蓝图](blueprint/Projections.md) · [阅读指南](generated/projections.md) · [规格入口](lean/Q1/Projections/Statements.lean) · [证明入口](lean/Q1/Projections/Main.lean)
+
+后面的旧成果树仅供迁移时参考。
 
 ## 历史结构（不再执行）
 
@@ -19,8 +24,8 @@
 - **核心成果摘要（先读这个）**：[docs/核心成果摘要.md](docs/核心成果摘要.md)
 - 成果索引（Section 总览、全部 Result、证明依赖 DAG）：[docs/成果/索引.md](docs/成果/索引.md)
 - 文档体系说明：[docs/README.md](docs/README.md)
-- 问题定义及分析：[docs/问题定义及分析.md](docs/问题定义及分析.md)
-- 全局定义表（符号表）：[docs/全局定义表.md](docs/全局定义表.md)
+- 问题定义及分析：[docs/成果/archieve/问题定义及分析.md](docs/成果/archieve/问题定义及分析.md)
+- 全局定义表（符号表）：[docs/成果/archieve/全局定义表.md](docs/成果/archieve/全局定义表.md)
 - 文献综述：[docs/文献综述.md](docs/文献综述.md)
 - Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
 
@@ -66,7 +71,7 @@
 ### 说明
 
 - 编号 `XX.YY.ZZ` 只表达分类归属，不表达数学依赖；每个 Result 树形唯一归属。
-- 研究方向不代表假设集合；每条成果的假设见其第 2 节（[问题定义及分析](docs/问题定义及分析.md) 登记模型与阶数约定）。
+- 研究方向不代表假设集合；每条成果的假设见其第 2 节（[问题定义及分析](docs/成果/archieve/问题定义及分析.md) 登记模型与阶数约定）。
 - Lean 侧同名 Section/Subsection（`lean/Q1/SectionXX_*/SubsectionYY_*/`）与这里一一对应。
 - 例：`05.02.01` 表示 Section05 的 Subsection02 的第 1 个 Result。
 
