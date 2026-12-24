@@ -1,0 +1,37 @@
+
+name: Deploy Lean Docs and Blueprint
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/blueprint-observable-extension
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build API documentation and Blueprint
+        uses: leanprover-community/docgen-action@main
+        with:
+          lake-package-directory: "."
+          api-docs: true
+          blueprint: true
+          build-page: false
+          deploy: true
