@@ -22,7 +22,10 @@ concurrency:
 jobs:
   deploy:
     name: Build and deploy documentation
-    runs-on: ubuntu-latest
+    # Pin to 24.04: on the newer ubuntu-latest image (26.04, kernel 7.0)
+    # doc-gen4's large retained heap makes Lake's fork of git helper
+    # processes fail with ENOMEM ("resource exhausted, error code 12").
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -39,9 +42,11 @@ jobs:
 
       # Step 2: Generate API documentation and Blueprint website, then deploy.
       - name: Compile blueprint and documentation
-        uses: leanprover-community/docgen-action@main
+        uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c
         with:
           lake-package-directory: "."
           blueprint: true
           homepage: home_page
+          # home_page/Gemfile uses the github-pages gem, which is happy on Ruby 3.1.
+          ruby-version: "3.1"
           deploy: true
