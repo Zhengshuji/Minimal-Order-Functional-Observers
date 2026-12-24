@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FunctionalObserver: 矩阵路径的两种压缩</title>
+<link rel="next" href="sect0008.html" title="数学工具" />
+<link rel="prev" href="sect0006.html" title="原问题的等价变形" />
+<link rel="up" href="sect0005.html" title="等价变形及系统结构研究" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">FunctionalObserver</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">问题定义及问题基本性质</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html"><span class="toc_ref">1.1</span> <span class="toc_entry">原问题的描述</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">1.1.1</span> <span class="toc_entry">系统模型与可行设计</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">1.1.2</span> <span class="toc_entry">输入编码与位长约定</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">1.2</span> <span class="toc_entry">规定行模型与基础问题</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">1.2.1</span> <span class="toc_entry">规定行模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">1.2.2</span> <span class="toc_entry">判定优化与构造问题</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">1.2.3</span> <span class="toc_entry">行槽可行行数的单调性</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">1.2.4</span> <span class="toc_entry">窗口内最小可行行数的二分搜索</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">1.3</span> <span class="toc_entry">其他目标模型与归约</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0004.html#a0000000028"><span class="toc_ref">1.3.1</span> <span class="toc_entry">其他目标模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">1.3.2</span> <span class="toc_entry">模型关系与规约</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">1.3.3</span> <span class="toc_entry">模型问题的上标与前后端</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0005.html"><span class="toc_ref">2</span> <span class="toc_entry">等价变形及系统结构研究</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0006.html"><span class="toc_ref">2.1</span> <span class="toc_entry">原问题的等价变形</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0006.html#a0000000031"><span class="toc_ref">2.1.1</span> <span class="toc_entry">压缩判据（含秩恒等式）</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000032"><span class="toc_ref">2.1.2</span> <span class="toc_entry">子空间表示与投影条件</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0007.html"><span class="toc_ref">2.2</span> <span class="toc_entry">矩阵路径的两种压缩</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-2 active">
+     <li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">2.2.1</span> <span class="toc_entry">全列秩矩阵束压缩</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">2.2.2</span> <span class="toc_entry">目标空间坐标化压缩</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">A</span> <span class="toc_entry">数学工具</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000008">2.2 矩阵路径的两种压缩</h1>
+<h2 id="a0000000033">2.2.1 全列秩矩阵束压缩</h2>
+<p>把第一压缩块作秩分解，坐标块上的条件就是原条件的另一种写法。  </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def.FullColumnRankReduction">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.2.1.1</span>
+    <span class="definition_thmtitle">02.02.01 §3.1 全列秩约化数据</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#def.FullColumnRankReduction">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.FullColumnRankReduction" class="lean_decl">Q1.Observer.Compression.FullColumnRankReduction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   约化数据由维数 \(\omega \)、矩阵 \(X,B\)、等式 \(H=XB\)、\(X\) 的左逆 \(X_L\) 与 \(B\) 的右逆 \(C\) 组成，并带有 \(X_LX=1\)、\(BC=1\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.recoveredFreeRows">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.2.1.2</span>
+    <span class="definition_thmtitle">02.02.01 §3.6 自由行恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#def.recoveredFreeRows">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.recoveredFreeRows" class="lean_decl">Q1.Observer.Compression.recoveredFreeRows</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   给定自由行坐标块 \(X_f,G_f\)、行满秩因子 \(B\) 与 \(M_{\mathrm{pair}}\) 的内逆 \(M^\dagger \)，定义 \(R=[X_fB,\  G_fB]M^\dagger \)。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="coordinate.algebraic">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.2.1.3</span>
+    <span class="proposition_thmtitle">02.02.01 §3.2 代数条件的坐标形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.algebraic">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000088"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.exists_factor_iff_exists_factor_mul" class="lean_decl">Q1.Observer.Compression.exists_factor_iff_exists_factor_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   若 \(H=XB\) 且 \(X\) 有左逆 \(X_L\)，则存在 \(F\) 使 \(H_A=FH\) 当且仅当存在 \(G\) 使 \(H_A=GB\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000088">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>正向取 \(G=FX\)；反向取 \(F=GX_L\)，并用 \(X_LX=1\) 消去 \(X\)。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="coordinate.pencil">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.1.4</span>
+    <span class="corollary_thmtitle">02.02.01 §3.3 压缩恒等式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.pencil">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000089"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.pencil_eq_mul" class="lean_decl">Q1.Observer.Compression.pencil_eq_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   对任意频率 \(\lambda \)，若 \(G=FX\)，则 \(P(\lambda )=\lambda (XB)-(FX)B=(\lambda X-FX)B\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000089">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>展开矩阵减法与数乘即可。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="coordinate.pencilQ">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.1.5</span>
+    <span class="corollary_thmtitle">02.02.01 §3.3 约化束的因子化</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.pencilQ">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000090"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.pencilQ_eq" class="lean_decl">Q1.Observer.Compression.pencilQ_eq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   对任意频率 \(\lambda \)，有 \(Q(\lambda )=\lambda X-FX=(\lambda I-F)X\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000090">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>展开矩阵减法与数乘即可。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="coordinate.rankPencil">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.1.6</span>
+    <span class="corollary_thmtitle">02.02.01 §3.3 压缩束的秩保持</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.rankPencil">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000091"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.rank_pencil_eq_rank_pencilQ" class="lean_decl">Q1.Observer.Compression.rank_pencil_eq_rank_pencilQ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   若 \(B\) 有右逆，则对任意频率 \(\lambda \)，有 \(\operatorname {rank}P(\lambda )=\operatorname {rank}Q(\lambda )\)，其中 \(P(\lambda )=\lambda XB-(FX)B\)、\(Q(\lambda )=\lambda X-FX\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000091">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 先写 \(P(\lambda )=Q(\lambda )B\)，再用有右逆的右乘不改变秩。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="coordinate.spectral">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.2.1.7</span>
+    <span class="proposition_thmtitle">02.02.01 §3.4 谱条件的坐标形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.spectral">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000092"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.spectral_iff_rank_pencilQ" class="lean_decl">Q1.Observer.Compression.spectral_iff_rank_pencilQ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>   若 \(B\) 有右逆，则对所有频率 \(\lambda \) 有 \(\operatorname {rank}P(\lambda )=\omega \)，当且仅当对所有频率有 \(\operatorname {rank}Q(\lambda )=\omega \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000092">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 逐频率使用 \(\operatorname {rank}P(\lambda )=\operatorname {rank}Q(\lambda )\)。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="coordinate.recover">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.2.1.8</span>
+    <span class="proposition_thmtitle">02.02.01 §3.5 压缩的对偶恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.recover">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000093"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.recover_compressed_from_reduced" class="lean_decl">Q1.Observer.Compression.recover_compressed_from_reduced</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(X\) 有左逆、\(B\) 有右逆，且约化束 \(Q(\lambda )=\lambda X-G\) 对所有频率满列秩 \(\omega \)，则取 \(H=XB\)、\(H_A=GB\) 后有 \(H_A\in \operatorname {row}H\) 且 \(\operatorname {rank}(\lambda H-H_A)=\operatorname {rank}H\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000093">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 代数条件由 \(G=(GX_L)X\) 推出；谱条件由 \(\operatorname {rank}(QB)=\operatorname {rank}Q\) 与 \(Q\) 处处满列秩推出。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="coordinate.recoverRows">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.1.9</span>
+    <span class="corollary_thmtitle">02.02.01 §3.6 自由行的恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.recoverRows">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000094"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0006.html#def.pairMatrix">Definition 2.1.1.4</a></li>
+          
+          <li><a href="sect0007.html#def.recoveredFreeRows">Definition 2.2.1.2</a></li>
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0006.html#compression.inverse">Proposition 2.1.1.12</a></li>
+          
+          <li><a href="sect0007.html#coordinate.recover">Proposition 2.2.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.recover_freeRows_from_reduced" class="lean_decl">Q1.Observer.Compression.recover_freeRows_from_reduced</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    设 \(X,G\) 按前 \(r_0\) 行分块且 \(X_L\) 是整体左逆、\(B\) 有右逆、整体约化束处处满列秩；若前块满足 \(X_0B=L_0N\)、\(G_0B=L_0AN\)，且 \(\operatorname {row}[X_fB,\  G_fB]\subseteq \operatorname {row}M_{\mathrm{pair}}\)，则对任一内逆 \(M^\dagger \)，\(R=[X_fB,\  G_fB]M^\dagger \) 恢复两块自由行，使 \(L=[L_0;R]\) 的压缩数据为 \((H,H_A)\) 并满足 \((5a)(5b)\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000094">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 用 02.01.01 的内逆恢复公式把 \([X_fB,G_fB]\) 写成 \(R M_{\mathrm{pair}}\)，再逐块比较 \(N\) 与 \(AN\) 的乘积；最后用 02.02.01 §3.5 把压缩条件提升到 \(L\)。 </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-plain" id="coordinate.nonunique">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">2.2.1.10</span>
+    <span class="remark_thmtitle">02.02.01 §3.7 满行秩因子选择的非唯一性</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#coordinate.nonunique">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000095"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0007.html#coordinate.recover">Proposition 2.2.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.coordinate_nonunique" class="lean_decl">Q1.Observer.Compression.coordinate_nonunique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>    存在约化数据 \((X,G)\)、左逆 \(X_L\) 与两个不同的满行秩因子 \(B_1,B_2\)，使两组恢复都满足 \((5a)(5b)\)，但 \(XB_1\ne XB_2\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000095">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 取 \(X=\begin{bmatrix} 1
+
+\\ 0
+
+\end{bmatrix}\)、\(G=\begin{bmatrix} 0
+
+\\ 1
+
+\end{bmatrix}\)、\(B_1=1\)、\(B_2=2\)；约化束 \(Q(\lambda )=[\lambda ;-1]\) 有左逆 \([0,-1]\)，故处处秩为一；由 §3.5 两组恢复都可行，而第一压缩块分别为 \(XB_1\) 与 \(XB_2\)，不相等。 </p>
+
+  </div>
+</div>
+<h2 id="a0000000034">2.2.2 目标空间坐标化压缩</h2>
+<p>目标行空间给出共同坐标；坐标化后再合并两种压缩并恢复原矩阵束。  </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def.targetRowSpace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.2.2.1</span>
+    <span class="definition_thmtitle">02.02.02 §3.1 目标行空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#def.targetRowSpace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.targetRowSpace" class="lean_decl">Q1.Observer.Compression.targetRowSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    定义目标行空间 \(S=\operatorname {row}(AN)\)。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="target.rows_eq_subset">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">2.2.2.2</span>
+    <span class="claim_thmtitle">02.02.02 §3.2 行空间落入目标空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.rows_eq_subset">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000096"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0007.html#def.targetRowSpace">Definition 2.2.2.1</a></li>
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.rows_eq_and_subset_targetSpace" class="lean_decl">Q1.Observer.Compression.rows_eq_and_subset_targetSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    若 \(H=LN\)、\(H_A=LAN\) 满足压缩代数与谱条件，则 \(\operatorname {row}H_A=\operatorname {row}H\)，且它包含于目标行空间 \(S=\operatorname {row}(AN)\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000096">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>代数条件给出 \(\operatorname {row}H_A\le \operatorname {row}H\)，谱条件在零频率给出秩相等，所以行空间相等；再由 \(\operatorname {row}(LAN)\le \operatorname {row}(AN)\) 得到包含。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="target.coordinates">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.2.2.3</span>
+    <span class="proposition_thmtitle">02.02.02 §3.3 空间坐标化</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.coordinates">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000097"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0007.html#def.targetRowSpace">Definition 2.2.2.1</a></li>
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0007.html#target.rows_eq_subset">Claim 2.2.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.exists_target_coordinates" class="lean_decl">Q1.Observer.Compression.exists_target_coordinates</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \((5a)(5b)\) 成立，且 \(B_S\) 的行空间等于 \(S=\operatorname {row}(AN)\)，则存在 \(\hat H,\hat H_A\) 使 \(H=\hat HB_S\)、\(H_A=\hat H_AB_S\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000097">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 由 §3.2 有 \(\operatorname {row}H,\operatorname {row}H_A\le \operatorname {row}B_S\)；逐行取左乘因子得到两个坐标矩阵。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="target.combine">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.2.4</span>
+    <span class="corollary_thmtitle">02.02.02 §3.4 两种压缩的合并形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.combine">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000098"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.combined_two_compressions" class="lean_decl">Q1.Observer.Compression.combined_two_compressions</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    若 \(B_S\) 行满秩、\(H=\hat HB_S\)、\(H_A=\hat H_AB_S\) 且 \((5a)(5b)\) 成立，则存在 \(\omega \)、列满秩 \(\hat X,\hat G\) 与行满秩 \(T\)，使 \(\hat H=\hat XT\)、\(\hat H_A=\hat GT\)，从而 \(H=\hat XTB_S\)、\(H_A=\hat GTB_S\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000098">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 右乘 \(B_S\) 在行空间上单射，故 \(\operatorname {row}\hat H=\operatorname {row}\hat H_A\)；取 \(\hat H\) 的列主元分解 \(\hat H=\hat XT\)，再用行空间包含把 \(\hat H_A\) 写成 \(\hat GT\)。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="target.recovery">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">2.2.2.5</span>
+    <span class="claim_thmtitle">02.02.02 §3.5 坐标恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.recovery">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000099"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.coordinate_recovery" class="lean_decl">Q1.Observer.Compression.coordinate_recovery</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>   若 \(H=\hat HB_S\)、\(H_A=\hat H_AB_S\)，则对每个频率 \(\lambda \) 有 \(P(\lambda )=(\lambda \hat H-\hat H_A)B_S\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000099">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>代入 \(H,H_A\) 的坐标表示并展开矩阵减法与数乘。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="target.combined_recovery">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.2.2.6</span>
+    <span class="corollary_thmtitle">02.02.02 §3.6 两种压缩后的恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.combined_recovery">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000100"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.combined_coordinate_recovery" class="lean_decl">Q1.Observer.Compression.combined_coordinate_recovery</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   对任意频率 \(\lambda \)，有 \(P(\lambda )=(\lambda \hat X-\hat G)TB_S\)，其中 \(P(\lambda )=\lambda (\hat XTB_S)-\hat GTB_S\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000100">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>依次使用束恒等式，把 \(TB_S\) 与 \(T\) 分别提出来。 </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-plain" id="target.nonunique">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">2.2.2.7</span>
+    <span class="remark_thmtitle">02.02.02 §3.7 坐标选择的非唯一性</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0007.html#target.nonunique">#</a>
+    
+    <a class="icon proof" href="sect0007.html#a0000000101"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Compression.coordinate_basis_nonunique" class="lean_decl">Q1.Observer.Compression.coordinate_basis_nonunique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>   存在两个不同的行基与对应坐标矩阵，它们都有秩 \(1\) 且恢复出同一个矩阵 \(H\)，但行基和坐标矩阵各自不同。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000101">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>取 \(B_1=1\)、\(B_2=2\)，坐标矩阵分别取 \(\hat H_1=1\)、\(\hat H_2=1/2\)；两种选择都恢复出 \(H=1\)，但 \(B_1\ne B_2\)、\(\hat H_1\ne \hat H_2\)。 </p>
+
+  </div>
+</div>
+
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0006.html" title="原问题的等价变形"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0005.html" title="等价变形及系统结构研究"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0008.html" title="数学工具"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

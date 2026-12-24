@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FunctionalObserver: 计算复杂度与算法</title>
+<link rel="prev" href="sect0010.html" title="控制理论" />
+<link rel="up" href="sect0008.html" title="数学工具" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">FunctionalObserver</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">问题定义及问题基本性质</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html"><span class="toc_ref">1.1</span> <span class="toc_entry">原问题的描述</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">1.1.1</span> <span class="toc_entry">系统模型与可行设计</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">1.1.2</span> <span class="toc_entry">输入编码与位长约定</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">1.2</span> <span class="toc_entry">规定行模型与基础问题</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">1.2.1</span> <span class="toc_entry">规定行模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">1.2.2</span> <span class="toc_entry">判定优化与构造问题</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">1.2.3</span> <span class="toc_entry">行槽可行行数的单调性</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">1.2.4</span> <span class="toc_entry">窗口内最小可行行数的二分搜索</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">1.3</span> <span class="toc_entry">其他目标模型与归约</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0004.html#a0000000028"><span class="toc_ref">1.3.1</span> <span class="toc_entry">其他目标模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">1.3.2</span> <span class="toc_entry">模型关系与规约</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">1.3.3</span> <span class="toc_entry">模型问题的上标与前后端</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">2</span> <span class="toc_entry">等价变形及系统结构研究</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html"><span class="toc_ref">2.1</span> <span class="toc_entry">原问题的等价变形</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0006.html#a0000000031"><span class="toc_ref">2.1.1</span> <span class="toc_entry">压缩判据（含秩恒等式）</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000032"><span class="toc_ref">2.1.2</span> <span class="toc_entry">子空间表示与投影条件</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">2.2</span> <span class="toc_entry">矩阵路径的两种压缩</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">2.2.1</span> <span class="toc_entry">全列秩矩阵束压缩</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">2.2.2</span> <span class="toc_entry">目标空间坐标化压缩</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0008.html"><span class="toc_ref">A</span> <span class="toc_entry">数学工具</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-2 active">
+     <li class="">
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000012">A.3 计算复杂度与算法</h1>
+<h2 id="app-bits">A.3.1 分量位长与总位长</h2>
+
+<p>先比较单个整数、既约有理数与矩阵的位长，再分别处理有限族、公共分母编码和多项式。空族的最大位长约定为零。 </p>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.integer">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.1</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 整数</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.integer">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000106"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsInt_le_bitsInt" class="lean_decl">Q1.Complexity.InputEncoding.BitsInt_le_bitsInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对整数，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000106">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>两种位长按定义相等。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.rational">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.2</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 有理数</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.rational">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000107"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsRat">Definition 1.1.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsRat">Definition 1.1.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsRat_le_bitsRat" class="lean_decl">Q1.Complexity.InputEncoding.BitsRat_le_bitsRat</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对既约有理数，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000107">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 分子和分母位长非负，最大值不超过和。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.matrix">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.3</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 有理矩阵</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.matrix">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000108"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsMatrix">Definition 1.1.2.5</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsMatrix">Definition 1.1.2.6</a></li>
+          
+          <li><a href="sect0011.html#bits.rational">Claim A.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.bitsRat">Definition 1.1.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsRat">Definition 1.1.2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsMatrix_le_bitsMatrix" class="lean_decl">Q1.Complexity.InputEncoding.BitsMatrix_le_bitsMatrix</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对有限有理矩阵，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000108">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 逐项使用有理数界，再将单项放入全矩阵求和。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.bitsMatrixInt">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.4</span>
+    <span class="definition_thmtitle">01.01.02 §3.1 整数矩阵总位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.bitsMatrixInt">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.bitsMatrixInt" class="lean_decl">Q1.Complexity.InputEncoding.bitsMatrixInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取全部整数元素的位长之和，空族取零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.maxBitsMatrixInt">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.5</span>
+    <span class="definition_thmtitle">01.01.02 §3.2 整数矩阵最大分量位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.maxBitsMatrixInt">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsMatrixInt" class="lean_decl">Q1.Complexity.InputEncoding.BitsMatrixInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取全部整数元素的位长的最大值，空族取零。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.intMatrix">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.6</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 整数矩阵</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.intMatrix">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000109"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.bitsMatrixInt">Definition A.3.1.4</a></li>
+          
+          <li><a href="sect0011.html#def.maxBitsMatrixInt">Definition A.3.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsMatrixInt_le_bitsMatrixInt" class="lean_decl">Q1.Complexity.InputEncoding.BitsMatrixInt_le_bitsMatrixInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对有限整数矩阵，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000109">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 每个元素的位长都是非负总和中的一项。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.bitsFamily">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.7</span>
+    <span class="definition_thmtitle">01.01.02 §3.1 有限矩阵族总位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.bitsFamily">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsMatrix">Definition 1.1.2.5</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.bitsFamily" class="lean_decl">Q1.Complexity.InputEncoding.bitsFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取各有理矩阵中全部既约分子和分母的位长之和，空族取零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.maxBitsFamily">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.8</span>
+    <span class="definition_thmtitle">01.01.02 §3.2 有限矩阵族最大分量位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.maxBitsFamily">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.maxBitsMatrix">Definition 1.1.2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsFamily" class="lean_decl">Q1.Complexity.InputEncoding.BitsFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取各有理矩阵中全部既约分子和分母的位长的最大值，空族取零。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.family">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.9</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 有限族</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.family">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000110"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.maxBitsFamily">Definition A.3.1.8</a></li>
+          
+          <li><a href="sect0011.html#def.bitsFamily">Definition A.3.1.7</a></li>
+          
+          <li><a href="sect0002.html#def.bitsMatrix">Definition 1.1.2.5</a></li>
+          
+          <li><a href="sect0011.html#bits.matrix">Claim A.3.1.3</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsMatrix">Definition 1.1.2.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsFamily_le_bitsFamily" class="lean_decl">Q1.Complexity.InputEncoding.BitsFamily_le_bitsFamily</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对有限同型有理矩阵族，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000110">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 对每个矩阵应用矩阵界，再对族取和。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.bitsCommonDen">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.10</span>
+    <span class="definition_thmtitle">01.01.02 §3.1 公共分母编码总位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.bitsCommonDen">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.bitsMatrixInt">Definition A.3.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.bitsCommonDen" class="lean_decl">Q1.Complexity.InputEncoding.bitsCommonDen</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取整数分母和整数矩阵所有元素的位长之和，空族取零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.maxBitsCommonDen">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.11</span>
+    <span class="definition_thmtitle">01.01.02 §3.2 公共分母编码最大分量位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.maxBitsCommonDen">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.maxBitsMatrixInt">Definition A.3.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsCommonDen" class="lean_decl">Q1.Complexity.InputEncoding.BitsCommonDen</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取整数分母和整数矩阵所有元素的位长的最大值，空族取零。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.denominator">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.12</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 公共分母</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.denominator">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000111"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.maxBitsCommonDen">Definition A.3.1.11</a></li>
+          
+          <li><a href="sect0011.html#def.bitsCommonDen">Definition A.3.1.10</a></li>
+          
+          <li><a href="sect0011.html#def.bitsMatrixInt">Definition A.3.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+          <li><a href="sect0011.html#def.maxBitsMatrixInt">Definition A.3.1.5</a></li>
+          
+          <li><a href="sect0011.html#bits.integer">Claim A.3.1.1</a></li>
+          
+          <li><a href="sect0011.html#bits.intMatrix">Claim A.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsCommonDen_le_bitsCommonDen" class="lean_decl">Q1.Complexity.InputEncoding.BitsCommonDen_le_bitsCommonDen</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对整数矩阵与任意整数分母组成的编码对，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000111">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 矩阵的最大位长与分母位长都不超过二者的总位长，无需除法。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.bitsPoly">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.13</span>
+    <span class="definition_thmtitle">01.01.02 §3.1 有理多项式总位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.bitsPoly">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsRat">Definition 1.1.2.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.bitsPoly" class="lean_decl">Q1.Complexity.InputEncoding.bitsPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取非零系数的既约分子和分母的位长之和，空族取零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.maxBitsPoly">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.14</span>
+    <span class="definition_thmtitle">01.01.02 §3.2 有理多项式最大分量位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.maxBitsPoly">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.maxBitsRat">Definition 1.1.2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsPoly" class="lean_decl">Q1.Complexity.InputEncoding.BitsPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取非零系数的既约分子和分母的位长的最大值，空族取零。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.polynomial">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.15</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 有理多项式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.polynomial">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000112"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.bitsPoly">Definition A.3.1.13</a></li>
+          
+          <li><a href="sect0011.html#def.maxBitsPoly">Definition A.3.1.14</a></li>
+          
+          <li><a href="sect0011.html#bits.rational">Claim A.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.bitsRat">Definition 1.1.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsRat">Definition 1.1.2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsPoly_le_bitsPoly" class="lean_decl">Q1.Complexity.InputEncoding.BitsPoly_le_bitsPoly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对有理多项式的非零系数族，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000112">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在有限支撑上逐项使用有理数界，再比较上确界与求和。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.bitsPolyInt">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.16</span>
+    <span class="definition_thmtitle">01.01.02 §3.1 整系数多项式总位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.bitsPolyInt">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.bitsPolyInt" class="lean_decl">Q1.Complexity.InputEncoding.bitsPolyInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取非零整数系数的位长之和，空族取零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.maxBitsPolyInt">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.1.17</span>
+    <span class="definition_thmtitle">01.01.02 §3.2 整系数多项式最大分量位长</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.maxBitsPolyInt">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsPolyInt" class="lean_decl">Q1.Complexity.InputEncoding.BitsPolyInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    取非零整数系数的位长的最大值，空族取零。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="bits.intPolynomial">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.1.18</span>
+    <span class="claim_thmtitle">01.01.02 §3.4 整系数多项式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#bits.intPolynomial">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000113"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.bitsPolyInt">Definition A.3.1.16</a></li>
+          
+          <li><a href="sect0011.html#def.maxBitsPolyInt">Definition A.3.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.bitsInt">Definition 1.1.2.1</a></li>
+          
+          <li><a href="sect0011.html#bits.integer">Claim A.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.maxBitsInt">Definition 1.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Complexity.InputEncoding.BitsPolyInt_le_bitsPolyInt" class="lean_decl">Q1.Complexity.InputEncoding.BitsPolyInt_le_bitsPolyInt</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对整系数多项式的非零系数族，最大分量位长 \(\mathrm{Bits}\) 不超过总位长 \(\mathrm{bits}\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000113">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 每个支撑项都由非负总和控制，空支撑时最大值为零。 </p>
+
+  </div>
+</div>
+<h2 id="app-search">A.3.2 一般单调谓词的二分界</h2>
+
+<p>这里仅要求判定谓词单调。正文中的行数判定器通过补零行满足这个条件。 </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def.boundedBinarySearch">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">A.3.2.1</span>
+    <span class="definition_thmtitle">01.02.04 §3.1 有界二分</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#def.boundedBinarySearch">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Algorithm.BinarySearch.boundedBinarySearch" class="lean_decl">Q1.Algorithm.BinarySearch.boundedBinarySearch</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   空窗直接失败，否则先测试右端点，再用 \(\lceil \log _2(b-a+1)\rceil \) 步预算二分，同时记录判定次数。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="search.bisection">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">A.3.2.2</span>
+    <span class="claim_thmtitle">01.02.04 §3.1 一般二分与调用界</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0011.html#search.bisection">#</a>
+    
+    <a class="icon proof" href="sect0011.html#a0000000114"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0011.html#def.boundedBinarySearch">Definition A.3.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Algorithm.BinarySearch.boundedBinarySearch_spec" class="lean_decl">Q1.Algorithm.BinarySearch.boundedBinarySearch_spec</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对单调布尔谓词与自然数窗口 \([a,b]\)，二分无结果当且仅当窗内无真值，否则返回首个真值位置，调用次数至多 \(1+\lceil \log _2(\max (b-a,0)+1)\rceil \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000114">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>空窗直接结束，右端为假时由单调性排除整窗。否则保留含首个真值的半区，每步区间长度至多为原长一半向上取整。 </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0010.html" title="控制理论"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0008.html" title="数学工具"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>数学工具</title>
+<link rel="next" href="sect0009.html" title="线性代数" />
+<link rel="prev" href="sect0007.html" title="矩阵路径的两种压缩" />
+<link rel="up" href="index.html" title="FunctionalObserver" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">FunctionalObserver</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">问题定义及问题基本性质</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html"><span class="toc_ref">1.1</span> <span class="toc_entry">原问题的描述</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">1.1.1</span> <span class="toc_entry">系统模型与可行设计</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">1.1.2</span> <span class="toc_entry">输入编码与位长约定</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">1.2</span> <span class="toc_entry">规定行模型与基础问题</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">1.2.1</span> <span class="toc_entry">规定行模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">1.2.2</span> <span class="toc_entry">判定优化与构造问题</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">1.2.3</span> <span class="toc_entry">行槽可行行数的单调性</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">1.2.4</span> <span class="toc_entry">窗口内最小可行行数的二分搜索</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">1.3</span> <span class="toc_entry">其他目标模型与归约</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0004.html#a0000000028"><span class="toc_ref">1.3.1</span> <span class="toc_entry">其他目标模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">1.3.2</span> <span class="toc_entry">模型关系与规约</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">1.3.3</span> <span class="toc_entry">模型问题的上标与前后端</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">2</span> <span class="toc_entry">等价变形及系统结构研究</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html"><span class="toc_ref">2.1</span> <span class="toc_entry">原问题的等价变形</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0006.html#a0000000031"><span class="toc_ref">2.1.1</span> <span class="toc_entry">压缩判据（含秩恒等式）</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000032"><span class="toc_ref">2.1.2</span> <span class="toc_entry">子空间表示与投影条件</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">2.2</span> <span class="toc_entry">矩阵路径的两种压缩</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">2.2.1</span> <span class="toc_entry">全列秩矩阵束压缩</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">2.2.2</span> <span class="toc_entry">目标空间坐标化压缩</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0008.html"><span class="toc_ref">A</span> <span class="toc_entry">数学工具</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000009">A 数学工具</h1>
+
+</div> <!--main-text -->
+<nav class=local_toc>
+<ul>
+  <li>  
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+        <ul>
+                   <li>  
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+  </li>
+
+        </ul>
+  </li>
+  <li>  
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+        <ul>
+                   <li>  
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+  </li>
+
+        </ul>
+  </li>
+  <li>  
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+        <ul>
+                   <li>  
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+  </li>
+  <li>  
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+  </li>
+
+        </ul>
+  </li>
+</ul>
+</nav>
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0007.html" title="矩阵路径的两种压缩"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="FunctionalObserver"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0009.html" title="线性代数"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

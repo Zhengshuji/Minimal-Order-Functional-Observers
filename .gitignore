@@ -11,12 +11,6 @@ desktop.ini
 # Lean 构建验证输出（tools/verify.py）
 .verify/
 
-# leanblueprint 输出
-blueprint/web/
-blueprint/print/
-blueprint/src/*.paux
-home_page/_site/
-
 # 本地脚本管理目录（不入库）
 /tools/
 

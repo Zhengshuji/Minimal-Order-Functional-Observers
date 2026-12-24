@@ -1,0 +1,4828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FunctionalObserver: 其他目标模型与归约</title>
+<link rel="next" href="sect0005.html" title="等价变形及系统结构研究" />
+<link rel="prev" href="sect0003.html" title="规定行模型与基础问题" />
+<link rel="up" href="sect0001.html" title="问题定义及问题基本性质" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">FunctionalObserver</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">问题定义及问题基本性质</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="sect0002.html"><span class="toc_ref">1.1</span> <span class="toc_entry">原问题的描述</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">1.1.1</span> <span class="toc_entry">系统模型与可行设计</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">1.1.2</span> <span class="toc_entry">输入编码与位长约定</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">1.2</span> <span class="toc_entry">规定行模型与基础问题</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">1.2.1</span> <span class="toc_entry">规定行模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">1.2.2</span> <span class="toc_entry">判定优化与构造问题</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">1.2.3</span> <span class="toc_entry">行槽可行行数的单调性</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">1.2.4</span> <span class="toc_entry">窗口内最小可行行数的二分搜索</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active current">
+  <a href="sect0004.html"><span class="toc_ref">1.3</span> <span class="toc_entry">其他目标模型与归约</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-2 active">
+     <li class="">
+  <a href="sect0004.html#a0000000028"><span class="toc_ref">1.3.1</span> <span class="toc_entry">其他目标模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">1.3.2</span> <span class="toc_entry">模型关系与规约</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">1.3.3</span> <span class="toc_entry">模型问题的上标与前后端</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">2</span> <span class="toc_entry">等价变形及系统结构研究</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0006.html"><span class="toc_ref">2.1</span> <span class="toc_entry">原问题的等价变形</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0006.html#a0000000031"><span class="toc_ref">2.1.1</span> <span class="toc_entry">压缩判据（含秩恒等式）</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000032"><span class="toc_ref">2.1.2</span> <span class="toc_entry">子空间表示与投影条件</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">2.2</span> <span class="toc_entry">矩阵路径的两种压缩</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">2.2.1</span> <span class="toc_entry">全列秩矩阵束压缩</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">2.2.2</span> <span class="toc_entry">目标空间坐标化压缩</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">A</span> <span class="toc_entry">数学工具</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000005">1.3 其他目标模型与归约</h1>
+<h2 id="a0000000028">1.3.1 其他目标模型</h2>
+<div class="definition_thmwrapper theorem-style-definition" id="def.Mod">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.1</span>
+    <span class="definition_thmtitle">01.03.01 §3.9 模型上标</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.Mod">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.Mod" class="lean_decl">Q1.Observer.Variants.Mod</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   模型上标集为 \(\{ \mathrm{slot},\mathrm{full},\mathrm{io}\} \)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ModelValid">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.2</span>
+    <span class="definition_thmtitle">01.03.01 §3.9 三种模型</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ModelValid">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.ModelValid" class="lean_decl">Q1.Observer.Variants.ModelValid</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    普通模型要求有效。满秩模型另要求 \(\operatorname {rank}L=q\)，输出独立模型要求有效且 \(\operatorname {rank}[C;L]=\operatorname {rank}C+q\)，其中 \(q=r_0+r\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ZeroFreeModel">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.3</span>
+    <span class="definition_thmtitle">01.03.01 §3.1 零自由行</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ZeroFreeModel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.ZeroFreeModel" class="lean_decl">Q1.Observer.Variants.ZeroFreeModel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    自由块有零行，按普通模型检验固定行。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.RowFullRankModel">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.4</span>
+    <span class="definition_thmtitle">01.03.01 §3.4 行满秩模型</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.RowFullRankModel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.RowFullRankModel" class="lean_decl">Q1.Observer.Variants.RowFullRankModel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    有效设计另满足 \(\operatorname {rank}[L_0;R]=r_0+r\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.OutputIndependentModel">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.5</span>
+    <span class="definition_thmtitle">01.03.01 §3.6 输出独立模型</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.OutputIndependentModel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.OutputIndependentModel" class="lean_decl">Q1.Observer.Variants.OutputIndependentModel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    有效设计另满足 \(\operatorname {rank}[C;L_0;R]=\operatorname {rank}C+r_0+r\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.FeasibleModel">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.6</span>
+    <span class="definition_thmtitle">01.03.01 §3.9 模型自由行判定</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.FeasibleModel">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.FeasibleModel" class="lean_decl">Q1.Observer.Variants.FeasibleModel</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    存在具有给定自由行数的有效模型设计。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ModelFeasible">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.7</span>
+    <span class="definition_thmtitle">01.03.01 §3.9 模型总行数判定</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ModelFeasible">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.ModelFeasible" class="lean_decl">Q1.Observer.Variants.ModelFeasible</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    总行数至少为固定行数，且差值是可行自由行数。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ModelFIND">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.8</span>
+    <span class="definition_thmtitle">01.03.01 §3.9 模型可行集</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ModelFIND">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.ModelFIND" class="lean_decl">Q1.Observer.Variants.ModelFIND</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    给定 \(q\)，取所有使 \(q\ge r_0\) 且在模型下有效的 \(q-r_0\) 行块。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.fullFreeData">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.1.9</span>
+    <span class="definition_thmtitle">01.03.01 §3.2 全自由数据</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.fullFreeData">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.fullFreeData" class="lean_decl">Q1.Observer.Variants.fullFreeData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    给定 \(A,C\)，取零行固定块，允许所有设计行自由选择。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="variants.empty">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.1.10</span>
+    <span class="proposition_thmtitle">01.03.01 §3.3 零行可行</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#variants.empty">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000047"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.fullFreeData">Definition 1.3.1.9</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.fullFree_rankZero" class="lean_decl">Q1.Observer.Variants.fullFree_rankZero</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    无固定行时，满秩模型允许零个自由行。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000047">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 空块秩为零，两条秩等式均化为相同尾块的秩。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="variants.zero">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.1.11</span>
+    <span class="proposition_thmtitle">01.03.01 §3.3 全自由最小值</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#variants.zero">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000048"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.fullFreeData">Definition 1.3.1.9</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.Feasible">Definition 1.1.1.10</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.FeasibleFree">Definition 1.1.1.9</a></li>
+          
+          <li><a href="sect0004.html#variants.empty">Proposition 1.3.1.10</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Foundations.freeMinimum" class="lean_decl">Q1.Foundations.freeMinimum</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    无固定行时普通模型和满秩模型的最小行数都为零。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000048">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 零行见证在两种模型中均可行，零是自然数下界。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="variants.full">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.1.12</span>
+    <span class="proposition_thmtitle">01.03.01 §3.5 满行秩必要条件</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#variants.full">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000049"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.rowFullRank_necessary" class="lean_decl">Q1.Observer.Variants.rowFullRank_necessary</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    满秩模型可行蕴含 \(\operatorname {rank}L_0=r_0\) 且 \(q\le n\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000049">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 自由块至多贡献 \(q-r_0\) 维，整体秩又不超过列数。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="variants.io">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.1.13</span>
+    <span class="proposition_thmtitle">01.03.01 §3.7 输出独立必要条件</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#variants.io">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000050"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.outputIndependent_necessary" class="lean_decl">Q1.Observer.Variants.outputIndependent_necessary</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    输出独立可行蕴含 \(\operatorname {rank}L_0=r_0\)、\(\operatorname {rank}[C;L_0]=\operatorname {rank}C+r_0\)、\(q\le n-\operatorname {rank}C\) 且 \(\operatorname {rank}L=q\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000050">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 比较堆叠秩与分块秩之和，再用自由块的行数和环境维数作上界。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="variants.independent">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.1.14</span>
+    <span class="proposition_thmtitle">01.03.01 §3.8 输出满秩时的加强条件</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#variants.independent">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000051"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#variants.io">Proposition 1.3.1.13</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Variants.outputIndependent_necessary_of_rankC" class="lean_decl">Q1.Observer.Variants.outputIndependent_necessary_of_rankC</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(C\) 满行秩且输出独立设计可行，则 \(L_0,L\) 均满行秩，\(\operatorname {rank}[C;L_0]=p+r_0\)，\(q\le n-p\)，且固定行与输出行空间交为零。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000051">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 代入输出秩，按子空间和与交的维数公式得交空间维数为零。 </p>
+
+  </div>
+</div>
+<h2 id="a0000000029">1.3.2 模型关系与规约</h2>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ModelReduction">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.2.1</span>
+    <span class="definition_thmtitle">01.03.02 §3.2 解归约</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ModelReduction">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.ModelReduction" class="lean_decl">Q1.Observer.Reductions.ModelReduction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   实例映射保持可接受解集非空的充要性，恢复映射把每个目标可接受解送回源可接受解。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.FreeMin">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.2.2</span>
+    <span class="definition_thmtitle">01.03.02 §3.2 最小自由行数</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.FreeMin">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.FreeMin" class="lean_decl">Q1.Observer.Reductions.FreeMin</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    对模型可行自由行数取带顶最小值，空集取顶。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.Accept">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.2.3</span>
+    <span class="definition_thmtitle">01.03.02 §3.2 可接受解</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.Accept">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.Accept" class="lean_decl">Q1.Observer.Reductions.Accept</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    自由块在模型 \(\mu \) 下有效，且其行数达到最小自由行数。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.ratAccept">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.2.4</span>
+    <span class="definition_thmtitle">01.03.02 §3.2 有理候选</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.ratAccept">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.ratAccept" class="lean_decl">Q1.Observer.Reductions.ratAccept</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    将有理实例和有理自由块嵌入实数后检查可接受性。最小值仍在实模型中计算。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.PolyModelReduction">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.2.5</span>
+    <span class="definition_thmtitle">01.03.02 §3.2 多项式归约</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.PolyModelReduction">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.PolyModelReduction" class="lean_decl">Q1.Observer.Reductions.PolyModelReduction</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    为实例变换和打包后的解恢复提供指定编码上的多项式时间机器证书，并满足解归约条件。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="reduction.inclusion">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.6</span>
+    <span class="proposition_thmtitle">01.03.02 §3.1 可行集包含</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#reduction.inclusion">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000052"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelFIND">Definition 1.3.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.feasibleSet_inclusion" class="lean_decl">Q1.Observer.Reductions.feasibleSet_inclusion</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    每个总行数下，输出独立解集包含于满秩解集，后者包含于普通解集。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000052">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 堆叠秩达到输出秩与总行数之和迫使设计满行秩，再忘去附加秩条件。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="reduction.stack">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.7</span>
+    <span class="proposition_thmtitle">01.03.02 §3.3 输出独立与堆叠满秩</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#reduction.stack">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000053"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.io_equiv_full" class="lean_decl">Q1.Observer.Reductions.io_equiv_full</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}C=p\) 下，输出独立实例与固定块扩为 \([L_0;C]\) 的满秩像实例之间存在双向可接受解归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000053">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 新增输出行及其右乘像被 \([CA;C]\) 吸收，扩充满秩恰等价于输出独立。逆向只对堆叠像删行，两个方向保留自由块及其最小行数。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="reduction.slot">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.8</span>
+    <span class="proposition_thmtitle">01.03.02 §3.4 满秩与规定行</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#reduction.slot">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000054"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.full_equiv_slot" class="lean_decl">Q1.Observer.Reductions.full_equiv_slot</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}L_0=r_0\) 下，满秩实例与同数据的普通实例之间存在双向可接受解归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000054">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 忘去满秩条件保留有效性。反向在最小行数处，若秩不足则可选行压缩，矛盾，两个方向保留自由块及其最小行数。 </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="reduction.compose">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1.3.2.9</span>
+    <span class="theorem_thmtitle">01.03.02 §3.5 仅需规定行</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#reduction.compose">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000055"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.onlySlotNeeded" class="lean_decl">Q1.Observer.Reductions.onlySlotNeeded</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    在\(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\) 下，输出独立实例与固定块扩为 \([L_0;C]\) 的普通像实例之间存在双向可接受解归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000055">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 先堆叠输出，联合秩假设确保新固定块满行秩，再在最小行数处消去满秩约束，两个方向保留自由块及其最小行数。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rational.stack">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.10</span>
+    <span class="proposition_thmtitle">01.03.02 §3.3 有理输出独立双向</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#rational.stack">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.rat_io_equiv_full_poly" class="lean_decl">Q1.Observer.Reductions.rat_io_equiv_full_poly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    对每组固定维度，在\(\operatorname {rank}C=p\) 下，有理输出独立实例与有理固定块扩为 \([L_0;C]\) 的满秩像实例之间有双向多项式时间归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 把有理候选嵌入实数后验证可接受性。正反向实例变换分别用复制编码首块和删除编码首块机器，打包解恢复用恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rational.slot">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.11</span>
+    <span class="proposition_thmtitle">01.03.02 §3.4 有理满秩双向</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#rational.slot">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.rat_full_equiv_slot_poly" class="lean_decl">Q1.Observer.Reductions.rat_full_equiv_slot_poly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    对每组固定维度，在\(\operatorname {rank}L_0=r_0\) 下，有理满秩实例与有理同数据的普通实例之间有双向多项式时间归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 把有理候选嵌入实数后验证可接受性。正反向实例变换分别用恒等和恒等机器，打包解恢复用恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="rational.compose">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.12</span>
+    <span class="proposition_thmtitle">01.03.02 §3.5 有理规定行双向</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#rational.compose">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.rat_onlySlotNeeded_poly" class="lean_decl">Q1.Observer.Reductions.rat_onlySlotNeeded_poly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    对每组固定维度，在\(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\) 下，有理输出独立实例与有理固定块扩为 \([L_0;C]\) 的普通像实例之间有双向多项式时间归约。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000058">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 把有理候选嵌入实数后验证可接受性。正反向实例变换分别用复制编码首块和删除编码首块机器，打包解恢复用恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.stack">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.13</span>
+    <span class="proposition_thmtitle">01.03.02 §3.3 统一维度·IoToFullStack</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.stack">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformIoToFullStack" class="lean_decl">Q1.Observer.Reductions.uniformIoToFullStack</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}C=p\) 所限定的有理实例族上，从输出独立实例到固定块扩为 \([L_0;C]\) 的满秩像实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台复制编码首块机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.unstack">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.14</span>
+    <span class="proposition_thmtitle">01.03.02 §3.3 统一维度·FullStackToIO</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.unstack">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformFullStackToIO" class="lean_decl">Q1.Observer.Reductions.uniformFullStackToIO</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}C=p\) 所限定的有理实例族上，从固定块扩为 \([L_0;C]\) 的满秩像实例到输出独立实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台删除编码首块机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.relax">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.15</span>
+    <span class="proposition_thmtitle">01.03.02 §3.4 统一维度·FullToSlot</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.relax">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformFullToSlot" class="lean_decl">Q1.Observer.Reductions.uniformFullToSlot</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}L_0=r_0\) 所限定的有理实例族上，从满秩实例到同数据的普通实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000061">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台恒等机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.restore">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.16</span>
+    <span class="proposition_thmtitle">01.03.02 §3.4 统一维度·SlotToFull</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.restore">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformSlotToFull" class="lean_decl">Q1.Observer.Reductions.uniformSlotToFull</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}L_0=r_0\) 所限定的有理实例族上，从同数据的普通实例到满秩实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台恒等机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.compose">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.17</span>
+    <span class="proposition_thmtitle">01.03.02 §3.5 统一维度·OnlySlotToStack</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.compose">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformOnlySlotToStack" class="lean_decl">Q1.Observer.Reductions.uniformOnlySlotToStack</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\) 所限定的有理实例族上，从输出独立实例到固定块扩为 \([L_0;C]\) 的普通像实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台复制编码首块机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="uniform.inverse">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.2.18</span>
+    <span class="proposition_thmtitle">01.03.02 §3.5 统一维度·SlotStackToOnly</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#uniform.inverse">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ratAccept">Definition 1.3.2.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.PolyModelReduction">Definition 1.3.2.5</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.Accept">Definition 1.3.2.3</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelReduction">Definition 1.3.2.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Reductions.uniformSlotStackToOnly" class="lean_decl">Q1.Observer.Reductions.uniformSlotStackToOnly</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    在\(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\) 所限定的有理实例族上，从固定块扩为 \([L_0;C]\) 的普通像实例到输出独立实例有一组统一的多项式时间归约证书，覆盖全部维度。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在维度与实例的依赖和上逐纤维转移可接受性。实例编码使用同一台删除编码首块机器，解编码和自由块尺寸不变，恢复用统一恒等机器。 </p>
+
+  </div>
+</div>
+<h2 id="a0000000030">1.3.3 模型问题的上标与前后端</h2>
+<div class="definition_thmwrapper theorem-style-definition" id="def.delta">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.1</span>
+    <span class="definition_thmtitle">01.03.03 §3.1 行数偏移</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.delta">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.delta" class="lean_decl">Q1.Observer.Lifting.delta</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    输出独立模型的偏移为 \(p\)，其余为零。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.backEndQ">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.2</span>
+    <span class="definition_thmtitle">01.03.03 §3.1 行数恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.backEndQ">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.backEndQ" class="lean_decl">Q1.Observer.Lifting.backEndQ</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    目标行数减去模型偏移，使用自然数截断减法。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.backEnd">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.3</span>
+    <span class="definition_thmtitle">01.03.03 §3.1 后端恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.backEnd">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.backEndQ">Definition 1.3.3.2</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.backEnd" class="lean_decl">Q1.Observer.Lifting.backEnd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    将总行数减去偏移，依照 \((q-r_0-\delta )=(q-\delta )-r_0\) 重标自由块，保留各项。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.frontEnd">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.4</span>
+    <span class="definition_thmtitle">01.03.03 §3.1 前端变换</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.frontEnd">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.frontEnd" class="lean_decl">Q1.Observer.Lifting.frontEnd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    输出独立模型将固定块换成 \([L_0;C]\)，其余保留原实例。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.DEC_mu">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.5</span>
+    <span class="definition_thmtitle">01.03.03 §3.2 模型判定</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.DEC_mu">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.DEC_mu" class="lean_decl">Q1.Observer.Lifting.DEC_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    判断给定总行数下是否存在模型可行设计。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.FIND_mu_fixed">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.6</span>
+    <span class="definition_thmtitle">01.03.03 §3.2 模型固定行数解集</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.FIND_mu_fixed">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelFIND">Definition 1.3.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.FIND_mu_fixed" class="lean_decl">Q1.Observer.Lifting.FIND_mu_fixed</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    返回总行数 \(q\) 的模型可行自由块集合。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.MINDEC_mu">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.7</span>
+    <span class="definition_thmtitle">01.03.03 §3.3 模型最小行数</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.MINDEC_mu">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINDEC_mu" class="lean_decl">Q1.Observer.Lifting.MINDEC_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    对模型 \(\mu \) 可行的总行数取最小值 \(m_\mu \)，空集取顶。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.OPT_mu">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.8</span>
+    <span class="definition_thmtitle">01.03.03 §3.3 模型最小阶</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.OPT_mu">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu" class="lean_decl">Q1.Observer.Lifting.OPT_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    对模型 \(\mu \) 可行的阶取最小值 \(o_\mu \)，空集取顶。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.FIND_min_mu">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.9</span>
+    <span class="definition_thmtitle">01.03.03 §3.3 模型最优构造</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.FIND_min_mu">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.FIND_min_mu" class="lean_decl">Q1.Observer.Lifting.FIND_min_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    总行数不小于固定行数，设计在指定模型下有效且其阶等于该模型最优值。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.MINFIND_mu">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.10</span>
+    <span class="definition_thmtitle">01.03.03 §3.4 模型原问题的成功条件</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.MINFIND_mu">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.FIND_min_mu">Definition 1.3.3.9</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINFIND_mu" class="lean_decl">Q1.Observer.Lifting.MINFIND_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    存在总行数和相应自由块，满足该模型的最优构造关系。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.CorrectAnswer">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1.3.3.11</span>
+    <span class="definition_thmtitle">01.03.03 §3.4 输出关系</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#def.CorrectAnswer">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Foundations.CorrectAnswer" class="lean_decl">Q1.Foundations.CorrectAnswer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   失败要求最优值为顶且处处无解，成功要求返回有效的 \((q,R)\) 且最优值为 \(q\)。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.optimum">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.12</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 模型最优阶</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.optimum">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0002.html#def.orderSpectrum">Definition 1.1.1.15</a></li>
+          
+          <li><a href="sect0003.html#def.MINDEC">Definition 1.2.2.2</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu_eq_MINDEC_mu" class="lean_decl">Q1.Observer.Lifting.OPT_mu_eq_MINDEC_mu</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    固定块满行秩时，三种模型均满足 \(o_\mu =m_\mu \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 普通模型用选行压缩，其余模型每个见证均满行秩，故阶与行数集合相同。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.minimum">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.13</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 原生最小行数</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.minimum">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINDEC_mu_frontEnd" class="lean_decl">Q1.Observer.Lifting.MINDEC_mu_frontEnd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\)，则对任意模型 \(\mu \) 有 \(q_{\min }(\Phi _\mu )=m_\mu +\delta _\mu \)，顶值保持。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 按三种模型分类，分别使用恒等、满秩约束消去和输出堆叠，空解集对应空解集。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.slot">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.14</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 规定行前端</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.slot">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINDEC_mu_frontEnd_slot" class="lean_decl">Q1.Observer.Lifting.MINDEC_mu_frontEnd_slot</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    \(\mu =\mathrm{slot}\) 时 \(q_{\min }(\Phi _\mu )=m_\mu +\delta _\mu \)，顶值保持。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>前端为恒等，偏移为零，空解集对应空解集。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.full">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.15</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 满秩前端</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.full">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINDEC_mu_frontEnd_full" class="lean_decl">Q1.Observer.Lifting.MINDEC_mu_frontEnd_full</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    固定块满行秩时，\(\mu =\mathrm{full}\) 时 \(q_{\min }(\Phi _\mu )=m_\mu +\delta _\mu \)，顶值保持。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 最小行数处普通见证均满行秩，反向忘去约束，空解集对应空解集。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.io">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.16</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 独立前端</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.io">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000069"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.FreeMin">Definition 1.3.2.2</a></li>
+          
+          <li><a href="sect0009.html#observer.spectralLift">Claim A.1.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionB">Definition 1.1.1.7</a></li>
+          
+          <li><a href="sect0003.html#slot.select">Proposition 1.2.2.7</a></li>
+          
+          <li><a href="sect0009.html#observer.algebraicLift">Claim A.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#observer.replace">Proposition 1.1.1.17</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.complexify">Definition 1.1.1.5</a></li>
+          
+          <li><a href="sect0002.html#def.rankConditionA">Definition 1.1.1.6</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.MINDEC_mu_frontEnd_io" class="lean_decl">Q1.Observer.Lifting.MINDEC_mu_frontEnd_io</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\)，则\(\mu =\mathrm{io}\) 时 \(q_{\min }(\Phi _\mu )=m_\mu +\delta _\mu \)，顶值保持。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000069">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 输出堆叠保持最小自由行数，固定行数增加 \(p\)，扩充固定块满秩，空解集对应空解集。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.front">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.17</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 最优阶前端</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.front">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000070"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#lift.optimum">Proposition 1.3.3.12</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#lift.minimum">Proposition 1.3.3.13</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu_frontEnd" class="lean_decl">Q1.Observer.Lifting.OPT_mu_frontEnd</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\)，则对任意模型 \(\mu \) 有 \(\mathrm{OPT}(\Phi _\mu )=o_\mu +\delta _\mu \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000070">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 按三种模型分类，分别使用恒等、满秩约束消去和输出堆叠。源和目标的固定块均满行秩，将行数等式换为阶等式。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.optSlot">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.18</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 规定行最优阶</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.optSlot">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000071"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0004.html#lift.slot">Proposition 1.3.3.14</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0002.html#def.orderSpectrum">Definition 1.1.1.15</a></li>
+          
+          <li><a href="sect0003.html#def.MINDEC">Definition 1.2.2.2</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu_frontEnd_slot" class="lean_decl">Q1.Observer.Lifting.OPT_mu_frontEnd_slot</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    固定块满行秩时，\(\mu =\mathrm{slot}\) 时 \(\mathrm{OPT}(\Phi _\mu )=o_\mu +\delta _\mu \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000071">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 前端为恒等，偏移为零。源和目标的固定块均满行秩，将行数等式换为阶等式。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.optFull">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.19</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 满秩最优阶</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.optFull">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000072"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0004.html#lift.full">Proposition 1.3.3.15</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu_frontEnd_full" class="lean_decl">Q1.Observer.Lifting.OPT_mu_frontEnd_full</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    固定块满行秩时，\(\mu =\mathrm{full}\) 时 \(\mathrm{OPT}(\Phi _\mu )=o_\mu +\delta _\mu \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000072">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 最小行数处普通见证均满行秩，反向忘去约束。源和目标的固定块均满行秩，将行数等式换为阶等式。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.optIO">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.20</span>
+    <span class="proposition_thmtitle">01.03.03 §3.5 独立最优阶</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.optIO">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000073"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.frontEnd">Definition 1.3.3.4</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0004.html#def.delta">Definition 1.3.3.1</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0004.html#lift.io">Proposition 1.3.3.16</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_mu_frontEnd_io" class="lean_decl">Q1.Observer.Lifting.OPT_mu_frontEnd_io</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(\operatorname {rank}C=p,\  \operatorname {rank}L_0=r_0,\  \operatorname {rank}[C;L_0]=p+r_0\)，则\(\mu =\mathrm{io}\) 时 \(\mathrm{OPT}(\Phi _\mu )=o_\mu +\delta _\mu \)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000073">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 输出堆叠保持最小自由行数，固定行数增加 \(p\)，扩充固定块满秩。源和目标的固定块均满行秩，将行数等式换为阶等式。 </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="lift.correct">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">1.3.3.21</span>
+    <span class="theorem_thmtitle">01.03.03 §3.6 模型构造提升</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.correct">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000074"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.FIND_min_mu">Definition 1.3.3.9</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFIND">Definition 1.3.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0003.html#slot.finite">Proposition 1.2.2.9</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRowBlock">Definition 1.1.1.11</a></li>
+          
+          <li><a href="sect0003.html#slot.optimum">Theorem 1.2.2.8</a></li>
+          
+          <li><a href="sect0003.html#def.FIND_min">Definition 1.2.2.5</a></li>
+          
+          <li><a href="sect0002.html#def.ValidRows">Definition 1.1.1.8</a></li>
+          
+          <li><a href="sect0004.html#def.FeasibleModel">Definition 1.3.1.6</a></li>
+          
+          <li><a href="sect0004.html#lift.optimum">Proposition 1.3.3.12</a></li>
+          
+          <li><a href="sect0002.html#def.qMin">Definition 1.1.1.12</a></li>
+          
+          <li><a href="sect0003.html#def.OPT">Definition 1.2.2.3</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFeasible">Definition 1.3.1.7</a></li>
+          
+          <li><a href="sect0004.html#def.MINDEC_mu">Definition 1.3.3.7</a></li>
+          
+          <li><a href="sect0004.html#def.ModelValid">Definition 1.3.1.2</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0003.html#def.MINFIND">Definition 1.2.2.6</a></li>
+          
+          <li><a href="sect0003.html#def.MINDEC">Definition 1.2.2.2</a></li>
+          
+          <li><a href="sect0002.html#def.orderSpectrum">Definition 1.1.1.15</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Observer.Lifting.OPT_FIND_mu_correct" class="lean_decl">Q1.Observer.Lifting.OPT_FIND_mu_correct</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>    固定块满行秩时，对任意模型，若 \(o_\mu =q{\lt}\infty \) 则 \(q\) 行解存在且每个解最优、阶为 \(q\)。若 \(o_\mu =+\infty \) 则处处无解。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000074">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 将最优阶换成最小行数。有限时取达到最小值的见证，用阶上下界夹出等号。顶值时任何见证都会给出有限上界。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="lift.answer">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">1.3.3.22</span>
+    <span class="proposition_thmtitle">01.03.03 §3.6 模型输出规格</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0004.html#lift.answer">#</a>
+    
+    <a class="icon proof" href="sect0004.html#a0000000075"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0004.html#def.FIND_min_mu">Definition 1.3.3.9</a></li>
+          
+          <li><a href="sect0004.html#def.ModelFIND">Definition 1.3.1.8</a></li>
+          
+          <li><a href="sect0002.html#def.SystemData">Definition 1.1.1.4</a></li>
+          
+          <li><a href="sect0004.html#def.OPT_mu">Definition 1.3.3.8</a></li>
+          
+          <li><a href="sect0004.html#def.CorrectAnswer">Definition 1.3.3.11</a></li>
+          
+          <li><a href="sect0004.html#def.Mod">Definition 1.3.1.1</a></li>
+          
+          <li><a href="sect0004.html#lift.correct">Theorem 1.3.3.21</a></li>
+          
+          <li><a href="sect0002.html#def.ord">Definition 1.1.1.14</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.Foundations.modelAnswer" class="lean_decl">Q1.Foundations.modelAnswer</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若固定块满行秩，则每种模型都有符合输出关系的结果，成功时返回该模型的最优设计。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000075">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 按最优值分类，有限时取最小行数处的解，顶值时用处处无解的结论。 </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0003.html" title="规定行模型与基础问题"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0001.html" title="问题定义及问题基本性质"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0005.html" title="等价变形及系统结构研究"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

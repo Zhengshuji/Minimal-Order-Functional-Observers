@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FunctionalObserver: 原问题的等价变形</title>
+<link rel="next" href="sect0007.html" title="矩阵路径的两种压缩" />
+<link rel="prev" href="sect0005.html" title="等价变形及系统结构研究" />
+<link rel="up" href="sect0005.html" title="等价变形及系统结构研究" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">FunctionalObserver</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">1</span> <span class="toc_entry">问题定义及问题基本性质</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0002.html"><span class="toc_ref">1.1</span> <span class="toc_entry">原问题的描述</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0002.html#a0000000013"><span class="toc_ref">1.1.1</span> <span class="toc_entry">系统模型与可行设计</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html#a0000000021"><span class="toc_ref">1.1.2</span> <span class="toc_entry">输入编码与位长约定</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">1.2</span> <span class="toc_entry">规定行模型与基础问题</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0003.html#a0000000024"><span class="toc_ref">1.2.1</span> <span class="toc_entry">规定行模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000025"><span class="toc_ref">1.2.2</span> <span class="toc_entry">判定优化与构造问题</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000026"><span class="toc_ref">1.2.3</span> <span class="toc_entry">行槽可行行数的单调性</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html#a0000000027"><span class="toc_ref">1.2.4</span> <span class="toc_entry">窗口内最小可行行数的二分搜索</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">1.3</span> <span class="toc_entry">其他目标模型与归约</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0004.html#a0000000028"><span class="toc_ref">1.3.1</span> <span class="toc_entry">其他目标模型</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000029"><span class="toc_ref">1.3.2</span> <span class="toc_entry">模型关系与规约</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html#a0000000030"><span class="toc_ref">1.3.3</span> <span class="toc_entry">模型问题的上标与前后端</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class=" active">
+  <a href="sect0005.html"><span class="toc_ref">2</span> <span class="toc_entry">等价变形及系统结构研究</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class=" active current">
+  <a href="sect0006.html"><span class="toc_ref">2.1</span> <span class="toc_entry">原问题的等价变形</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-2 active">
+     <li class="">
+  <a href="sect0006.html#a0000000031"><span class="toc_ref">2.1.1</span> <span class="toc_entry">压缩判据（含秩恒等式）</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html#a0000000032"><span class="toc_ref">2.1.2</span> <span class="toc_entry">子空间表示与投影条件</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">2.2</span> <span class="toc_entry">矩阵路径的两种压缩</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0007.html#a0000000033"><span class="toc_ref">2.2.1</span> <span class="toc_entry">全列秩矩阵束压缩</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html#a0000000034"><span class="toc_ref">2.2.2</span> <span class="toc_entry">目标空间坐标化压缩</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">A</span> <span class="toc_entry">数学工具</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0009.html"><span class="toc_ref">A.1</span> <span class="toc_entry">线性代数</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0009.html#app-complex"><span class="toc_ref">A.1.1</span> <span class="toc_entry">实矩阵的复化</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">A.2</span> <span class="toc_entry">控制理论</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0010.html#app-observe"><span class="toc_ref">A.2.1</span> <span class="toc_entry">可观测滤过</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">A.3</span> <span class="toc_entry">计算复杂度与算法</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-2">
+     <li class="">
+  <a href="sect0011.html#app-bits"><span class="toc_ref">A.3.1</span> <span class="toc_entry">分量位长与总位长</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html#app-search"><span class="toc_ref">A.3.2</span> <span class="toc_entry">一般单调谓词的二分界</span></a>
+ </li>
+
+  </ul>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000007">2.1 原问题的等价变形</h1>
+<h2 id="a0000000031">2.1.1 压缩判据（含秩恒等式）</h2>
+<p>本节先把 \((5a)\)、\((5b)\) 写到压缩块上，再给出因子化与提升公式。  </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pencil">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.1.1</span>
+    <span class="definition_thmtitle">02.01.01 §3.3 矩阵束</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pencil">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.pencil" class="lean_decl">Q1.LinearAlgebra.Compression.pencil</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   给定同阶矩阵 \(H,H_A\) 与频率 \(\lambda \)，定义 \(P(\lambda )=\lambda H-H_A\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.CompressionData">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.1.2</span>
+    <span class="definition_thmtitle">02.01.01 §3.3 压缩数据</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.CompressionData">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.CompressionData" class="lean_decl">Q1.LinearAlgebra.Compression.CompressionData</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   记录压缩块 \(H,H_A\)、\(\omega =\operatorname {rank}H\) 以及该等式。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.compressionOf">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.1.3</span>
+    <span class="definition_thmtitle">02.01.01 §3.3 压缩数据构造</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.compressionOf">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.CompressionData">Definition 2.1.1.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.compressionOf" class="lean_decl">Q1.LinearAlgebra.Compression.compressionOf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    由 \(L,A,N\) 取 \(H=LN\)、\(H_A=LAN\)、\(\omega =\operatorname {rank}H\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pairMatrix">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.1.4</span>
+    <span class="definition_thmtitle">02.01.01 §3.8 行对矩阵</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pairMatrix">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.pairMatrix" class="lean_decl">Q1.LinearAlgebra.Compression.pairMatrix</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   定义 \(M_{\mathrm{pair}}=[N,AN]\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.kernelBasisMatrix">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.1.5</span>
+    <span class="definition_thmtitle">02.01.01 §3.2 核空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.kernelBasisMatrix">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.kernelBasisMatrix" class="lean_decl">Q1.LinearAlgebra.Compression.kernelBasisMatrix</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   对矩阵 \(P\)，该矩阵的列由 \(\ker P\) 的一组基按坐标排成，列指标取该核的有限维数。 </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="compression.stack">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">2.1.1.6</span>
+    <span class="lemma_thmtitle">02.01.01 §3.1 秩恒等式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.stack">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000076"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.rank_fromRows_eq_rank_add_rank_mul" class="lean_decl">Q1.LinearAlgebra.Compression.rank_fromRows_eq_rank_add_rank_mul</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   对任意域上同宽矩阵 \(P,M\)，若 \(N\) 的列张成 \(\ker P\)，则 \(\operatorname {rank}[P;M]=\operatorname {rank}P+\operatorname {rank}(MN)\)；不要求 \(N\) 的列线性无关。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000076">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>先用堆叠映射的核的核–零度公式得到中间形式，再把 \(M\) 在 \(\ker P\) 上的像识别为 \((MN)\) 的像。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="compression.algebraic">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.1.1.7</span>
+    <span class="proposition_thmtitle">02.01.01 §3.4 行空间形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.algebraic">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000077"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.rawAlgebraic_iff_rowSpace" class="lean_decl">Q1.LinearAlgebra.Compression.rawAlgebraic_iff_rowSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(N\) 的列张成 \(\ker [CA;C]\)，则 \((5a)\) 等价于 \(\operatorname {row}H_A\subseteq \operatorname {row}H\)，其中 \(H=LN,\  H_A=LAN\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000077">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>对 \([LA;L;CA;C]\) 与 \([L;CA;C]\) 分别应用秩恒等式消去公共块 \(CA,C\)。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="compression.factor">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.1.1.8</span>
+    <span class="corollary_thmtitle">02.01.01 §3.5 因子化</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.factor">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000078"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.rawAlgebraic_iff_exists_factor" class="lean_decl">Q1.LinearAlgebra.Compression.rawAlgebraic_iff_exists_factor</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   在 \((5a)\) 的行空间形式下，\((5a)\) 等价于存在 \(q\times q\) 矩阵 \(F\) 使 \(H_A=FH\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000078">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 正向逐行取 \(H_A\) 行的线性组合系数；反向由乘积的行空间包含直接得到。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="compression.spectral">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.1.1.9</span>
+    <span class="proposition_thmtitle">02.01.01 §3.6 逐点秩形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.spectral">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000079"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.rawSpectral_iff_pointwiseRank" class="lean_decl">Q1.LinearAlgebra.Compression.rawSpectral_iff_pointwiseRank</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(N\) 的列张成 \(\ker [CA;C]\)，则 \((5b)\) 等价于：对每个 \(\lambda \in \mathbb C\)，\(\operatorname {rank}(\lambda H-H_A)=\operatorname {rank}H\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000079">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 逐频率对 \([\lambda L-LA;CA;C]\) 与 \([L;CA;C]\) 应用秩恒等式，消去公共块并化简 \((\lambda L-LA)N\)。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="compression.zero">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.1.1.10</span>
+    <span class="corollary_thmtitle">02.01.01 §3.7 秩相等</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.zero">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000080"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.rank_HA_eq_rank_H_of_rawSpectral" class="lean_decl">Q1.LinearAlgebra.Compression.rank_HA_eq_rank_H_of_rawSpectral</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>   若 \((5b)\) 成立，则 \(\operatorname {rank}H_A=\operatorname {rank}H\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000080">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 在逐点秩条件中取 \(\lambda =0\)，并使用取负不改变秩。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="compression.lift">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.1.1.11</span>
+    <span class="proposition_thmtitle">02.01.01 §3.9 提升</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.lift">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000081"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0006.html#def.pairMatrix">Definition 2.1.1.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.lift_iff_rowSpace_pair" class="lean_decl">Q1.LinearAlgebra.Compression.lift_iff_rowSpace_pair</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    前 \(r_0\) 行已由 \(L_0\) 固定时，存在自由行块 \(R\) 使 \(H=LN,\  H_A=LAN\)，当且仅当 \(\operatorname {row}[H_f,H_{A,f}]\subseteq \operatorname {row}[N,AN]\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000081">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>正向由 \([H_f,H_{A,f}]=R[N,AN]\)；反向对行空间包含的每一行取左乘因子，合并成 \(R\)，固定行由前 \(r_0\) 行条件给出。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="compression.inverse">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.1.1.12</span>
+    <span class="proposition_thmtitle">02.01.01 §3.9 内逆恢复</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.inverse">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000082"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.generalizedInverse_lift" class="lean_decl">Q1.LinearAlgebra.Compression.generalizedInverse_lift</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    若 \(B\) 的内逆 \(G\) 满足 \(BGB=B\)，且 \(Y\) 的行空间包含于 \(B\) 的行空间，则 \((YG)B=Y\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000082">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>把 \(Y\) 写成 \(XB\)，再用结合律与 \(BGB=B\) 化简。 </p>
+
+  </div>
+</div>
+<div class="remark_thmwrapper theorem-style-plain" id="compression.nonunique">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">2.1.1.13</span>
+    <span class="remark_thmtitle">02.01.01 §3.10 提升的非唯一性</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#compression.nonunique">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000083"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.Compression.lift_nonunique" class="lean_decl">Q1.LinearAlgebra.Compression.lift_nonunique</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p>    存在矩阵 \(B,Y\) 与两个不同的内逆 \(G_1,G_2\)，使 \(Y\) 的行空间包含于 \(B\) 的行空间，两组恢复公式都成立，但 \(YG_1\ne YG_2\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000083">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>取 \(B=\operatorname {diag}(1,0)\)、\(Y=[1,0]\)；两个内逆在右上角分别取 \(0\) 与 \(1\)，其余位置按内逆条件取相同值即可。 </p>
+
+  </div>
+</div>
+<h2 id="a0000000032">2.1.2 子空间表示与投影条件</h2>
+<p>这里把压缩空间写成行对子空间，并用四个投影重述两条条件。  </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pairRowMap">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.1</span>
+    <span class="definition_thmtitle">02.01.02 §3.1 行对映射</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pairRowMap">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pairRowMap" class="lean_decl">Q1.LinearAlgebra.RowPair.pairRowMap</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   定义线性映射 \(\rho (u)=(uN,uAN)\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pairRowSpace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.2</span>
+    <span class="definition_thmtitle">02.01.02 §3.2 行对子空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pairRowSpace">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pairRowSpace" class="lean_decl">Q1.LinearAlgebra.RowPair.pairRowSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   定义 \(\mathcal T_{\mathrm{pair}}\) 为行对 \((H,H_A)\) 的各行所张成的子空间。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pairSpace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.3</span>
+    <span class="definition_thmtitle">02.01.02 §3.2 行对空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pairSpace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pairSpace" class="lean_decl">Q1.LinearAlgebra.RowPair.pairSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    定义 \(\mathcal T_{\mathrm{pair}}=\operatorname {row}[N,AN]\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pi1">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.4</span>
+    <span class="definition_thmtitle">02.01.02 §3.3 第一投影</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pi1">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pi1" class="lean_decl">Q1.LinearAlgebra.RowPair.pi1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   对行对空间 \(W\)，定义 \(\pi _1(W)\) 为 \((h,g)\mapsto h\) 的像。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.pi2">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.5</span>
+    <span class="definition_thmtitle">02.01.02 §3.3 第二投影</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.pi2">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pi2" class="lean_decl">Q1.LinearAlgebra.RowPair.pi2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   对行对空间 \(W\)，定义 \(\pi _2(W)\) 为 \((h,g)\mapsto g\) 的像。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.piLam">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.6</span>
+    <span class="definition_thmtitle">02.01.02 §3.3 频率投影</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.piLam">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.piLam" class="lean_decl">Q1.LinearAlgebra.RowPair.piLam</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>   对 \((h,g)\) 与 \(\lambda \)，定义 \(\pi _\lambda (W)\) 为 \((h,g)\mapsto \lambda h-g\) 的像。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.piInf">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.7</span>
+    <span class="definition_thmtitle">02.01.02 §3.3 无穷远投影</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.piInf">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.piInf" class="lean_decl">Q1.LinearAlgebra.RowPair.piInf</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    约定 \(\pi _\infty =\pi _1\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.compressedPairSpace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.8</span>
+    <span class="definition_thmtitle">02.01.02 §3.2 压缩行对空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.compressedPairSpace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.compressedPairSpace" class="lean_decl">Q1.LinearAlgebra.RowPair.compressedPairSpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    定义 \(W=\operatorname {row}(\rho (L))=\operatorname {row}[LN,LAN]\)。 </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def.projectionU">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1.2.9</span>
+    <span class="definition_thmtitle">02.01.02 §3.4 投影空间</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#def.projectionU">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+          <li><a href="sect0006.html#def.compressedPairSpace">Definition 2.1.2.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.projectionU" class="lean_decl">Q1.LinearAlgebra.RowPair.projectionU</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    定义 \(U=\pi _1(W)\)。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="projection.condA">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">2.1.2.10</span>
+    <span class="claim_thmtitle">02.01.02 §3.5 代数条件的投影形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#projection.condA">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000084"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+          <li><a href="sect0006.html#def.pi2">Definition 2.1.2.5</a></li>
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+          <li><a href="sect0006.html#compression.algebraic">Proposition 2.1.1.7</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.condA_via_W" class="lean_decl">Q1.LinearAlgebra.RowPair.condA_via_W</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对 \(W=\operatorname {row}[H,H_A]\)，\((5a)\) 等价于 \(\pi _2(W)\subseteq \pi _1(W)\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000084">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\pi _1(W)=\operatorname {row}H\)、\(\pi _2(W)=\operatorname {row}H_A\)，再代入压缩判据的行空间形式。 </p>
+
+  </div>
+</div>
+<div class="claim_thmwrapper theorem-style-plain" id="projection.condB">
+  <div class="claim_thmheading">
+    <span class="claim_thmcaption">
+    Claim
+    </span>
+    <span class="claim_thmlabel">2.1.2.11</span>
+    <span class="claim_thmtitle">02.01.02 §3.6 谱条件的投影形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#projection.condB">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000085"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.piLam">Definition 2.1.2.6</a></li>
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+          <li><a href="sect0006.html#compression.spectral">Proposition 2.1.1.9</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.condB_via_W" class="lean_decl">Q1.LinearAlgebra.RowPair.condB_via_W</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="claim_thmcontent">
+  <p>    对 \(W=\operatorname {row}[H,H_A]\)，\((5b)\) 等价于对每个 \(\lambda \in \mathbb C\)，\(\dim \pi _\lambda (W)=\dim \pi _1(W)\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000085">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> \(\pi _\lambda (W)=\operatorname {row}(\lambda H-H_A)\)，再代入谱条件的逐点秩形式与行空间维数。 </p>
+
+  </div>
+</div>
+<div class="proposition_thmwrapper theorem-style-plain" id="projection.key">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">2.1.2.12</span>
+    <span class="proposition_thmtitle">02.01.02 §3.7 关键等式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#projection.key">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000086"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.piLam">Definition 2.1.2.6</a></li>
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+          <li><a href="sect0006.html#def.pi2">Definition 2.1.2.5</a></li>
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+          <li><a href="sect0006.html#projection.condA">Claim 2.1.2.10</a></li>
+          
+          <li><a href="sect0002.html#def.rowSpace">Definition 1.1.1.1</a></li>
+          
+          <li><a href="sect0006.html#projection.condB">Claim 2.1.2.11</a></li>
+          
+          <li><a href="sect0006.html#compression.factor">Corollary 2.1.1.8</a></li>
+          
+          <li><a href="sect0006.html#def.pencil">Definition 2.1.1.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.pi1_eq_pi2_eq_piLam_iff" class="lean_decl">Q1.LinearAlgebra.RowPair.pi1_eq_pi2_eq_piLam_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p>    对 \(W=\operatorname {row}[H,H_A]\)，\((5a)\land (5b)\) 等价于 \(\pi _1(W)=\pi _2(W)\) 且对所有 \(\lambda \) 有 \(\pi _\lambda (W)=\pi _1(W)\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000086">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 取 \(\lambda =0\) 由等维得到 \(\pi _2=\pi _1\)；再由因子化 \(H_A=FH\) 得到频像包含关系并合并等维。反向直接由两个投影条件和投影定义读取。 </p>
+
+  </div>
+</div>
+<div class="corollary_thmwrapper theorem-style-plain" id="projection.infinity">
+  <div class="corollary_thmheading">
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">2.1.2.13</span>
+    <span class="corollary_thmtitle">02.01.02 §3.8 含无穷远投影的等价形式</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0006.html#projection.infinity">#</a>
+    
+    <a class="icon proof" href="sect0006.html#a0000000087"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0006.html#def.piLam">Definition 2.1.2.6</a></li>
+          
+          <li><a href="sect0006.html#def.piInf">Definition 2.1.2.7</a></li>
+          
+          <li><a href="sect0006.html#def.projectionU">Definition 2.1.2.9</a></li>
+          
+          <li><a href="sect0006.html#def.compressedPairSpace">Definition 2.1.2.8</a></li>
+          
+          <li><a href="sect0006.html#def.pi1">Definition 2.1.2.4</a></li>
+          
+          <li><a href="sect0006.html#def.pi2">Definition 2.1.2.5</a></li>
+          
+          <li><a href="sect0006.html#def.pairRowSpace">Definition 2.1.2.2</a></li>
+          
+          <li><a href="sect0006.html#projection.key">Proposition 2.1.2.12</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="https://Zhengshuji.github.io/Minimal-Order-Functional-Observers/docs/find/#doc/Q1.LinearAlgebra.RowPair.projections_eq_U_iff" class="lean_decl">Q1.LinearAlgebra.RowPair.projections_eq_U_iff</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="corollary_thmcontent">
+  <p>    对 \(K=[L_0;R]\)、\(W=\operatorname {row}(\rho (K))\)，\((5a)\land (5b)\) 等价于所有有限频率像与 \(\pi _\infty \) 都等于 \(U\)。 </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000087">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> 正向由关键等式与 \(\pi _\infty =\pi _1\)；反向由 \(\pi _\infty (W)=U\) 与 \(0\) 频率投影 \(\pi _0=\pi _2\) 推出 \(\pi _1=\pi _2\)，再用关键等式。 </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="sect0005.html" title="等价变形及系统结构研究"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="sect0005.html" title="等价变形及系统结构研究"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0007.html" title="矩阵路径的两种压缩"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
