@@ -1,11 +1,8 @@
-% Chapter 01 的 LeanArchitect 蓝图。
-% 需要先在仓库根目录导出：
-%   lake build Q1.Foundations.Statements
-%   lake build
-%   lake env lean --run scripts/lean/ExportBlueprint.lean Q1.Foundations.Main
-% 或在 WSL 中查看时由 Lean 检验后的同步带入 .lake/build/blueprint。
+% LeanArchitect 蓝图正文。
+% 蓝图网页由 WSL 或 GitHub Actions 中的 `leanblueprint web` 生成。
+% 生成前先在仓库根目录运行 `lake build :blueprint`，以生成 library/Q1.tex 中的节点宏。
 
-\input{../../.lake/build/blueprint/library/Q1.Foundations.Main}
+\input{../../.lake/build/blueprint/library/Q1}
 % 整模块按原文顺序引入。跨篇或跨正文与附录的模块按稳定标签拆分。
 
 \chapter{问题定义及问题基本性质}
@@ -91,8 +88,6 @@
 
 给定系统数据后，能否把原问题的两条秩条件改写成更小的压缩块或行对子空间上的条件，
 并在压缩数据上恢复原来的自由行块？本章先完成 02.01 的两条等价路径代数基础。
-
-\input{../../.lake/build/blueprint/library/Q1.Equivalence.Main}
 
 \section{原问题的等价变形}
 

@@ -5,12 +5,15 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - master
       - codex/blueprint-observable-extension
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
+  pull-requests: write
 
 concurrency:
   group: github-pages
@@ -27,20 +30,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Step 1: Generate LeanArchitect blueprint files
-      - name: Extract LeanArchitect Blueprint
+      # Step 1: Generate LeanArchitect blueprint files (library/Q1.tex)
+      - name: Build Lean project and blueprint macros
         uses: leanprover/lean-action@v1
         with:
-          auto-config: false
           build: true
           build-args: ":blueprint"
 
-      # Step 2: Generate API documentation and Blueprint website
-      - name: Build and deploy documentation
+      # Step 2: Generate API documentation and Blueprint website, then deploy.
+      - name: Compile blueprint and documentation
         uses: leanprover-community/docgen-action@main
         with:
           lake-package-directory: "."
-          api-docs: true
           blueprint: true
-          build-page: false
+          homepage: home_page
           deploy: true

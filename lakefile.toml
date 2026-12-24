@@ -13,10 +13,15 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0"
 
+[[require]]
+name = "checkdecls"
+scope = "PatrickMassot"
+rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+
 [[lean_lib]]
 name = "Q1"
 globs = [
-  "Q1.All",
+  "Q1", "Q1.All",
   "Q1.Audit.Foundations", "Q1.Foundations.+", "Q1.Algorithm.BinarySearch.+", "Q1.Observer.Search.+",
   "Q1.Audit.Section02", "Q1.Equivalence.+",
   "Q1.Compression.+", "Q1.Projections.+",
