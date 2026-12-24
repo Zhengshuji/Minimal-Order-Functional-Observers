@@ -15,7 +15,7 @@ import collections
 import os
 import re
 
-BASE = "lean/Q1/Foundations"
+BASE = "Q1/Foundations"
 FOLDERS = {
     "00.01.01": "R00_01_01_RankIdentity",
     "00.01.02": "R00_01_02_CompressionCriterion",

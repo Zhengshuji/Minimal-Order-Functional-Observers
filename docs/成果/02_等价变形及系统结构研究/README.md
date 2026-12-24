@@ -1,12 +1,12 @@
 # 02 等价变形及系统结构研究
 
-[全节数学蓝图](../../../blueprint/Section02.md) · [Lean 实施计划](../../../management/Section02.md)
+[全节数学蓝图](../../../blueprint-my/Section02.md) · [Lean 实施计划](../../../management/Section02.md)
 
 Section 02 是各条算法路线共同使用的公共结构理论。02.01 先完成原问题的两条完整等价变形：矩阵路径 $(H,H_A)$ 与子空间路径 $(W,\pi,U)$。02.02 对矩阵路径补充全列秩压缩与目标空间坐标化两种压缩，02.03 对子空间路径补充商空间、结构约束与最大可行空间；02.04 给出直接面向原问题的最小阶阈值、谱下界与紧性；02.05 集中处理有理构造与位复杂度。各路线自己的算法复杂度不在本 Section。
 
 本目录是新版 Section 02。部分旧结构资料仍在旧目录中；公共判定工具已迁入 Section 03，位长与坐标卡内容在后续整理中统一收敛。各 Subsection README 汇总本小节的文献综述与参考文献；Result 的 §2.3 只写与本文直接相关的研究与文档关系。
 
-Lean 侧 12 个已有 Result 已按五层框架完成初步结构拆分（Main / Definitions / Statements / Proofs / Internal），见 [Section02 迁移记录](../../../lean/docs/Section02迁移记录.md) 与 `scripts/lean/check_section02_layout.py`。02.04.02 的显式秩判据与 `qMin` 谱下界已补写；02.05.03、02.05.05 目前仍无 Lean 源目录，其余接口与逐条语义复核待后续进行。
+Lean 侧 02.01.01、02.01.02、02.02.01 与 02.02.02 已迁移到 LeanArchitect（独立定义、命题、证明与网页蓝图，见 [Section 02 阅读指南](../../../generated/section02.md)）。其余 Result 的旧 Lean 材料仍在归档中，正逐步按同一框架迁移；未完成项不折算为已完成。
 
 多数情况下：
 
@@ -93,5 +93,5 @@ Lean 侧 12 个已有 Result 已按五层框架完成初步结构拆分（Main /
 
 ## Lean 迁移状态
 
-新版 Section 02 的 Lean 接口层位于 `lean/Q1/Section02_EquivalentReformulation/`，按各 Result 的 §5 表登记；其中 02.01–02.03 的核心接口、02.04 的阈值与谱下界/紧性接口以及 02.05.01 的位长换算已迁移，未完成条目保留为“部分迁移”或“未迁移”。旧 `Section02_FeasibilityCertificates` 的证书类 Lean 结果仍保留，其在 `lean/docs/results.json` 中的编号已加 `L` 前缀（如 `L02.04.01`）以示区隔；全局 `docs/成果/索引.md` 的同步留待统一迁移。
+新版 Section 02 的 Lean 接口层位于 `Q1/Section02_EquivalentReformulation/`，按各 Result 的 §5 表登记；其中 02.01–02.03 的核心接口、02.04 的阈值与谱下界/紧性接口以及 02.05.01 的位长换算已迁移，未完成条目保留为“部分迁移”或“未迁移”。旧 `Section02_FeasibilityCertificates` 的证书类 Lean 结果仍保留，其在 `lean-docs/results.json` 中的编号已加 `L` 前缀（如 `L02.04.01`）以示区隔；全局 `docs/成果/索引.md` 的同步留待统一迁移。
 

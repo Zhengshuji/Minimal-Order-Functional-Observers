@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Dependency-closure audit for the Q1 Lean tree.
 
-Reads `lean/docs/results.json` (the machine-readable result registry) and checks:
+Reads `lean-docs/results.json` (the machine-readable result registry) and checks:
 
 R1. every registry entry has a real folder with `Main.lean`, and every
-    on-disk result folder (`lean/Q1/<branch>/R*`) is registered;
+    on-disk result folder (`Q1/<branch>/R*`) is registered;
 R2. a `complete` result may only require `complete` results (no skipped
     dependencies);
 R3. a `partial` result must list at least one missing item (coverage stated);
@@ -36,7 +36,7 @@ def load_registry(path: Path):
 
 
 def folder_of(root: Path, res: dict) -> Path:
-    return root / "lean/Q1" / res["branch"] / res["folder"]
+    return root / "Q1" / res["branch"] / res["folder"]
 
 
 def closure(results, start):
@@ -56,14 +56,14 @@ def check(root: Path, results, quiet=False):
 
     # R1: folders <-> registry
     disk = set()
-    for branch_dir in (root / "lean/Q1").glob("*"):
+    for branch_dir in (root / "Q1").glob("*"):
         if not branch_dir.is_dir():
             continue
         for d in branch_dir.rglob("R[0-9][0-9]_*"):
-            if "preview" in d.relative_to(root / "lean/Q1").parts:
+            if "preview" in d.relative_to(root / "Q1").parts:
                 continue
             if d.is_dir() and FOLDER_RE.match(d.name) and any(d.rglob("*.lean")):
-                disk.add((d.parent.relative_to(root / "lean/Q1").as_posix(), d.name))
+                disk.add((d.parent.relative_to(root / "Q1").as_posix(), d.name))
     reg = {(r["branch"], r["folder"]) for r in results.values()}
     for b, f in sorted(reg - disk):
         errors.append(f"R1: registry entry {b}/{f} has no folder")
@@ -167,7 +167,7 @@ def self_test(root: Path, results):
 
 def render(root: Path, results, out: Path):
     lines = ["# 成果依赖与覆盖审计（自动生成）", "",
-             "> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `lean/docs/results.json`。",
+             "> 由 `scripts/lean/check_dependency_closure.py --render` 生成；数据源 `lean-docs/results.json`。",
              "> `complete` 的成果不得依赖 `partial`/未迁成果；`partial` 必须写明缺口。", "",
              "| 成果 | 分支 | 状态 | 依赖 | 已形式化的主要声明 | 缺口 |",
              "|---|---|---|---|---|---|"]
@@ -182,7 +182,7 @@ def render(root: Path, results, out: Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--registry", default="lean/docs/results.json")
+    ap.add_argument("--registry", default="lean-docs/results.json")
     ap.add_argument("--root", default=".")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--render")

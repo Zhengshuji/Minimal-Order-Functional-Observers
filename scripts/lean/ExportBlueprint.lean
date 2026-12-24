@@ -6,14 +6,16 @@ Run from the Lake package with the implementation entry point as argument. -/
 open Lean Architect
 
 def main (args : List String) : IO Unit := do
-  let [entry] := args | throw (IO.userError "expected one module name")
+  let entry :: filterArgs := args | throw (IO.userError "expected module name")
   let root := entry.toName
+  let prefixes := filterArgs.map (·.toName)
   let base : System.FilePath := ".lake/build/blueprint"
   runEnvOfImports #[root] {} do
     let mut modules := #[]
     let mut graph := #[]
     for mod in (← getEnv).header.moduleNames do
       unless root.getRoot.isPrefixOf mod do continue
+      unless prefixes.isEmpty || prefixes.any (fun p => p.isPrefixOf mod) do continue
       let contents ← getBlueprintContents mod
       if contents.isEmpty then continue
       modules := modules.push mod

@@ -1,3 +1,0 @@
-import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_01_FixedOrder.Main
-import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_03_CoefficientSize.Main
-import Q1.Section03_ParametricComplexity.Subsection02_FixedOrder.R03_02_04_XPComplexity.Main

@@ -2,6 +2,7 @@
 from collections import defaultdict
 from graphlib import TopologicalSorter
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -14,6 +15,13 @@ TAG = re.compile(
     r'(?:noncomputable\s+)?(theorem|lemma|def|abbrev|structure|inductive)\s+([\w.]+)',
     re.S | re.M)
 TITLE = re.compile(r'(\d+\.\d+\.\d+) §(\d+\.\d+) (.+)')
+
+
+def owned(sources, prefixes):
+    """Keep only modules owned by this group for blueprint node discovery."""
+    if not prefixes:
+        return sources
+    return {m: v for m, v in sources.items() if m.startswith(tuple(prefixes))}
 
 
 def check_boundary(sources):
@@ -41,6 +49,8 @@ def tags(sources):
             filenames.add(label.casefold())
             proof = kind in ("theorem", "lemma")
             fields = dict(re.findall(r'\((\w+)\s*:=\s*/--\s*(.*?)\s*-/\)', opts, re.S))
+            env = re.search(r'\(latexEnv\s*:=\s*"([^"]+)"\)', opts)
+            fields["latexEnv"] = env[1] if env else ("theorem" if proof else "definition")
             for field in ["title", "statement"] + (["proof"] if proof else []):
                 if not fields.get(field, "").strip():
                     raise SystemExit(f"{label}: missing {field}")
@@ -56,7 +66,7 @@ def tags(sources):
 
 
 def render(g, sources, table, save, check):
-    nodes = tags(sources)
+    nodes = tags(owned(sources, g.nodes))
     names = [v[0] for v in nodes.values() if v[1]]
     if len(names) != len(set(names)) or set(names) != table.keys():
         raise SystemExit(f"blueprint / statement mismatch: {set(names) ^ table.keys()}")
@@ -102,8 +112,9 @@ def render(g, sources, table, save, check):
     print(f"{g.name}: {len(nodes)} annotations, {len(names)} theorem pairs")
 
 
-def check_graph(g, sources, data, save, check=True):
-    expected = tags(sources)
+def check_graph(g, sources, data, save, check=True, foreign=None):
+    expected = tags(owned(sources, g.nodes))
+    foreign = foreign or {}
     edges, rows = {}, {}
     for item in data:
         node = item["node"]
@@ -120,16 +131,24 @@ def check_graph(g, sources, data, save, check=True):
             raise SystemExit(f"native declaration mismatch: {label}")
         s, p = map(sorted, (item["statementUses"], item["proofUses"]))
         edges[label] = set(s + p)
-        if edges[label] - expected.keys():
-            raise SystemExit(f"{label}: unresolved dependencies {edges[label] - expected.keys()}")
+        if edges[label] - expected.keys() - foreign.keys():
+            raise SystemExit(f"{label}: unresolved dependencies {edges[label] - expected.keys() - foreign.keys()}")
 
         def links(ids):
-            return "、".join(f"[{d}]({g.guide.name}#{d})" for d in ids) or "—"
+            parts = []
+            for d in ids:
+                if d in foreign:
+                    other = foreign[d]
+                    rel = Path(os.path.relpath(other.guide, g.guide.parent)).as_posix()
+                    parts.append(f"[{d}]({rel}#{d})")
+                else:
+                    parts.append(f"[{d}]({g.guide.name}#{d})")
+            return "、".join(parts) or "—"
 
         rows[label] = f"| {links([label])} | {links(s)} | {links(p)} |"
     if edges.keys() != expected.keys():
         raise SystemExit(f"missing native nodes: {expected.keys() - edges.keys()}")
-    TopologicalSorter(edges).prepare()
+    TopologicalSorter({k: v & expected.keys() for k, v in edges.items()}).prepare()
     lines = [f"# {g.title} · LeanArchitect 依赖", "",
              "按稳定标签排列。两列分别来自 LeanArchitect 对陈述和证明的推断，包含注解指定的依赖。", "",
              "| 节点 | 陈述依赖 | 证明依赖 |", "|---|---|---|"]
@@ -137,14 +156,16 @@ def check_graph(g, sources, data, save, check=True):
     print(f"LeanArchitect: {len(edges)} nodes, {sum(map(len, edges.values()))} distinct edges")
 
 
-def export(g, sources, out, save, check):
+def export(g, sources, out, save, check, foreign=None):
     script = Path(__file__).with_name("ExportBlueprint.lean")
-    subprocess.run(["lake", "env", "lean", "--run", script, g.impl], cwd=out, check=True)
+    modules = [prefix.rstrip(".") for prefix in g.nodes]
+    subprocess.run(["lake", "env", "lean", "--run", script, g.impl, *modules],
+                   cwd=out, check=True)
     base = out / ".lake/build/blueprint"
-    check_export(g, sources, base, save, check)
+    check_export(g, sources, base, save, check, foreign=foreign)
 
 
-def check_export(g, sources, base, save, check=True):
+def check_export(g, sources, base, save, check=True, foreign=None):
     """Check actual native artifacts, including case-insensitive filename collisions."""
     data = json.loads((base / f"{g.impl}.graph.json").read_text(encoding="utf8"))
     index = base / "library"
@@ -171,4 +192,4 @@ def check_export(g, sources, base, save, check=True):
                 raise SystemExit(f"incorrect LaTeX artifact: {label}")
     if native != {item["node"]["latexLabel"]: item["node"] for item in data}:
         raise SystemExit("native JSON and graph differ")
-    check_graph(g, sources, data, save, check)
+    check_graph(g, sources, data, save, check, foreign=foreign)

@@ -2,9 +2,9 @@
 
 ## 全节分层约定
 
-[全节数学蓝图](../blueprint/Foundations.md)只在 Section 层确定收集范围。先汇集全节目标、隐藏步骤、公共假设和边界，再沿证明依赖合并同一数学能力，最后分派给领域库。声明的复用可以跨 Section。文章顺序仅供回查，模块路径由实现层决定。
+[全节数学蓝图](../blueprint-my/Foundations.md)只在 Section 层确定收集范围。先汇集全节目标、隐藏步骤、公共假设和边界，再沿证明依赖合并同一数学能力，最后分派给领域库。声明的复用可以跨 Section。文章顺序仅供回查，模块路径由实现层决定。
 
-Section 01 由 [LeanArchitect 注解和独立规格](Foundations.md)生成，依赖由 Lean 环境提取。以下索引规则仅用于尚未迁移的组。生成器优先读取同名的 .index.md 声明绑定，只有缺少独立索引时才读取原蓝图中的索引行。新增数学责任可以先没有 Lean 名称。审计覆盖数与数学任务数分开记录。[Section 02](../blueprint/Section02.md) 展示了全节主线、专题推导与多个绑定文件的组合。
+Section 01 由 [LeanArchitect 注解和独立规格](Foundations.md)生成，依赖由 Lean 环境提取。以下索引规则仅用于尚未迁移的组。生成器优先读取同名的 .index.md 声明绑定，只有缺少独立索引时才读取原蓝图中的索引行。新增数学责任可以先没有 Lean 名称。审计覆盖数与数学任务数分开记录。[Section 02](../blueprint-my/Section02.md) 展示了全节主线、专题推导与多个绑定文件的组合。
 
 ## 各节统一阅读框架
 
@@ -36,7 +36,7 @@ Section 01 由 [LeanArchitect 注解和独立规格](Foundations.md)生成，依
 
 > 只处理指定主题和预留 ID。先读共同语境与正文，提交数学目标、关键推导、前置事实来源和一个边界检查。标明哪些结论仍有多种解释。不得为了适配已有 Lean 更改正文含义。第一轮不修改共享模块、生成页或完成状态。复核通过后再按批准的规格实现。
 
-参考[草案](../blueprint/FullColumn.md)、[已映射的压缩判据](../blueprint/Compression.md)和[双向证明示例](../blueprint/Projections.md)。命令见[验收说明](Foundations.md)。
+参考[草案](../blueprint-my/FullColumn.md)、[已映射的压缩判据](../blueprint-my/Compression.md)和[双向证明示例](../blueprint-my/Projections.md)。命令见[验收说明](Foundations.md)。
 
 ## 可复用的蓝图工作单
 

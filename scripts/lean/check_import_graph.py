@@ -88,7 +88,7 @@ def self_test(root: Path) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lean", default="lean")
+    ap.add_argument("--lean", default=".")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     root = Path(args.lean) / "Q1"

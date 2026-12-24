@@ -40,7 +40,7 @@
 
 ## Lean 迁移状态
 
-04.04.01–04.04.05 的纸面证明已完成。旧 Section06 的 DP、压缩表、最小阶和截断/扫描接口已迁入 `lean/Q1/Section04_KroneckerDynamicProgramming/Subsection04_DynamicProgrammingAndRowSlot/` 的五个 Result，入口已接入新 Section04，且已构建验证；几何桥、超平面限缩与恢复、逐阶段位成本及可计算 lifter 等新增陈述仍未形式化。各文档 §5 的“部分迁移”即指这一状态。
+04.04.01–04.04.05 的纸面证明已完成。旧 Section06 的 DP、压缩表、最小阶和截断/扫描接口已迁入 `Q1/Section04_KroneckerDynamicProgramming/Subsection04_DynamicProgrammingAndRowSlot/` 的五个 Result，入口已接入新 Section04，且已构建验证；几何桥、超平面限缩与恢复、逐阶段位成本及可计算 lifter 等新增陈述仍未形式化。各文档 §5 的“部分迁移”即指这一状态。
 
 ## 文献综述
 

@@ -22,8 +22,9 @@ def main():
     if args.native:
         path = f.LEAN / ".lake/build/blueprint" / f"{g.impl}.graph.json"
         if not path.exists():
-            parser.error(f"first run lake env lean --run ../scripts/lean/ExportBlueprint.lean {g.impl}")
-        architect.check_export(g, f.closure(g.impl), path.parent, f.save, args.check)
+            parser.error(f"first run lake env lean --run scripts/lean/ExportBlueprint.lean {g.impl}")
+        foreign = f.foreign_nodes(g.name) if g.nodes else {}
+        architect.check_export(g, f.closure(g.impl), path.parent, f.save, args.check, foreign=foreign)
 
 
 if __name__ == "__main__":

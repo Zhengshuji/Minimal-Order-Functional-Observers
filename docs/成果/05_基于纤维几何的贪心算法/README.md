@@ -50,4 +50,4 @@ Section 05 给出最小阶功能观测器问题的一条独立构造路线：先
 - 05.01 只依赖 Section 01 的输入模型与 Section 02 的行对空间、投影条件。
 - 05.02 直接使用 Section 02 的 $W_0$、$W_{\max}$ 接口，并在 Claim 3.4 中给出 $Q_0\subseteq\mathcal R\iff W_0\subseteq W_{\max}$ 的等价形式。
 - 05.03–05.07 只在 05 内部使用链分解与纤维几何，不引用 Section 04 的动态规划设计。
-- Section 05 的纸面证明均已在各 Result 的 §4 完成；Lean 已建立 `lean/Q1/Section05_FibreGeometryGreedyAlgorithm` 目录与迁移入口，05.01.01 的部分旧形式化已迁入但尚未验证，其余 Result 尚未迁移，逐条状态见各 Result 的 §5。
+- Section 05 的纸面证明均已在各 Result 的 §4 完成；Lean 已建立 `Q1/Section05_FibreGeometryGreedyAlgorithm` 目录与迁移入口，05.01.01 的部分旧形式化已迁入但尚未验证，其余 Result 尚未迁移，逐条状态见各 Result 的 §5。

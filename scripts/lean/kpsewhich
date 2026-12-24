@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""最小的 kpsewhich 替代，用于没有 TeX 环境的 WSL 中运行 plastex/leanblueprint web。
+
+plastex 把它当作外部程序调用：搜索 $TEXINPUTS、当前目录以及项目根目录（含 lakefile.toml），
+自动补 .tex 后缀。只读、无副作用。
+"""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("usage: kpsewhich NAME", file=sys.stderr)
+        return 2
+    name = sys.argv[1]
+    here = Path.cwd()
+    dirs = [Path(p) for p in os.environ.get("TEXINPUTS", "").split(os.pathsep) if p]
+    dirs.append(here)
+    for parent in (here, *here.parents):
+        if (parent / "lakefile.toml").is_file():
+            dirs.append(parent)
+            break
+    suffixes = ("",) if name.endswith(".tex") else ("", ".tex")
+    for directory in dirs:
+        for suffix in suffixes:
+            candidate = directory / (name + suffix)
+            if candidate.is_file():
+                print(candidate.resolve())
+                return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

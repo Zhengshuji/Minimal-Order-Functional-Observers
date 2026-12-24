@@ -1,8 +1,8 @@
 # Lean 实施计划
 
-[Section 02 全节蓝图](../blueprint/Section02.md) · [Lean 实施批次与验收](Section02.md)
+[Section 02 全节蓝图](../blueprint-my/Section02.md) · [Lean 实施批次与验收](Section02.md)
 
-02.02.01 已有[规格草案](../blueprint/FullColumn.md)。先复核正反向的输入和 §3.5 的解释，按[分工规则](Blueprint.md)分批交付。
+02.02.01 已有[规格草案](../blueprint-my/FullColumn.md)。先复核正反向的输入和 §3.5 的解释，按[分工规则](Blueprint.md)分批交付。
 
 ## 当前基线
 

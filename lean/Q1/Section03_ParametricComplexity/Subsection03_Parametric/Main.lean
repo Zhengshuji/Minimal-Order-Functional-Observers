@@ -1,3 +1,0 @@
-import Q1.Section03_ParametricComplexity.Subsection03_Parametric.R03_03_01_GrassmannCharts.Main
-import Q1.Section03_ParametricComplexity.Subsection03_Parametric.R03_03_04_ChartBounds.Main
-import Q1.Section03_ParametricComplexity.Subsection03_Parametric.R03_03_05_FPTComplexity.Main

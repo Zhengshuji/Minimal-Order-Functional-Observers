@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[2]
-lean = root / "lean"
+lean = root
 section = lean / "Q1/Section02_EquivalentReformulation"
 target = "Q1.Section02_EquivalentReformulation.Main"
 parser = argparse.ArgumentParser(description=__doc__)

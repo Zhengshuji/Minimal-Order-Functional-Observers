@@ -1,10 +1,10 @@
 # 01.01.01 §3.7 · 可观测扩充
 
-[完整阅读页](foundations.md) · [依赖](foundations.graph.md) · [审计](../lean/Q1/Audit/Foundations.lean)
+[完整阅读页](foundations.md) · [依赖](foundations.graph.md) · [审计](../Q1/Audit/Foundations.lean)
 
 ## [指定空间的同一见证](foundations.md#observer.extension)
 
-[Q1.Observer.Model.exists_validRowBlock_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L12)
+[Q1.Observer.Model.exists_validRowBlock_of_functionalObservable](../Q1/Observer/Model/Proofs/Observability.lean#L12)
 
 若 $n\ge1$ 且 $\operatorname{row}L_0\subseteq\mathcal O_C$，存在同一实自由块 $R$，恰有 $n_0-\operatorname{rank}L_0$ 行，使 $[L_0;R]$ 张成 $\mathcal O_C$ 且同时满足两条秩条件。
 
@@ -12,7 +12,7 @@
 
 ## [自由行数](foundations.md#observer.free)
 
-[Q1.Observer.Model.exists_feasibleFree_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L29)
+[Q1.Observer.Model.exists_feasibleFree_of_functionalObservable](../Q1/Observer/Model/Proofs/Observability.lean#L29)
 
 若 $n\ge1$ 且功能可观测，则 $n_0-\operatorname{rank}L_0$ 个自由行可行。
 
@@ -20,7 +20,7 @@
 
 ## [满行秩特例](foundations.md#observer.full)
 
-[Q1.Foundations.fullRankExtension](../lean/Q1/Foundations/Bridges.lean#L50)
+[Q1.Foundations.fullRankExtension](../Q1/Foundations/Bridges.lean#L27)
 
 若 $n\ge1$、功能可观测且固定块满行秩，则 $n_0$ 行可行。
 
@@ -28,7 +28,7 @@
 
 ## [总行数](foundations.md#observer.total)
 
-[Q1.Observer.Model.exists_feasible_of_functionalObservable](../lean/Q1/Observer/Model/Proofs/Observability.lean#L43)
+[Q1.Observer.Model.exists_feasible_of_functionalObservable](../Q1/Observer/Model/Proofs/Observability.lean#L43)
 
 若 $n\ge1$ 且功能可观测，则总行数 $r_0+n_0-\operatorname{rank}L_0$ 可行。
 

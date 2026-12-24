@@ -1,0 +1,32 @@
+name = "Q1"
+version = "0.2.0"
+defaultTargets = ["Q1.Foundations.Main"]
+
+# Mathlib pinned to the release matching lean-toolchain (leanprover/lean4:v4.35.0).
+[[require]]
+name = "LeanArchitect"
+git = "https://github.com/hanwenzhu/LeanArchitect.git"
+rev = "v4.35.0"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Q1"
+globs = [
+  "Q1.All",
+  "Q1.Audit.Foundations", "Q1.Foundations.+", "Q1.Algorithm.BinarySearch.+", "Q1.Observer.Search.+",
+  "Q1.Audit.Section02", "Q1.Equivalence.+",
+  "Q1.Compression.+", "Q1.Projections.+",
+  "Q1.LinearAlgebra.Compression.+", "Q1.LinearAlgebra.RowPair.+",
+  "Q1.Complexity.InputEncoding.+", "Q1.Complexity.Machine.+",
+  "Q1.ControlTheory.Observability.+", "Q1.LinearAlgebra.BasisExtraction",
+  "Q1.LinearAlgebra.PivotFactorization",
+  "Q1.LinearAlgebra.RowCore.+",
+  "Q1.LinearAlgebra.RowSpace.+", "Q1.Observer.Compression.+", "Q1.Observer.Model.+",
+  "Q1.Observer.Existence.+", "Q1.Observer.Lifting.+",
+  "Q1.Observer.Optimization.+", "Q1.Observer.Reductions.+",
+  "Q1.Observer.RowSlots.+", "Q1.Observer.Variants.+"
+]

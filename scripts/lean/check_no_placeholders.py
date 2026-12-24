@@ -43,7 +43,7 @@ def strip_comments(s: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lean", default="lean")
+    ap.add_argument("--lean", default=".")
     args = ap.parse_args()
     root = Path(args.lean) / "Q1"
     if not root.exists():

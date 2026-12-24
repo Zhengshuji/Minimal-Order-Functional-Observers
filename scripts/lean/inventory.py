@@ -6,8 +6,8 @@ import hashlib
 import argparse
 
 root = Path(__file__).resolve().parents[2]
-q = root / 'lean/Q1'
-index = root / 'lean/docs/results.json'
+q = root / 'Q1'
+index = root / 'lean-docs/results.json'
 report = index.with_name('Lean盘点.md')
 args = argparse.ArgumentParser()
 args.add_argument('--write', action='store_true', help='refresh review snapshot')

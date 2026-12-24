@@ -10,34 +10,33 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-LEAN = ROOT / "lean"
+# Lean 工程与 Git 仓库同根：lakefile.toml 与 Q1/ 均在仓库根目录。
+LEAN = ROOT
 
 GROUP_CONFIGS = {
     "foundations": {
         "title": "Section 01",
         "architect": True,
         "topics": (("01.01.01", "3.7", "可观测扩充", "observable-extension.md"),),
-        "blueprint": "blueprint/Foundations.md",
+        "blueprint": "blueprint-my/Foundations.md",
         "spec": "Q1.Foundations.Statements",
         "impl": "Q1.Foundations.Main",
         "audit": "Q1/Audit/Foundations.lean",
         "guide": "generated/foundations.md",
     },
-    "compression": {
-        "title": "02.01.01",
-        "blueprint": "blueprint/Compression.md",
-        "spec": "Q1.Compression.Statements",
-        "impl": "Q1.Compression.Main",
-        "audit": "Q1/Audit/Compression.lean",
-        "guide": "generated/compression.md",
-    },
-    "projections": {
-        "title": "02.01.02",
-        "blueprint": "blueprint/Projections.md",
-        "spec": "Q1.Projections.Statements",
-        "impl": "Q1.Projections.Main",
-        "audit": "Q1/Audit/Projections.lean",
-        "guide": "generated/projections.md",
+    "section02": {
+        "title": "Section 02",
+        "architect": True,
+        "blueprint": "blueprint-my/Section02.md",
+        "spec": "Q1.Equivalence.Statements",
+        "impl": "Q1.Equivalence.Main",
+        "audit": "Q1/Audit/Section02.lean",
+        "guide": "generated/section02.md",
+        "nodes": (
+            "Q1.LinearAlgebra.Compression.",
+            "Q1.LinearAlgebra.RowPair.",
+            "Q1.Observer.Compression.",
+        ),
     },
 }
 
@@ -58,6 +57,7 @@ class Group:
     guide: Path
     architect: bool = False
     topics: tuple = ()
+    nodes: tuple = ()
 
 
 def group(name):
@@ -72,6 +72,7 @@ def group(name):
         guide=ROOT / config["guide"],
         architect=config.get("architect", False),
         topics=config.get("topics", ()),
+        nodes=tuple(config.get("nodes", ())),
     )
 
 
@@ -154,8 +155,8 @@ def foreign_nodes(current):
         other = group(name)
         if not other.blueprint.exists():
             continue
-        ids = (architect.tags(closure(other.impl)) if other.architect
-               else node_ids(other.blueprint))
+        ids = (architect.tags(architect.owned(closure(other.impl), other.nodes))
+               if other.architect else node_ids(other.blueprint))
         for node in ids:
             if node in result:
                 sys.exit(f"duplicate node across groups: {node}")

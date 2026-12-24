@@ -6,10 +6,16 @@ desktop.ini
 # Editors
 .vscode/
 .idea/
-lean/.lake
+/.lake
 
 # Lean 构建验证输出（tools/verify.py）
 .verify/
+
+# leanblueprint 输出
+blueprint/web/
+blueprint/print/
+blueprint/src/*.paux
+home_page/_site/
 
 # 本地脚本管理目录（不入库）
 /tools/
@@ -37,14 +43,20 @@ venv/
 # Temporary
 *.tmp
 *.bak
+tmp
+waiting
 
 # 研究记录（本地草稿，不入库）
 docs/研究记录/
 
 # 算法实现（本地开发，暂不入库）
 Q1_algorithm/
+algorithm/
+
 # 副产品（本地草稿，不入库）
 waiting/
 
 docs/成果/archieve
-lean/Q1/archieve
+/Q1/archieve
+
+blueprint-my

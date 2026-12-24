@@ -30,7 +30,7 @@ def _lean_dir(lean: Path, sec_num: str, sub_num: str) -> str:
 def main() -> int:
     root = Path(".")
     res = root / "docs/成果"
-    lean = root / "lean/Q1"
+    lean = root / "Q1"
     errors = []
     if not res.is_dir():
         print("missing docs/成果")

@@ -106,7 +106,7 @@ class Architecture(unittest.TestCase):
     def test_draft_can_exist_without_implementation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            lean = root / "lean"
+            lean = root
             write(lean / "Q1/Sample/Statements.lean",
                   "namespace Q1.Sample\nabbrev claim_statement : Prop := True\nend Q1.Sample\n")
             blueprint = root / "blueprint/sample.md"
@@ -131,7 +131,7 @@ class Architecture(unittest.TestCase):
     def test_missing_proof_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            lean = root / "lean"
+            lean = root
             write(lean / "Q1/Sample/Statements.lean",
                   "namespace Q1.Sample\nabbrev claim_statement : Prop := True\nend Q1.Sample\n")
             write(lean / "Q1/Sample/Main.lean", "import Q1.Sample.Statements\n")
@@ -145,7 +145,7 @@ class Architecture(unittest.TestCase):
     def test_cross_group_dependency_and_duplicate_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            lean = root / "lean"
+            lean = root
             write(lean / "Q1/Sample/Statements.lean",
                   "namespace Q1.Sample\nabbrev claim_statement : Prop := True\nend Q1.Sample\n")
             write(root / "blueprint/alpha.md",

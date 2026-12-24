@@ -19,7 +19,7 @@
 - 全局定义表（符号表）：[全局定义表.md](全局定义表.md)
 - 研究方向（Section 树）：见仓库根 [README.md](../README.md) 的“成果树”一节
 - 文献位置：[文献综述.md](文献综述.md)
-- Lean 组织规范：[../lean/docs/组织规范.md](../lean/docs/组织规范.md)
+- Lean 组织规范：[../lean-docs/组织规范.md](../lean-docs/组织规范.md)
 
 ## 结构
 
@@ -40,8 +40,8 @@ Section01（阶数单调性）已并入 03.01.01，不再单独存在；编号�
 - **树形唯一归属**：每个 Result 只属于一个 Subsection；
 - **五节结构**：1 概述 / 2 核心陈述（2.1 设定、2.2 假设与条件、2.3 定义、2.4 引理/断言/注记、2.5 主要成果）/ 3 证明（3.1 纸面 + 3.2 Lean）/ 4 边界 / 5 关系；
 - **只有第 5 节可以提及其他成果**；§4 只写本命题自身的限制；
-- **证明依赖是 DAG**，只作审计信息，记录在索引与 `lean/docs/results.json`；
-- **Lean 不参与成果分类**：Lean 在 `lean/Q1/` 中按同名 Section/Subsection/Result 组织，形式化状态写在各 Result 的 3.2 节与 `TODO_LEAN.md`。
+- **证明依赖是 DAG**，只作审计信息，记录在索引与 `lean-docs/results.json`；
+- **Lean 不参与成果分类**：Lean 在 `Q1/` 中按同名 Section/Subsection/Result 组织，形式化状态写在各 Result 的 3.2 节与 `TODO_LEAN.md`。
 
 ## 检查
 

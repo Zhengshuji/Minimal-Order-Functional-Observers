@@ -1,5 +1,0 @@
-﻿import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection03_GreedyAlgorithm.R05_03_01_CapacityConditions.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection03_GreedyAlgorithm.R05_03_02_SlackAnalysis.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection03_GreedyAlgorithm.R05_03_03_LongestFeasibleChainGreedy.Main
-
-/-! 05.03 贪心算法入口：容量条件、余量分析与最长可行链算法。 -/

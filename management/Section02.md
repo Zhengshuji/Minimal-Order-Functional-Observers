@@ -1,10 +1,10 @@
 # Section 02 · Lean 实施方案
 
-[全节数学蓝图](../blueprint/Section02.md) · [当前计划](Plan.md) · [交接规则](Blueprint.md)
+[全节数学蓝图](../blueprint-my/Section02.md) · [当前计划](Plan.md) · [交接规则](Blueprint.md)
 
 ## 从数学责任到实现
 
-先运行 `python scripts/lean/check_section02_blueprint.py`。它只比较第 3 节目录、入口与已登记声明。语义验收以[全节推导](../blueprint/Section02.md)为准。以下字母对应蓝图中的数学责任，S 编号只表示实施批次。
+先运行 `python scripts/lean/check_section02_blueprint.py`。它只比较第 3 节目录、入口与已登记声明。语义验收以[全节推导](../blueprint-my/Section02.md)为准。以下字母对应蓝图中的数学责任，S 编号只表示实施批次。
 
 | 责任 | 首先冻结的接口 | 可交付的最小验证 |
 |---|---|---|
@@ -48,11 +48,11 @@
 1. 负责人先固定共用定义和跨组 ID。建议新增 Coordinates、FeasibleSpaces、Thresholds、RationalTools、Recovery 五组。先登记 Coordinates，后续按实际需要接入。修改 [组配置](../scripts/lean/foundations.py) 前核对现有三组路径和测试。
 2. 每组准备独立 Statements、实现 Main、生成的 Audit 三个入口。先将蓝图中已确认的节点写成解析器识别的索引行。未确定量词的条目继续留在数学草案，不能用空声明占位。组间只导入所需接口，禁止用所有章节汇总入口补依赖。
 3. 每次交付先对照原文和独立 Prop，写出特化方式、隐藏引理及边界，再开始证明。证明失败时按 Guide 分类。共享库和注册表由负责人统一修改，其他执行者只处理约定目录。
-4. 下面以已登记的 projections 组示范。仓库根运行 Python，Lean 命令在 lean 目录运行。草案阶段先只跑前两步。替换组名时同步修改大小写对应的模块名。
+4. 下面以已登记的 projections 组示范。Python 与 Lean 命令都在仓库根目录运行。草案阶段先只跑前两步。替换组名时同步修改大小写对应的模块名。
 
 ~~~sh
 python scripts/lean/foundations.py --group projections --specs-only
-(cd lean && lake build Q1.Projections.Statements)
+lake build Q1.Projections.Statements
 python scripts/lean/foundations.py --group projections
 python scripts/lean/foundations.py --check
 python scripts/lean/test_foundations.py
@@ -63,4 +63,4 @@ python3 scripts/lean/check_section01_layout.py --group projections --build
 
 ## 第一张可分派任务
 
-只处理 S1 的两个首发目标。输入为 [02.02.01 规格](../blueprint/FullColumn.md) 与 compression.factor。交付 X 左逆和 B 右逆的可用来源、两个独立 Prop、两个方向的证明草案和零秩实例。不得把任意满列秩坐标对自动提升为原系统解。负责人复核后再扩展实现。
+只处理 S1 的两个首发目标。输入为 [02.02.01 规格](../blueprint-my/FullColumn.md) 与 compression.factor。交付 X 左逆和 B 右逆的可用来源、两个独立 Prop、两个方向的证明草案和零秩实例。不得把任意满列秩坐标对自动提升为原系统解。负责人复核后再扩展实现。

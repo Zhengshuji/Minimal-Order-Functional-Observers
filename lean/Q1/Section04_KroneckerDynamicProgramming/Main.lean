@@ -1,7 +1,0 @@
-import Q1.Section04_KroneckerDynamicProgramming.Subsection01_KroneckerDecomposition.Main
-import Q1.Section04_KroneckerDynamicProgramming.Subsection02_DualRepresentationAndGeometricReduction.Main
-import Q1.Section04_KroneckerDynamicProgramming.Subsection03_CriteriaAndInvariantComputation.Main
-import Q1.Section04_KroneckerDynamicProgramming.Subsection04_DynamicProgrammingAndRowSlot.Main
-import Q1.Section04_KroneckerDynamicProgramming.Subsection05_NonRowSlotOrder.Main
-
-/-! Section 04 的入口：已接入 04.01–04.05 中可迁移的 Lean 模块；其余结果和几何桥接随后补入。 -/

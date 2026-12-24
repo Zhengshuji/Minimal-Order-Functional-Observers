@@ -1,7 +1,0 @@
-﻿import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection01_CompressedCoordinatesAndSpaceSpectrum.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection02_AnnihilatorChainDecomposition.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection03_GreedyAlgorithm.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection04_MinFreeRowsAndRowConstruction.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection05_ComplexityAnalysis.Main
-
-/-! Section 05 的入口：当前只完成 Lean 目录与 05.01.01 的可复用切片/方向空间迁移；其余 Result 见各目录 TODO_LEAN.md。 -/

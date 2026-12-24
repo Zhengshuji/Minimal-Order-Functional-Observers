@@ -1,6 +1,0 @@
-﻿import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection02_AnnihilatorChainDecomposition.R05_02_01_EnvironmentAndEntryTest.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection02_AnnihilatorChainDecomposition.R05_02_02_DualSpaceAndDualConditions.Main
-import Q1.Section05_FibreGeometryGreedyAlgorithm.Subsection02_AnnihilatorChainDecomposition.R05_02_03_ChainFamiliesAndMinProjection.Main
-
-/-! 05 的 Subsection02_AnnihilatorChainDecomposition 入口。 -/
-

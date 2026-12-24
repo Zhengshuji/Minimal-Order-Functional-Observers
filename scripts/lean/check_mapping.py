@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that Lean module paths mentioned in result docs exist in lean/Q1.
+"""Check that Lean module paths mentioned in result docs exist in Q1.
 
 Scan inline module names throughout numbered results. Use --all-docs for history.
 """
@@ -31,7 +31,7 @@ def resolve(root: Path, mod: str) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--docs", default="docs/成果")
-    ap.add_argument("--lean", default="lean")
+    ap.add_argument("--lean", default=".")
     ap.add_argument("--all-docs", action="store_true")
     args = ap.parse_args()
     docs = Path(args.docs)

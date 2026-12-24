@@ -46,6 +46,6 @@ def check_coverage(base: Path, text: str):
 
 
 if __name__ == "__main__":
-    base = ROOT / "blueprint"
+    base = ROOT / "blueprint-my"
     result = check_coverage(base, (base / "Section02.md").read_text(encoding="utf8"))
     print("Section 02: %d articles, %d headings, %d responsibilities" % result)

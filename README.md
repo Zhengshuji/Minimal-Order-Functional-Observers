@@ -7,12 +7,14 @@
 
 Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foundations.graph.md) · [隔离验收和蓝图导出](management/Foundations.md)。默认 Lake 构建范围为 Section 01。后续章节的链接供迁移时查阅。
 
-[Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
+[Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint-my/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
 
-规格入口为 [Q1.Foundations.Statements](lean/Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](lean/Q1/Foundations/Main.lean)。
+规格入口为 [Q1.Foundations.Statements](Q1/Foundations/Statements.lean)，证明入口为 [Q1.Foundations.Main](Q1/Foundations/Main.lean)。
 
-- 02.01.01 压缩判据：[蓝图](blueprint/Compression.md) · [阅读指南](generated/compression.md) · [规格入口](lean/Q1/Compression/Statements.lean) · [证明入口](lean/Q1/Compression/Main.lean)
-- 02.01.02 子空间表示与投影条件：[蓝图](blueprint/Projections.md) · [阅读指南](generated/projections.md) · [规格入口](lean/Q1/Projections/Statements.lean) · [证明入口](lean/Q1/Projections/Main.lean)
+- 02.01.01 压缩判据：[蓝图](blueprint-my/Compression.md) · [阅读指南](generated/section02.md#result-02-01-01) · [规格入口](Q1/Compression/Statements.lean) · [证明入口](Q1/Compression/Main.lean)
+- 02.01.02 子空间表示与投影条件：[蓝图](blueprint-my/Projections.md) · [阅读指南](generated/section02.md#result-02-01-02) · [规格入口](Q1/Projections/Statements.lean) · [证明入口](Q1/Projections/Main.lean)
+- 02.02.01 全列秩矩阵束压缩：[蓝图](blueprint-my/FullColumn.md) · [阅读指南](generated/section02.md#result-02-02-01) · [规格入口](Q1/Observer/Compression/Statements.lean) · [证明入口](Q1/Observer/Compression/Main.lean)
+- 02.02.02 目标空间坐标化压缩：[蓝图](blueprint-my/Geometry.md) · [阅读指南](generated/section02.md#result-02-02-02) · [规格入口](Q1/Observer/Compression/Statements.lean) · [证明入口](Q1/Observer/Compression/Main.lean)
 
 后面的旧成果树仅供迁移时参考。
 
@@ -29,7 +31,7 @@ Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foun
 - 问题定义及分析：[docs/成果/archieve/问题定义及分析.md](docs/成果/archieve/问题定义及分析.md)
 - 全局定义表（符号表）：[docs/成果/archieve/全局定义表.md](docs/成果/archieve/全局定义表.md)
 - 文献综述：[docs/文献综述.md](docs/文献综述.md)
-- Lean 组织规范：[lean/docs/组织规范.md](lean/docs/组织规范.md)
+- Lean 组织规范：[lean-docs/组织规范.md](lean-docs/组织规范.md)
 
 ## 成果树（研究方向）
 
@@ -74,7 +76,7 @@ Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foun
 
 - 编号 `XX.YY.ZZ` 只表达分类归属，不表达数学依赖；每个 Result 树形唯一归属。
 - 研究方向不代表假设集合；每条成果的假设见其第 2 节（[问题定义及分析](docs/成果/archieve/问题定义及分析.md) 登记模型与阶数约定）。
-- Lean 侧同名 Section/Subsection（`lean/Q1/SectionXX_*/SubsectionYY_*/`）与这里一一对应。
+- Lean 侧同名 Section/Subsection（`Q1/SectionXX_*/SubsectionYY_*/`）与这里一一对应。
 - 例：`05.02.01` 表示 Section05 的 Subsection02 的第 1 个 Result。
 
 ## 算法实现（本地，暂不入库）
@@ -87,7 +89,7 @@ Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foun
 Lean 工程在 WSL，使用 mathlib：
 
 ```bash
-cd lean && export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
+export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
 ```
 
 ## 检查
