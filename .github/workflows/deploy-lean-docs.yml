@@ -27,7 +27,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Build API documentation and Blueprint
+      # Step 1: Generate LeanArchitect blueprint files
+      - name: Extract LeanArchitect Blueprint
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: ":blueprint"
+
+      # Step 2: Generate API documentation and Blueprint website
+      - name: Build and deploy documentation
         uses: leanprover-community/docgen-action@main
         with:
           lake-package-directory: "."
