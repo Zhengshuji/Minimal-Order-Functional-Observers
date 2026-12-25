@@ -36,6 +36,9 @@ GROUP_CONFIGS = {
             "Q1.LinearAlgebra.Compression.",
             "Q1.LinearAlgebra.RowPair.",
             "Q1.Observer.Compression.",
+            "Q1.Observer.Subspace.",
+            "Q1.Observer.MinimalOrder.",
+            "Q1.Complexity.Rational.",
         ),
     },
 }

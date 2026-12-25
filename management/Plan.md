@@ -6,7 +6,11 @@
 
 ## 当前基线
 
-Section 01 已切换至 [LeanArchitect](Foundations.md)。默认构建和 Lean CI 聚焦该组，原先跨章节的构建结果仅代表各自提交。Section 02 尚需将行空间与压缩条件的旧命名空间迁至新基础库，再接入相同的图与隔离检查。
+Section 01 已切换至 [LeanArchitect](Foundations.md)。默认构建和 Lean CI 聚焦该组，原先跨章节的构建结果仅代表各自提交。Section 02 已按新库接入 LeanArchitect 与 `section02` 分组：14 篇中已完成 02.01.01、02.01.02、02.02.01、02.02.02、02.03.01–03、02.04.01–02 共 9 篇；当前分组为 104 个注解、64 个定理对。02.05 已开始：`Q1.Complexity.Rational` 已建立定义/证明分层，02.05.01 的 §3.1 工具接口、§3.2 有理矩阵位长界和 §3.3 Hadamard 行列式界已接入蓝图；02.05.02 的系统结构数据定义也已接入；剩余 02.05.01 §3.4–3.6、02.05.02 其余结论及 02.05.03–05 待补齐。
+
+02.05 的真实缺口与依赖见 [TODO_LEAN_02.05](TODO_LEAN_02.05.md)；其中规范工具的位长界与 Bareiss 归纳尚未闭合，不能将接口骨架当作复杂度结论。
+
+2026-12-25 进展：`rowBasis` 已改为从原矩阵行向量中选择行空间基，并已证明最大分量与总位长不增（`BitsMatrix_rowBasis_le`、`bitsMatrix_rowBasis_le`）；`kernelBasis` 的位长选择与 Bareiss 归纳仍是 §3.4–§3.5 的关键缺口。当前 `section02` 为 104 个注解、64 个定理对；完整 `lake build Q1` 与 `foundations.py --check` 通过。
 
 ### 历史基线
 
@@ -43,3 +47,23 @@ Section 01 已切换至 [LeanArchitect](Foundations.md)。默认构建和 Lean C
 | 06.01–06.06 | 区域谱、搜索与复杂度下界 | 显式地区分频率域、边界及编码；逐方向核对归约和复杂度类成员资格 |
 
 每批只承诺登记的目标。先提交可读的规格和语义差异，再推进证明。验收后更新本页的基线、在做事项和下一个可执行任务。发现数学假设变动时先列受影响 ID，保留不相关的已验收事实。
+
+2026-12-25 补充：`RowBasis` 的 `Bits`/`bits` 界已作为 02.05.01 §3.5 的 `RowBasis` 部分接入蓝图；`check_web` 的 14 个待解决项为 02.05.01 §3.6，02.05.02 §3.2–§3.5，02.05.03–05；其中 02.05.01 §3.4、§3.5 已有部分节点，但一般 Bareiss 消元与其余工具复杂度仍未完成。
+
+2026-12-25 补充：02.05.04 §3.1 的 `subspaceBits` 定义已接入蓝图，Section 02 注记数为 98/58（定理对）。
+
+2026-12-25 补充：`SumBasis` 的最大分量/总位长界已证明并接入 §3.5；当前分组 100 个注解、60 个定理对。
+
+2026-12-25 第 28 轮快照：`Q1` 全量构建通过（0 error、0 sorry），`foundations.py --check` 通过；`check_web --chapter 01` 通过，`--chapter 02` 尚余 14 个未实现节点（02.05.01 §3.6、02.05.02 §3.2–§3.5、02.05.03 §3.1–§3.2、02.05.04 §3.2–§3.3、02.05.05 §3.1–§3.5）。当前 102 个注解、62 个定理对；缺口与依赖见 TODO_LEAN_02.05.md。
+
+2026-12-25 补充：已完成 `basisExtension` 的存在性、可逆性与前 r 行保持的完整证明，并接入 `rational.basisExtensionSpec`；当前 101 个注解、61 个定理对。
+
+2026-12-25 补充：已完成 `quotientBasis` 的存在性与互补规范性质并接入 `rational.quotientBasisSpec`；当前 102 个注解、62 个定理对。
+
+2026-12-25 补充：行基、核基的线性无关性已接入 §3.1 节点；当前 104 个注解、64 个定理对。
+
+2026-12-25 第 30 轮最终快照：Section 01 的 `check_web` 全通过；Section 02 的 02.01–02.04 完成，02.05 尚未完成。`lake build Q1` 为 0 error、0 sorry，`foundations.py --check` 通过；`section02` 为 104 个注解、64 个定理对。`check_web --chapter 02` 仍余 14 个未实现节点：02.05.01 §3.6、02.05.02 §3.2–§3.5、02.05.03 §3.1–§3.2、02.05.04 §3.2–§3.3、02.05.05 §3.1–§3.5。本目标未完成，缺口见 TODO_LEAN_02.05.md。
+
+2026-12-25 工具链升级：Lean、Mathlib、LeanArchitect 升至 v4.38.0-rc2；Mathlib rev `3b556f815b813d7d43e156c4ffc2c07abb413ce0`，与 cslib-frontier 的当前 pin 相同。已适配新 rank/finrank API 并修复受影响的 9 个 Lean 文件；升级后 `lake build Q1`（0 error、0 sorry）、`foundations.py --check`、`check_web --chapter 01` 均通过，Section 02 仍只有原先 14 个未实现节点，蓝图网页已重新生成成功。
+
+2026-12-25 API 文档链接修复：定位到 `docgen-action` 按 `defaultTargets` 生成 `:docs` facet，原先仅 `Q1.Foundations.Main:docs`，所以指向 Section 02 声明的 Lean 链接落入 `docs/404.html`。已将默认目标改为根模块 `Q1`，补齐 `Q1.lean` 的公开入口转发，并新增 `scripts/check_api_docs.py` 及 docs 工作流检查；线上站点的更新仍依赖用户确认后提交并推送。

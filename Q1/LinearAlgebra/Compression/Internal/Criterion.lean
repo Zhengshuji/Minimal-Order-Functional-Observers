@@ -21,7 +21,8 @@ theorem rank_fromRows_eq_rank_add_mul {m n p k : Type*}
   have hrange : (X * N).mulVecLin.range =
       Submodule.map X.mulVecLin P.mulVecLin.ker := by
     rw [Matrix.mulVecLin_mul, LinearMap.range_comp, hN]
-  have hrank : (X * N).rank = Module.finrank K ↥((X * N).mulVecLin.range) := rfl
+  have hrank : (X * N).rank = Module.finrank K ↥((X * N).mulVecLin.range) :=
+    (Matrix.finrank_range_mulVecLin _).symm
   rw [hrank, hrange]
 
 /-- `ker [L; P] = N (ker (L N))`。 -/

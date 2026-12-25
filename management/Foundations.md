@@ -1,12 +1,16 @@
 # Section 01 · 基础理论的维护与验收
 
-[Lean 模块导读](../Q1/Foundations/README.md) · [通用控制理论规格](../Q1/ControlTheory/Observability/Statements.lean)
+[Lean 模块导读](../Q1/Foundations/README.md) · [通用控制理论规格](../Q1/ControlTheory/Observability/Statements.lean) · [Windows ↔ WSL 工作台](Workbench.md)
 
 先读[全节数学蓝图](../blueprint-my/Foundations.md)，再用[命题与证明对照表](../generated/foundations.md)定位源码。只关心代码时，可分别从[规格](../Q1/Foundations/Statements.lean)、[实现](../Q1/Foundations/Main.lean)、[审计](../Q1/Audit/Foundations.lean)进入。
 
 ## 当前构建边界
 
-Lean、Mathlib 和 LeanArchitect 锁定为 v4.35.0。默认目标为 Q1.Foundations.Main。Lake 库只枚举新理论模块与 Section 01 审计。隔离验收从三个入口逐步复制源码，规格阶段只放入 23 个规格模块，全部阶段共 78 个文件。不需要原项目的编译产物、转发模块、Q1.Tools、旧章节或归档。
+Lean、Mathlib 和 LeanArchitect 锁定为 v4.38.0-rc2。默认 Lake 目标是根模块 `Q1`（汇总当前公开入口）；Section 01 的单独实现入口仍是 `Q1.Foundations.Main`。Lake 库只枚举新理论模块与 Section 01 审计。隔离验收从三个入口逐步复制源码，规格阶段只放入 23 个规格模块，全部阶段共 78 个文件。不需要原项目的编译产物、转发模块、Q1.Tools、旧章节或归档。
+
+**API 文档目标修正。** `docgen-action` 从 `lakefile.toml` 的 `defaultTargets` 推导 API 文档 facet；此前默认目标只有 `Q1.Foundations.Main`，因此线上 API 索引只覆盖 Section 01，指向 `Q1.Observer.Compression.*` 等 Section 02 声明的 `docs/find/#doc/...` 链接会跳到 `docs/404.html`。现在默认目标设为根模块 `Q1`，并让 `Q1.lean` 导入全部非审计公开入口，使 `Q1:docs` 覆盖 Section 01/02；`scripts/check_api_docs.py` 在 docs 工作流中防止回归。线上网站还需在提交并推送后由部署工作流重新生成才能生效。
+
+**2026-12-25 工具链升级。** 从 v4.35.0 升至 `leanprover/lean4:v4.38.0-rc2`，Mathlib 升至 `v4.38.0-rc2`（rev `3b556f815b813d7d43e156c4ffc2c07abb413ce0`，与 cslib-frontier 当前 pin 相同），LeanArchitect 升至 `v4.38.0-rc2`。为适配 Mathlib 新 API，修复了 `RowCore.Basic`、`Compression/Internal/RankIdentity`、`Compression/Internal/Criterion`、`Compression/Proofs/Stack`、`PivotFactorization`、`RowPair/Structure`、`Observer/Model/Proofs/ComplexKernel`、`Observer/Compression/Proofs/Coordinates`、`ControlTheory/Observability/Maximal` 的 rank / finrank / 子式界相关证明。升级后完整 `lake build Q1` 为 0 error、0 sorry（仍有 295 条 linter warning），`foundations.py --check` 通过，Section 01 `check_web` 通过，Section 02 仍只有原先 14 个未实现节点；蓝图网页可重新生成。
 
 [行空间基础](../Q1/LinearAlgebra/RowCore/Definitions.lean)与[复杂度接口](../Q1/Complexity/Machine/Definitions.lean)分开定义和证明。可观测扩充直接在固定行空间的商空间中从可观测矩阵选行。选行同时服务于已有见证的压缩，两处均保留全部固定行。
 
@@ -67,7 +71,7 @@ python3 scripts/lean/check_section01_layout.py --group foundations --build
 
 修改注解或声明后，去掉第二条命令的 --check 更新阅读页和审计。证明依赖变化时，在最后一条命令加 --write-graph 更新依赖页，复核差异后按原命令重验。公理白名单为 propext、Classical.choice、Quot.sound。隔离构建目录会自动清理。
 
-隔离验收通过后，在 WSL 中运行会把当前项目同步到 `~/WorkSpace/lean4/Minimal-Order-Functional-Observers` 供查看（排除 `.lake`、`.verify`、旧归档与 Python 缓存）；`tools/verify.py` 与 `tools/verify.sh` 在检验通过后也会执行同样的同步，失败时不同步。
+隔离验收只负责验证和审计，不再自动修改 WSL 副本。Windows 与 WSL 的同步、共享缓存、快速 `lake build` 和 `leanblueprint web` 统一由 [Workbench](Workbench.md) 管理：`python scripts/lean/workbench.py sync` 对齐分支/HEAD/工作树/暂存区并镜像源码，`check` 在共享缓存中快速验证，`web` 生成网页并把生成物回传 Windows；旧 `tools/verify.py` / `tools/verify.sh` 只是 `check` 的兼容入口。
 
 ## 保留本地导出文件
 
@@ -84,4 +88,4 @@ lake env lean --run scripts/lean/ExportBlueprint.lean Q1.Foundations.Main
 
 导出后在仓库根目录执行 `python3 scripts/blueprint.py --native --check`，核对原生 JSON、LaTeX 片段、节点标签和生成的依赖页。这个命令读取上次构建的结果。完整的隔离验收会重新编译并重新导出。专题阅读页由同一生成器按成果编号和段号筛选，无需再维护单独的依赖表。
 
-网页蓝图用 leanblueprint 在 WSL 中生成：先在仓库根目录运行 `lake build :blueprint`，生成 `blueprint/src/content.tex` 所引用的 `.lake/build/blueprint/library/Q1.tex`；再把 `$HOME/tools/miniconda3/bin` 加入 PATH，并在 `blueprint` 目录运行 `leanblueprint web`，输出在 `blueprint/web/`。WSL 没有 TeX 时，`blueprint/src/plastex.cfg` 通过 `scripts/lean/kpsewhich` 提供文件查找，`leanblueprint web` 仍可工作；PDF 版本需要 TeX 环境。GitHub Actions 的 `Deploy Lean Docs and Blueprint` 在推送到 `codex/blueprint-observable-extension` 时执行 `:blueprint` 构建，并由 docgen-action 生成 `/docs` API 文档和 `/blueprint` 网页，部署到 GitHub Pages；蓝图中的 Lean 链接指向 `/docs/find/` 的源代码文档。`lakefile.toml` 的 `checkdecls` 依赖与根模块 `Q1.lean` 供该工作流的 `lake exe checkdecls` 检查使用。
+网页蓝图用 `python scripts/lean/workbench.py web` 生成：它先在 WSL 副本里运行 `lake build :blueprint`（生成 `blueprint/src/content.tex` 所引用的 `.lake/build/blueprint/library/Q1.tex`），再运行 `leanblueprint web`，最后把 `blueprint/web`、`blueprint/print` 和 `blueprint/src/*.paux` 回传 Windows。WSL 没有 TeX 时，`blueprint/src/plastex.cfg` 通过 `scripts/lean/kpsewhich` 提供文件查找，`leanblueprint web` 仍可工作；PDF 版本需要 TeX 环境，日常网页生成不需要。GitHub Actions 的 `Deploy Lean Docs and Blueprint` 在推送到 `codex/blueprint-observable-extension` 或 `master` 时执行 `:blueprint` 构建，并由 docgen-action 生成 `/docs` API 文档和 `/blueprint` 网页，部署到 GitHub Pages；蓝图中的 Lean 链接指向 `/docs/find/` 的源代码文档。`lakefile.toml` 的 `checkdecls` 依赖与根模块 `Q1.lean` 供该工作流的 `lake exe checkdecls` 检查使用。

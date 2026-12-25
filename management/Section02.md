@@ -1,66 +1,160 @@
-# Section 02 · Lean 实施方案
+# Section 02 · 形式化计划（按理论体系模块化）
 
-[全节数学蓝图](../blueprint-my/Section02.md) · [当前计划](Plan.md) · [交接规则](Blueprint.md)
+[Section 02 数学蓝图](../blueprint-my/Section02.md) · [实施总览](Plan.md) · [工作台](Workbench.md)
 
-## 从数学责任到实现
+## 当前进度
 
-先运行 `python scripts/lean/check_section02_blueprint.py`。它只比较第 3 节目录、入口与已登记声明。语义验收以[全节推导](../blueprint-my/Section02.md)为准。以下字母对应蓝图中的数学责任，S 编号只表示实施批次。
+Section 01 的 9 篇成果已全部通过 `check_web.py --chapter 01`，共 49 个正文条目、
+136 个网页节点（63 个含证明节点）。
 
-| 责任 | 首先冻结的接口 | 可交付的最小验证 |
+Section 02 的 14 篇成果中，`02.01.01–02.04.02` 共 9 篇已完成迁移、证明和网页接入；
+当前 `section02` 分组为 **104 个蓝图注解、64 个定理对**，完整 `lake build Q1` 为
+0 error、0 sorry，`foundations.py --check` 通过。Section 02 余下 02.05 正在补齐：
+
+- `02.05.01`：
+  - §3.1 九个规范工具的 Lean 接口与定义节点已接入蓝图；
+  - §3.2 有理矩阵位长界（`bits`/`Bits` 换算、乘法、加法、转置、拼接、逐行清分母）
+    与 §3.3 Hadamard 行列式界已证明；
+  - 行基、核基、和/交空间基、秩分解、广义逆与线性方程工具的基础正确性引理已证明；
+  - `basisExtension` 的存在性与规范性质已证明并接入蓝图
+    （`exists_basisExtension`、`basisExtension_spec`、`rational.basisExtensionSpec`）。
+  - `quotientBasis` 的存在性与规范性质已证明并接入蓝图
+    （`exists_quotientBasis`、`quotientBasis_spec`、`rational.quotientBasisSpec`）。
+  - `rowBasis_linearIndependent` 与 `kernelBasis_linearIndependent` 已接入
+    `rational.rowBasisIndependent`、`rational.kernelBasisIndependent` 节点：
+    行基的各行、核基的各列均线性无关，补足“基”的独立性要求。
+  - **尚未完成**：一般 Bareiss 精确消元界
+    （§3.4）；九个工具的位长、位操作代价界（§3.5）与统一多项式界（§3.6）。
+  - §3.4 已迁移旧归档的 Bareiss 代数核心到 `Q1.Complexity.Rational.Proofs.BareissBase`：
+    子式、Bareiss 步、2×2/3×3、第一步 Sylvester 恒等式与精确除法已编译；一般
+    N×N 归纳、行列置换/矩形/秩亏规则与高度界仍待完成。另在
+    `Q1.Complexity.Rational.Proofs.BareissBounds` 中证明 Leibniz 行列式界、
+    整数行列式位长界，以及子式 `ω*b + bitsInt(ω!)` 与统一阶数形式的位长界；
+    子式统一高度界已作为 §3.4 的部分节点 `bareiss.minorBits` 接入蓝图。
+  - `rowBasis` 已改为从原矩阵行向量中选择行空间基，并证明
+    `BitsMatrix_rowBasis_le`、`bitsMatrix_rowBasis_le`，位长界已闭合，并已作为
+    §3.5 的 `RowBasis` 部分接入蓝图；`SumBasis` 的
+    `BitsMatrix_sumBasis_le`、`bitsMatrix_sumBasis_le` 也已证明并接入。
+    §3.5 的其余工具与位操作代价仍未完成。
+  - `kernelBasis` 仍由任意有限基选择，输出高度界尚未证明；不能把其余接口节点
+    误读为 §3.5 的位长结论。
+- `02.05.02`：§3.1 的 `SystemData` 定义与节点已接入；§3.2–§3.5 的观测幂界、
+  逐项结构数据界、统一预处理界与 `W₀` 检验尚未完成。
+- `02.05.03–02.05.05`：陈述已在成果文档中，Lean 定义、证明和节点尚未实现。
+
+具体缺口、依赖与建议闭合顺序见 [TODO_LEAN_02.05](TODO_LEAN_02.05.md)。
+网页检查当前为 14 个待解决项：02.05.01 §3.6，02.05.02 §3.2–§3.5 与
+02.05.03–05 的未实现节点；02.01–02.04 无网页覆盖错误。
+
+## 组织形式：按理论建包，不按成果拆碎
+
+不再为每篇成果新建一套 `Definitions / Statements / Proofs / Internal / Main`。
+每个理论包只有公共约定、公共定义/规格和按数学主题拆分的证明模块：
+
+```text
+Q1/
+  LinearAlgebra/
+    RowSpace/Sandwich.lean          # 通用夹逼与维数反演（来自归档，先统一移植）
+    RowPair/Bridge.lean             # 行对乘积空间与 rowSpace 的桥接（只有确实需要时）
+  Observer/
+    Compression/                    # 02.02 已落地，矩阵路径压缩
+    Subspace/                       # 02.03 三篇共用一个理论包
+      Definitions.lean
+      Statements.lean
+      Proofs/Quotient.lean          # 02.03.01
+      Proofs/Bounds.lean            # 02.03.02
+      Proofs/MaxFeasible.lean       # 02.03.03
+      Main.lean
+    MinimalOrder/                   # 02.04 两篇共用
+      Definitions.lean
+      Statements.lean
+      Proofs/Threshold.lean
+      Proofs/SpectralTightness.lean
+      Main.lean
+    Rational/                       # 02.05 的观测矩阵、位长和恢复
+      ...
+  Complexity/
+    Rational/                       # 有理矩阵、Bareiss、Hadamard 的通用工具
+```
+
+规则：
+
+1. **通用数学只放一份。** 行空间夹逼（Sandwich）、商空间维数、行对空间桥接等先进入
+   `Q1/LinearAlgebra/`，观察器理论包只调用，不再复制局部版本。
+2. **同一 subsection 共用一个理论包。** `02.03.01–03` 共享 `Observer.Subspace` 的定义与
+   规格；证明文件按数学命题分组（Quotient / Bounds / MaxFeasible），不按成果号机械切目录。
+3. **定义/命题/证明仍分开。** `Definitions` 只放对象与记号，`Statements` 只放 `_statement`，
+   证明在 `Proofs/`，`Main` 汇总；每个带证明节点仍有独立 `Prop`、LeanArchitect 注解与审计。
+4. **不改变数学责任。** 现有成果文档的 Statement 是验收对象；为了模块化而做的只是依赖
+   分层、共享引理与命名整理。若需要比原文更强的辅助引理，单独放在通用层并标明。
+5. **优先复制归档再改路径。** `Q1/archieve/` 只读参考；复制到新包后改命名空间、导入和
+   记号，禁止导入旧 `Q1.Tools`、`Q1.Section*`、`Q1.archieve`。
+6. **公共库优先于重复证明。** 仓内已有 `Q1.LinearAlgebra.RowCore`、`RowSpace.Selection`、
+   `RowSpace.Actions`、`Observer.Compression`、`ControlTheory.Observability` 等；Mathlib
+   已有子空间维数、商空间、线性无关、有限维基、`Rat`/`Int`/`Nat` 基础工具时直接调用。
+
+## 已有 Lean 借鉴清单（本轮先查再写）
+
+| 用途 | 已有内容 | 处理 |
 |---|---|---|
-| A → S0 | 核的生成条件、乘积与拼接行等价 | 现有两组 11 项回归，检验空核 |
-| B、H → S1 | 满秩因子、坐标对、固定块相容性 | 固定一次坐标后逐频率验证，再用 H 展示改变内逆与改变基的区别 |
-| C、D → S2 | 一般线性映射下的商基实现、无约束最大候选 | 空自由块与不相容固定块分别测试，D 不导入最优性 |
-| E、F → S3 | 同域最小值、商上算子、实截面 | 复用 Section 01 的 slot.select 与 observer.replace。实数以外先补扩域接口。检验负差值、零空间和无解 |
-| G → S4、S5 | 带输出的有理算法与见证映射 | 先验证四个方向的解转换，再附长度、时间证书。最小阶传递只等 E，无需等 F 的紧性证明 |
+| 通用夹逼 / 可实现性 | 归档 `Tools/.../Sandwich/{Auxiliary,Sandwich,RankConverse,Main}.lean` | 复制核心到 `Q1/LinearAlgebra/RowSpace/Sandwich.lean`，去掉旧的 `rowSpace` 依赖 |
+| 02.03.01 商空间与自由行 | 归档 `R02_03_01/.../{Definitions,Statements,Proofs,Internal}` | 结论直接借鉴；按新 `RowPair` 的乘积坐标简化，不再搬旧 `splitEquiv` 兼容层若能避免 |
+| 02.03.02 结构界 | 归档 `R02_03_02/.../{Statements,Proofs/Bounds}` | 依赖 02.03.01 与已有投影/目标空间定义，仅重写接口 |
+| 02.03.03 最大可行空间 | 归档 `R02_03_03/...`；当前 `Q1/ControlTheory/Observability` 已有 `obsStage`、`observableRowSpace`、不动性与生成元定理 | 用当前可观测滤过接口替换旧 `Observable` 工具；旧 `Sandwich` 只作证明参照 |
+| 02.04.01 最小阶阈值 | 归档 `R02_04_01/...`；当前 `Q1/Observer/Existence`、`Q1/Observer/Optimization` 已有可行性/最小阶接口 | 先核对旧 Statement 与当前 `qMin`/`Feasible` 接口，能复用就不重建 |
+| 02.04.02 谱下界与紧性 | 归档 `R02_04_02/...`；当前 `Q1/Observer/Model/Proofs/ComplexRank` 与 `Q1/Observer/Model/Internal/RowSpace` 的复化工具 | 复化/单射谱部分优先复用之；核验旧证明中的实-复桥 |
+| 02.05.01 有理线性代数 | 归档 `RationalTools`、`Complexity` 有理工具、`Tools/RationalBitLen.lean` | 通用位长工具放 `Q1/Complexity/Rational`，先审旧 Statement 的范围和边界 |
+| 02.05.02 系统结构数据 | 归档 `R02_05_02` 与 `R02_05_01` | 依赖 02.05.01；只保留系统数据自己的定义和复杂度定理 |
+| 02.05.03 矩阵恢复复杂度 | 归档无对应完整实现 | 从文档 §3 写 Statements，复用 `Observer.Compression` 和位长工具 |
+| 02.05.04 子空间恢复复杂度 | 归档只有 `Definitions.lean` | 新建 Statements 与证明，复用 `Observer.Subspace`、位长工具 |
+| 02.05.05 归约与复杂度传递 | 归档无对应实现 | 从文档 §3 写 Statements；与 02.05.03/04、现有 `Observer.Reductions` 对齐 |
 
-## 基线与目录
+## 实施批次与验收
 
-当前核对范围为 14 篇正文的 78 个第 3 节条目，包括定义、断言及说明。现有入口是 Q1.Compression 和 Q1.Projections。保留 11 项公开目标作为回归集。下列其余名称为拟建模块，未创建空文件。文章和代码不要求一一对应。
+### 批次 A：02.03 子空间理论包
 
-| 拟建领域 | 持有对象 | 对后续开放的接口 |
-|---|---|---|
-| LinearAlgebra.RankFactor | 一般域满行、满列、左右逆 | 秩保持、共同右因子、行坐标 |
-| LinearAlgebra.RowPair | 已有投影，增加一般映射的像与商基 | 夹逼空间实现、像维数增量、补零 |
-| ControlTheory.Observability | 复用 Section 01 滤过 | 不变空间、商上的诱导映射和频移 |
-| Observer.Compression | 给定系统和核基的矩阵坐标 | 两种压缩、相容性及同一见证 |
-| Observer.FeasibleSpace | 固定行、行对空间和可行性 | 候选 V、存在性、相对维数 |
-| Observer.Threshold | 同域最小值、图扩张 | 阈值、谱下界、紧性 |
-| Algorithm.Rational | 可计算的消元、选基、求解 | 带输出正确性的九个工具，分离无解分支 |
-| Complexity.Rational | 编码、位长、运算计数 | 高度、成本模型、统一多项式 |
-| Observer.Recovery | 有理系统结构与候选 | 实例映射、解恢复、条件成本传递 |
+1. 先移植并编译 `Q1/LinearAlgebra/RowSpace/Sandwich.lean`；用现有行空间基本引理
+   替换旧 Tools 导入，确保它是通用定理而不是只服务单篇成果的包装。
+2. 在 `Q1/Observer/Subspace/Definitions.lean` 放 `fixedRowPairSpace`、`targetPairSpace`、
+   `relativeDimension`、`SubspaceRealization`、`FeasibleSubspace` 等共同定义；
+   `Statements.lean` 只写 3 篇的独立 `_statement`。
+3. 依次完成 `Proofs/Quotient.lean`（02.03.01）、`Proofs/Bounds.lean`（02.03.02）、
+   `Proofs/MaxFeasible.lean`（02.03.03）。先编译定义和规格，再证明，再补审计和网页。
+4. 03.03 中涉及可观测滤过的结论优先引用当前 `Q1/ControlTheory/Observability` 的
+   `obsStage` / `observableRowSpace`，只有缺口才新增通用引理。
 
-一般域工具不得导入观测器。纯矩阵秩式优先接入已有 LinearAlgebra.Compression，涉及 SystemData 后才引入 Observer。旧源码只用于核对类型、提取引理和寻找反例。
+### 批次 B：02.04 最小阶理论包
 
-## 实施批次
+将两篇放到 `Q1/Observer/MinimalOrder`，共用阈值、结构上界与谱紧性的定义。
+先对照当前 `Observer.Optimization`/`Observer.Existence` 接口，避免重复定义 `qMin`/`OPT`。
+复化部分优先用已有 `Observer.Model.Proofs.ComplexRank`；不足的桥接引理集中在
+`Q1/LinearAlgebra/`，不在两篇中各写一份。
 
-| 批次 | 工作与起点 | 退出条件 |
-|---|---|---|
-| S0 公共接口 | 对照新库和 Tools 的 RowSpace、RealComplexRank、MinorRank。列出完整类型、假设、已有调用者及可复用结论。核对 compression.distinct 等未决项 | 重用、特化或补证各有理由。两个现有组的目标均保留 |
-| S1 坐标 | 先交 column.factor、column.rank 的 Prop 和左右逆来源。复核后扩展至 column.spectral、recover、lift、valid 及 target 系列 | 正反向规格可分开编译，覆盖零秩、无自由行和宽矩阵。不同选择的存在性另审 |
-| S2 空间 | 可与 S1 并行设计。首单 pair.realize、pair.feasible。随后补 pair.minimum、support、bounds 和 max 系列 | 空间夹逼与谱条件分离，给出固定行不相容的反例及同域存在性等价 |
-| S3 优化 | 先实现 field.extend、field.realize，再接 threshold、tight。提取非零复向量空间的特征值引理 | 无解、零维和整数差值分支齐全。分别检查复域与实域的最优值，禁止未经证明直接互换 |
-| S4 有理基础 | 可独立开始 arith.basic、clear、det 的规格。先验证有理输出，再验证 Bareiss 和各工具成本 | 九项工具逐项标出正确性、高度、运行成本。条件界与无条件界分别记账 |
-| S5 预处理与恢复 | sys 系列复用 S4。matrix 路径承接 S1，space 路径承接 S2。用 S3 检查最优性 | 四个有理见证转换、补零与精确行数独立通过。时间证书缺失时只报语义归约 |
+### 批次 C：02.05 有理/位复杂度理论包
 
-## 如何落地
+先做通用 `Q1/Complexity/Rational`：位长定义、Hadamard/Bareiss 等通用界；
+再做 `Q1/Observer/Rational` 的系统结构数据、矩阵恢复、子空间恢复与归约。
+03/04/05 三篇的 Statements 先写齐、统一 `_statement`，随后按依赖顺序补证明。
+这里可以大量复用 Mathlib 的 `Rat`/`Int`/`Nat` 与线性代数，不复制 Mathlib 已有结果。
 
-1. 负责人先固定共用定义和跨组 ID。建议新增 Coordinates、FeasibleSpaces、Thresholds、RationalTools、Recovery 五组。先登记 Coordinates，后续按实际需要接入。修改 [组配置](../scripts/lean/foundations.py) 前核对现有三组路径和测试。
-2. 每组准备独立 Statements、实现 Main、生成的 Audit 三个入口。先将蓝图中已确认的节点写成解析器识别的索引行。未确定量词的条目继续留在数学草案，不能用空声明占位。组间只导入所需接口，禁止用所有章节汇总入口补依赖。
-3. 每次交付先对照原文和独立 Prop，写出特化方式、隐藏引理及边界，再开始证明。证明失败时按 Guide 分类。共享库和注册表由负责人统一修改，其他执行者只处理约定目录。
-4. 下面以已登记的 projections 组示范。Python 与 Lean 命令都在仓库根目录运行。草案阶段先只跑前两步。替换组名时同步修改大小写对应的模块名。
+## 每批验收入口
 
-~~~sh
-python scripts/lean/foundations.py --group projections --specs-only
-lake build Q1.Projections.Statements
-python scripts/lean/foundations.py --group projections
-python scripts/lean/foundations.py --check
-python scripts/lean/test_foundations.py
-python3 scripts/lean/check_section01_layout.py --group projections --build
-~~~
+在 Windows 根目录：
 
-最后一条在 Linux 或 WSL 中进行独立构建与公理审计。生成索引通过只说明映射存在。每组交接报告须分开列出已编译规格、已证目标、语义差异、未登记目标和外部依赖。全节通过还要求每篇正文的未决事项有明确处置。
+```sh
+python scripts/lean/workbench.py check --target Q1            # 快速编译全部当前库
+python scripts/lean/foundations.py --group section02 --check    # 阅读页/审计是否最新
+python scripts/lean/check_web.py --chapter 02                   # 全部 14 篇完成后再全量通过
+```
 
-## 第一张可分派任务
+需要更新阅读页时运行 `python scripts/lean/foundations.py --group section02`；
+需要网页时运行 `python scripts/lean/workbench.py web`；
+需要完整隔离验收时，在 WSL 中运行
+`python3 scripts/lean/check_section01_layout.py --group section02 --build`。
+验收通过后再同步 WSL 副本；Windows 工作树始终是源码权威。
 
-只处理 S1 的两个首发目标。输入为 [02.02.01 规格](../blueprint-my/FullColumn.md) 与 compression.factor。交付 X 左逆和 B 右逆的可用来源、两个独立 Prop、两个方向的证明草案和零秩实例。不得把任意满列秩坐标对自动提升为原系统解。负责人复核后再扩展实现。
+## 当前最优先事项
+
+1. 迁移 `Q1/LinearAlgebra/RowSpace/Sandwich.lean`（本轮先做）。
+2. 建立 `Q1/Observer/Subspace` 并完成 02.03.01。
+3. 视依赖情况推进 02.03.02、02.03.03；不要先跳到需要更多新工具的 02.05。

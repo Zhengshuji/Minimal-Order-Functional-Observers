@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check API-doc target covers public modules
+        run: python scripts/check_api_docs.py
       - name: Check links, numbering, sections, coverage
         run: python scripts/check_docs.py
       - name: Check structure (Section/Subsection/Result)

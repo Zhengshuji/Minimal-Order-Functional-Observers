@@ -1,11 +1,19 @@
 # Minimal-Order Functional Observers
 
-[项目维护入口](management/README.md) · [工作准则](management/Guide.md) · [当前实施计划](management/Plan.md)
+[项目维护入口](management/README.md) · [工作准则](management/Guide.md) · [当前实施计划](management/Plan.md) · [Windows ↔ WSL 工作台](management/Workbench.md)
+
+本地 Lean 验证、Windows/WSL 双向同步和蓝图网页生成统一使用：
+
+```sh
+python scripts/lean/workbench.py status
+python scripts/lean/workbench.py check
+python scripts/lean/workbench.py web
+```
 
 
 ## 新理论库
 
-Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foundations.graph.md) · [隔离验收和蓝图导出](management/Foundations.md)。默认 Lake 构建范围为 Section 01。后续章节的链接供迁移时查阅。
+Section 01 使用 LeanArchitect v4.38.0-rc2。[陈述与证明依赖](generated/foundations.graph.md) · [隔离验收和蓝图导出](management/Foundations.md)。默认 Lake 目标是根模块 `Q1`，它汇总当前 Section 01/02 的公开入口；生成的 Lean API 文档也以 `Q1:docs` 为目标。后续章节的链接供迁移时查阅。
 
 [Section 01 阅读指南](generated/foundations.md) · [数学蓝图](blueprint-my/Foundations.md) · [独立构建与迁移计划](management/Foundations.md)
 
@@ -84,24 +92,27 @@ Section 01 使用 LeanArchitect v4.35.0。[陈述与证明依赖](generated/foun
 `algorithm/` 是与成果树一一对应的参考实现与算例，目前**只在本地维护、未纳入版本库**（已写入 `.gitignore`）。
 其内容与 `docs/成果` 的 Section / Subsection 对应，待稳定后再单独入库。
 
-## 构建
+## 构建与检查
 
-Lean 工程在 WSL，使用 mathlib：
+Lean 工程在 WSL 中构建，Windows 侧的源码与文档经 `workbench.py` 同步到 WSL 副本：
 
-```bash
-export PATH=$HOME/.elan/bin:$PATH && lake build Q1.All
+```sh
+python scripts/lean/workbench.py check                 # 默认 lake build Q1
+python scripts/lean/workbench.py check --only Q1/Observer/Compression/Statements.lean
+python scripts/lean/workbench.py check --target Q1.Audit.Section02
+python scripts/lean/workbench.py sync                  # Windows → WSL，并回传 WSL 蓝图生成物
+python scripts/lean/workbench.py web                   # lake build :blueprint + leanblueprint web
 ```
 
-## 检查
+完整的 Section 隔离验收仍在 WSL 中运行：
 
-```bash
-python scripts/check_docs.py
-python scripts/check_structure.py
-python scripts/lean/check_dependency_closure.py
-python scripts/lean/check_mapping.py
-python scripts/lean/check_import_graph.py
-python scripts/lean/check_no_placeholders.py
+```sh
+python3 scripts/lean/check_section01_layout.py --group foundations --build
 ```
+
+工作台保证 Windows 与 WSL 副本处于同一分支、同一 HEAD，并同步工作树、暂存区和 WSL 蓝图生成物；
+详细规则见 [management/Workbench.md](management/Workbench.md)。旧版 `tools/verify.py` / `tools/verify.sh` / `tools/verify.cmd`
+只是 `workbench.py check` 的兼容入口。
 
 ## 说明
 

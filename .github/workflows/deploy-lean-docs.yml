@@ -41,6 +41,9 @@ jobs:
           build-args: ":blueprint"
 
       # Step 2: Generate API documentation and Blueprint website, then deploy.
+      # docgen-action derives its `:docs` facets from `defaultTargets` in
+      # lakefile.toml. Keeping the root target Q1 in defaultTargets makes the
+      # API index cover every public module reachable from Q1.lean.
       - name: Compile blueprint and documentation
         uses: leanprover-community/docgen-action@dacc1acc2a3f532cc577266979ba9c36c7593f7c
         with:

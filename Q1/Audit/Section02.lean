@@ -80,3 +80,117 @@ example : Q1.Observer.Compression.combined_coordinate_recovery_statement := @Q1.
 
 example : Q1.Observer.Compression.coordinate_basis_nonunique_statement := @Q1.Observer.Compression.coordinate_basis_nonunique
 #print axioms Q1.Observer.Compression.coordinate_basis_nonunique
+
+example : Q1.Observer.Subspace.sandwich_statement := @Q1.Observer.Subspace.sandwich
+#print axioms Q1.Observer.Subspace.sandwich
+
+example : Q1.Observer.Subspace.sandwich_converse_statement := @Q1.Observer.Subspace.sandwich_converse
+#print axioms Q1.Observer.Subspace.sandwich_converse
+
+example : Q1.Observer.Subspace.minFreeRows_eq_minRelativeDim_statement := @Q1.Observer.Subspace.minFreeRows_eq_minRelativeDim
+#print axioms Q1.Observer.Subspace.minFreeRows_eq_minRelativeDim
+
+example : Q1.Observer.Subspace.finrank_bounds_statement := @Q1.Observer.Subspace.finrank_bounds
+#print axioms Q1.Observer.Subspace.finrank_bounds
+
+example : Q1.Observer.Subspace.U_subset_S_statement := @Q1.Observer.Subspace.U_subset_S
+#print axioms Q1.Observer.Subspace.U_subset_S
+
+example : Q1.Observer.Subspace.W_subset_inter_statement := @Q1.Observer.Subspace.W_subset_inter
+#print axioms Q1.Observer.Subspace.W_subset_inter
+
+example : Q1.Observer.Subspace.kernel_preimage_statement := @Q1.Observer.Subspace.kernel_preimage
+#print axioms Q1.Observer.Subspace.kernel_preimage
+
+example : Q1.Observer.Subspace.maximal_feasible_space_statement := @Q1.Observer.Subspace.maximal_feasible_space
+#print axioms Q1.Observer.Subspace.maximal_feasible_space
+
+example : Q1.Observer.Subspace.fixedRows_le_maxFeasible_iff_statement := @Q1.Observer.Subspace.fixedRows_le_maxFeasible_iff
+#print axioms Q1.Observer.Subspace.fixedRows_le_maxFeasible_iff
+
+example : Q1.Observer.MinimalOrder.tMin_le_two_ell_statement := @Q1.Observer.MinimalOrder.tMin_le_two_ell
+#print axioms Q1.Observer.MinimalOrder.tMin_le_two_ell
+
+example : Q1.Observer.MinimalOrder.DEC_saturation_slot_targetDim_statement := @Q1.Observer.MinimalOrder.DEC_saturation_slot_targetDim
+#print axioms Q1.Observer.MinimalOrder.DEC_saturation_slot_targetDim
+
+example : Q1.Observer.MinimalOrder.DEC_saturation_slot_two_ell_statement := @Q1.Observer.MinimalOrder.DEC_saturation_slot_two_ell
+#print axioms Q1.Observer.MinimalOrder.DEC_saturation_slot_two_ell
+
+example : Q1.Observer.MinimalOrder.qMin_threshold_statement := @Q1.Observer.MinimalOrder.qMin_threshold
+#print axioms Q1.Observer.MinimalOrder.qMin_threshold
+
+example : Q1.Observer.MinimalOrder.Spectral.spectral_extension_bounds_statement := @Q1.Observer.MinimalOrder.Spectral.spectral_extension_bounds
+#print axioms Q1.Observer.MinimalOrder.Spectral.spectral_extension_bounds
+
+example : Q1.Observer.MinimalOrder.Spectral.spectral_extension_lower_bound_statement := @Q1.Observer.MinimalOrder.Spectral.spectral_extension_lower_bound
+#print axioms Q1.Observer.MinimalOrder.Spectral.spectral_extension_lower_bound
+
+example : Q1.Observer.MinimalOrder.Spectral.qMin_spectral_lower_bound_statement := @Q1.Observer.MinimalOrder.Spectral.qMin_spectral_lower_bound
+#print axioms Q1.Observer.MinimalOrder.Spectral.qMin_spectral_lower_bound
+
+example : Q1.Observer.MinimalOrder.Spectral.tight_iff_projection_dim_statement := @Q1.Observer.MinimalOrder.Spectral.tight_iff_projection_dim
+#print axioms Q1.Observer.MinimalOrder.Spectral.tight_iff_projection_dim
+
+example : Q1.Observer.MinimalOrder.Spectral.graphSubspace_eq_graphMap_range_statement := @Q1.Observer.MinimalOrder.Spectral.graphSubspace_eq_graphMap_range
+#print axioms Q1.Observer.MinimalOrder.Spectral.graphSubspace_eq_graphMap_range
+
+example : Q1.Observer.MinimalOrder.Spectral.graph_spectral_iff_rank_statement := @Q1.Observer.MinimalOrder.Spectral.graph_spectral_iff_rank
+#print axioms Q1.Observer.MinimalOrder.Spectral.graph_spectral_iff_rank
+
+example : Q1.Observer.MinimalOrder.Spectral.tight_iff_exists_graph_rank_statement := @Q1.Observer.MinimalOrder.Spectral.tight_iff_exists_graph_rank
+#print axioms Q1.Observer.MinimalOrder.Spectral.tight_iff_exists_graph_rank
+
+example : Q1.Observer.MinimalOrder.Spectral.tight_graph_iff_statement := @Q1.Observer.MinimalOrder.Spectral.tight_graph_iff
+#print axioms Q1.Observer.MinimalOrder.Spectral.tight_graph_iff
+
+example : Q1.Complexity.Rational.basisExtension_spec_statement := @Q1.Complexity.Rational.basisExtension_spec
+#print axioms Q1.Complexity.Rational.basisExtension_spec
+
+example : Q1.Complexity.Rational.kernelBasis_linearIndependent_statement := @Q1.Complexity.Rational.kernelBasis_linearIndependent
+#print axioms Q1.Complexity.Rational.kernelBasis_linearIndependent
+
+example : Q1.Complexity.Rational.quotientBasis_spec_statement := @Q1.Complexity.Rational.quotientBasis_spec
+#print axioms Q1.Complexity.Rational.quotientBasis_spec
+
+example : Q1.Complexity.Rational.rowBasis_linearIndependent_statement := @Q1.Complexity.Rational.rowBasis_linearIndependent
+#print axioms Q1.Complexity.Rational.rowBasis_linearIndependent
+
+example : Q1.Complexity.Rational.BitsMatrix_add_le_statement := @Q1.Complexity.Rational.BitsMatrix_add_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_add_le
+
+example : Q1.Complexity.Rational.bitsMatrix_le_two_mul_BitsMatrix_statement := @Q1.Complexity.Rational.bitsMatrix_le_two_mul_BitsMatrix
+#print axioms Q1.Complexity.Rational.bitsMatrix_le_two_mul_BitsMatrix
+
+example : Q1.Complexity.Rational.BitsMatrix_fromCols_fin_le_statement := @Q1.Complexity.Rational.BitsMatrix_fromCols_fin_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_fromCols_fin_le
+
+example : Q1.Complexity.Rational.BitsMatrix_fromRows_fin_le_statement := @Q1.Complexity.Rational.BitsMatrix_fromRows_fin_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_fromRows_fin_le
+
+example : Q1.Complexity.Rational.BitsMatrix_mul_le_statement := @Q1.Complexity.Rational.BitsMatrix_mul_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_mul_le
+
+example : Q1.Complexity.Rational.BitsMatrixInt_rowClear_le_statement := @Q1.Complexity.Rational.BitsMatrixInt_rowClear_le
+#print axioms Q1.Complexity.Rational.BitsMatrixInt_rowClear_le
+
+example : Q1.Complexity.Rational.BitsMatrix_transpose_statement := @Q1.Complexity.Rational.BitsMatrix_transpose
+#print axioms Q1.Complexity.Rational.BitsMatrix_transpose
+
+example : Q1.Complexity.Rational.hadamard_det_bound_statement := @Q1.Complexity.Rational.hadamard_det_bound
+#print axioms Q1.Complexity.Rational.hadamard_det_bound
+
+example : Q1.Complexity.Rational.Bareiss.bitsInt_bMinor_le_size_statement := @Q1.Complexity.Rational.Bareiss.bitsInt_bMinor_le_size
+#print axioms Q1.Complexity.Rational.Bareiss.bitsInt_bMinor_le_size
+
+example : Q1.Complexity.Rational.BitsMatrix_rowBasis_le_statement := @Q1.Complexity.Rational.BitsMatrix_rowBasis_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_rowBasis_le
+
+example : Q1.Complexity.Rational.bitsMatrix_rowBasis_le_statement := @Q1.Complexity.Rational.bitsMatrix_rowBasis_le
+#print axioms Q1.Complexity.Rational.bitsMatrix_rowBasis_le
+
+example : Q1.Complexity.Rational.BitsMatrix_sumBasis_le_statement := @Q1.Complexity.Rational.BitsMatrix_sumBasis_le
+#print axioms Q1.Complexity.Rational.BitsMatrix_sumBasis_le
+
+example : Q1.Complexity.Rational.bitsMatrix_sumBasis_le_statement := @Q1.Complexity.Rational.bitsMatrix_sumBasis_le
+#print axioms Q1.Complexity.Rational.bitsMatrix_sumBasis_le

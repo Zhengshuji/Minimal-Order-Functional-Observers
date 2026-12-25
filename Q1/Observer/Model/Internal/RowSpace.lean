@@ -83,8 +83,8 @@ theorem rawConditions_congr {q q' d n : Type*} [Fintype q] [Fintype q']
       exact h2 z
 
 /-- 复化与矩阵乘积相容。 -/
-theorem complexify_mul {m : Type*} {n : ℕ} (M : Matrix m (Fin n) ℝ)
-    (N : Matrix (Fin n) (Fin n) ℝ) :
+theorem complexify_mul {m : Type*} {n l : ℕ} (M : Matrix m (Fin n) ℝ)
+    (N : Matrix (Fin n) (Fin l) ℝ) :
     complexify (M * N) = complexify M * complexify N := by
   ext i j
   simp [complexify, Matrix.mul_apply, map_sum, map_mul]

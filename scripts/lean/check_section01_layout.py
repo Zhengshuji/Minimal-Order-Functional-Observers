@@ -66,10 +66,3 @@ with tempfile.TemporaryDirectory(prefix=f"observer-{g.name}-") as tmp:
     if g.architect:
         foreign = foreign_nodes(g.name) if g.nodes else {}
         architect.export(g, sources, out, save, check=not args.write_graph, foreign=foreign)
-
-# 验收通过后，在 WSL 中把当前项目同步到查看副本（非 WSL/CI 会跳过）。
-import sync_view  # noqa: E402
-try:
-    sync_view.sync()
-except subprocess.CalledProcessError as exc:
-    sys.exit(f"Lean 验收通过，但同步 WSL 查看副本失败: {exc}")

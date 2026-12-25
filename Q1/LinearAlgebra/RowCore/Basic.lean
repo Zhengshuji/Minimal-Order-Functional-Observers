@@ -57,7 +57,7 @@ variable [Fintype m] [Fintype n]
 /-- 秩等于行空间维数。 -/
 theorem rank_eq_finrank_rowSpace (M : Matrix m n K) :
     Matrix.rank M = finrank K ↥(rowSpace M) := by
-  rw [rowSpace_eq_span_col_transpose, ← Matrix.rank_eq_finrank_span_cols M.transpose]
+  rw [rowSpace_eq_span_col_transpose, Matrix.finrank_span_range_col M.transpose]
   exact (Matrix.rank_transpose M).symm
 
 end Rank

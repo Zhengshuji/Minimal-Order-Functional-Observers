@@ -65,7 +65,7 @@ theorem rank_mul_of_identity_pivot {K : Type*} [Field K] {q k ω : ℕ}
     ext i l
     rfl
   rw [hj, Matrix.mul_one] at hsub
-  have h := Matrix.rank_submatrix_le (P * B) id j
+  have h := Matrix.rank_submatrix_le_of_finite_width (P * B) id j
   rw [hsub] at h
   exact le_antisymm (Matrix.rank_mul_le_left P B) h
 

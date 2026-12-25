@@ -36,7 +36,7 @@ theorem exists_left_inverse_of_rank_eq {m : Type*} [Fintype m] [DecidableEq m] {
   have hker : Module.finrank K ↥(LinearMap.ker X.mulVecLin) = 0 := by
     have hrn := LinearMap.finrank_range_add_finrank_ker (f := X.mulVecLin)
     have hran : Module.finrank K ↥(LinearMap.range X.mulVecLin) = ω := by
-      rw [← Matrix.rank]
+      rw [Matrix.finrank_range_mulVecLin]
       exact h
     have hdom : Module.finrank K (Fin ω → K) = ω := by simp
     rw [hran, hdom] at hrn
@@ -178,10 +178,11 @@ theorem combined_two_compressions {q k ℓ : ℕ}
     rw [hcol]
     exact hli
   have hXrank : Xhat.rank = Hhat.rank := by
-    rw [Matrix.rank_eq_finrank_span_cols, finrank_span_eq_card hliX]
+    rw [← Matrix.finrank_span_range_col Xhat, finrank_span_eq_card hliX]
     simp
   have hTrank : T.rank = Hhat.rank := by
-    have hle1 : (T.submatrix id j).rank ≤ T.rank := Matrix.rank_submatrix_le T id j
+    have hle1 : (T.submatrix id j).rank ≤ T.rank :=
+      Matrix.rank_submatrix_le_of_finite_width T id j
     have h1 : Hhat.rank ≤ T.rank := by
       simpa [hTid] using hle1
     have h2 : T.rank ≤ Hhat.rank := Matrix.rank_le_height T

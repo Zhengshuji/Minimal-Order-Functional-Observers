@@ -124,11 +124,13 @@ theorem rank_fromRows_add_map {m n p : Type*} [Fintype m] [Fintype n] [Fintype p
         Submodule.map e.toLinearMap (Matrix.fromRows P M).mulVecLin.range := by
     rw [← hpair, LinearMap.range_comp]
   calc (Matrix.fromRows P M).rank
-      = Module.finrank K ↥(Matrix.fromRows P M).mulVecLin.range := rfl
+      = Module.finrank K ↥(Matrix.fromRows P M).mulVecLin.range :=
+        (Matrix.finrank_range_mulVecLin _).symm
     _ = Module.finrank K ↥(P.mulVecLin.prod M.mulVecLin).range := by
         rw [hrange, LinearEquiv.finrank_map_eq]
     _ = P.rank + Module.finrank K ↥(Submodule.map M.mulVecLin P.mulVecLin.ker) := by
-        simpa [Matrix.rank] using finrank_range_prod P.mulVecLin M.mulVecLin
+        rw [finrank_range_prod P.mulVecLin M.mulVecLin,
+          Matrix.finrank_range_mulVecLin]
 
 /-- 逐点张成到 `range = ker` 的桥。 -/
 theorem range_mulVecLin_eq_ker_of_forall {m n r : Type*} [Fintype m] [Fintype n]
