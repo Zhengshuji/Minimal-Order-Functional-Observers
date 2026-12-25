@@ -72,7 +72,7 @@ example : sandwich_statement := @sandwich
 @[blueprint "subspace.sandwichConverse"
   (title := /-- 02.03.01 §3.6 可实现性的充要条件 -/)
   (statement := /-- 子空间 $W$ 可由 $r$ 行自由块实现，当且仅当 $W_0\subseteq W\subseteq\mathcal T_{\mathrm{pair}}$ 且 $\dim W\le\dim W_0+r$。 -/)
-  (proof := /-- 经 splitEquiv 回到普通行空间：若 $W_0\subseteq W\subseteq\operatorname{row}M$ 且维数不超过 $\dim W_0+r$，通用 sandwich_converse 给出列坐标块 $R$；再映射回去即得自由行实现。 -/)
+  (proof := /-- 经 splitEquiv 回到普通行空间：若 $W_0\subseteq W\subseteq\operatorname{row}M$ 且维数不超过 $\dim W_0+r$，通用夹逼的逆命题给出列坐标块 $R$；再映射回去即得自由行实现。 -/)
   (hasProof := true) (latexEnv := "claim")]
 theorem sandwich_converse {r0 r n k : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)

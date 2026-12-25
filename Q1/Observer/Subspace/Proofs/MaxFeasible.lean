@@ -32,7 +32,7 @@ theorem observableFilter_two_eq_rowSpace {p n : ℕ}
 @[blueprint "subspace.kernelPreimage"
   (title := /-- 02.03.03 §3.2 核与原像 -/)
   (statement := /-- 令 $\rho=\rho_N$。若 $N$ 的列张成 $\ker[CA;C]$，则 $\ker\rho\subseteq\mathcal O_2\subseteq\mathcal O$，且 $\rho^{-1}(\rho(\mathcal O))=\mathcal O$。 -/)
-  (proof := /-- $\ker\rho\subseteq\mathcal O_2$ 由 ker(vecMulLinear N)=row[CA;C] 与二阶滤过识别得到；$\mathcal O_2\subseteq\mathcal O$ 来自滤过单调；原像等式由 comap_map_observable 与 $\ker\rho\subseteq\mathcal O$ 得到。 -/)
+  (proof := /-- $\ker\rho\subseteq\mathcal O_2$ 由二阶滤过与核矩阵的行空间等式识别得到；$\mathcal O_2\subseteq\mathcal O$ 来自滤过单调；原像等式由观测子空间的原像映射恒等式与 $\ker\rho\subseteq\mathcal O$ 得到。 -/)
   (hasProof := true) (latexEnv := "claim")]
 theorem kernel_preimage {p n k : ℕ}
     (A : Matrix (Fin n) (Fin n) K) (C : Matrix (Fin p) (Fin n) K)
@@ -66,7 +66,7 @@ example : kernel_preimage_statement := @kernel_preimage
 @[blueprint "subspace.maximalFeasible"
   (title := /-- 02.03.03 §3.4 最大可行空间 -/)
   (statement := /-- 任意满足 $H_A\subseteq H$ 与逐频率秩条件的行对空间 $\operatorname{row}(H,H_A)$ 都包含于 $W_{\max}=\rho(\mathcal O)$。 -/)
-  (proof := /-- 将行对空间写成某行空间在 $\rho$ 下的像；压缩条件给出 $\pi_2\le\pi_1$ 与谱维数相等。observablePair_maximal 说明该行空间落在观测空间内，再取像。 -/)
+  (proof := /-- 将行对空间写成某行空间在 $\rho$ 下的像；压缩条件给出 $\pi_2\le\pi_1$ 与谱维数相等。观测对空间的最大性说明该行空间落在观测空间内，再取像。 -/)
   (hasProof := true) (latexEnv := "theorem")]
 theorem maximal_feasible_space {I : Type*} [Fintype I] {p n k : ℕ} [IsAlgClosed K]
     (A : Matrix (Fin n) (Fin n) K) (C : Matrix (Fin p) (Fin n) K)

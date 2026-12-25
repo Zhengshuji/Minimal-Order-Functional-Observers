@@ -148,7 +148,7 @@ example : tight_graph_iff_statement := @tight_graph_iff
 @[blueprint "spectral.graphRankIff"
   (title := /-- 02.04.02 §3.7 图谱条件与显式秩 -/)
   (statement := /-- 对实图空间 $W(G,b)$，其复化上所有频率的谱投影维数条件，等价于对所有 $\lambda\in\mathbb C$ 有 $\dim_{\mathbb C}((\lambda I-G)E+\operatorname{span}b)=\dim_{\mathbb R}E$。 -/)
-  (proof := /-- 由 piLam_pairComplex_graph 把方向投影写成 $(zI-G)E+\operatorname{span}b$，并识别第一投影复化的维数为 $\dim E$。 -/)
+  (proof := /-- 由复化后的方向投影公式把方向投影写成 $(zI-G)E+\operatorname{span}b$，并识别第一投影复化的维数为 $\dim E$。 -/)
   (hasProof := true) (latexEnv := "proposition")]
 theorem graph_spectral_iff_rank (G : E →ₗ[ℝ] E) (b : E) :
     (∀ z : ℂ, Module.finrank ℂ ↥(piLam z (pairComplex (graphMap G b).range)) =
@@ -232,7 +232,7 @@ theorem tight_graph_iff_core {F : Type*} [AddCommGroup F] [Module ℝ F]
 @[blueprint "spectral.tightExistsGraphRank"
   (title := /-- 02.04.02 §3.7 显式秩紧性判据 -/)
   (statement := /-- 设 $W_0\ne0$ 且 $a-s_0+1>0$（这里 $E=\pi_1W_0+\pi_2W_0=\top$）。则 $t_{\min}=\dim E-s_0+1$ 当且仅当存在 $b\ne0$、$G:E\to E$，使 $W_0\subseteq W(G,b)\subseteq T$ 且 $\operatorname{rank}[\lambda I-G\ \ b]=\dim E$ 对所有 $\lambda\in\mathbb C$ 成立。 -/)
-  (proof := /-- 由核心图扩张判据把可行性翻译为图空间包含与谱条件；再用 graph_spectral_iff_rank 换成显式秩。 -/)
+  (proof := /-- 由核心图扩张判据把可行性翻译为图空间包含与谱条件；再用图扩张的显式秩判据换成秩形式。 -/)
   (hasProof := true) (latexEnv := "corollary")]
 theorem tight_iff_exists_graph_rank {W0 T : Submodule ℝ (E × E)}
     (hU : pi1 W0 ⊔ pi2 W0 = ⊤) (hW0 : W0 ≠ ⊥)

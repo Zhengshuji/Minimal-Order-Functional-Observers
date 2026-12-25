@@ -67,7 +67,7 @@ end ComplexSpectral
 @[blueprint "spectral.extensionBounds"
   (title := /-- 02.04.02 §3.2 谱下界（实空间） -/)
   (statement := /-- 设 $W_0\ne0$、$W_0\subseteq W$、$\pi_2W\subseteq\pi_1W$，且 $W$ 的复化对所有复频率满足谱条件，则 $a\le\omega<\dim W$（等价于 $\omega\le s_0+t-1$）。 -/)
-  (proof := /-- 把实投影与复谱条件经 pairComplex 搬到复空间，用 real_structure_bound 得到 $\omega+1\le\dim W$；又 $\pi_1W_0+\pi_2W_0\le\pi_1W$。 -/)
+  (proof := /-- 把实投影与复谱条件经复化构造搬到复空间，用实空间的结构下界得到 $\omega+1\le\dim W$；又 $\pi_1W_0+\pi_2W_0\le\pi_1W$。 -/)
   (hasProof := true) (latexEnv := "proposition")]
 theorem spectral_extension_bounds {E : Type*} [AddCommGroup E] [Module ℝ E]
     [FiniteDimensional ℝ E] {W0 W : Submodule ℝ (E × E)}

@@ -470,7 +470,7 @@
 
 子空间 $W$ 可由 $r$ 行自由块实现，当且仅当 $W_0\subseteq W\subseteq\mathcal T_{\mathrm{pair}}$ 且 $\dim W\le\dim W_0+r$。
 
-**证明思路**　经 splitEquiv 回到普通行空间：若 $W_0\subseteq W\subseteq\operatorname{row}M$ 且维数不超过 $\dim W_0+r$，通用 sandwich_converse 给出列坐标块 $R$；再映射回去即得自由行实现。
+**证明思路**　经 splitEquiv 回到普通行空间：若 $W_0\subseteq W\subseteq\operatorname{row}M$ 且维数不超过 $\dim W_0+r$，通用夹逼的逆命题给出列坐标块 $R$；再映射回去即得自由行实现。
 
 <a id="def.minFreeRows"></a>
 
@@ -520,7 +520,7 @@
 
 若 $W$ 可行，则 $\pi_1(W)=\pi_2(W)$，且二者都包含于 $S=\operatorname{row}(AN)$。
 
-**证明思路**　投影条件与零频率秩相等给 π₁=π₂；由 W⊆T_pair 取第二投影并识别为 row(AN)。
+**证明思路**　投影条件与零频率秩相等给 $\pi_1=\pi_2$；由 $W\subseteq T_{\mathrm{pair}}$ 取第二投影并识别为 $\operatorname{row}(AN)$。
 
 <a id="subspace.inter"></a>
 
@@ -530,7 +530,7 @@
 
 若 $W$ 可行，则 $W\subseteq\mathcal T_{\mathrm{pair}}\cap(S\times S)$。
 
-**证明思路**　由可行性得 W⊆T_pair；又 W 嵌入 π₁(W)×π₂(W)，配合 §3.2 的 π₁,π₂⊆S 得 W⊆S×S。
+**证明思路**　由可行性得 $W\subseteq T_{\mathrm{pair}}$；又 $W$ 嵌入 $\pi_1(W)\times\pi_2(W)$，配合 §3.2 的 $\pi_1,\pi_2\subseteq S$ 得 $W\subseteq S\times S$。
 
 <a id="result-02-03-03"></a>
 
@@ -552,7 +552,7 @@
 
 令 $\rho=\rho_N$。若 $N$ 的列张成 $\ker[CA;C]$，则 $\ker\rho\subseteq\mathcal O_2\subseteq\mathcal O$，且 $\rho^{-1}(\rho(\mathcal O))=\mathcal O$。
 
-**证明思路**　$\ker\rho\subseteq\mathcal O_2$ 由 ker(vecMulLinear N)=row[CA;C] 与二阶滤过识别得到；$\mathcal O_2\subseteq\mathcal O$ 来自滤过单调；原像等式由 comap_map_observable 与 $\ker\rho\subseteq\mathcal O$ 得到。
+**证明思路**　$\ker\rho\subseteq\mathcal O_2$ 由二阶滤过与核矩阵的行空间等式识别得到；$\mathcal O_2\subseteq\mathcal O$ 来自滤过单调；原像等式由观测子空间的原像映射恒等式与 $\ker\rho\subseteq\mathcal O$ 得到。
 
 <a id="def.maxFeasiblePairSpace"></a>
 
@@ -570,7 +570,7 @@
 
 任意满足 $H_A\subseteq H$ 与逐频率秩条件的行对空间 $\operatorname{row}(H,H_A)$ 都包含于 $W_{\max}=\rho(\mathcal O)$。
 
-**证明思路**　将行对空间写成某行空间在 $\rho$ 下的像；压缩条件给出 $\pi_2\le\pi_1$ 与谱维数相等。observablePair_maximal 说明该行空间落在观测空间内，再取像。
+**证明思路**　将行对空间写成某行空间在 $\rho$ 下的像；压缩条件给出 $\pi_2\le\pi_1$ 与谱维数相等。观测对空间的最大性说明该行空间落在观测空间内，再取像。
 
 <a id="subspace.fixedRowsTest"></a>
 
@@ -662,7 +662,7 @@ $W_0\subseteq W_{\max}$ 当且仅当 $\operatorname{row}L_0\subseteq\mathcal O$�
 
 设 $W_0\ne0$、$W_0\subseteq W$、$\pi_2W\subseteq\pi_1W$，且 $W$ 的复化对所有复频率满足谱条件，则 $a\le\omega<\dim W$（等价于 $\omega\le s_0+t-1$）。
 
-**证明思路**　把实投影与复谱条件经 pairComplex 搬到复空间，用 real_structure_bound 得到 $\omega+1\le\dim W$；又 $\pi_1W_0+\pi_2W_0\le\pi_1W$。
+**证明思路**　把实投影与复谱条件经复化构造搬到复空间，用实空间的结构下界得到 $\omega+1\le\dim W$；又 $\pi_1W_0+\pi_2W_0\le\pi_1W$。
 
 <a id="spectral.lowerBound"></a>
 
@@ -720,7 +720,7 @@ $W_0\subseteq W_{\max}$ 当且仅当 $\operatorname{row}L_0\subseteq\mathcal O$�
 
 对实图空间 $W(G,b)$，其复化上所有频率的谱投影维数条件，等价于对所有 $\lambda\in\mathbb C$ 有 $\dim_{\mathbb C}((\lambda I-G)E+\operatorname{span}b)=\dim_{\mathbb R}E$。
 
-**证明思路**　由 piLam_pairComplex_graph 把方向投影写成 $(zI-G)E+\operatorname{span}b$，并识别第一投影复化的维数为 $\dim E$。
+**证明思路**　由复化后的方向投影公式把方向投影写成 $(zI-G)E+\operatorname{span}b$，并识别第一投影复化的维数为 $\dim E$。
 
 <a id="spectral.tightExistsGraphRank"></a>
 
@@ -730,7 +730,7 @@ $W_0\subseteq W_{\max}$ 当且仅当 $\operatorname{row}L_0\subseteq\mathcal O$�
 
 设 $W_0\ne0$ 且 $a-s_0+1>0$（这里 $E=\pi_1W_0+\pi_2W_0=\top$）。则 $t_{\min}=\dim E-s_0+1$ 当且仅当存在 $b\ne0$、$G:E\to E$，使 $W_0\subseteq W(G,b)\subseteq T$ 且 $\operatorname{rank}[\lambda I-G\ \ b]=\dim E$ 对所有 $\lambda\in\mathbb C$ 成立。
 
-**证明思路**　由核心图扩张判据把可行性翻译为图空间包含与谱条件；再用 graph_spectral_iff_rank 换成显式秩。
+**证明思路**　由核心图扩张判据把可行性翻译为图空间包含与谱条件；再用图扩张的显式秩判据换成秩形式。
 
 <a id="spectral.tightGraphIff"></a>
 

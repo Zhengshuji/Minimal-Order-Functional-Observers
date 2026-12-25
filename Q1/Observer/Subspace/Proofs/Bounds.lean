@@ -101,7 +101,7 @@ example : finrank_bounds_statement := @finrank_bounds
 @[blueprint "subspace.U_subset_S"
   (title := /-- 02.03.02 §3.2 第一投影含于目标空间 -/)
   (statement := /-- 若 $W$ 可行，则 $\pi_1(W)=\pi_2(W)$，且二者都包含于 $S=\operatorname{row}(AN)$。 -/)
-  (proof := /-- 投影条件与零频率秩相等给 π₁=π₂；由 W⊆T_pair 取第二投影并识别为 row(AN)。 -/)
+  (proof := /-- 投影条件与零频率秩相等给 $\pi_1=\pi_2$；由 $W\subseteq T_{\mathrm{pair}}$ 取第二投影并识别为 $\operatorname{row}(AN)$。 -/)
   (hasProof := true) (latexEnv := "claim")]
 theorem U_subset_S {r0 n k : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
@@ -124,7 +124,7 @@ example : U_subset_S_statement := @U_subset_S
 @[blueprint "subspace.inter"
   (title := /-- 02.03.02 §3.3 子空间落在交中 -/)
   (statement := /-- 若 $W$ 可行，则 $W\subseteq\mathcal T_{\mathrm{pair}}\cap(S\times S)$。 -/)
-  (proof := /-- 由可行性得 W⊆T_pair；又 W 嵌入 π₁(W)×π₂(W)，配合 §3.2 的 π₁,π₂⊆S 得 W⊆S×S。 -/)
+  (proof := /-- 由可行性得 $W\subseteq T_{\mathrm{pair}}$；又 $W$ 嵌入 $\pi_1(W)\times\pi_2(W)$，配合 §3.2 的 $\pi_1,\pi_2\subseteq S$ 得 $W\subseteq S\times S$。 -/)
   (hasProof := true) (latexEnv := "corollary")]
 theorem W_subset_inter {r0 n k : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
     (N : Matrix (Fin n) (Fin k) K) (A : Matrix (Fin n) (Fin n) K)
